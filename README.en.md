@@ -119,7 +119,7 @@ Game directory/
         └── local.bd2.previewinteractions.cfg
 ```
 
-Install BepInEx first, then exit the game before installing or updating either plugin through its Manager page. BepInEx loads the DLLs when the game starts. It also generates the dating interaction plugin's `.cfg` file when loading the plugin; this file stores additional plugin options and diagnostic settings.
+Install BepInEx from Mod Loader. Manager automatically installs or updates both plugins while the game is closed. Select Refresh in Mod Loader to check immediately. BepInEx loads the DLLs when the game starts. The dating interaction plugin also creates a `.cfg` file for additional options and diagnostics.
 
 ### Settings files and external resources
 

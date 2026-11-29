@@ -121,9 +121,7 @@
         "plugin": {
             "current": "Versão atual instalada",
             "updateAvailable": "Atualização disponível",
-            "notInstalled": "Não instalado",
-            "reinstall": "Reinstalar / Atualizar",
-            "install": "Instalar plugin"
+            "notInstalled": "Não instalado"
         },
         "editableSelect": {
             "placeholder": "Digite o ID / nome de {label} ou selecione na lista",
@@ -245,10 +243,6 @@
                         "invalidDirectory": "O diretório selecionado não contém uma instalação válida do Brown Dust II.",
                         "unknownError": "Ocorreu um erro desconhecido: {error}"
                     }
-                },
-                "supportBanner": {
-                    "title": "Apoie o projeto ❤️",
-                    "message": "BD2ModManager é gratuito e de código aberto. Se foi útil, considere me apoiar no {platform}!"
                 }
             },
             "updateAvailable": {
@@ -283,8 +277,7 @@
         },
         "actions": {
             "github": "GitHub",
-            "logs": "Logs",
-            "kofi": "Apoiar no Ko-Fi"
+            "logs": "Logs"
         }
     },
     "sidebar": {
@@ -947,10 +940,6 @@
                 }
             }
         },
-        "alerts": {
-            "danger": "Use este recurso por sua conta e risco",
-            "dangerMessage": "Este recurso é experimental. Não nos responsabilizamos por quaisquer problemas causados à sua instalação do jogo."
-        },
         "modals": {
             "installFromGithub": {
                 "title": "Instalar do GitHub",
@@ -1458,8 +1447,6 @@
         "extraHelp": "Na tela de encontros do jogo, selecione P 预览 (Prévia P) para escolher um personagem. A prévia usa os arquivos JSON e o áudio locais.",
         "configured": "{count} / {total} personagens configurados",
         "plugin": "Plugin de encontros {version}",
-        "pluginUpdate": "Atualize o plugin instalado para usar os dois tipos de entrada",
-        "exitGame": "Feche o jogo antes de instalar ou atualizar",
         "characters": "Personagens de encontro · {count} entradas",
         "search": "Buscar personagens ou trajes",
         "searchLabel": "Buscar personagens de encontro",
@@ -1482,7 +1469,6 @@
         "characterMissing": "Dados do personagem não encontrados. Atualize os dados e tente novamente.",
         "modActionFailed": "Falha na operação do mod",
         "saved": "Configurações de encontro salvas. Reabra a tela de encontros no jogo para aplicá-las.",
-        "installed": "Plugin de encontros instalado. Reinicie o jogo para carregá-lo.",
         "legacy": {
             "description": "Gerencie interações P na barra de retratos com JSON e áudio locais, preservando os encontros oficiais e o progresso da conta.",
             "toggle": "Ativar interações locais",
@@ -1506,8 +1492,6 @@
         "toggle": "Ativar mapeamentos de skins",
         "toggleHelp": "Desativar restaura a aparência original e mantém os mapeamentos e seleções de skins. As alterações são salvas e aplicadas automaticamente.",
         "plugin": "Plugin de skins {version}",
-        "install": "Instalar plugin de skins",
-        "installed": "Plugin de skins instalado. Ele será carregado na próxima inicialização do jogo.",
         "addMapping": "Adicionar mapeamento",
         "source": "Traje de origem",
         "target": "Skin de destino",

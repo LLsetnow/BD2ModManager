@@ -121,9 +121,7 @@
         "plugin": {
             "current": "Current version installed",
             "updateAvailable": "Update available",
-            "notInstalled": "Not installed",
-            "reinstall": "Reinstall / Update",
-            "install": "Install plugin"
+            "notInstalled": "Not installed"
         },
         "editableSelect": {
             "placeholder": "Enter {label} ID / name, or select from the list",
@@ -245,10 +243,6 @@
                         "invalidDirectory": "The selected directory does not contain a valid Brown Dust II installation.",
                         "unknownError": "An unknown error occurred: {error}"
                     }
-                },
-                "supportBanner": {
-                    "title": "Support the project ❤️",
-                    "message": "BD2ModManager is free and open source. If it has been helpful, consider supporting me on {platform}!"
                 }
             },
             "updateAvailable": {
@@ -283,8 +277,7 @@
         },
         "actions": {
             "logs": "Logs",
-            "github": "GitHub",
-            "kofi": "Support on Ko-Fi"
+            "github": "GitHub"
         }
     },
     "sidebar": {
@@ -947,10 +940,6 @@
                 }
             }
         },
-        "alerts": {
-            "danger": "Use this feature at your own risk",
-            "dangerMessage": "This feature is experimental. We are not responsible for any issues caused to your game installation."
-        },
         "modals": {
             "installFromGithub": {
                 "title": "Install from GitHub",
@@ -1436,8 +1425,6 @@
         "extraHelp": "Open P 预览 (P Preview) on the in-game dating screen to choose a character. Previews use local scene JSON and audio.",
         "configured": "Configured {count} / {total} characters",
         "plugin": "Dating interaction plugin {version}",
-        "pluginUpdate": "Update the installed plugin to support both entry types",
-        "exitGame": "Exit the game before installing or updating",
         "characters": "Dating characters · {count} entries",
         "search": "Search characters or costumes",
         "searchLabel": "Search dating characters",
@@ -1460,7 +1447,6 @@
         "characterMissing": "Character data not found. Refresh character data and try again.",
         "modActionFailed": "Mod operation failed",
         "saved": "Dating interaction settings saved. Reopen the dating screen in the game to apply them.",
-        "installed": "Dating interaction plugin installed. Restart the game to load it.",
         "legacy": {
             "description": "Manage P interactions in the portrait bar using local JSON and audio, while preserving official dating and account progress.",
             "toggle": "Enable local interactions",
@@ -1484,8 +1470,6 @@
         "toggle": "Enable skin mappings",
         "toggleHelp": "Turning this off restores the original appearance and keeps mappings and skin selections. Changes are saved and applied automatically.",
         "plugin": "Skin plugin {version}",
-        "install": "Install skin plugin",
-        "installed": "Skin plugin installed. It will load the next time you start the game.",
         "addMapping": "Add mapping",
         "source": "Source costume",
         "target": "Target skin",

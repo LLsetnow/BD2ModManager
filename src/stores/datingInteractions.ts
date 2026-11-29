@@ -41,11 +41,5 @@ export const useDatingInteractionsStore = defineStore('datingInteractions', () =
     await load()
     message.value = 'interactionsTab.saved'
   }
-  async function install() {
-    if (dirty.value) await invoke('save_local_interactions', { settings: settings.value })
-    await invoke('install_local_interactions')
-    await load()
-    message.value = 'interactionsTab.installed'
-  }
-  return { status, settings, busy, dirty, message, error, load, ensureLoaded, run, save, install }
+  return { status, settings, busy, dirty, message, error, load, ensureLoaded, run, save }
 })

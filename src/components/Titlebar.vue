@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Minus, Square, SquareStop, X, Check, AlertTriangle, RotateCw, ScrollText, Heart, Sparkles } from '@lucide/vue';
 import GithubIcon from './icons/GithubIcon.vue';
-import KofiIcon from './icons/KofiIcon.vue';
 import ActiveDownloads from './ActiveDownloads.vue';
 
 import { computed, ref, watch } from 'vue';
@@ -20,11 +19,9 @@ import { getSyncErrorMessage, SyncType } from '../composables/useModSyncEvents.t
 import { globalModals } from '../composables/useGlobalModals.ts';
 import { useAppVersion } from '../composables/useAppVersion.ts';
 import { usePortable } from '../composables/usePortable';
-import { useLocale } from '../composables/useLocale.ts';
 import { getErrorMessage } from '../utils/errors';
 
 const { appVersion } = useAppVersion()
-const { isChineseLanguage } = useLocale()
 const { t } = useI18n()
 
 const { isPortable } = usePortable()
@@ -86,7 +83,6 @@ async function handleAppUpdateClick() {
 function handleSyncClick() { globalModals.sync.showModal() }
 function handleGithubClick() { openUrl("https://github.com/LLsetnow/BD2ModManager") }
 function handleLogsClick() { globalModals.logs.showModal() }
-function handleKofiClick() { openUrl("https://ko-fi.com/bruhnn") }
 function handleOpenGithubUser() { openUrl("https://github.com/LLsetnow") }
 
 const rawSyncProgress = computed(() =>
@@ -219,14 +215,6 @@ watch(() => syncStateStore.status, () => {
                     <ScrollText class="w-[1.25em] h-[1.25em]" />
                     <span class="hidden min-[1152px]:inline font-semibold text-sm">
                         {{ $t('titlebar.actions.logs') }}
-                    </span>
-                </button>
-                <button v-if="!isChineseLanguage"
-                    class="flex items-center gap-1 md:gap-2 cursor-pointer hover:bg-accent-hover hover:text-text-on-accent rounded-sm px-2.5 py-1 transition-colors duration-200"
-                    @click="handleKofiClick">
-                    <KofiIcon class="w-[1.25em] h-[1.25em]" />
-                    <span class="hidden min-[1152px]:inline font-semibold text-sm">
-                        {{ $t('titlebar.actions.kofi') }}
                     </span>
                 </button>
                 <button

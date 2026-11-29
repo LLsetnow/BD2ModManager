@@ -291,10 +291,10 @@ internal sealed class ExportedScene
     internal static ExportedScene Read(string sceneId, string exportRoot, string audioRoot)
     {
         var path = Path.Combine(exportRoot, sceneId + ".json");
-        if (!File.Exists(path)) throw new FileNotFoundException("缺少导出 JSON，请先在 Preview 导出", path);
+        if (!File.Exists(path)) throw new FileNotFoundException("缺少场景 JSON，请检查素材库的 audio/dating 目录", path);
         var envelope = JObject.Parse(File.ReadAllText(path));
         if (envelope.Value<int>("schemaVersion") != 1 || envelope.Value<string>("sceneId") != sceneId)
-            throw new InvalidDataException("导出格式或场景编号错误");
+            throw new InvalidDataException("场景 JSON 格式或场景编号错误");
         var scene = envelope["scene"] as JObject ?? throw new InvalidDataException("缺少场景配置");
         if (scene["groups"] is not JArray || scene["points"] is not JArray) throw new InvalidDataException("场景配置不完整");
         var events = scene["audio"]?["events"] as JObject;

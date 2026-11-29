@@ -121,9 +121,7 @@
         "plugin": {
             "current": "已安裝目前版本",
             "updateAvailable": "可更新至目前版本",
-            "notInstalled": "尚未安裝",
-            "reinstall": "重新安裝 / 更新",
-            "install": "安裝外掛"
+            "notInstalled": "尚未安裝"
         },
         "editableSelect": {
             "placeholder": "輸入{label} ID / 名稱，或從清單選擇",
@@ -245,10 +243,6 @@
                         "invalidDirectory": "所選目錄中沒有有效的棕色塵埃 II 安裝。",
                         "unknownError": "發生未知錯誤：{error}"
                     }
-                },
-                "supportBanner": {
-                    "title": "支持專案 ❤️",
-                    "message": "BD2ModManager 是免費開源的。如果對你有幫助，請考慮在 {platform} 上支持我！"
                 }
             },
             "updateAvailable": {
@@ -283,8 +277,7 @@
         },
         "actions": {
             "github": "GitHub",
-            "logs": "日誌",
-            "kofi": "在 Ko-Fi 上支持"
+            "logs": "日誌"
         }
     },
     "sidebar": {
@@ -947,10 +940,6 @@
                 }
             }
         },
-        "alerts": {
-            "danger": "使用此功能須自行承擔風險",
-            "dangerMessage": "此功能為實驗性功能，對遊戲安裝造成的任何問題概不負責。"
-        },
         "modals": {
             "installFromGithub": {
                 "title": "從 GitHub 安裝",
@@ -1458,8 +1447,6 @@
         "extraHelp": "在遊戲約會介面點擊「P 預覽」，開啟使用本機場景 JSON 與音訊的角色清單。",
         "configured": "已設定 {count} / {total} 位角色",
         "plugin": "約會互動外掛 {version}",
-        "pluginUpdate": "已有外掛，請更新以支援雙入口設定",
-        "exitGame": "安裝或更新前請結束遊戲",
         "characters": "約會角色 · {count} 項",
         "search": "搜尋角色或服裝",
         "searchLabel": "搜尋約會角色",
@@ -1482,7 +1469,6 @@
         "characterMissing": "找不到對應角色資料，請重新整理角色資料後再試。",
         "modActionFailed": "模組操作失敗",
         "saved": "已儲存約會互動設定。重新開啟遊戲中的約會介面後生效。",
-        "installed": "約會互動外掛已安裝。重新啟動遊戲後載入。",
         "legacy": {
             "description": "管理頭像列中的 P 互動。使用本機 JSON 和音訊，保留官方約會與帳號進度。",
             "toggle": "本機互動總開關",
@@ -1506,8 +1492,6 @@
         "toggle": "造型映射總開關",
         "toggleHelp": "停用後恢復遊戲原有外觀，保留映射和造型選擇。修改後自動儲存並生效。",
         "plugin": "造型外掛 {version}",
-        "install": "安裝造型外掛",
-        "installed": "造型外掛已安裝，下次啟動遊戲時載入。",
         "addMapping": "新增映射",
         "source": "來源服裝",
         "target": "目標造型",
