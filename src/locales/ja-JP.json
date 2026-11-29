@@ -121,9 +121,7 @@
         "plugin": {
             "current": "現行バージョンをインストール済み",
             "updateAvailable": "更新できます",
-            "notInstalled": "未インストール",
-            "reinstall": "再インストール / 更新",
-            "install": "プラグインをインストール"
+            "notInstalled": "未インストール"
         },
         "editableSelect": {
             "placeholder": "{label}の ID・名前を入力するか、一覧から選択",
@@ -245,10 +243,6 @@
                         "invalidDirectory": "選択したディレクトリには有効なブラウンダスト IIのインストールが含まれていません。",
                         "unknownError": "不明なエラーが発生しました：{error}"
                     }
-                },
-                "supportBanner": {
-                    "title": "プロジェクトをサポート ❤️",
-                    "message": "BD2ModManagerは無料のオープンソースです。役に立った場合は、{platform}でのサポートをご検討ください！"
                 }
             },
             "updateAvailable": {
@@ -283,8 +277,7 @@
         },
         "actions": {
             "github": "GitHub",
-            "logs": "ログ",
-            "kofi": "Ko-Fiでサポート"
+            "logs": "ログ"
         }
     },
     "sidebar": {
@@ -947,10 +940,6 @@
                 }
             }
         },
-        "alerts": {
-            "danger": "この機能は自己責任でご使用ください",
-            "dangerMessage": "この機能は実験的なものです。ゲームのインストールに生じた問題について一切責任を負いません。"
-        },
         "modals": {
             "installFromGithub": {
                 "title": "GitHub からインストール",
@@ -1458,8 +1447,6 @@
         "extraHelp": "ゲームのデート画面で「P 预览」を押してキャラクターを選びます。プレビューはローカルのシーン JSON と音声を使用します。",
         "configured": "{count} / {total} 人を設定済み",
         "plugin": "デート交流プラグイン {version}",
-        "pluginUpdate": "両方の入り口を設定するにはプラグインを更新してください",
-        "exitGame": "インストール・更新前にゲームを終了してください",
         "characters": "デートキャラクター · {count} 件",
         "search": "キャラクター・衣装を検索",
         "searchLabel": "デートキャラクターを検索",
@@ -1482,7 +1469,6 @@
         "characterMissing": "キャラクターデータが見つかりません。データを更新して再試行してください。",
         "modActionFailed": "Mod の操作に失敗しました",
         "saved": "デート交流の設定を保存しました。ゲームのデート画面を開き直すと反映されます。",
-        "installed": "デート交流プラグインをインストールしました。ゲームを再起動してください。",
         "legacy": {
             "description": "ローカルの JSON と音声を使う、アイコン欄の P 交流を管理します。公式のデートとアカウントの進行状況は保持されます。",
             "toggle": "ローカル交流を有効化",
@@ -1506,8 +1492,6 @@
         "toggle": "スキン割り当てを有効化",
         "toggleHelp": "無効にすると本来の外見に戻り、割り当てとスキン選択は保持されます。変更は自動で保存・反映されます。",
         "plugin": "スキンプラグイン {version}",
-        "install": "スキンプラグインをインストール",
-        "installed": "スキンプラグインをインストールしました。次回のゲーム起動時に読み込まれます。",
         "addMapping": "割り当てを追加",
         "source": "元の衣装",
         "target": "割り当て先スキン",

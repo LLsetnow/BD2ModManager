@@ -5,7 +5,7 @@ import { useCharactersStore } from '../../stores/characters'
 import { useGameStore } from '../../stores/game'
 import { getCharName, useLang } from '../../utils/formatCharName'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
-import { Shirt, Plus, Trash2, RefreshCw, Download, ArrowRight } from '@lucide/vue'
+import { Shirt, Plus, Trash2, RefreshCw, ArrowRight } from '@lucide/vue'
 import { convertFileSrc, invoke } from '@tauri-apps/api/core'
 import Image from '../../components/common/Image.vue'
 import EditableSelect from '../../components/common/EditableSelect.vue'
@@ -35,7 +35,6 @@ const sourceId = ref('001207')
 const targetId = ref('001297')
 const label = ref('')
 const error = ref('')
-const message = ref('')
 const busy = ref(false)
 const pendingSaves = ref(0)
 const saved = ref(false)
@@ -57,7 +56,7 @@ function title(id: string) { const c = costume(id); return c ? `${costumeNames(c
 function preview(id: string) { return convertFileSrc(`standing/${id}`, 'bd2assets') }
 function choices(id: string) { return settings.value?.mappings.filter(m => m.sourceId === id && m.enabled) ?? [] }
 async function run(action: () => Promise<void>) {
-  busy.value = true; error.value = ''; message.value = ''
+  busy.value = true; error.value = ''
   try { await action() } catch (cause) { error.value = String(cause) } finally { busy.value = false }
 }
 async function load() {
@@ -68,7 +67,7 @@ async function refresh() { await saveQueue; await load() }
 async function commit(change: Change) {
   const revision = ++saveRevision
   const payload = JSON.parse(JSON.stringify(change)) as Change
-  error.value = ''; message.value = ''; pendingSaves.value++
+  error.value = ''; pendingSaves.value++
   const operation = saveQueue.then(() => invoke<Settings>('update_costume_skins', { change: payload }))
   saveQueue = operation.then(() => undefined, () => undefined)
   try {
@@ -129,11 +128,6 @@ async function rename(row: Mapping) {
 function finishLabel(event: KeyboardEvent) {
   if (!event.isComposing) (event.target as HTMLInputElement).blur()
 }
-async function install() {
-  await saveQueue
-  await invoke('install_costume_skins'); await load()
-  message.value = 'skinsTab.installed'
-}
 onMounted(() => run(async () => {
   await load()
   const requested = route.query.source
@@ -150,7 +144,6 @@ onBeforeRouteLeave(async () => { await saveQueue })
       <button class="action" :disabled="busy" @click="run(refresh)"><RefreshCw class="w-4 h-4" />{{ t('common.actions.refresh') }}</button>
     </div>
     <p v-if="error" role="alert" class="rounded-lg border border-red-400/40 bg-red-500/10 p-3 text-sm text-red-400">{{ error }}</p>
-    <p v-if="message" role="status" class="panel text-sm">{{ t(message) }}</p>
     <template v-if="status && settings">
       <section class="panel flex items-center justify-between gap-4">
         <div><h2 class="font-semibold">{{ t('skinsTab.toggle') }}</h2>
@@ -160,10 +153,9 @@ onBeforeRouteLeave(async () => { await saveQueue })
           <ToggleSwitch v-model="settings.enabled" :label="t('skinsTab.toggle')" :disabled="busy" @update:model-value="setEnabled" />
         </div>
       </section>
-      <section class="panel flex items-center justify-between gap-4">
-        <div><p class="font-medium">{{ t('skinsTab.plugin', { version: status.pluginVersion }) }}</p>
-          <p class="text-sm text-text-secondary mt-1">{{ t(status.pluginCurrent ? 'common.plugin.current' : status.installed ? 'common.plugin.updateAvailable' : 'common.plugin.notInstalled') }}</p></div>
-        <button class="action" :disabled="busy" @click="run(install)"><Download class="w-4 h-4" />{{ t(status.installed ? 'common.plugin.reinstall' : 'skinsTab.install') }}</button>
+      <section class="panel">
+        <p class="font-medium">{{ t('skinsTab.plugin', { version: status.pluginVersion }) }}</p>
+        <p class="text-sm text-text-secondary mt-1">{{ t(status.pluginCurrent ? 'common.plugin.current' : status.installed ? 'common.plugin.updateAvailable' : 'common.plugin.notInstalled') }}</p>
       </section>
       <section class="panel space-y-3">
         <h2 class="font-semibold">{{ t('skinsTab.addMapping') }}</h2>

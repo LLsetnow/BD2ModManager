@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
-import { Heart, RefreshCw, Save, Download, Search, SlidersHorizontal } from '@lucide/vue'
+import { Heart, RefreshCw, Save, Search, SlidersHorizontal } from '@lucide/vue'
 import { convertFileSrc } from '@tauri-apps/api/core'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
@@ -23,7 +23,7 @@ const { syncMods } = useModSync()
 const { t, locale } = useI18n()
 const lang = useLang()
 const { status, settings, busy, message, error, dirty } = storeToRefs(store)
-const { load, ensureLoaded, run, save, install } = store
+const { load, ensureLoaded, run, save } = store
 const search = ref('')
 const selectedCostume = ref<Character | null>(null)
 const showCostumeModal = ref(false)
@@ -113,9 +113,9 @@ onMounted(() => run(ensureLoaded))
           <div class="flex gap-2"><button class="small-action" :disabled="busy" @click="setAll('enabled', true)">{{ t('common.actions.enableAll') }}</button><button class="small-action" :disabled="busy" @click="setAll('enabled', false)">{{ t('common.actions.disableAll') }}</button></div>
         </section>
       </div>
-      <section class="panel flex items-center justify-between gap-4">
-        <div><p class="font-medium">{{ t('interactionsTab.plugin', { version: status.pluginVersion }) }}</p><p class="text-sm text-text-secondary mt-1">{{ t(status.pluginCurrent ? 'common.plugin.current' : status.installed ? 'interactionsTab.pluginUpdate' : 'common.plugin.notInstalled') }} · {{ t('interactionsTab.exitGame') }}</p></div>
-        <button class="action" :disabled="busy" @click="run(install)"><Download class="w-4 h-4" />{{ t(status.installed ? 'common.plugin.reinstall' : 'common.plugin.install') }}</button>
+      <section class="panel">
+        <p class="font-medium">{{ t('interactionsTab.plugin', { version: status.pluginVersion }) }}</p>
+        <p class="text-sm text-text-secondary mt-1">{{ t(status.pluginCurrent ? 'common.plugin.current' : status.installed ? 'common.plugin.updateAvailable' : 'common.plugin.notInstalled') }}</p>
       </section>
       <section class="panel space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3"><h2 class="font-semibold">{{ t('interactionsTab.characters', { count: settings.scenes.length }) }}</h2><label class="flex items-center gap-2"><Search class="w-4 h-4 text-text-secondary" /><input v-model="search" class="field w-56 max-w-full" :placeholder="t('interactionsTab.search')" :aria-label="t('interactionsTab.searchLabel')" /></label></div>

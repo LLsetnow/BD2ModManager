@@ -121,9 +121,7 @@
         "plugin": {
             "current": "已安装当前版本",
             "updateAvailable": "可更新至当前版本",
-            "notInstalled": "尚未安装",
-            "reinstall": "重新安装 / 更新",
-            "install": "安装插件"
+            "notInstalled": "尚未安装"
         },
         "editableSelect": {
             "placeholder": "输入{label} ID / 名称，或从列表选择",
@@ -245,10 +243,6 @@
                         "invalidDirectory": "所选目录中未找到有效的《棕尘2》安装。",
                         "unknownError": "发生未知错误：{error}"
                     }
-                },
-                "supportBanner": {
-                    "title": "支持项目 ❤️",
-                    "message": "BD2ModManager 是免费开源的。如果对你有帮助，请考虑在 {platform} 上支持我！"
                 }
             },
             "updateAvailable": {
@@ -283,8 +277,7 @@
         },
         "actions": {
             "github": "GitHub",
-            "logs": "日志",
-            "kofi": "在 Ko-Fi 上支持"
+            "logs": "日志"
         }
     },
     "sidebar": {
@@ -947,10 +940,6 @@
                 }
             }
         },
-        "alerts": {
-            "danger": "使用此功能风险自负",
-            "dangerMessage": "此功能为实验性功能，对游戏安装造成的任何问题，我们概不负责。"
-        },
         "modals": {
             "installFromGithub": {
                 "title": "从 GitHub 安装",
@@ -1458,8 +1447,6 @@
         "extraHelp": "在游戏约会界面点击「P 预览」，打开使用本地场景 JSON 和音频的角色列表。",
         "configured": "已配置 {count} / {total} 位角色",
         "plugin": "约会互动插件 {version}",
-        "pluginUpdate": "已有插件，请更新以支持双入口设置",
-        "exitGame": "安装或更新前请退出游戏",
         "characters": "约会角色 · {count} 项",
         "search": "搜索角色或服装",
         "searchLabel": "搜索约会角色",
@@ -1482,7 +1469,6 @@
         "characterMissing": "未找到对应角色数据，请刷新角色数据后重试。",
         "modActionFailed": "模组操作失败",
         "saved": "已保存约会互动设置。重新打开游戏中的约会界面后生效。",
-        "installed": "约会互动插件已安装。重启游戏后加载。",
         "legacy": {
             "description": "管理头像栏中的 P 互动。使用本地 JSON 和音频，保留官方约会与账号进度。",
             "toggle": "本地互动总开关",
@@ -1506,8 +1492,6 @@
         "toggle": "皮肤映射总开关",
         "toggleHelp": "关闭后恢复游戏原有外观，保留映射和皮肤选择。修改后自动保存并生效。",
         "plugin": "皮肤插件 {version}",
-        "install": "安装皮肤插件",
-        "installed": "皮肤插件已安装，下次启动游戏时加载。",
         "addMapping": "添加映射",
         "source": "来源服装",
         "target": "目标皮肤",

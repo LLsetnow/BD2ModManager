@@ -1,5 +1,5 @@
 ﻿<script setup lang="ts">
-import { RefreshCcw, AlertTriangle, TriangleAlert } from '@lucide/vue';
+import { RefreshCcw, AlertTriangle } from '@lucide/vue';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
@@ -326,14 +326,6 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                         :disabled="!canFinishSetup" @click="finishSetup" />
                 </div>
             </section>
-
-            <div class="flex gap-2.5 p-3 rounded bg-error-bg text-sm">
-                <TriangleAlert class="w-4 h-4 shrink-0 mt-0.5 text-error" />
-                <div class="flex flex-col gap-0.5">
-                    <p class="font-medium text-error">{{ $t('modLoaderTab.alerts.danger') }}</p>
-                    <p class="text-text-secondary">{{ $t('modLoaderTab.alerts.dangerMessage') }}</p>
-                </div>
-            </div>
 
             <div>
                 <h3 class="text-text-secondary uppercase text-xs font-semibold tracking-wider mb-1">
