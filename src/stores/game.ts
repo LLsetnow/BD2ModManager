@@ -21,7 +21,7 @@ interface VersionInfo {
     canConfigure: boolean
 }
 
-export type BundledGamePluginStatus = { installed: boolean; pluginCurrent: boolean; pluginVersion: string }
+export type BundledGamePluginStatus = { installed: boolean; pluginCurrent: boolean; pluginVersion: string; availableVersion: string | null }
 export type BundledGamePlugins = { dating: BundledGamePluginStatus; skins: BundledGamePluginStatus }
 type BundledPluginSync = { changed: boolean; gameRunning: boolean; errors: string[] }
 
@@ -64,9 +64,10 @@ export const useGameStore = defineStore("game", () => {
 
         try {
             const result = await invoke<BundledPluginSync>('sync_bundled_game_plugins', { gameDirectory })
-            if (settingsStore.settings.gameDirectory !== gameDirectory || !result) return
+            if (request !== syncRequest || settingsStore.settings.gameDirectory !== gameDirectory || !result) return
 
-            if (result.gameRunning && request === syncRequest) {
+            isGameRunning.value = result.gameRunning
+            if (result.gameRunning) {
                 retryPluginSync = setTimeout(() => void syncBundledPlugins(), 15_000)
             }
             if (result.errors.length) {
@@ -114,6 +115,7 @@ export const useGameStore = defineStore("game", () => {
         () => settingsStore.settings.gameDirectory,
         () => {
             // always refresh when game directory changes, even if it's null
+            isGameRunning.value = false
             bundledPluginUpdates.value = null
             void refreshPluginStatuses()
             void syncBundledPlugins()

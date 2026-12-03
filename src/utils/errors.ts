@@ -17,6 +17,8 @@ function isError(value: unknown): value is Error {
 
 
 export function getErrorMessage(t: (key: string, params?: unknown) => string, error: unknown): string {
+  if (error === "GameRunning") return t("common.plugin.gameRunning")
+
   if (typeof error === "string") {
     try {
       const data = JSON.parse(error)

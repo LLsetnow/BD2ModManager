@@ -60,7 +60,7 @@ fn game_is_running() -> io::Result<bool> {
 
 pub(crate) fn require_game_closed() -> Result<(), String> {
     if game_is_running().map_err(|e| format!("无法检查游戏是否正在运行：{e}"))? {
-        return Err("请退出游戏后再安装或更新插件".into());
+        return Err("GameRunning".into());
     }
     Ok(())
 }
@@ -131,11 +131,8 @@ pub(crate) fn synchronize(
             Err(error) => result.errors.push(format!("BD2CostumeSkins: {error}")),
         }
     }
-    if dating_update.is_none() && skins_update.is_none() {
-        return Ok(result);
-    }
-    if game_is_running().map_err(|e| format!("无法检查游戏是否正在运行：{e}"))? {
-        result.game_running = true;
+    result.game_running = game_is_running().map_err(|e| format!("无法检查游戏是否正在运行：{e}"))?;
+    if result.game_running {
         return Ok(result);
     }
 

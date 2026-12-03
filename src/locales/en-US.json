@@ -151,6 +151,7 @@
         },
         "plugin": {
             "current": "Current version installed",
+            "gameRunning": "Exit the game to install or update plugins.",
             "updateAvailable": "Update available",
             "notInstalled": "Not installed"
         },
@@ -917,6 +918,9 @@
         "status": {
             "installed": "Installed",
             "installedButOutdated": "Installed (Outdated)",
+            "waitingForGameExit": "Waiting for the game to close",
+            "newPluginBuild": "New build available",
+            "pluginVersionAvailable": "Update to v{version}",
             "notInstalled": "Not Installed",
             "bepinexMissing": "BepInEx is missing"
         },

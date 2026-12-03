@@ -12,7 +12,8 @@ import { openUrl } from '@tauri-apps/plugin-opener';
 const props = defineProps<{
     label: string
     description: string
-    state: PluginState,
+    state: PluginState
+    statusText?: string
     managed?: boolean
     disabled?: boolean
     showGithub?: boolean
@@ -39,7 +40,7 @@ function getStatusMessage(status: Status) {
 }
 
 const versionLabel = computed(() => props.state.version)
-const statusLabel = computed(() => getStatusMessage(props.state.status))
+const statusLabel = computed(() => props.statusText ?? getStatusMessage(props.state.status))
 const statusColor = computed(() => {
     if (props.state.status === Status.Installed) return 'text-success'
     if (props.state.status === Status.NotInstalled) return 'text-text-secondary'
