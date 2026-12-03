@@ -242,7 +242,8 @@ pub async fn uninstall_bepinex(state: tauri::State<'_, AppState>, app_handle: ta
 pub async fn install_browndustx(
     state: tauri::State<'_, AppState>, 
     app_handle: tauri::AppHandle,
-    path: PathBuf
+    path: Option<PathBuf>,
+    url: Option<String>
 ) -> Result<(), installer::InstallPluginError> {
     let game_path = {
         let config = state.config.lock().map_err(|_| installer::InstallPluginError::Unknown("Failed to lock config".into()))?;
@@ -253,7 +254,11 @@ pub async fn install_browndustx(
             .ok_or_else(|| installer::InstallPluginError::GamePathNotSet)?
     };
 
-    installer::install_browndustx_plugin_from_archive(&app_handle, &game_path, path).await
+    match (path, url) {
+        (Some(path), None) => installer::install_browndustx_plugin_from_archive(&app_handle, &game_path, path).await,
+        (None, Some(url)) => installer::install_browndustx_plugin_from_url(&app_handle, &game_path, url).await,
+        _ => Err(installer::InstallPluginError::Unknown("Either path or url must be provided".to_string())),
+    }
 }
 
 #[tauri::command]

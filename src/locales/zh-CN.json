@@ -946,6 +946,7 @@
                 "loading": "正在从 GitHub 加载发行版本...",
                 "failedToLoadVersions": "加载版本失败",
                 "bepinexTitle": "安装 BepInEx",
+                "browndustxTitle": "安装 BrownDustX",
                 "configManagerTitle": "安装 Configuration Manager",
                 "badges": {
                     "recommended": "推荐"

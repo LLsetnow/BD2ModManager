@@ -493,6 +493,60 @@ pub async fn install_browndustx_plugin_from_archive(
         .map_err(|e| InstallPluginError::Unknown(e))
 }
 
+pub async fn install_browndustx_plugin_from_url(
+    app_handle: &tauri::AppHandle,
+    game_path: &PathBuf,
+    url: String,
+) -> Result<(), InstallPluginError> {
+    if !check_bepinex_installed(&game_path) {
+        return Err(InstallPluginError::BepInExNotInstalled);
+    }
+
+    if check_bdx_plugin_installed(&game_path) {
+        return Err(InstallPluginError::PluginAlreadyInstalled);
+    }
+
+    let response = reqwest::get(&url)
+        .await
+        .map_err(|e| InstallPluginError::DownloadFailed(e.to_string()))?;
+
+    if !response.status().is_success() {
+        return Err(InstallPluginError::DownloadFailed(format!(
+            "HTTP {}",
+            response.status()
+        )));
+    }
+
+    let bytes = response
+        .bytes()
+        .await
+        .map_err(|e| InstallPluginError::DownloadFailed(e.to_string()))?
+        .to_vec();
+
+    let game_path_clone = game_path.clone();
+    let extracted_files = tokio::task::spawn_blocking(move || {
+        let cursor = std::io::Cursor::new(bytes);
+        let mut archive = zip::ZipArchive::new(cursor)
+            .map_err(|_| InstallPluginError::InvalidPluginArchive("Failed to open zip".into()))?;
+        if !is_bdx_archive(&mut archive) {
+            return Err(InstallPluginError::InvalidPluginArchive(
+                "Archive does not contain required BrownDustX files".into(),
+            ));
+        }
+        extract_zip(&mut archive, game_path_clone)
+            .map_err(|e| InstallPluginError::ExtractionFailed(e.to_string()))
+    })
+    .await
+    .map_err(|e| InstallPluginError::ExtractionFailed(e.to_string()))??;
+
+    let version =
+        get_dll_version(&game_path.join("BepInEx/plugins/BrownDustX/lynesth.bd2.browndustx.dll"))
+            .unwrap_or_else(|| "unknown".into());
+
+    write_manifest(&app_handle, "BrownDustX", &version, extracted_files)
+        .map_err(|e| InstallPluginError::Unknown(e))
+}
+
 #[derive(Serialize, thiserror::Error, Debug)]
 pub enum UninstallPluginError {
     #[error("Game path is not set")]
@@ -757,4 +811,29 @@ pub async fn uninstall_configmanager_plugin(
     clear_manifest(&app_handle, "ConfigurationManager")
         .map_err(|e| UninstallPluginError::Unknown(e))?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_bdx_archive;
+    use std::io::{Cursor, Write};
+    use zip::{write::SimpleFileOptions, ZipArchive, ZipWriter};
+
+    #[test]
+    fn validates_browndustx_release_archive_layout() {
+        let mut buf = Cursor::new(Vec::new());
+        {
+            let mut writer = ZipWriter::new(&mut buf);
+            let options = SimpleFileOptions::default();
+            writer.add_directory("BepInEx/plugins/BrownDustX/resources/", options).unwrap();
+            writer.start_file("BepInEx/plugins/BrownDustX/lynesth.bd2.browndustx.dll", options).unwrap();
+            writer.write_all(b"dll").unwrap();
+            writer.start_file("BepInEx/plugins/BrownDustX/K4os.Compression.LZ4.dll", options).unwrap();
+            writer.write_all(b"lz4").unwrap();
+            writer.finish().unwrap();
+        }
+        buf.set_position(0);
+        let mut archive = ZipArchive::new(buf).unwrap();
+        assert!(is_bdx_archive(&mut archive));
+    }
 }

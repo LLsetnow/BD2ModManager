@@ -946,6 +946,7 @@
                 "loading": "Loading releases from GitHub...",
                 "failedToLoadVersions": "Failed to load versions",
                 "bepinexTitle": "Install BepInEx",
+                "browndustxTitle": "Install BrownDustX",
                 "configManagerTitle": "Install Configuration Manager",
                 "badges": {
                     "recommended": "Recommended"

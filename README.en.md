@@ -26,8 +26,8 @@ If you have suggestions or run into any problems with the app, feel free to open
 2. On first launch, confirm the detected game directory or select the folder containing `BrownDust II.exe`.
    - Example: F:\Neowiz\Browndust2\Browndust2_10000001
 3. Continue to **Mod Loader**. Install BepInEx first, then BrownDustX and Configuration Manager. Select **Finish Setup** when all three are installed.
-   - Install BepInEx from GitHub or select a local archive on the Mod Loader page.
-   - Download both from the BrownDustX Discord:
+   - Install BepInEx, BrownDustX ([LLsetnow/BrownDustX](https://github.com/LLsetnow/BrownDustX/releases)), and Configuration Manager directly from GitHub, or select a local archive on the Mod Loader page.
+   - You can also get community builds from the BrownDustX Discord:
      [discord.gg/B3Aqz6tDG2](https://discord.gg/B3Aqz6tDG2)
 
    - Manual Steps:
