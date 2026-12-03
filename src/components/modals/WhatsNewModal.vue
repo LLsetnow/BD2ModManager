@@ -8,7 +8,75 @@ import Button from '../common/Button.vue'
 const { t } = useI18n()
 const { isOpen, closeModal } = globalModals.whatsNew
 
-const versions = [
+interface ReleaseHighlight {
+    title: string
+    description: string
+    details?: { title: string; description: string }[]
+}
+
+interface ReleaseEntry {
+    version: string
+    highlights: ReleaseHighlight[]
+    changelog: string[]
+}
+
+const versions: ReleaseEntry[] = [
+    {
+        version: '4.3.6',
+        highlights: [
+            {
+                title: 'whatsNew.release436.game24015Title',
+                description: 'whatsNew.release436.game24015Description'
+            },
+            {
+                title: 'whatsNew.release436.fixedSkinsTitle',
+                description: 'whatsNew.release436.fixedSkinsDescription'
+            }
+        ],
+        changelog: [
+            'whatsNew.release436.browndustxGithubInstall',
+            'whatsNew.release436.datingBackfill',
+            'whatsNew.release436.skinCardHighlight',
+            'whatsNew.release436.whatsNewUpdated'
+        ]
+    },
+    {
+        version: '4.3.5',
+        highlights: [],
+        changelog: [
+            'whatsNew.release435.removeSponsorLocks',
+            'whatsNew.release435.modLoaderCleanup',
+            'whatsNew.release435.previewUpgrade'
+        ]
+    },
+    {
+        version: '4.3.4',
+        highlights: [],
+        changelog: [
+            'whatsNew.release434.catalogSync',
+            'whatsNew.release434.sharedAssetLibrary',
+            'whatsNew.release434.interactionsPlugin'
+        ]
+    },
+    {
+        version: '4.3.3',
+        highlights: [],
+        changelog: [
+            'whatsNew.release433.autoUpdatePlugins',
+            'whatsNew.release433.previewSidebar',
+            'whatsNew.release433.modDefaults',
+            'whatsNew.release433.updaterChain'
+        ]
+    },
+    {
+        version: '4.3.2',
+        highlights: [],
+        changelog: [
+            'whatsNew.release432.skinsAndDating',
+            'whatsNew.release432.officialResourcesEntry',
+            'whatsNew.release432.firstLaunchSetup'
+        ]
+    },
     {
         version: '4.3.0',
         highlights: [
@@ -44,7 +112,6 @@ const versions = [
             'whatsNew.release430.removeMissingProfileMods',
             'whatsNew.release430.activeDownloads',
             'whatsNew.release430.diskSpaceCheck',
-            'whatsNew.release430.titlebarCredits',
             'whatsNew.release430.modLoaderDiscord',
             'whatsNew.release430.notificationActions',
             'whatsNew.release430.themeTransitions',

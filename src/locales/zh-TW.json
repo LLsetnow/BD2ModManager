@@ -4,6 +4,37 @@
         "versionLabel": "版本",
         "changelog": "更新紀錄",
         "allReleases": "所有版本",
+        "release436": {
+            "game24015Title": "BrownDust2 2.40.15 內容與外掛適配",
+            "game24015Description": "同步 2.40.15（目錄 0.0.35 / 2026.12.03.1）新增服裝與預設造型映射（003604 → 003694、067502 → 067592），內建造型映射更新至 16 條（BD2CostumeSkins 0.1.2）；新增第 23 個約會互動場景 illust_dating23，並將 BD2PreviewInteractions 升級至 0.5.3 以適配 2.40.15 原生約會獎勵掛鉤。",
+            "fixedSkinsTitle": "固定內建造型映射與自動同步",
+            "fixedSkinsDescription": "BD2CostumeSkins 的映射清單改為應用程式級固定內容，啟動、同步外掛及開啟造型頁時會自動同步最新內建映射，同時保留使用者的總開關、單項啟停與目前造型選擇（含遊戲內 Skin 按鈕切換結果）；造型映射頁移除自由新增、刪除與改名控制項。",
+            "browndustxGithubInstall": "模組載入器支援直接從 GitHub Releases（LLsetnow/BrownDustX）下載並安裝 BrownDustX。",
+            "datingBackfill": "角色目錄載入支援依服裝列 dating_id 自動補齊頂層 dating 缺失項。",
+            "skinCardHighlight": "從角色詳情點選「管理造型映射」跳轉後，會自動捲動並高亮度標示對應的內建映射卡片。",
+            "whatsNewUpdated": "補齊並更新應用程式內「更新內容」視窗，記錄 4.3.2 至 4.3.6 的變更日誌。"
+        },
+        "release435": {
+            "removeSponsorLocks": "移除管理器與配套預覽器的贊助提示、機器碼識別與啟用碼驗證，約會互動直接從已設定素材庫的 audio/dating 讀取場景設定。",
+            "modLoaderCleanup": "移除模組載入器的實驗性與風險提示；造型映射與約會互動頁顯示外掛狀態並由管理器自動更新。",
+            "previewUpgrade": "配套 BD2ModPreview 升級至 1.0.9。"
+        },
+        "release434": {
+            "catalogSync": "啟動時獨立檢查與已安裝遊戲版本相符的遊戲資產目錄 JSON，驗證 SHA-256 後寫入本機素材庫。",
+            "sharedAssetLibrary": "與 BD2ModPreview 1.0.8 共用素材庫中的角色、立繪、技能、約會與背景設定。",
+            "interactionsPlugin": "內建約會互動外掛 BD2PreviewInteractions 升級至 0.5.2。"
+        },
+        "release433": {
+            "autoUpdatePlugins": "約會互動與造型替換外掛支援在遊戲關閉時自動安裝與更新。",
+            "previewSidebar": "從「官方資源」開啟 BD2ModPreview 時預設顯示側邊欄。",
+            "modDefaults": "模組管理的遞迴搜尋與自動同步預設開啟。",
+            "updaterChain": "啟用新的自動更新簽章鏈，4.3.3 及之後版本支援應用程式內自動更新。"
+        },
+        "release432": {
+            "skinsAndDating": "整合造型映射與本機約會互動管理頁面及內建 BepInEx 外掛（BD2CostumeSkins 與 BD2PreviewInteractions 0.5.1，適配 Spine 4.2）。",
+            "officialResourcesEntry": "左側導覽新增「官方資源」入口，模組載入器顯示內建外掛狀態與管理入口。",
+            "firstLaunchSetup": "首次啟動引導設定遊戲目錄與載入器，預設簡體中文介面與程式同目錄 asset 素材庫。"
+        },
         "release430": {
             "modShortcuts": "新增模組快捷鍵：空白鍵啟用或停用選取的模組，Delete 刪除所選模組，P 預覽單一模組，Ctrl+R 重新整理模組清單。",
             "separateNotifications": "修正關閉一則通知或等待其自動消失時，其他通知也一同消失的問題。",

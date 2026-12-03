@@ -4,6 +4,37 @@
         "versionLabel": "版本",
         "changelog": "更新日志",
         "allReleases": "所有版本",
+        "release436": {
+            "game24015Title": "BrownDust2 2.40.15 内容与插件适配",
+            "game24015Description": "同步 2.40.15（目录 0.0.35 / 2026.12.03.1）新增服装与默认皮肤映射（奥利维耶 · 魔法冬日 003604 → 003694、卢班希亚 · 逾矩圣诞 067502 → 067592），内置皮肤映射更新至 16 条（BD2CostumeSkins 0.1.2）；新增第 23 个约会互动场景 illust_dating23，并将 BD2PreviewInteractions 升级至 0.5.3 以适配 2.40.15 原生约会奖励钩子。",
+            "fixedSkinsTitle": "固定内置皮肤映射与自动同步",
+            "fixedSkinsDescription": "BD2CostumeSkins 的映射清单改为应用级固定内容，启动、同步插件及打开皮肤页时会自动同步最新内置映射，同时保留用户的总开关、单项启停与当前皮肤选择（含游戏内 Skin 按钮切换结果）；皮肤映射页移除自由添加、删除和改名控件。",
+            "browndustxGithubInstall": "模组加载器支持直接从 GitHub Releases（LLsetnow/BrownDustX）下载并安装 BrownDustX。",
+            "datingBackfill": "角色目录加载支持按服装行 dating_id 自动回填顶层 dating 缺失项。",
+            "skinCardHighlight": "从角色详情点击「管理皮肤映射」跳转后，自动滚动并高亮对应内置映射卡片。",
+            "whatsNewUpdated": "补全并更新应用内「更新内容」弹窗，记录 4.3.2 至 4.3.6 的变更日志。"
+        },
+        "release435": {
+            "removeSponsorLocks": "移除管理器及配套预览器的赞助提示、机器码识别与激活码校验，约会互动直接从已配置素材库的 audio/dating 读取场景配置。",
+            "modLoaderCleanup": "移除模组加载器的实验性与风险提示；皮肤映射与约会互动页显示插件状态并由管理器自动更新。",
+            "previewUpgrade": "配套 BD2ModPreview 升级至 1.0.9。"
+        },
+        "release434": {
+            "catalogSync": "启动时独立检查与已安装游戏版本匹配的游戏资产目录 JSON，校验 SHA-256 后写入本地素材库。",
+            "sharedAssetLibrary": "与 BD2ModPreview 1.0.8 共用素材库中的角色、立绘、技能、约会与背景配置。",
+            "interactionsPlugin": "内置约会互动插件 BD2PreviewInteractions 升级至 0.5.2。"
+        },
+        "release433": {
+            "autoUpdatePlugins": "约会互动与皮肤替换插件支持在游戏关闭时自动安装与更新。",
+            "previewSidebar": "从「官方资源」打开 BD2ModPreview 时默认显示侧边栏。",
+            "modDefaults": "模组管理的递归搜索与自动同步默认开启。",
+            "updaterChain": "启用新的自动更新签名链，4.3.3 及之后版本支持应用内自动更新。"
+        },
+        "release432": {
+            "skinsAndDating": "集成皮肤映射与本地约会互动管理页面及内置 BepInEx 插件（BD2CostumeSkins 与 BD2PreviewInteractions 0.5.1，适配 Spine 4.2）。",
+            "officialResourcesEntry": "左侧导航新增「官方资源」入口，模组加载器展示内置插件状态与管理入口。",
+            "firstLaunchSetup": "首次启动引导配置游戏目录与加载器，默认简体中文界面与程序同目录 asset 素材库。"
+        },
         "release430": {
             "modShortcuts": "新增模组快捷键：空格启用或禁用选中的模组，Delete 删除所选模组，P 预览单个模组，Ctrl+R 刷新模组列表。",
             "separateNotifications": "修复关闭一条通知或等待其自动消失时，其他通知也一同消失的问题。",

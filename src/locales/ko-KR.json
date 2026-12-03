@@ -4,6 +4,37 @@
         "versionLabel": "버전",
         "changelog": "변경 사항",
         "allReleases": "모든 릴리스",
+        "release436": {
+            "game24015Title": "BrownDust2 2.40.15 콘텐츠 및 플러그인 대응",
+            "game24015Description": "2.40.15 카탈로그(0.0.35 / 2026.12.03.1)와 신규 스킨 매핑(003604 → 003694, 067502 → 067592)을 동기화하여 내장 매핑을 16개로 확장했습니다(BD2CostumeSkins 0.1.2). 23번째 데이트 장면 illust_dating23을 추가하고, BD2PreviewInteractions를 0.5.3으로 업데이트하여 2.40.15 기본 데이트 보상 훅에 대응했습니다.",
+            "fixedSkinsTitle": "고정 내장 스킨 매핑 및 자동 동기화",
+            "fixedSkinsDescription": "BD2CostumeSkins 매핑 목록을 앱 내장 고정 데이터로 전환하여 시작, 플러그인 동기화 및 페이지 로드 시 자동 동기화하되, 전체 스위치·개별 활성화·선택된 스킨(게임 내 Skin 버튼 변경 포함)은 그대로 유지합니다. 스킨 매핑 페이지에서 임의 추가·삭제·이름 변경 컨트롤을 제거했습니다.",
+            "browndustxGithubInstall": "모드 로더에서 GitHub Releases(LLsetnow/BrownDustX)를 통해 BrownDustX를 직접 다운로드하고 설치할 수 있습니다.",
+            "datingBackfill": "캐릭터 카탈로그 로드 시 코스튬 항목의 dating_id로 누락된 최상위 dating 항목을 자동 보완합니다.",
+            "skinCardHighlight": "캐릭터 상세에서 스킨 매핑으로 이동하면 해당하는 내장 매핑 카드로 자동 스크롤하고 강조 표시합니다.",
+            "whatsNewUpdated": "앱 내 '새로운 기능' 창에 4.3.2부터 4.3.6까지의 변경 내역을 추가했습니다."
+        },
+        "release435": {
+            "removeSponsorLocks": "관리자와 미리보기 도구에서 후원 안내, 머신 ID 확인 및 활성화 제한을 제거했습니다. 데이트 상호작용은 설정된 에셋 라이브러리의 audio/dating에서 장면 JSON을 직접 불러옵니다.",
+            "modLoaderCleanup": "모드 로더의 실험적 위험 경고를 제거하고, 스킨 매핑 및 데이트 상호작용 페이지에 플러그인 상태를 표시하며 자동으로 업데이트하도록 개선했습니다.",
+            "previewUpgrade": "번들된 BD2ModPreview를 1.0.9로 업데이트했습니다."
+        },
+        "release434": {
+            "catalogSync": "시작 시 설치된 게임 버전과 일치하는 게임 에셋 카탈로그 JSON을 독립적으로 확인하고 SHA-256 검증 후 로컬 라이브러리에 저장합니다.",
+            "sharedAssetLibrary": "BD2ModPreview 1.0.8과 캐릭터·일러스트·스킬·데이트·배경 카탈로그를 공유합니다.",
+            "interactionsPlugin": "내장 BD2PreviewInteractions 플러그인을 0.5.2로 업데이트했습니다."
+        },
+        "release433": {
+            "autoUpdatePlugins": "게임이 종료된 상태에서 데이트 상호작용 및 의상 스킨 플러그인을 자동으로 설치하고 업데이트합니다.",
+            "previewSidebar": "'공식 리소스'에서 BD2ModPreview를 열 때 사이드바를 표시합니다.",
+            "modDefaults": "모드 관리의 하위 폴더 검색과 자동 동기화를 기본으로 활성화했습니다.",
+            "updaterChain": "4.3.3부터 앱 내 자동 업데이트를 지원하는 새로운 서명 업데이트 체인을 적용했습니다."
+        },
+        "release432": {
+            "skinsAndDating": "스킨 매핑 및 로컬 데이트 상호작용 관리 페이지와 내장 BepInEx 플러그인(BD2CostumeSkins, Spine 4.2 대응 BD2PreviewInteractions 0.5.1)을 통합했습니다.",
+            "officialResourcesEntry": "사이드바에 '공식 리소스'를 추가하고 모드 로더에 내장 플러그인 상태 표시를 추가했습니다.",
+            "firstLaunchSetup": "최초 실행 시 게임 폴더 및 로더 설정 안내를 추가하고 기본 에셋 라이브러리를 실행 파일 옆 asset 폴더로 지정했습니다."
+        },
         "release430": {
             "modShortcuts": "모드 단축키 추가: Space로 선택한 모드 활성화 또는 비활성화, Delete로 삭제, P로 모드 하나 미리보기, Ctrl+R로 모드 목록 새로고침을 할 수 있습니다.",
             "separateNotifications": "알림 하나를 닫거나 자동으로 사라질 때 다른 알림도 함께 사라지는 문제를 수정했습니다.",
