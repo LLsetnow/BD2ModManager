@@ -3,11 +3,6 @@ setlocal
 title BD2ModManager
 cd /d "%~dp0"
 
-if exist "src-tauri\target\release\BD2ModManager.exe" (
-    start "" "%~dp0src-tauri\target\release\BD2ModManager.exe"
-    exit /b 0
-)
-
 fltmc >nul 2>&1
 if errorlevel 1 (
     echo Requesting administrator privileges...
