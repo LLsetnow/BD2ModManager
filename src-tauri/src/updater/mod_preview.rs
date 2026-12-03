@@ -1,7 +1,10 @@
+use crate::config::{is_valid_plugin_repo, read_repo_package_version, DebugModeConfig};
 use crate::utils::path::mod_preview_launch_path;
+use crate::AppState;
 use pelite::{FileMap, PeFile};
 use semver::Version;
 use serde::{Deserialize, Serialize};
+use tauri::Manager;
 
 #[derive(Debug, thiserror::Error)]
 pub enum ModPreviewUpdateError {
@@ -86,7 +89,23 @@ struct GitHubAsset {
 const RELEASES_URL: &str = "https://api.github.com/repos/LLsetnow/BD2ModPreview/releases/latest";
 const API_ASSET_BASE: &str = "https://api.github.com/repos/LLsetnow/BD2ModPreview/releases/assets/";
 
+fn debug_mode(app_handle: &tauri::AppHandle) -> Option<DebugModeConfig> {
+    let state = app_handle.try_state::<AppState>()?;
+    let config = state.config.lock().ok()?;
+    Some(config.debug_mode.clone())
+}
+
 pub fn get_mod_preview_version(app_handle: tauri::AppHandle) -> Option<String> {
+    if let Some(debug) = debug_mode(&app_handle).filter(|d| d.mod_preview_dev_mode()) {
+        let repo = debug
+            .mod_preview_repo()
+            .filter(|repo| is_valid_plugin_repo("modPreview", repo))?;
+        return Some(
+            read_repo_package_version(&repo)
+                .map(|version| format!("{version}-dev"))
+                .unwrap_or_else(|| "dev".into()),
+        );
+    }
     let exe_path = mod_preview_launch_path(&app_handle)?;
 
     if !exe_path.exists() {
@@ -158,6 +177,9 @@ async fn get_latest_mod_preview_version() -> Result<(Version, String, Option<Str
 pub async fn check_for_update(
     app_handle: &tauri::AppHandle,
 ) -> Result<Option<ModPreviewUpdate>, ModPreviewUpdateError> {
+    if debug_mode(app_handle).is_some_and(|d| d.mod_preview_dev_mode()) {
+        return Ok(None);
+    }
     let local_version = get_mod_preview_version(app_handle.clone());
     let (latest_version, download_url, api_url, digest) = get_latest_mod_preview_version().await?;
 

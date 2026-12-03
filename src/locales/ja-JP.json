@@ -1325,6 +1325,49 @@
             "dragHold": "ドラッグ開始まで左ボタンを長押し",
             "opacity": "交流ポイントの不透明度",
             "draftHelp": "両ページで未保存のデート設定を共有します。ページを切り替えても編集を続けられます。"
+        },
+        "advanced": {
+            "label": "詳細設定",
+            "sections": {
+                "debugMode": {
+                    "title": "デバッグモード",
+                    "enable": {
+                        "label": "デバッグモードを有効にする",
+                        "description": "指定したプラグインで開発者モードを有効にし、exe ではなくローカルのソースリポジトリから起動できるようにします。無効にすると通常の exe 起動に戻ります。"
+                    },
+                    "pluginToggleLabel": "{plugin} 開発者モード",
+                    "plugins": {
+                        "modPreview": {
+                            "description": "BD2ModPreview.exe の代わりに Tauri 開発モードでソースから起動します。",
+                            "repoHint": "package.json と src-tauri/tauri.conf.json を含む BD2ModPreview リポジトリのルートを選択してください。"
+                        },
+                        "modder": {
+                            "description": "BDModder.exe の代わりに Electron ソースから起動します。",
+                            "repoHint": "package.json と scripts/launch.cjs を含む BD Modder リポジトリのルートを選択してください。"
+                        }
+                    },
+                    "repoPath": {
+                        "label": "リポジトリパス",
+                        "placeholder": "ローカルのソースリポジトリを選択",
+                        "clear": "パスをクリア"
+                    },
+                    "status": {
+                        "missingRepo": "開発者モードが有効です。対応するリポジトリパスを設定してください。",
+                        "invalidRepo": "現在のパスは有効な {plugin} リポジトリではありません。",
+                        "ready": "リポジトリパスは有効です。開発者モード（非 exe）で起動します。"
+                    },
+                    "notifications": {
+                        "invalidRepo": {
+                            "title": "無効なリポジトリパス",
+                            "message": "選択したフォルダは有効な {plugin} リポジトリではありません：{path}"
+                        },
+                        "repoUpdated": {
+                            "title": "リポジトリパスを更新しました",
+                            "message": "{plugin} の開発者リポジトリを設定しました：{path}"
+                        }
+                    }
+                }
+            }
         }
     },
     "errors": {

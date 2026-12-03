@@ -5,6 +5,19 @@ import { useLoggingStore } from "./logging";
 
 export type Language = "en" | "cn" | "jp" | "tw" | "kr"
 
+export type DebugPluginKey = "modPreview" | "modder"
+
+export interface PluginDevConfig {
+    enabled: boolean,
+    repoPath?: string | null,
+}
+
+export interface DebugModeConfig {
+    enabled: boolean,
+    modPreview: PluginDevConfig,
+    modder: PluginDevConfig,
+}
+
 interface Settings {
     theme?: string,
     language?: Language,
@@ -21,6 +34,7 @@ interface Settings {
     autoSyncMods: boolean,
     autoSyncModsDelay: number,
     isFirstLaunch: boolean,
+    debugMode?: DebugModeConfig,
 }
 
 export const useSettingsStore = defineStore("settings", () => {
@@ -64,6 +78,10 @@ export const useSettingsStore = defineStore("settings", () => {
         return invoke<boolean>("validate_staging_path", { path })
     }
 
+    function validatePluginRepoPath(plugin: DebugPluginKey, path: string): Promise<boolean> {
+        return invoke<boolean>("validate_plugin_repo_path", { plugin, path })
+    }
+
     return {
         settings: readonly(settings),
 
@@ -75,5 +93,6 @@ export const useSettingsStore = defineStore("settings", () => {
         locateGamePath,
         validateGamePath,
         validateStagingPath,
+        validatePluginRepoPath,
     }
 })

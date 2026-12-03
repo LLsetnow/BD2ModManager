@@ -246,6 +246,7 @@ pub fn run() {
             // config
             config::commands::get_settings,
             config::commands::set_settings,
+            config::commands::validate_plugin_repo_path,
             // game
             game::commands::locate_game,
             game::commands::validate_game_path,

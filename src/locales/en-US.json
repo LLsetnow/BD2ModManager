@@ -1326,6 +1326,49 @@
             "dragHold": "Hold left mouse button before dragging",
             "opacity": "Interaction point opacity",
             "draftHelp": "Both pages share unsaved dating settings. You can keep editing after switching pages."
+        },
+        "advanced": {
+            "label": "Advanced",
+            "sections": {
+                "debugMode": {
+                    "title": "Debug Mode",
+                    "enable": {
+                        "label": "Enable Debug Mode",
+                        "description": "Allow enabling developer mode for specific plugins to launch them from local source repositories instead of executables. Disabling restores normal .exe launch while keeping saved paths."
+                    },
+                    "pluginToggleLabel": "{plugin} Developer Mode",
+                    "plugins": {
+                        "modPreview": {
+                            "description": "Launch BD2ModPreview via Tauri dev mode from source instead of BD2ModPreview.exe.",
+                            "repoHint": "Select the BD2ModPreview repository root containing package.json and src-tauri/tauri.conf.json."
+                        },
+                        "modder": {
+                            "description": "Launch BD Modder from Electron source instead of BDModder.exe.",
+                            "repoHint": "Select the BD Modder repository root containing package.json and scripts/launch.cjs."
+                        }
+                    },
+                    "repoPath": {
+                        "label": "Repository Path",
+                        "placeholder": "Select local source repository folder",
+                        "clear": "Clear repository path"
+                    },
+                    "status": {
+                        "missingRepo": "Developer mode is enabled. Please configure the repository path first.",
+                        "invalidRepo": "The selected path is not a valid {plugin} repository.",
+                        "ready": "Repository path is valid. Will launch in developer mode (non-exe)."
+                    },
+                    "notifications": {
+                        "invalidRepo": {
+                            "title": "Invalid Repository Path",
+                            "message": "The selected folder is not a valid {plugin} repository: {path}"
+                        },
+                        "repoUpdated": {
+                            "title": "Repository Path Updated",
+                            "message": "{plugin} developer repository set to: {path}"
+                        }
+                    }
+                }
+            }
         }
     },
     "errors": {

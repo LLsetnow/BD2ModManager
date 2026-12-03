@@ -1325,6 +1325,49 @@
             "dragHold": "左鍵長按後可拖曳",
             "opacity": "觸點透明度",
             "draftHelp": "兩頁共用尚未儲存的約會設定，切換頁面後仍可繼續編輯。"
+        },
+        "advanced": {
+            "label": "進階",
+            "sections": {
+                "debugMode": {
+                    "title": "Debug 模式",
+                    "enable": {
+                        "label": "啟用 Debug 模式",
+                        "description": "允許為指定外掛啟用開發者模式，以本地原始碼倉庫方式啟動（非 exe 啟動）。關閉後將恢復正常 exe 啟動，已儲存的倉庫路徑會保留。"
+                    },
+                    "pluginToggleLabel": "{plugin} 開發者模式",
+                    "plugins": {
+                        "modPreview": {
+                            "description": "透過 Tauri 原始碼開發模式啟動 BD2ModPreview，而非已打包的 BD2ModPreview.exe。",
+                            "repoHint": "請選擇包含 package.json 與 src-tauri/tauri.conf.json 的 BD2ModPreview 倉庫根目錄。"
+                        },
+                        "modder": {
+                            "description": "透過 Electron 原始碼方式啟動 BD Modder，而非已打包的 BDModder.exe。",
+                            "repoHint": "請選擇包含 package.json 與 scripts/launch.cjs 的 BD Modder 倉庫根目錄。"
+                        }
+                    },
+                    "repoPath": {
+                        "label": "倉庫路徑",
+                        "placeholder": "選擇本地原始碼倉庫根目錄",
+                        "clear": "清除倉庫路徑"
+                    },
+                    "status": {
+                        "missingRepo": "已啟用開發者模式，請先設定對應的倉庫路徑。",
+                        "invalidRepo": "目前路徑不是有效的 {plugin} 倉庫目錄，請重新選擇。",
+                        "ready": "倉庫路徑有效，啟動時將使用原始碼開發者模式（非 exe）。"
+                    },
+                    "notifications": {
+                        "invalidRepo": {
+                            "title": "倉庫路徑無效",
+                            "message": "所選目錄不是有效的 {plugin} 原始碼倉庫：{path}"
+                        },
+                        "repoUpdated": {
+                            "title": "倉庫路徑已更新",
+                            "message": "{plugin} 開發者模式倉庫已設定為：{path}"
+                        }
+                    }
+                }
+            }
         }
     },
     "errors": {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Tab, TabGroup, TabList, TabPanels } from '@headlessui/vue';
-import { CircleArrowUp, FlaskConical, Heart, Monitor, Settings } from '@lucide/vue';
+import { CircleArrowUp, FlaskConical, Heart, Monitor, Settings, SlidersHorizontal } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import GeneralTab from './tabs/GeneralTab.vue';
@@ -8,6 +8,7 @@ import InterfaceTab from './tabs/InterfaceTab.vue';
 import UpdateTab from './tabs/UpdateTab.vue';
 import ExperimentalTab from './tabs/ExperimentalTab.vue';
 import DatingInteractionsTab from './tabs/DatingInteractionsTab.vue';
+import AdvancedTab from './tabs/AdvancedTab.vue';
 import { useDev } from '../../composables/useDev.ts';
 
 
@@ -29,6 +30,10 @@ const tabs = computed(() => [{
     label: t('settingsTab.updates.label'),
     value: 'updates',
     icon: CircleArrowUp
+}, {
+    label: t('settingsTab.advanced.label'),
+    value: 'advanced',
+    icon: SlidersHorizontal
 }, {
     label: t('settingsTab.experimental.label'),
     value: 'experimental',
@@ -90,6 +95,7 @@ onMounted(() => {
                 <DatingInteractionsTab />
                 <InterfaceTab />
                 <UpdateTab />
+                <AdvancedTab />
                 <ExperimentalTab />
             </TabPanels>
         </TabGroup>

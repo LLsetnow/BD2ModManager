@@ -68,17 +68,86 @@ fn launch_mod_preview(
     paths: &[PathBuf],
     show_sidebar: bool,
 ) -> Result<(), PreviewError> {
-    let mod_preview_exe = mod_preview_launch_path(app_handle)
-        .ok_or(PreviewError::ModPreviewNotFound)?;
-    let mut command = std::process::Command::new(mod_preview_exe);
+    use tauri::Manager;
+    let debug = app_handle
+        .try_state::<AppState>()
+        .and_then(|state| state.config.lock().ok().map(|cfg| cfg.debug_mode.clone()));
+
+    let mut command = if let Some(debug_cfg) = debug.as_ref().filter(|d| d.mod_preview_dev_mode()) {
+        let repo = debug_cfg
+            .mod_preview_repo()
+            .filter(|repo| crate::config::is_valid_plugin_repo("modPreview", repo))
+            .ok_or_else(|| PreviewError::PreviewFailed {
+                reason: "BD2ModPreview developer mode is enabled, but the repository path is not configured or invalid.".into(),
+            })?;
+        let node_exe = crate::utils::dev_launch::find_node_executable();
+        let node_dir = node_exe.as_deref().and_then(std::path::Path::parent);
+        let tauri_js = repo
+            .join("node_modules")
+            .join("@tauri-apps")
+            .join("cli")
+            .join("tauri.js");
+        let mut cmd = if tauri_js.is_file() {
+            let mut c = std::process::Command::new(
+                node_exe
+                    .as_deref()
+                    .unwrap_or_else(|| std::path::Path::new("node")),
+            );
+            c.arg(tauri_js).arg("dev");
+            c
+        } else {
+            let npm_bin = if cfg!(windows) {
+                node_dir
+                    .map(|dir| dir.join("npm.cmd"))
+                    .filter(|p| p.is_file())
+                    .unwrap_or_else(|| PathBuf::from("npm.cmd"))
+            } else {
+                node_dir
+                    .map(|dir| dir.join("npm"))
+                    .filter(|p| p.is_file())
+                    .unwrap_or_else(|| PathBuf::from("npm"))
+            };
+            let mut c = std::process::Command::new(npm_bin);
+            c.args(["run", "tauri", "--", "dev"]);
+            c
+        };
+        crate::utils::dev_launch::prepare_dev_command(&mut cmd, &repo, node_dir);
+        if crate::utils::dev_launch::is_tauri_dev_server_running(&repo) {
+            cmd.args(["-c", r#"{"build":{"beforeDevCommand":""}}"#]);
+        }
+        if show_sidebar || !paths.is_empty() {
+            cmd.args(["--", "--"]);
+            if show_sidebar {
+                cmd.arg("--show-sidebar");
+            }
+            cmd.args(paths);
+        }
+        cmd
+    } else {
+        let mod_preview_exe = mod_preview_launch_path(app_handle)
+            .ok_or(PreviewError::ModPreviewNotFound)?;
+        let mut cmd = std::process::Command::new(mod_preview_exe);
+        if show_sidebar {
+            cmd.arg("--show-sidebar");
+        }
+        cmd.args(paths);
+        cmd
+    };
+
     if let Some(modder) = crate::updater::modder::path(app_handle) {
-        command.env("BD2_MODDER_EXE", modder);
+        if modder.is_file() {
+            command.env("BD2_MODDER_EXE", modder);
+        }
     }
-    if show_sidebar {
-        command.arg("--show-sidebar");
+    if let Some(modder_repo) = debug
+        .as_ref()
+        .and_then(|d| d.modder_repo())
+        .filter(|repo| crate::config::is_valid_plugin_repo("modder", repo))
+    {
+        command.env("BD2_MODDER_DEV_DIR", modder_repo);
     }
+
     command
-        .args(paths)
         .spawn()
         .map_err(|err| match err.kind() {
             ErrorKind::NotFound => PreviewError::ModPreviewNotFound,

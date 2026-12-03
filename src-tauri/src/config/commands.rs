@@ -1,7 +1,13 @@
 use log::debug;
 use std::path::Path;
 
-use crate::{AppState, config::{AppConfig, PartialAppConfig}};
+use crate::{AppState, config::{AppConfig, PartialAppConfig, is_valid_plugin_repo}};
+
+#[tauri::command]
+pub fn validate_plugin_repo_path(plugin: String, path: String) -> bool {
+    let trimmed = path.trim();
+    !trimmed.is_empty() && is_valid_plugin_repo(&plugin, Path::new(trimmed))
+}
 
 #[tauri::command]
 pub fn get_settings(state: tauri::State<AppState>) -> AppConfig {

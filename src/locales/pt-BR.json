@@ -1325,6 +1325,49 @@
             "dragHold": "Segure o botão esquerdo antes de arrastar",
             "opacity": "Opacidade dos pontos de interação",
             "draftHelp": "As duas páginas compartilham as configurações não salvas. Você pode continuar editando após trocar de página."
+        },
+        "advanced": {
+            "label": "Avançado",
+            "sections": {
+                "debugMode": {
+                    "title": "Modo Debug",
+                    "enable": {
+                        "label": "Ativar Modo Debug",
+                        "description": "Permite ativar o modo desenvolvedor para plugins específicos, iniciando-os a partir do repositório local em vez do executável (.exe)."
+                    },
+                    "pluginToggleLabel": "Modo Desenvolvedor do {plugin}",
+                    "plugins": {
+                        "modPreview": {
+                            "description": "Inicia o BD2ModPreview em modo de desenvolvimento Tauri em vez de BD2ModPreview.exe.",
+                            "repoHint": "Selecione a pasta raiz do repositório BD2ModPreview contendo package.json e src-tauri/tauri.conf.json."
+                        },
+                        "modder": {
+                            "description": "Inicia o BD Modder a partir do código-fonte Electron em vez de BDModder.exe.",
+                            "repoHint": "Selecione a pasta raiz do repositório BD Modder contendo package.json e scripts/launch.cjs."
+                        }
+                    },
+                    "repoPath": {
+                        "label": "Caminho do Repositório",
+                        "placeholder": "Selecione a pasta raiz do repositório local",
+                        "clear": "Limpar caminho do repositório"
+                    },
+                    "status": {
+                        "missingRepo": "O modo desenvolvedor está ativado. Configure o caminho do repositório primeiro.",
+                        "invalidRepo": "O caminho selecionado não é um repositório válido do {plugin}.",
+                        "ready": "Caminho válido. Será iniciado em modo desenvolvedor (sem exe)."
+                    },
+                    "notifications": {
+                        "invalidRepo": {
+                            "title": "Caminho de Repositório Inválido",
+                            "message": "A pasta selecionada não é um repositório válido do {plugin}: {path}"
+                        },
+                        "repoUpdated": {
+                            "title": "Caminho do Repositório Atualizado",
+                            "message": "Repositório do {plugin} definido para: {path}"
+                        }
+                    }
+                }
+            }
         }
     },
     "errors": {
