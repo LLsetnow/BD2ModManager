@@ -1493,20 +1493,11 @@
         "toggle": "スキン割り当てを有効化",
         "toggleHelp": "無効にすると本来の外見に戻り、割り当てとスキン選択は保持されます。変更は自動で保存・反映されます。",
         "plugin": "スキンプラグイン {version}",
-        "addMapping": "割り当てを追加",
-        "source": "元の衣装",
-        "target": "割り当て先スキン",
-        "optionalName": "スキン名（任意）",
-        "newName": "新しいスキン名",
-        "name": "スキン名",
-        "mappingHelp": "同じキャラクターのゲーム内リソースを使用します。Skin ボタンで一覧の順に切り替わります。元の衣装のレベルやスキル値は変わりません。",
         "sourceId": "元の衣装 ID：{id}",
         "current": "現在のスキン",
         "original": "オリジナル · {id}",
         "enable": "{name}を有効化",
-        "remove": "{name}を削除",
-        "autoSaveHelp": "追加・削除・切り替えは自動保存されます。名前は編集完了時に保存されます。",
-        "autoSaveFailed": "自動保存に失敗しました：{reason}",
-        "duplicate": "この割り当ては既に存在します"
+        "autoSaveHelp": "有効・無効の切り替えとスキン選択は自動保存されます。割り当て一覧はアプリ内蔵データと自動同期されます。",
+        "autoSaveFailed": "自動保存に失敗しました：{reason}"
     }
 }

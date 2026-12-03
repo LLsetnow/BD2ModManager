@@ -216,7 +216,6 @@ pub fn run() {
             interactions::save_local_interactions,
             interactions::install_local_interactions,
             skins::get_costume_skins,
-            skins::save_costume_skins,
             skins::update_costume_skins,
             skins::install_costume_skins,
             ipc::start_preview_ipc,

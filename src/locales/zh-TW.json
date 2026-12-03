@@ -1493,20 +1493,11 @@
         "toggle": "造型映射總開關",
         "toggleHelp": "停用後恢復遊戲原有外觀，保留映射和造型選擇。修改後自動儲存並生效。",
         "plugin": "造型外掛 {version}",
-        "addMapping": "新增映射",
-        "source": "來源服裝",
-        "target": "目標造型",
-        "optionalName": "造型名稱（選填）",
-        "newName": "新造型名稱",
-        "name": "造型名稱",
-        "mappingHelp": "目標使用遊戲內同一角色的資源。遊戲中的 Skin 按鈕會依清單順序循環切換，原服裝的等級和技能數值保持不變。",
         "sourceId": "原服裝 ID：{id}",
         "current": "目前造型",
         "original": "原版 · {id}",
         "enable": "啟用 {name}",
-        "remove": "移除 {name}",
-        "autoSaveHelp": "新增、刪除與切換會自動儲存；名稱編輯完成後自動儲存。",
-        "autoSaveFailed": "自動儲存失敗：{reason}",
-        "duplicate": "此映射已存在"
+        "autoSaveHelp": "啟停與切換會自動儲存並生效；映射清單會隨應用程式內建設定自動同步。",
+        "autoSaveFailed": "自動儲存失敗：{reason}"
     }
 }

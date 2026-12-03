@@ -118,7 +118,14 @@ pub(crate) fn synchronize(
         return Ok(result);
     }
     let dating_needs_update = !crate::interactions::plugin_status_for_game(game).plugin_current;
-    let skins_need_update = !crate::skins::plugin_status_for_game(game).plugin_current;
+    let skins_status = crate::skins::plugin_status_for_game(game);
+    let skins_need_update = !skins_status.plugin_current;
+    if !skins_need_update && skins_status.installed {
+        match crate::skins::sync_settings_for_game(app, game) {
+            Ok(changed) => result.changed |= changed,
+            Err(error) => result.errors.push(format!("BD2CostumeSkins: {error}")),
+        }
+    }
     if !dating_needs_update && !skins_need_update {
         return Ok(result);
     }

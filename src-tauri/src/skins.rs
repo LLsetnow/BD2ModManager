@@ -8,7 +8,7 @@ const PLUGIN: &[u8] = include_bytes!("../resources/BD2CostumeSkins.dll");
 const VERSION: &str = "0.1.2";
 const PLUGIN_DLL: &str = "BD2CostumeSkins.dll";
 
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SkinMapping {
     source_id: String,
@@ -17,13 +17,15 @@ pub struct SkinMapping {
     enabled: bool,
 }
 
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SkinSettings {
     schema_version: u32,
     #[serde(default = "default_enabled")]
     enabled: bool,
+    #[serde(default)]
     mappings: Vec<SkinMapping>,
+    #[serde(default)]
     selected_skins: BTreeMap<String, String>,
 }
 
@@ -33,32 +35,59 @@ fn default_enabled() -> bool { true }
 #[serde(tag = "type", rename_all = "camelCase", rename_all_fields = "camelCase")]
 pub enum SkinChange {
     SetEnabled { enabled: bool },
-    AddMapping { mapping: SkinMapping },
-    RemoveMapping { source_id: String, target_id: String },
-    UpdateMapping { source_id: String, target_id: String, label: Option<String>, enabled: Option<bool> },
+    UpdateMapping { source_id: String, target_id: String, enabled: bool },
     SelectSkin { source_id: String, target_id: String },
+}
+
+fn reconcile_with_fixed(existing: &SkinSettings, fixed: &SkinSettings) -> SkinSettings {
+    let mappings: Vec<SkinMapping> = fixed.mappings.iter().map(|entry| {
+        let enabled = existing.mappings.iter()
+            .find(|m| m.source_id == entry.source_id && m.target_id == entry.target_id)
+            .map(|m| m.enabled)
+            .unwrap_or(entry.enabled);
+        SkinMapping {
+            source_id: entry.source_id.clone(),
+            target_id: entry.target_id.clone(),
+            label: entry.label.clone(),
+            enabled,
+        }
+    }).collect();
+
+    let mut selected_skins = BTreeMap::new();
+    for mapping in &mappings {
+        if selected_skins.contains_key(&mapping.source_id) {
+            continue;
+        }
+        let source = &mapping.source_id;
+        let chosen = match existing.selected_skins.get(source) {
+            Some(target) if target == source
+                || mappings.iter().any(|m| &m.source_id == source && &m.target_id == target) =>
+            {
+                target.clone()
+            }
+            Some(_) => source.clone(),
+            None => fixed.selected_skins.get(source).cloned().unwrap_or_else(|| source.clone()),
+        };
+        selected_skins.insert(source.clone(), chosen);
+    }
+
+    SkinSettings {
+        schema_version: fixed.schema_version,
+        enabled: existing.enabled,
+        mappings,
+        selected_skins,
+    }
 }
 
 fn apply_change(current: &SkinSettings, change: SkinChange) -> Result<SkinSettings, String> {
     let mut next = current.clone();
     match change {
         SkinChange::SetEnabled { enabled } => next.enabled = enabled,
-        SkinChange::AddMapping { mapping } => {
-            next.selected_skins.entry(mapping.source_id.clone()).or_insert_with(|| mapping.source_id.clone());
-            next.mappings.push(mapping);
-        },
-        SkinChange::RemoveMapping { source_id, target_id } => {
-            let index = next.mappings.iter().position(|m| m.source_id == source_id && m.target_id == target_id).ok_or("该映射已不存在，请刷新页面")?;
-            next.mappings.remove(index);
-            if !next.mappings.iter().any(|m| m.source_id == source_id) { next.selected_skins.remove(&source_id); }
-            else if next.selected_skins.get(&source_id) == Some(&target_id) { next.selected_skins.insert(source_id.clone(), source_id); }
-        },
-        SkinChange::UpdateMapping { source_id, target_id, label, enabled } => {
+        SkinChange::UpdateMapping { source_id, target_id, enabled } => {
             let row = next.mappings.iter_mut().find(|m| m.source_id == source_id && m.target_id == target_id).ok_or("该映射已不存在，请刷新页面")?;
-            if let Some(label) = label { row.label = label; }
-            if let Some(enabled) = enabled {
-                row.enabled = enabled;
-                if !enabled && next.selected_skins.get(&source_id) == Some(&target_id) { next.selected_skins.insert(source_id.clone(), source_id); }
+            row.enabled = enabled;
+            if !enabled && next.selected_skins.get(&source_id) == Some(&target_id) {
+                next.selected_skins.insert(source_id.clone(), source_id);
             }
         },
         SkinChange::SelectSkin { source_id, target_id } => {
@@ -157,21 +186,73 @@ fn manager_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     Ok(app.path().app_data_dir().map_err(|e| e.to_string())?.join("costume-skins.json"))
 }
 
+fn read_json_file(path: &Path) -> Result<SkinSettings, String> {
+    let settings: SkinSettings = serde_json::from_slice(&fs::read(path).map_err(|e| e.to_string())?)
+        .map_err(|e| format!("{}: {e}", path.display()))?;
+    if settings.schema_version != 1 {
+        return Err("不支持的皮肤配置版本".into());
+    }
+    Ok(settings)
+}
+
+fn read_reconciled_settings(
+    game_settings: Option<&Path>,
+    manager_settings: Option<&Path>,
+    fixed: &SkinSettings,
+) -> Result<(SkinSettings, bool), String> {
+    if let Some(path) = game_settings {
+        if path.exists() {
+            let existing = read_json_file(path)?;
+            let reconciled = reconcile_with_fixed(&existing, fixed);
+            validate(&reconciled)?;
+            let changed = reconciled != existing;
+            return Ok((reconciled, changed));
+        }
+    }
+    if let Some(path) = manager_settings {
+        if path.exists() {
+            let existing = read_json_file(path)?;
+            let reconciled = reconcile_with_fixed(&existing, fixed);
+            validate(&reconciled)?;
+            return Ok((reconciled, true));
+        }
+    }
+    validate(fixed)?;
+    Ok((fixed.clone(), true))
+}
+
 fn read_settings(app: &tauri::AppHandle, state: &AppState) -> Result<SkinSettings, String> {
     read_settings_for_dir(app, plugin_dir(state).ok().as_deref())
 }
 
 fn read_settings_for_dir(app: &tauri::AppHandle, dir: Option<&Path>) -> Result<SkinSettings, String> {
     let game = dir.map(|dir| dir.join("settings.json"));
-    for path in game.into_iter().chain(std::iter::once(manager_path(app)?)) {
-        if path.exists() {
-            let settings = serde_json::from_slice(&fs::read(&path).map_err(|e| e.to_string())?)
-                .map_err(|e| format!("{}: {e}", path.display()))?;
-            validate(&settings)?;
-            return Ok(settings);
-        }
+    let manager = manager_path(app)?;
+    let (settings, _) = read_reconciled_settings(game.as_deref(), Some(&manager), &defaults())?;
+    Ok(settings)
+}
+
+fn sync_settings_in_dir(
+    dir: &Path,
+    manager_settings: Option<&Path>,
+    fixed: &SkinSettings,
+) -> Result<bool, String> {
+    let game_settings = dir.join("settings.json");
+    let (reconciled, needs_write) = read_reconciled_settings(Some(&game_settings), manager_settings, fixed)?;
+    if !needs_write {
+        return Ok(false);
     }
-    Ok(defaults())
+    write_json(&game_settings, &reconciled)?;
+    if let Some(manager_path) = manager_settings {
+        write_json(manager_path, &reconciled)?;
+    }
+    Ok(true)
+}
+
+pub(crate) fn sync_settings_for_game(app: &tauri::AppHandle, game: &Path) -> Result<bool, String> {
+    let dir = plugin_dir_for_game(game);
+    let manager = manager_path(app)?;
+    sync_settings_in_dir(&dir, Some(&manager), &defaults())
 }
 
 fn write_json(path: &Path, settings: &SkinSettings) -> Result<(), String> {
@@ -183,8 +264,22 @@ fn write_json(path: &Path, settings: &SkinSettings) -> Result<(), String> {
 
 #[tauri::command]
 pub fn get_costume_skins(app: tauri::AppHandle, state: tauri::State<AppState>) -> Result<SkinStatus, String> {
-    let settings = read_settings(&app, &state)?;
     let dir = plugin_dir(&state).ok();
+    let manager = manager_path(&app)?;
+    let fixed = defaults();
+    let game_settings = dir.as_ref().map(|p| p.join("settings.json"));
+    let (settings, needs_write) = read_reconciled_settings(game_settings.as_deref(), Some(&manager), &fixed)?;
+    if needs_write {
+        if let Some(dir) = &dir {
+            let path = dir.join("settings.json");
+            if path.exists() || dir.join(PLUGIN_DLL).is_file() {
+                write_json(&path, &settings)?;
+            }
+        }
+        if manager.exists() {
+            write_json(&manager, &settings)?;
+        }
+    }
     Ok(SkinStatus {
         settings, costumes: catalog(), plugin: bundled_plugin_status(&state),
         settings_path: dir.map(|p| p.join("settings.json").to_string_lossy().into_owned()).unwrap_or_default(),
@@ -192,15 +287,8 @@ pub fn get_costume_skins(app: tauri::AppHandle, state: tauri::State<AppState>) -
 }
 
 #[tauri::command]
-pub fn save_costume_skins(app: tauri::AppHandle, state: tauri::State<AppState>, settings: SkinSettings) -> Result<(), String> {
-    validate(&settings)?;
-    write_json(&plugin_dir(&state)?.join("settings.json"), &settings)?;
-    write_json(&manager_path(&app)?, &settings)
-}
-
-#[tauri::command]
 pub fn update_costume_skins(app: tauri::AppHandle, state: tauri::State<AppState>, change: SkinChange) -> Result<SkinSettings, String> {
-    // Apply only this edit to the latest file, preserving Skin selections made in the game.
+    // Apply only this edit to the latest reconciled file, preserving Skin selections made in the game.
     let settings = apply_change(&read_settings(&app, &state)?, change)?;
     write_json(&plugin_dir(&state)?.join("settings.json"), &settings)?;
     write_json(&manager_path(&app)?, &settings)?;
@@ -221,10 +309,12 @@ pub fn install_costume_skins(app: tauri::AppHandle, state: tauri::State<AppState
 
 pub(crate) fn deploy_bundled_plugin(app: &tauri::AppHandle, game: &Path, force: bool) -> Result<bool, String> {
     let dir = plugin_dir_for_game(game);
-    bundled_plugins::deploy_dll(&dir.join(PLUGIN_DLL), PLUGIN, force, |path| {
+    let dll_changed = bundled_plugins::deploy_dll(&dir.join(PLUGIN_DLL), PLUGIN, force, |path| {
         let settings = read_settings_for_dir(app, Some(&dir))?;
         bundled_plugins::write_initial_settings(path, &settings)
-    })
+    })?;
+    let settings_changed = sync_settings_for_game(app, game)?;
+    Ok(dll_changed || settings_changed)
 }
 
 #[cfg(test)]
@@ -247,28 +337,104 @@ mod tests {
     #[test] fn edits_preserve_current_game_selection_and_unrelated_settings() {
         let mut current = sample_settings();
         current.selected_skins.insert("001207".into(), "001297".into());
-        let edited = apply_change(&current, SkinChange::UpdateMapping { source_id: "001207".into(), target_id: "001297".into(), label: Some("新名称".into()), enabled: None }).unwrap();
-        assert_eq!(edited.selected_skins, current.selected_skins);
-        assert_eq!(edited.mappings[0].label, "新名称");
-        let disabled = apply_change(&edited, SkinChange::SetEnabled { enabled: false }).unwrap();
+        let disabled = apply_change(&current, SkinChange::SetEnabled { enabled: false }).unwrap();
         assert_eq!(disabled.selected_skins, current.selected_skins);
         assert!(!disabled.enabled);
+        let toggled = apply_change(&disabled, SkinChange::UpdateMapping { source_id: "001207".into(), target_id: "001297".into(), enabled: true }).unwrap();
+        assert_eq!(toggled.selected_skins, current.selected_skins);
+        assert_eq!(toggled.mappings[0].label, "甜蜜的诱惑");
     }
-    #[test] fn disabling_or_removing_selected_mapping_restores_valid_choice() {
-        let mut current = sample_settings(); current.selected_skins.insert("001207".into(), "001297".into());
-        let disabled = apply_change(&current, SkinChange::UpdateMapping { source_id: "001207".into(), target_id: "001297".into(), label: None, enabled: Some(false) }).unwrap();
+    #[test] fn disabling_selected_mapping_restores_valid_choice() {
+        let mut current = sample_settings();
+        current.selected_skins.insert("001207".into(), "001297".into());
+        let disabled = apply_change(&current, SkinChange::UpdateMapping { source_id: "001207".into(), target_id: "001297".into(), enabled: false }).unwrap();
         assert_eq!(disabled.selected_skins["001207"], "001207");
         assert!(apply_change(&disabled, SkinChange::SelectSkin { source_id: "001207".into(), target_id: "001297".into() }).is_err());
-        let removed = apply_change(&current, SkinChange::RemoveMapping { source_id: "001207".into(), target_id: "001297".into() }).unwrap();
-        assert!(removed.mappings.is_empty() && removed.selected_skins.is_empty());
     }
-    #[test] fn invalid_add_does_not_change_original_and_camel_case_actions_deserialize() {
+    #[test] fn camel_case_actions_deserialize_and_reject_removed_actions() {
         let current = sample_settings();
-        let duplicate = current.mappings[0].clone();
-        assert!(apply_change(&current, SkinChange::AddMapping { mapping: duplicate }).is_err());
-        assert_eq!(current.mappings.len(), 1);
         let change = serde_json::from_value(serde_json::json!({"type":"selectSkin","sourceId":"001207","targetId":"001297"})).unwrap();
         assert_eq!(apply_change(&current, change).unwrap().selected_skins["001207"], "001297");
+        assert!(serde_json::from_value::<SkinChange>(serde_json::json!({"type":"addMapping","mapping":{"sourceId":"001207","targetId":"001297","label":"x","enabled":true}})).is_err());
+        assert!(serde_json::from_value::<SkinChange>(serde_json::json!({"type":"removeMapping","sourceId":"001207","targetId":"001297"})).is_err());
+    }
+    #[test] fn reconcile_syncs_fixed_mappings_while_preserving_user_choices() {
+        let fixed = defaults();
+        let existing = SkinSettings {
+            schema_version: 1,
+            enabled: false,
+            mappings: vec![
+                SkinMapping {
+                    source_id: "001207".into(),
+                    target_id: "001297".into(),
+                    label: "用户改过名".into(),
+                    enabled: false,
+                },
+                SkinMapping {
+                    source_id: "000206".into(),
+                    target_id: "000201".into(),
+                    label: "自定义映射".into(),
+                    enabled: true,
+                },
+            ],
+            selected_skins: BTreeMap::from([
+                ("001207".into(), "001297".into()),
+                ("000206".into(), "000201".into()),
+                ("000306".into(), "000306".into()),
+            ]),
+        };
+
+        let reconciled = reconcile_with_fixed(&existing, &fixed);
+        validate(&reconciled).unwrap();
+        // Master switch preserved.
+        assert!(!reconciled.enabled);
+        // Exact fixed mappings list (length, order, fixed labels).
+        assert_eq!(reconciled.mappings.len(), fixed.mappings.len());
+        let liatris = reconciled.mappings.iter().find(|m| m.source_id == "001207").unwrap();
+        assert_eq!(liatris.label, "甜蜜的诱惑");
+        assert!(!liatris.enabled);
+        // Custom mapping removed.
+        assert!(!reconciled.mappings.iter().any(|m| m.target_id == "000201"));
+        // Existing valid selections preserved (including disabled target and original choice).
+        assert_eq!(reconciled.selected_skins["001207"], "001297");
+        assert_eq!(reconciled.selected_skins["000306"], "000306");
+        // Selection pointing to removed custom target falls back to original costume.
+        assert_eq!(reconciled.selected_skins["000206"], "000206");
+        // Newly added fixed mappings get their default enabled state and selection.
+        assert!(reconciled.mappings.iter().any(|m| m.source_id == "003604" && m.target_id == "003694" && m.enabled));
+        assert_eq!(reconciled.selected_skins["003604"], "003604");
+        assert_eq!(reconciled.selected_skins["067502"], "067502");
+        assert_eq!(reconciled.selected_skins["021301"], "021391");
+    }
+    #[test] fn sync_settings_in_dir_updates_outdated_file_and_skips_when_current() {
+        let dir = tempfile::tempdir().unwrap();
+        let plugin_dir = dir.path().join("BD2CostumeSkins");
+        let manager_file = dir.path().join("costume-skins.json");
+        let fixed = defaults();
+
+        let outdated = SkinSettings {
+            schema_version: 1,
+            enabled: true,
+            mappings: vec![SkinMapping {
+                source_id: "001207".into(),
+                target_id: "001297".into(),
+                label: "旧名称".into(),
+                enabled: false,
+            }],
+            selected_skins: BTreeMap::from([("001207".into(), "001207".into())]),
+        };
+        write_json(&plugin_dir.join("settings.json"), &outdated).unwrap();
+
+        assert!(sync_settings_in_dir(&plugin_dir, Some(&manager_file), &fixed).unwrap());
+        let updated = read_json_file(&plugin_dir.join("settings.json")).unwrap();
+        assert_eq!(updated.mappings.len(), fixed.mappings.len());
+        assert_eq!(updated.mappings.iter().find(|m| m.source_id == "001207").unwrap().label, "甜蜜的诱惑");
+        assert!(!updated.mappings.iter().find(|m| m.source_id == "001207").unwrap().enabled);
+        assert_eq!(updated.selected_skins["001207"], "001207");
+        assert!(manager_file.exists());
+
+        // Second sync is a no-op when already reconciled.
+        assert!(!sync_settings_in_dir(&plugin_dir, Some(&manager_file), &fixed).unwrap());
     }
     #[test] fn master_switch_preserves_choices_and_supports_legacy_settings() {
         let mut json = serde_json::to_value(sample_settings()).unwrap();

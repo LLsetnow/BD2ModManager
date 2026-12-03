@@ -1493,20 +1493,11 @@
         "toggle": "스킨 매핑 활성화",
         "toggleHelp": "끄면 게임의 원래 외형으로 돌아가며 매핑과 스킨 선택은 유지됩니다. 변경 내용은 자동 저장 및 적용됩니다.",
         "plugin": "스킨 플러그인 {version}",
-        "addMapping": "매핑 추가",
-        "source": "원본 코스튬",
-        "target": "대상 스킨",
-        "optionalName": "스킨 이름 (선택 사항)",
-        "newName": "새 스킨 이름",
-        "name": "스킨 이름",
-        "mappingHelp": "게임 내 같은 캐릭터의 리소스를 사용합니다. Skin 버튼으로 목록 순서대로 전환하며 원본 코스튬의 레벨과 스킬 수치는 유지됩니다.",
         "sourceId": "원본 코스튬 ID: {id}",
         "current": "현재 스킨",
         "original": "기본 · {id}",
         "enable": "{name} 활성화",
-        "remove": "{name} 제거",
-        "autoSaveHelp": "추가, 삭제 및 전환은 자동 저장됩니다. 이름은 편집을 마치면 저장됩니다.",
-        "autoSaveFailed": "자동 저장 실패: {reason}",
-        "duplicate": "이 매핑이 이미 있습니다"
+        "autoSaveHelp": "활성화/비활성화 및 스킨 전환은 자동 저장됩니다. 매핑 목록은 앱 기본 데이터와 자동으로 동기화됩니다.",
+        "autoSaveFailed": "자동 저장 실패: {reason}"
     }
 }

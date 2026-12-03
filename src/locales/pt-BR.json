@@ -1493,20 +1493,11 @@
         "toggle": "Ativar mapeamentos de skins",
         "toggleHelp": "Desativar restaura a aparência original e mantém os mapeamentos e seleções de skins. As alterações são salvas e aplicadas automaticamente.",
         "plugin": "Plugin de skins {version}",
-        "addMapping": "Adicionar mapeamento",
-        "source": "Traje de origem",
-        "target": "Skin de destino",
-        "optionalName": "Nome da skin (opcional)",
-        "newName": "Nome da nova skin",
-        "name": "Nome da skin",
-        "mappingHelp": "O destino usa recursos do mesmo personagem no jogo. O botão Skin alterna na ordem da lista. O nível e os valores das habilidades do traje original são mantidos.",
         "sourceId": "ID do traje original: {id}",
         "current": "Skin atual",
         "original": "Original · {id}",
         "enable": "Ativar {name}",
-        "remove": "Remover {name}",
-        "autoSaveHelp": "Adições, remoções e trocas são salvas automaticamente. Os nomes são salvos ao concluir a edição.",
-        "autoSaveFailed": "Falha ao salvar automaticamente: {reason}",
-        "duplicate": "Este mapeamento já existe"
+        "autoSaveHelp": "Ativar, desativar e trocar skins são salvos automaticamente. A lista de mapeamentos é sincronizada com o catálogo integrado.",
+        "autoSaveFailed": "Falha ao salvar automaticamente: {reason}"
     }
 }

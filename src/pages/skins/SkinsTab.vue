@@ -1,23 +1,20 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useCharactersStore } from '../../stores/characters'
 import { useGameStore } from '../../stores/game'
 import { getCharName, useLang } from '../../utils/formatCharName'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
-import { Shirt, Plus, Trash2, RefreshCw, ArrowRight } from '@lucide/vue'
+import { Shirt, RefreshCw, ArrowRight } from '@lucide/vue'
 import { convertFileSrc, invoke } from '@tauri-apps/api/core'
 import Image from '../../components/common/Image.vue'
-import EditableSelect from '../../components/common/EditableSelect.vue'
 import ToggleSwitch from '../../components/common/ToggleSwitch.vue'
 
 type Mapping = { sourceId: string; targetId: string; label: string; enabled: boolean }
 type Settings = { schemaVersion: number; enabled: boolean; mappings: Mapping[]; selectedSkins: Record<string, string> }
 type Change =
   | { type: 'setEnabled'; enabled: boolean }
-  | { type: 'addMapping'; mapping: Mapping }
-  | { type: 'removeMapping'; sourceId: string; targetId: string }
-  | { type: 'updateMapping'; sourceId: string; targetId: string; label?: string; enabled?: boolean }
+  | { type: 'updateMapping'; sourceId: string; targetId: string; enabled: boolean }
   | { type: 'selectSkin'; sourceId: string; targetId: string }
 type Costume = { id: string; characterId: number; name: string; costume: string; skinType: string }
 type Status = { settings: Settings; costumes: Costume[]; installed: boolean; pluginCurrent: boolean; pluginVersion: string; settingsPath: string }
@@ -31,21 +28,13 @@ watch(() => gameStore.bundledPluginUpdates, plugins => {
   if (plugins && status.value) Object.assign(status.value, plugins.skins)
 })
 const settings = ref<Settings>()
-const sourceId = ref('001207')
-const targetId = ref('001297')
-const label = ref('')
+const highlightedSource = ref('')
 const error = ref('')
 const busy = ref(false)
 const pendingSaves = ref(0)
 const saved = ref(false)
-const labelDrafts = ref<Record<string, string>>({})
 let saveQueue: Promise<void> = Promise.resolve()
 let saveRevision = 0
-const source = computed(() => costume(sourceId.value))
-const targets = computed(() => status.value?.costumes.filter(c => c.characterId === source.value?.characterId && c.id !== sourceId.value) ?? [])
-const sourceOptions = computed(() => status.value?.costumes.map(c => ({ value: c.id, label: `${costumeNames(c).character} · ${costumeNames(c).costume} (${c.id})` })) ?? [])
-const targetOptions = computed(() => targets.value.map(c => ({ value: c.id, label: `${costumeNames(c).costume} (${c.id})` })))
-const canAdd = computed(() => !!source.value && targets.value.some(c => c.id === targetId.value))
 const sources = computed(() => [...new Set(settings.value?.mappings.map(m => m.sourceId))])
 function costume(id: string) { return status.value?.costumes.find(c => c.id === id) }
 function costumeNames(c: Costume) {
@@ -84,28 +73,6 @@ async function commit(change: Change) {
     return false
   } finally { pendingSaves.value-- }
 }
-function changeSource(value = sourceId.value) {
-  sourceId.value = value
-  if (source.value && !targets.value.some(c => c.id === targetId.value)) targetId.value = targets.value[0]?.id ?? ''
-}
-async function add() {
-  if (!settings.value || !source.value || !targets.value.some(c => c.id === targetId.value)) return
-  if (settings.value.mappings.some(m => m.sourceId === sourceId.value && m.targetId === targetId.value)) { error.value = t('skinsTab.duplicate'); return }
-  const mapping = { sourceId: sourceId.value, targetId: targetId.value, label: label.value.trim() || costume(targetId.value)?.costume || '', enabled: true }
-  const draft = label.value
-  settings.value.mappings.push(mapping)
-  settings.value.selectedSkins[sourceId.value] ??= sourceId.value
-  if (await commit({ type: 'addMapping', mapping }) && label.value === draft) label.value = ''
-}
-function remove(index: number) {
-  if (!settings.value) return
-  const row = settings.value.mappings.splice(index, 1)[0]
-  if (!row) return
-  if (!settings.value.mappings.some(m => m.sourceId === row.sourceId)) delete settings.value.selectedSkins[row.sourceId]
-  else if (settings.value.selectedSkins[row.sourceId] === row.targetId) settings.value.selectedSkins[row.sourceId] = row.sourceId
-  delete labelDrafts.value[draftKey(row)]
-  void commit({ type: 'removeMapping', sourceId: row.sourceId, targetId: row.targetId })
-}
 function enable(row: Mapping) {
   if (!settings.value) return
   if (!row.enabled && settings.value.selectedSkins[row.sourceId] === row.targetId) settings.value.selectedSkins[row.sourceId] = row.sourceId
@@ -116,22 +83,14 @@ function selectSkin(sourceId: string) {
   const targetId = settings.value?.selectedSkins[sourceId]
   if (targetId) void commit({ type: 'selectSkin', sourceId, targetId })
 }
-function draftKey(row: Mapping) { return `${row.sourceId}:${row.targetId}` }
-function editLabel(row: Mapping, event: Event) { labelDrafts.value[draftKey(row)] = (event.target as HTMLInputElement).value }
-async function rename(row: Mapping) {
-  const key = draftKey(row)
-  const text = labelDrafts.value[key]
-  if (text === undefined || text === row.label) return
-  await commit({ type: 'updateMapping', sourceId: row.sourceId, targetId: row.targetId, label: text })
-  if (labelDrafts.value[key] === text) delete labelDrafts.value[key]
-}
-function finishLabel(event: KeyboardEvent) {
-  if (!event.isComposing) (event.target as HTMLInputElement).blur()
-}
 onMounted(() => run(async () => {
   await load()
   const requested = route.query.source
-  if (typeof requested === 'string' && costume(requested)) { sourceId.value = requested; changeSource() }
+  if (typeof requested === 'string' && sources.value.includes(requested)) {
+    highlightedSource.value = requested
+    await nextTick()
+    document.querySelector(`[data-skin-source="${requested}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
 }))
 onBeforeRouteLeave(async () => { await saveQueue })
 </script>
@@ -157,24 +116,9 @@ onBeforeRouteLeave(async () => { await saveQueue })
         <p class="font-medium">{{ t('skinsTab.plugin', { version: status.pluginVersion }) }}</p>
         <p class="text-sm text-text-secondary mt-1">{{ t(status.pluginCurrent ? 'common.plugin.current' : status.installed ? 'common.plugin.updateAvailable' : 'common.plugin.notInstalled') }}</p>
       </section>
-      <section class="panel space-y-3">
-        <h2 class="font-semibold">{{ t('skinsTab.addMapping') }}</h2>
-        <div class="grid grid-cols-2 gap-3">
-          <div class="text-sm space-y-1">
-            <label for="skin-source">{{ t('skinsTab.source') }}</label>
-            <EditableSelect id="skin-source" :model-value="sourceId" :options="sourceOptions" :label="t('skinsTab.source')" :disabled="busy" @update:model-value="changeSource" />
-          </div>
-          <div class="text-sm space-y-1">
-            <label for="skin-target">{{ t('skinsTab.target') }}</label>
-            <EditableSelect id="skin-target" v-model="targetId" :options="targetOptions" :label="t('skinsTab.target')" :disabled="busy || !targets.length" />
-          </div>
-        </div>
-        <div class="flex gap-3"><input v-model="label" class="field flex-1 min-w-0" :placeholder="t('skinsTab.optionalName')" maxlength="100" :disabled="busy" :aria-label="t('skinsTab.newName')" />
-          <button class="action" :disabled="busy || !canAdd" @click="add"><Plus class="w-4 h-4" />{{ t('common.actions.add') }}</button></div>
-        <p class="text-xs text-text-secondary">{{ t('skinsTab.mappingHelp') }}</p>
-      </section>
       <div class="mapping-grid">
-        <section v-for="id in sources" :key="id" class="panel min-w-0 space-y-4">
+        <section v-for="id in sources" :key="id" :data-skin-source="id" class="panel min-w-0 space-y-4"
+          :class="{ 'ring-2 ring-accent': highlightedSource === id }">
           <div class="min-w-0"><h2 class="font-semibold break-words">{{ title(id) }}</h2><p class="text-xs text-text-secondary mt-1">{{ t('skinsTab.sourceId', { id }) }}</p></div>
           <label class="text-sm flex flex-col gap-1.5 min-w-0">{{ t('skinsTab.current') }}
             <select v-model="settings.selectedSkins[id]" class="field w-full min-w-0" :disabled="busy" @change="selectSkin(id)">
@@ -182,16 +126,17 @@ onBeforeRouteLeave(async () => { await saveQueue })
               <option v-for="m in choices(id)" :key="m.targetId" :value="m.targetId">{{ m.label || title(m.targetId) }} · {{ m.targetId }}</option>
             </select>
           </label>
-          <div v-for="row in settings.mappings.filter(m => m.sourceId === id)" :key="row.targetId" class="border-t border-border-subtle pt-3 space-y-3 min-w-0">
+          <div v-for="row in settings.mappings.filter(m => m.sourceId === id)" :key="row.targetId" class="border-t border-border-subtle pt-3 space-y-2.5 min-w-0">
             <div class="flex items-center gap-2 min-w-0">
               <input v-model="row.enabled" type="checkbox" class="shrink-0" :aria-label="t('skinsTab.enable', { name: row.label || title(row.targetId) })" :disabled="busy" @change="enable(row)" />
               <Image :src="preview(row.sourceId)" :alt="title(row.sourceId)" class="w-20 h-24 shrink-0 object-cover rounded-md bg-surface-panel" error-src="characters/standing/placeholder_character.png" />
               <ArrowRight class="w-4 h-4 shrink-0 text-text-secondary" />
               <Image :src="preview(row.targetId)" :alt="title(row.targetId)" class="w-20 h-24 shrink-0 object-cover rounded-md bg-surface-panel" error-src="characters/standing/placeholder_character.png" />
-              <button class="action ml-auto px-2!" :disabled="busy" :aria-label="t('skinsTab.remove', { name: row.label || title(row.targetId) })" @click="remove(settings.mappings.indexOf(row))"><Trash2 class="w-4 h-4" /></button>
             </div>
-            <div class="min-w-0"><input :value="labelDrafts[draftKey(row)] ?? row.label" class="field w-full min-w-0" maxlength="100" :disabled="busy" :aria-label="t('skinsTab.name')" @input="editLabel(row, $event)" @change="rename(row)" @keydown.enter="finishLabel" />
-              <p class="text-xs text-text-secondary mt-2 break-words">{{ row.sourceId }} → {{ row.targetId }} · {{ title(row.targetId) }}</p></div>
+            <div class="min-w-0">
+              <p class="text-sm font-medium break-words">{{ row.label || title(row.targetId) }}</p>
+              <p class="text-xs text-text-secondary mt-1 break-words">{{ row.sourceId }} → {{ row.targetId }} · {{ title(row.targetId) }}</p>
+            </div>
           </div>
         </section>
       </div>
