@@ -181,13 +181,26 @@ pub async fn download_mod_preview(
     };
     let dest_path = mod_preview_launch_path(&app_handle)
         .ok_or(ModPreviewUpdateError::InstallationPathNotFound)?;
-    install_tool_release(dest_path, &update.download_url, update.digest.as_deref(), on_event).await?;
+    install_tool_release(dest_path, &[update.download_url.as_str()], update.digest.as_deref(), on_event).await?;
     Ok(true)
+}
+
+fn format_error_chain(error: &(dyn std::error::Error + 'static)) -> String {
+    let mut parts = vec![error.to_string()];
+    let mut current = error.source();
+    while let Some(source) = current {
+        let text = source.to_string();
+        if !parts.last().is_some_and(|prev| prev.contains(&text)) {
+            parts.push(text);
+        }
+        current = source.source();
+    }
+    parts.join(": ")
 }
 
 pub(crate) async fn install_tool_release(
     dest_path: std::path::PathBuf,
-    download_url: &str,
+    download_urls: &[&str],
     digest: Option<&str>,
     on_event: Channel<DownloadEvent>,
 ) -> Result<(), ModPreviewUpdateError> {
@@ -220,40 +233,101 @@ pub(crate) async fn install_tool_release(
     };
 
     if !download_matches {
-        let response = reqwest::Client::new()
-            .get(download_url)
-            .header("User-Agent", "BD2ModManager")
-            .timeout(std::time::Duration::from_secs(300))
-            .send().await
-            .and_then(|response| response.error_for_status())
-            .map_err(|error| ModPreviewUpdateError::DownloadFailed {
-                reason: error.to_string(),
-            })?;
-        let _ = on_event.send(DownloadEvent::Started { total_size: response.content_length() });
-        let mut file = tokio::fs::File::create(&download_path).await
-            .map_err(|source| ModPreviewUpdateError::SaveFailed {
-                path: download_path.to_string_lossy().into_owned(), source,
-            })?;
-        let mut hash = Sha256::new();
-        let mut stream = response.bytes_stream();
-        while let Some(chunk) = stream.next().await {
-            let chunk = chunk.map_err(|error| ModPreviewUpdateError::DownloadFailed {
-                reason: error.to_string(),
-            })?;
-            file.write_all(&chunk).await.map_err(|source| ModPreviewUpdateError::SaveFailed {
-                path: download_path.to_string_lossy().into_owned(), source,
-            })?;
-            hash.update(&chunk);
-            let _ = on_event.send(DownloadEvent::Progress { chunk_length: chunk.len() });
-        }
-        file.flush().await.map_err(|source| ModPreviewUpdateError::SaveFailed {
-            path: download_path.to_string_lossy().into_owned(), source,
-        })?;
-        drop(file);
-        if !format!("{:x}", hash.finalize()).eq_ignore_ascii_case(expected_hash) {
+        if download_urls.is_empty() {
             return Err(ModPreviewUpdateError::DownloadFailed {
-                reason: "The downloaded file does not match the release hash".into(),
+                reason: "No download URL is available".into(),
             });
+        }
+        let client = reqwest::Client::builder()
+            .connect_timeout(std::time::Duration::from_secs(20))
+            .read_timeout(std::time::Duration::from_secs(30))
+            .build()
+            .map_err(|error| ModPreviewUpdateError::DownloadFailed {
+                reason: format_error_chain(&error),
+            })?;
+
+        let max_attempts = 4usize;
+        let mut last_error: Option<ModPreviewUpdateError> = None;
+        for attempt in 0..max_attempts {
+            let download_url = download_urls[attempt % download_urls.len()];
+            if attempt > 0 {
+                tokio::time::sleep(std::time::Duration::from_millis(800 * attempt as u64)).await;
+            }
+            let mut request = client
+                .get(download_url)
+                .header("User-Agent", "BD2ModManager");
+            if download_url.starts_with("https://api.github.com/") {
+                request = request.header("Accept", "application/octet-stream");
+            }
+            let response = match request.send().await.and_then(|response| response.error_for_status()) {
+                Ok(response) => response,
+                Err(error) => {
+                    log::warn!(
+                        "Tool download attempt {}/{} failed for {}: {}",
+                        attempt + 1,
+                        max_attempts,
+                        download_url,
+                        format_error_chain(&error)
+                    );
+                    last_error = Some(ModPreviewUpdateError::DownloadFailed {
+                        reason: format_error_chain(&error),
+                    });
+                    continue;
+                }
+            };
+            let _ = on_event.send(DownloadEvent::Started { total_size: response.content_length() });
+            let mut file = tokio::fs::File::create(&download_path).await
+                .map_err(|source| ModPreviewUpdateError::SaveFailed {
+                    path: download_path.to_string_lossy().into_owned(), source,
+                })?;
+            let mut hash = Sha256::new();
+            let mut stream = response.bytes_stream();
+            let mut stream_err = None;
+            while let Some(chunk) = stream.next().await {
+                match chunk {
+                    Ok(chunk) => {
+                        file.write_all(&chunk).await.map_err(|source| ModPreviewUpdateError::SaveFailed {
+                            path: download_path.to_string_lossy().into_owned(), source,
+                        })?;
+                        hash.update(&chunk);
+                        let _ = on_event.send(DownloadEvent::Progress { chunk_length: chunk.len() });
+                    }
+                    Err(error) => {
+                        log::warn!(
+                            "Tool download stream attempt {}/{} failed for {}: {}",
+                            attempt + 1,
+                            max_attempts,
+                            download_url,
+                            format_error_chain(&error)
+                        );
+                        stream_err = Some(ModPreviewUpdateError::DownloadFailed {
+                            reason: format_error_chain(&error),
+                        });
+                        break;
+                    }
+                }
+            }
+            if let Some(error) = stream_err {
+                drop(file);
+                let _ = tokio::fs::remove_file(&download_path).await;
+                last_error = Some(error);
+                continue;
+            }
+            file.flush().await.map_err(|source| ModPreviewUpdateError::SaveFailed {
+                path: download_path.to_string_lossy().into_owned(), source,
+            })?;
+            drop(file);
+            if !format!("{:x}", hash.finalize()).eq_ignore_ascii_case(expected_hash) {
+                let _ = tokio::fs::remove_file(&download_path).await;
+                return Err(ModPreviewUpdateError::DownloadFailed {
+                    reason: "The downloaded file does not match the release hash".into(),
+                });
+            }
+            last_error = None;
+            break;
+        }
+        if let Some(error) = last_error {
+            return Err(error);
         }
     }
 

@@ -46,7 +46,11 @@ async function installModder() {
     let total = 0
     let downloaded = 0
     const onEvent = new Channel<DownloadEvent>((event) => {
-        if (event.event === 'Started') total = event.data.totalSize ?? 0
+        if (event.event === 'Started') {
+            total = event.data.totalSize ?? 0
+            downloaded = 0
+            progress.value = total ? 0 : null
+        }
         if (event.event === 'Progress') {
             downloaded += event.data.chunkLength
             if (total) progress.value = Math.min(100, Math.floor(downloaded / total * 100))

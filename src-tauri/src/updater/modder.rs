@@ -8,6 +8,7 @@ use tauri::{ipc::Channel, AppHandle};
 
 const RELEASES: &str = "https://api.github.com/repos/LLsetnow/BD2Modder/releases?per_page=30";
 const ASSET_BASE: &str = "https://github.com/LLsetnow/BD2Modder/releases/download/";
+const API_ASSET_BASE: &str = "https://api.github.com/repos/LLsetnow/BD2Modder/releases/assets/";
 static INSTALL: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 #[derive(Deserialize)]
@@ -19,6 +20,7 @@ struct Release {
 #[derive(Deserialize)]
 struct Asset {
     name: String,
+    url: String,
     browser_download_url: String,
     digest: Option<String>,
 }
@@ -67,13 +69,34 @@ fn read_pe_version(exe_path: &Path) -> Option<String> {
 }
 
 async fn latest_release() -> Result<(Version, Asset), String> {
-    let releases = reqwest::Client::new()
-        .get(RELEASES)
-        .header("User-Agent", "BD2ModManager")
-        .timeout(Duration::from_secs(15))
-        .send().await.and_then(|response| response.error_for_status())
-        .map_err(|error| format!("Could not check BD Modder releases: {error}"))?
-        .json::<Vec<Release>>().await.map_err(|error| error.to_string())?;
+    let client = reqwest::Client::builder()
+        .connect_timeout(Duration::from_secs(15))
+        .timeout(Duration::from_secs(20))
+        .build()
+        .map_err(|error| format!("Could not check BD Modder releases: {error}"))?;
+    let mut last_error = String::new();
+    let mut releases: Option<Vec<Release>> = None;
+    for attempt in 0..3 {
+        if attempt > 0 {
+            tokio::time::sleep(Duration::from_millis(600 * attempt as u64)).await;
+        }
+        match client
+            .get(RELEASES)
+            .header("User-Agent", "BD2ModManager")
+            .send()
+            .await
+            .and_then(|response| response.error_for_status())
+        {
+            Ok(response) => {
+                releases = Some(response.json::<Vec<Release>>().await.map_err(|error| error.to_string())?);
+                break;
+            }
+            Err(error) => {
+                last_error = format!("Could not check BD Modder releases: {error}");
+            }
+        }
+    }
+    let releases = releases.ok_or(last_error)?;
     releases.into_iter().filter(|release| !release.draft)
         .flat_map(|release| release.assets)
         .filter_map(|asset| {
@@ -124,7 +147,12 @@ pub async fn download_modder(app: AppHandle, on_event: Channel<DownloadEvent>) -
     let destination = path(&app).or_else(|| install_path(&app))
         .ok_or("BD Modder installation folder is unavailable.")?;
     let (_, asset) = latest_release().await?;
-    install_tool_release(destination, &asset.browser_download_url, asset.digest.as_deref(), on_event)
+    let mut urls = Vec::with_capacity(2);
+    if asset.url.starts_with(API_ASSET_BASE) {
+        urls.push(asset.url.as_str());
+    }
+    urls.push(asset.browser_download_url.as_str());
+    install_tool_release(destination, &urls, asset.digest.as_deref(), on_event)
         .await.map_err(|error| format!("Could not install BD Modder: {error}"))
 }
 
