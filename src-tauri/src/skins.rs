@@ -5,7 +5,7 @@ use tauri::Manager;
 use crate::{AppState, game::{bundled_plugins, game::BundledPluginStatus}, utils::path::get_game_dir};
 
 const PLUGIN: &[u8] = include_bytes!("../resources/BD2CostumeSkins.dll");
-const VERSION: &str = "0.1.1";
+const VERSION: &str = "0.1.2";
 const PLUGIN_DLL: &str = "BD2CostumeSkins.dll";
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -290,9 +290,13 @@ mod tests {
         let settings = defaults();
         validate(&settings).unwrap();
         assert!(settings.enabled);
-        assert_eq!(settings.mappings.len(), 14);
+        assert_eq!(settings.mappings.len(), 16);
         assert_eq!(settings.selected_skins["000306"], "000396");
         assert_eq!(settings.selected_skins["001107"], "001107");
+        assert_eq!(settings.selected_skins["003604"], "003604");
+        assert_eq!(settings.selected_skins["067502"], "067502");
+        assert!(settings.mappings.iter().any(|m| m.source_id == "003604" && m.target_id == "003694" && m.enabled));
+        assert!(settings.mappings.iter().any(|m| m.source_id == "067502" && m.target_id == "067592" && m.enabled));
         assert_eq!(
             settings.selected_skins.iter().filter(|(source, target)| source != target).count(),
             12
