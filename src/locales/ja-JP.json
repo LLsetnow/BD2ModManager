@@ -151,6 +151,7 @@
         },
         "plugin": {
             "current": "現行バージョンをインストール済み",
+            "gameRunning": "プラグインをインストールまたは更新するには、ゲームを終了してください。",
             "updateAvailable": "更新できます",
             "notInstalled": "未インストール"
         },
@@ -917,6 +918,9 @@
         "status": {
             "installed": "インストール済み",
             "installedButOutdated": "インストール済み（古いバージョン）",
+            "waitingForGameExit": "ゲームの終了待ち",
+            "newPluginBuild": "新しいビルドあり",
+            "pluginVersionAvailable": "v{version} に更新可能",
             "notInstalled": "未インストール",
             "bepinexMissing": "BepInExがありません。"
         },

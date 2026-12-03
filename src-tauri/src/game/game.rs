@@ -39,46 +39,68 @@ pub struct BundledPluginStatus {
     pub installed: bool,
     pub plugin_current: bool,
     pub plugin_version: String,
+    pub available_version: Option<String>,
 }
 
 impl BundledPluginStatus {
-    pub(crate) fn from_release(dll: Option<PathBuf>, package: Option<&super::plugin_releases::Package>) -> Self {
-        if let Some(package) = package {
-            return Self::from_dll(dll, &package.dll, &package.version.to_string());
-        }
-        let installed = dll.is_some_and(|path| path.is_file());
-        Self { installed, plugin_current: installed, plugin_version: String::new() }
-    }
-
-    pub(crate) fn from_dll(dll: Option<PathBuf>, bundled: &[u8], version: &str) -> Self {
+    pub(crate) fn from_release(
+        dll: Option<PathBuf>,
+        plugin: super::plugin_releases::Plugin,
+        package: Option<&super::plugin_releases::Package>,
+    ) -> Self {
         let installed = dll.as_ref().is_some_and(|path| path.is_file());
-        let plugin_current = dll.and_then(|path| fs::read(path).ok())
-            .is_some_and(|bytes| bytes == bundled);
-        Self { installed, plugin_current, plugin_version: version.to_owned() }
+        let bytes = dll.as_ref().and_then(|path| fs::read(path).ok());
+        let available_version = package.map(|package| package.version.to_string());
+        let matches_release = bytes.as_deref().zip(package)
+            .is_some_and(|(bytes, package)| bytes == package.dll);
+        let plugin_version = if matches_release {
+            available_version.clone()
+        } else {
+            bytes.as_deref().and_then(|bytes| plugin.legacy_version(bytes)).map(str::to_owned)
+                .or_else(|| dll.as_ref().and_then(get_dll_version))
+        };
+        Self {
+            installed,
+            plugin_current: package.map_or(installed, |_| matches_release),
+            plugin_version: plugin_version.unwrap_or_default(),
+            available_version,
+        }
     }
 }
 
 #[cfg(test)]
 mod bundled_plugin_status_tests {
     use super::*;
+    use crate::game::plugin_releases::{Package, Plugin};
 
     #[test]
-    fn reports_missing_current_and_different_plugin_files() {
-        let dir = tempfile::tempdir().unwrap();
-        let dll = dir.path().join("Plugin.dll");
-        let missing = BundledPluginStatus::from_dll(Some(dll.clone()), b"current", "1.2.3");
+    fn distinguishes_the_installed_version_from_the_available_release() {
+        let temp = tempfile::tempdir().unwrap();
+        let dll = temp.path().join("Plugin.dll");
+        let package = Package { version: "1.2.3".parse().unwrap(), dll: b"current".to_vec(), mappings: None };
+
+        let missing = BundledPluginStatus::from_release(Some(dll.clone()), Plugin::Dating, Some(&package));
         assert!(!missing.installed && !missing.plugin_current);
+        assert!(missing.plugin_version.is_empty());
+        assert_eq!(missing.available_version.as_deref(), Some("1.2.3"));
 
         fs::write(&dll, b"other").unwrap();
-        let different = BundledPluginStatus::from_dll(Some(dll.clone()), b"current", "1.2.3");
+        let different = BundledPluginStatus::from_release(Some(dll.clone()), Plugin::Dating, Some(&package));
         assert!(different.installed && !different.plugin_current);
+        assert!(different.plugin_version.is_empty());
+        assert_eq!(different.available_version.as_deref(), Some("1.2.3"));
+
+        let offline = BundledPluginStatus::from_release(Some(dll.clone()), Plugin::Dating, None);
+        assert!(offline.installed && offline.plugin_current);
+        assert!(offline.available_version.is_none());
 
         fs::write(&dll, b"current").unwrap();
-        let current = BundledPluginStatus::from_dll(Some(dll), b"current", "1.2.3");
+        let current = BundledPluginStatus::from_release(Some(dll), Plugin::Dating, Some(&package));
         assert_eq!(serde_json::to_value(current).unwrap(), serde_json::json!({
             "installed": true,
             "pluginCurrent": true,
             "pluginVersion": "1.2.3",
+            "availableVersion": "1.2.3",
         }));
     }
 }

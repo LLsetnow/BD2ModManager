@@ -71,11 +71,11 @@ fn plugin_dir_for_game(game: &Path) -> PathBuf {
 pub(crate) fn bundled_plugin_status(app: &tauri::AppHandle, state: &AppState) -> BundledPluginStatus {
     let dll = plugin_dir(state).ok().map(|dir| dir.join(PLUGIN_DLL));
     let package = plugin_releases::available(app, Plugin::Dating);
-    BundledPluginStatus::from_release(dll, package.as_ref())
+    BundledPluginStatus::from_release(dll, Plugin::Dating, package.as_ref())
 }
 
 pub(crate) fn plugin_status_for_game(game: &Path, package: Option<&Package>) -> BundledPluginStatus {
-    BundledPluginStatus::from_release(Some(plugin_dir_for_game(game).join(PLUGIN_DLL)), package)
+    BundledPluginStatus::from_release(Some(plugin_dir_for_game(game).join(PLUGIN_DLL)), Plugin::Dating, package)
 }
 
 fn manager_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {

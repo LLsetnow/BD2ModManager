@@ -18,6 +18,7 @@ import Button from '../../components/common/Button.vue';
 import GithubInstallModal from './modals/GithubInstallModal.vue';
 import ComponentRow from './ComponentRow.vue';
 import Checkbox from '../../components/common/Checkbox.vue';
+import { getErrorMessage } from '../../utils/errors';
 import { UpdateStatus, useUpdater } from '../../composables/useUpdater';
 import { PluginState, Status } from './types';
 
@@ -45,6 +46,13 @@ function bundledPluginState(plugin?: BundledGamePluginStatus): PluginState {
     if (!plugin) return defaultState()
     const status = plugin.pluginCurrent ? Status.Installed : plugin.installed ? Status.InstalledButOutdated : Status.NotInstalled
     return { status, version: plugin.pluginVersion || null }
+}
+
+function bundledPluginStatusText(plugin?: BundledGamePluginStatus) {
+    if (!plugin?.installed || plugin.pluginCurrent) return undefined
+    if (gameStore.isGameRunning) return t('modLoaderTab.status.waitingForGameExit')
+    if (plugin.availableVersion === plugin.pluginVersion) return t('modLoaderTab.status.newPluginBuild')
+    if (plugin.availableVersion) return t('modLoaderTab.status.pluginVersionAvailable', { version: plugin.availableVersion })
 }
 
 const isBepInExDialogOpen = ref(false)
@@ -198,14 +206,15 @@ async function installComponent(command: string, scope: LogMessage['scope'], sou
 }
 
 async function installGamePlugin(command: string) {
-    if (componentActionsDisabled.value || !bepInExInstalled.value) return
+    if (componentActionsDisabled.value || !bepInExInstalled.value || gameStore.isGameRunning) return
     isChangingComponents.value = true
     setupError.value = null
     try {
         await invoke(command)
         await gameStore.refreshPluginStatuses()
     } catch (error) {
-        setupError.value = mapInstallError(error)
+        if (error === 'GameRunning') await gameStore.syncBundledPlugins()
+        else setupError.value = getErrorMessage(t, error)
     } finally {
         isChangingComponents.value = false
     }
@@ -281,7 +290,10 @@ async function setupDragAndDrop() {
 }
 
 onMounted(async () => {
-    if (settingsStore.settings.gameDirectory) await initialize(false)
+    if (settingsStore.settings.gameDirectory) {
+        void gameStore.syncBundledPlugins()
+        await initialize(false)
+    }
     if (!unlistenDragDrop.value) await setupDragAndDrop()
 })
 
@@ -390,6 +402,11 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                     </p>
                 </section>
 
+                <p v-if="bepInExInstalled && gameStore.isGameRunning && bundledRows.some(row => !row.plugin?.pluginCurrent)"
+                    class="mb-2 text-xs text-warning" role="status">
+                    {{ $t('common.plugin.gameRunning') }}
+                </p>
+
                 <div class="flex flex-col">
                     <ComponentRow label="BepInEx" :description="$t('modLoaderTab.descriptions.bepinex')"
                         :state="bepInExState" :disabled="componentActionsDisabled || isRefreshing" :show-github="true"
@@ -410,11 +427,12 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                         @install="promptForArchive($t('modLoaderTab.fileDialog.configManagerTitle'), 'install_configmanager', 'Configuration Manager')"
                         @remove="uninstallComponent('uninstall_configmanager', 'removeConfigManager', 'Configuration Manager')" />
                     <ComponentRow v-for="row in bundledRows" :key="row.route" :label="row.label"
-                        :description="row.description" :state="bundledPluginState(row.plugin)" managed>
+                        :description="row.description" :state="bundledPluginState(row.plugin)"
+                        :status-text="bundledPluginStatusText(row.plugin)" managed>
                         <template #actions>
                             <Button v-if="!row.plugin?.installed || !row.plugin.pluginCurrent" variant="text" size="sm"
                                 :label="$t(row.plugin?.installed ? 'settingsTab.updates.sections.updates.actions.update' : 'modLoaderTab.actions.installFromGithub')"
-                                :disabled="componentActionsDisabled || !bepInExInstalled || isRefreshing"
+                                :disabled="componentActionsDisabled || !bepInExInstalled || isRefreshing || gameStore.isGameRunning"
                                 @click="installGamePlugin(row.install)" />
                             <Button v-if="row.plugin?.installed" variant="text" size="sm" :label="$t('modLoaderTab.actions.manage')"
                                 @click="router.push({ name: row.route })" />

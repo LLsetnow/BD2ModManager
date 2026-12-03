@@ -151,6 +151,7 @@
         },
         "plugin": {
             "current": "현재 버전 설치됨",
+            "gameRunning": "플러그인을 설치하거나 업데이트하려면 게임을 종료하세요.",
             "updateAvailable": "업데이트 가능",
             "notInstalled": "설치되지 않음"
         },
@@ -917,6 +918,9 @@
         "status": {
             "installed": "설치됨",
             "installedButOutdated": "설치됨 (오래된 버전)",
+            "waitingForGameExit": "게임 종료 대기 중",
+            "newPluginBuild": "새 빌드 사용 가능",
+            "pluginVersionAvailable": "v{version}(으)로 업데이트 가능",
             "notInstalled": "미설치",
             "bepinexMissing": "BepInEx가 없습니다."
         },

@@ -9,6 +9,7 @@ use base64::{engine::general_purpose::STANDARD, Engine};
 use minisign_verify::{PublicKey, Signature};
 use semver::Version;
 use serde::Deserialize;
+use sha2::{Digest, Sha256};
 use tauri::{AppHandle, Manager};
 
 const VERSIONS_URL: &str = "https://raw.githubusercontent.com/LLsetnow/BrownDustPlugin/main/plugin-versions.json";
@@ -39,6 +40,15 @@ impl Plugin {
     fn installed(self, game: &Path) -> bool {
         game.join("BepInEx/plugins").join(self.dll_name().trim_end_matches(".dll"))
             .join(self.dll_name()).is_file()
+    }
+
+    pub(crate) fn legacy_version(self, dll: &[u8]) -> Option<&'static str> {
+        // Old bundled DLLs used the default assembly version. Match their exact bytes.
+        let (version, hash) = match self {
+            Self::Dating => ("0.5.3", "9886379439e8ac6bec300be20749ea80980ee0136bbdb2651a9d1de1d863f0d3"),
+            Self::Skins => ("0.1.2", "ebaad2c9edf269e49b64d06498e85e2b8a36397e43690549ce296d04f4af17be"),
+        };
+        (format!("{:x}", Sha256::digest(dll)) == hash).then_some(version)
     }
 
     fn archive_url(self, version: &Version) -> String {

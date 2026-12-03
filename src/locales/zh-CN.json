@@ -151,6 +151,7 @@
         },
         "plugin": {
             "current": "已安装当前版本",
+            "gameRunning": "请退出游戏后再安装或更新插件。",
             "updateAvailable": "可更新至当前版本",
             "notInstalled": "尚未安装"
         },
@@ -917,6 +918,9 @@
         "status": {
             "installed": "已安装",
             "installedButOutdated": "已安装（版本过旧）",
+            "waitingForGameExit": "等待退出游戏",
+            "newPluginBuild": "有新构建可用",
+            "pluginVersionAvailable": "可更新至 v{version}",
             "notInstalled": "未安装",
             "bepinexMissing": "BepInEx 缺失。"
         },
