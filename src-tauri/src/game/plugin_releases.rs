@@ -1,0 +1,201 @@
+use std::{
+    fs,
+    io::{Cursor, Read, Write},
+    path::{Path, PathBuf},
+    time::{Duration, Instant},
+};
+
+use base64::{engine::general_purpose::STANDARD, Engine};
+use minisign_verify::{PublicKey, Signature};
+use semver::Version;
+use serde::Deserialize;
+use tauri::{AppHandle, Manager};
+
+const VERSIONS_URL: &str = "https://raw.githubusercontent.com/LLsetnow/BrownDustPlugin/main/plugin-versions.json";
+const RELEASES_URL: &str = "https://github.com/LLsetnow/BrownDustPlugin/releases/download";
+const MAX_PACKAGE: usize = 8 * 1024 * 1024;
+const MAX_METADATA: usize = 64 * 1024;
+const CHECK_INTERVAL: Duration = Duration::from_secs(300);
+static LAST_CHECK: tokio::sync::Mutex<Option<Instant>> = tokio::sync::Mutex::const_new(None);
+
+#[derive(Clone, Copy)]
+pub(crate) enum Plugin {
+    Dating,
+    Skins,
+}
+
+impl Plugin {
+    fn id(self) -> &'static str {
+        match self { Self::Dating => "dating", Self::Skins => "skins" }
+    }
+
+    fn dll_name(self) -> &'static str {
+        match self {
+            Self::Dating => "BD2PreviewInteractions.dll",
+            Self::Skins => "BD2CostumeSkins.dll",
+        }
+    }
+
+    fn installed(self, game: &Path) -> bool {
+        game.join("BepInEx/plugins").join(self.dll_name().trim_end_matches(".dll"))
+            .join(self.dll_name()).is_file()
+    }
+
+    fn archive_url(self, version: &Version) -> String {
+        let name = self.dll_name().trim_end_matches(".dll");
+        format!("{RELEASES_URL}/{}-v{version}/{name}-{version}.zip", self.id())
+    }
+}
+
+pub(crate) struct Package {
+    pub version: Version,
+    pub dll: Vec<u8>,
+    pub mappings: Option<Vec<u8>>,
+}
+
+#[derive(Deserialize)]
+struct Versions {
+    dating: Version,
+    skins: Version,
+}
+
+#[derive(Deserialize)]
+struct PackageMetadata {
+    schema: u32,
+    plugin: String,
+    version: Version,
+}
+
+fn cache_path(app: &AppHandle, plugin: Plugin) -> Result<PathBuf, String> {
+    let directory = app.path().app_data_dir().map_err(|error| error.to_string())?;
+    Ok(directory.join("game-plugins").join(format!("{}.pkg", plugin.id())))
+}
+
+fn load_package(plugin: Plugin, bytes: &[u8], signature: &[u8]) -> Result<Package, String> {
+    let decode = |text: &[u8]| -> Result<String, String> {
+        let text = std::str::from_utf8(text).map_err(|error| error.to_string())?;
+        let decoded = STANDARD.decode(text.trim()).map_err(|error| error.to_string())?;
+        String::from_utf8(decoded).map_err(|error| error.to_string())
+    };
+    let key = decode(include_bytes!("../../data/plugin-signing.pub"))?;
+    let key = PublicKey::decode(&key).map_err(|error| error.to_string())?;
+    let signature = Signature::decode(&decode(signature)?).map_err(|error| error.to_string())?;
+    key.verify(bytes, &signature, false).map_err(|error| error.to_string())?;
+
+    let mut archive = zip::ZipArchive::new(Cursor::new(bytes)).map_err(|error| error.to_string())?;
+    let mut read_file = |name: &str, limit: usize| -> Result<Vec<u8>, String> {
+        let file = archive.by_name(name).map_err(|error| error.to_string())?;
+        if file.size() > limit as u64 { return Err(format!("{name} is too large")); }
+        let mut buffer = Vec::new();
+        file.take((limit + 1) as u64).read_to_end(&mut buffer).map_err(|error| error.to_string())?;
+        if buffer.len() > limit { return Err(format!("{name} is too large")); }
+        Ok(buffer)
+    };
+    let metadata: PackageMetadata = serde_json::from_slice(&read_file("plugin.json", MAX_METADATA)?)
+        .map_err(|error| error.to_string())?;
+    if metadata.schema != 1 || metadata.plugin != plugin.id() {
+        return Err("Unexpected plugin package metadata".into());
+    }
+    let dll = read_file(plugin.dll_name(), MAX_PACKAGE)?;
+    if !dll.starts_with(b"MZ") { return Err("Invalid Windows plugin DLL".into()); }
+    let mappings = if matches!(plugin, Plugin::Skins) {
+        let bytes = read_file("costume-skins-default.json", MAX_METADATA)?;
+        crate::skins::parse_plugin_mappings(&bytes)?;
+        Some(bytes)
+    } else {
+        None
+    };
+    Ok(Package { version: metadata.version, dll, mappings })
+}
+
+fn load_cached(path: &Path, plugin: Plugin) -> Result<Package, String> {
+    // Store signature length, signature and ZIP in one atomically replaced file.
+    let mut file = fs::File::open(path).map_err(|error| error.to_string())?;
+    let mut length = [0; 4];
+    file.read_exact(&mut length).map_err(|error| error.to_string())?;
+    let length = u32::from_le_bytes(length) as usize;
+    if length == 0 || length > MAX_METADATA { return Err("Invalid signature size".into()); }
+    let mut signature = vec![0; length];
+    file.read_exact(&mut signature).map_err(|error| error.to_string())?;
+    let mut bytes = Vec::new();
+    file.take((MAX_PACKAGE + 1) as u64).read_to_end(&mut bytes).map_err(|error| error.to_string())?;
+    if bytes.len() > MAX_PACKAGE { return Err("Cached plugin is too large".into()); }
+    load_package(plugin, &bytes, &signature)
+}
+
+pub(crate) fn available(app: &AppHandle, plugin: Plugin) -> Option<Package> {
+    load_cached(&cache_path(app, plugin).ok()?, plugin).ok()
+}
+
+async fn download(client: &reqwest::Client, url: &str, limit: usize) -> Result<Vec<u8>, String> {
+    let mut response = client.get(url).send().await.and_then(reqwest::Response::error_for_status)
+        .map_err(|error| error.to_string())?;
+    let mut bytes = Vec::new();
+    while let Some(chunk) = response.chunk().await.map_err(|error| error.to_string())? {
+        if bytes.len() + chunk.len() > limit { return Err("Plugin download is too large".into()); }
+        bytes.extend_from_slice(&chunk);
+    }
+    Ok(bytes)
+}
+
+async fn update_package(app: &AppHandle, client: &reqwest::Client, plugin: Plugin, version: &Version) -> Result<(), String> {
+    if available(app, plugin).is_some_and(|current| version <= &current.version) { return Ok(()); }
+    let url = plugin.archive_url(version);
+    let sig_url = format!("{url}.sig");
+    let (bytes, signature) = tokio::try_join!(
+        download(client, &url, MAX_PACKAGE),
+        download(client, &sig_url, MAX_METADATA),
+    )?;
+    let package = load_package(plugin, &bytes, &signature)?;
+    if &package.version != version { return Err("Plugin version does not match its release".into()); }
+
+    let path = cache_path(app, plugin)?;
+    let directory = path.parent().ok_or("Invalid plugin cache path")?;
+    fs::create_dir_all(directory).map_err(|error| error.to_string())?;
+    let mut file = tempfile::NamedTempFile::new_in(directory).map_err(|error| error.to_string())?;
+    file.write_all(&(signature.len() as u32).to_le_bytes())
+        .and_then(|_| file.write_all(&signature))
+        .and_then(|_| file.write_all(&bytes))
+        .map_err(|error| error.to_string())?;
+    file.persist(path).map_err(|error| error.to_string())?;
+    Ok(())
+}
+
+async fn version_index() -> Result<(reqwest::Client, Versions), String> {
+    let client = reqwest::Client::builder().timeout(Duration::from_secs(12))
+        .user_agent("BD2ModManager").build().map_err(|error| error.to_string())?;
+    let index = download(&client, VERSIONS_URL, MAX_METADATA).await?;
+    let versions = serde_json::from_slice(&index).map_err(|error| error.to_string())?;
+    Ok((client, versions))
+}
+
+pub(crate) async fn download_selected(app: &AppHandle, plugin: Plugin) -> Result<(), String> {
+    let _operation = LAST_CHECK.lock().await;
+    let (client, versions) = version_index().await?;
+    let version = match plugin { Plugin::Dating => &versions.dating, Plugin::Skins => &versions.skins };
+    update_package(app, &client, plugin, version).await
+}
+
+pub(crate) async fn refresh_installed(app: &AppHandle, game: &Path) {
+    let dating_installed = Plugin::Dating.installed(game);
+    let skins_installed = Plugin::Skins.installed(game);
+    if !dating_installed && !skins_installed { return; }
+    let mut last_check = LAST_CHECK.lock().await;
+    if last_check.is_some_and(|time| time.elapsed() < CHECK_INTERVAL) { return; }
+    *last_check = Some(Instant::now());
+    let result = async {
+        let (client, versions) = version_index().await?;
+        let (dating, skins) = tokio::join!(
+            async {
+                if dating_installed { update_package(app, &client, Plugin::Dating, &versions.dating).await?; }
+                Ok::<_, String>(())
+            },
+            async {
+                if skins_installed { update_package(app, &client, Plugin::Skins, &versions.skins).await?; }
+                Ok::<_, String>(())
+            },
+        );
+        dating.and(skins)
+    }.await;
+    if let Err(error) = result { log::warn!("Could not refresh game plugins: {error}"); }
+}

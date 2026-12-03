@@ -2,10 +2,8 @@ use std::{collections::HashSet, fs, path::{Path, PathBuf}};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tauri::Manager;
-use crate::{AppState, game::{bundled_plugins, game::BundledPluginStatus}, utils::path::get_game_dir};
+use crate::{AppState, game::{bundled_plugins, game::BundledPluginStatus, plugin_releases::{self, Package, Plugin}}, utils::path::get_game_dir};
 
-const PLUGIN: &[u8] = include_bytes!("../resources/BD2PreviewInteractions.dll");
-const PLUGIN_VERSION: &str = "0.5.3";
 const PLUGIN_DLL: &str = "BD2PreviewInteractions.dll";
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -70,13 +68,14 @@ fn plugin_dir_for_game(game: &Path) -> PathBuf {
     game.join("BepInEx/plugins/BD2PreviewInteractions")
 }
 
-pub(crate) fn bundled_plugin_status(state: &AppState) -> BundledPluginStatus {
+pub(crate) fn bundled_plugin_status(app: &tauri::AppHandle, state: &AppState) -> BundledPluginStatus {
     let dll = plugin_dir(state).ok().map(|dir| dir.join(PLUGIN_DLL));
-    BundledPluginStatus::from_dll(dll, PLUGIN, PLUGIN_VERSION)
+    let package = plugin_releases::available(app, Plugin::Dating);
+    BundledPluginStatus::from_release(dll, package.as_ref())
 }
 
-pub(crate) fn plugin_status_for_game(game: &Path) -> BundledPluginStatus {
-    BundledPluginStatus::from_dll(Some(plugin_dir_for_game(game).join(PLUGIN_DLL)), PLUGIN, PLUGIN_VERSION)
+pub(crate) fn plugin_status_for_game(game: &Path, package: Option<&Package>) -> BundledPluginStatus {
+    BundledPluginStatus::from_release(Some(plugin_dir_for_game(game).join(PLUGIN_DLL)), package)
 }
 
 fn manager_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
@@ -233,7 +232,7 @@ pub async fn get_local_interactions(app: tauri::AppHandle, state: tauri::State<'
         };
         CatalogEntry { entry, export_status: status.into() }
     }).collect();
-    Ok(InteractionStatus { settings, available, plugin: bundled_plugin_status(&state),
+    Ok(InteractionStatus { settings, available, plugin: bundled_plugin_status(&app, &state),
         settings_path: plugin_dir(&state).map(|p| p.join("settings.json").to_string_lossy().into_owned()).unwrap_or_default() })
 }
 
@@ -257,20 +256,23 @@ pub async fn install_local_interactions(app: tauri::AppHandle, state: tauri::Sta
 
     bundled_plugins::require_game_closed()?;
     let assets_directory = asset_library_root(&state)?;
+    let download = plugin_releases::download_selected(&app, Plugin::Dating).await;
 
     let _operation = bundled_plugins::lock_installation()?;
     if plugin_dir(&state)? != dir || !bundled_plugins::has_bepinex(game) {
         return Err("游戏目录或模组框架已改变，请重新安装".into());
     }
     bundled_plugins::require_game_closed()?;
-    deploy_bundled_plugin(&app, game, &assets_directory, true).map(|_| ())
+    let package = plugin_releases::available(&app, Plugin::Dating)
+        .ok_or_else(|| download.err().unwrap_or_else(|| "没有可用的插件下载包".into()))?;
+    deploy_bundled_plugin(&app, game, &assets_directory, &package, true).map(|_| ())
 }
 
 pub(crate) fn deploy_bundled_plugin(
-    app: &tauri::AppHandle, game: &Path, assets: &Path, force: bool,
+    app: &tauri::AppHandle, game: &Path, assets: &Path, package: &Package, force: bool,
 ) -> Result<bool, String> {
     let dir = plugin_dir_for_game(game);
-    bundled_plugins::deploy_dll(&dir.join(PLUGIN_DLL), PLUGIN, force, |path| {
+    bundled_plugins::deploy_dll(&dir.join(PLUGIN_DLL), &package.dll, force, |path| {
         let characters = crate::updater::game_data::load_characters(app, assets).map_err(|e| e.to_string())?;
         let mut settings = read_settings_for_dir(app, Some(&dir), assets, &catalog(&characters))?;
         settings.assets_directory = assets.to_string_lossy().into_owned();

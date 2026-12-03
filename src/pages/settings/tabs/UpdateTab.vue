@@ -2,11 +2,9 @@
   setup
   lang="ts"
 >
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { TabPanel } from '@headlessui/vue'
 import { useI18n } from 'vue-i18n'
-
-import { invoke } from '@tauri-apps/api/core'
 
 import { useSettingsStore } from '../../../stores/settings'
 import { useNotificationStore } from '../../../stores/notification.ts'
@@ -28,12 +26,9 @@ const { t } = useI18n()
 
 const {
   appUpdate,
-  modPreviewUpdate,
   checkForAppUpdate,
   downloadAppUpdate,
   installAppUpdate,
-  checkForModPreviewUpdate,
-  downloadAndInstallModPreview,
 } = useUpdater()
 
 const shouldDisable = computed(() => {
@@ -44,15 +39,11 @@ const shouldDisable = computed(() => {
 })
 
 const settings = computed(() => settingsStore.settings)
-const modPreviewVersion = ref<string | null>(null)
 
 const { isPortable } = usePortable()
 const appUpdateError = ref<string | null>(null)
 const appProgress = computed(() => appUpdate.value?.status === UpdateStatus.Downloading && appUpdate.value.progress.total
   ? Math.min(100, Math.round(appUpdate.value.progress.downloaded / appUpdate.value.progress.total * 100))
-  : null)
-const previewProgress = computed(() => modPreviewUpdate.value?.status === UpdateStatus.Downloading && modPreviewUpdate.value.progress.total
-  ? Math.min(100, Math.round(modPreviewUpdate.value.progress.downloaded / modPreviewUpdate.value.progress.total * 100))
   : null)
 
 const appStatus = computed(() => {
@@ -64,17 +55,6 @@ const appStatus = computed(() => {
     case UpdateStatus.Downloaded:
     case UpdateStatus.Installing: return t('settingsTab.updates.status.installing')
     case UpdateStatus.Failed: return appUpdate.value.error
-    default: return t('settingsTab.updates.status.upToDate')
-  }
-})
-const previewStatus = computed(() => {
-  switch (modPreviewUpdate.value?.status) {
-    case UpdateStatus.CheckingForUpdates: return t('settingsTab.updates.status.checking')
-    case UpdateStatus.UpdateAvailable: return t('settingsTab.updates.sections.updates.status.updateAvailable', { version: modPreviewUpdate.value.update.versionAvailable })
-    case UpdateStatus.Downloading: return previewProgress.value === null ? t('settingsTab.updates.status.downloading') : t('settingsTab.updates.status.downloadProgress', { percent: previewProgress.value })
-    case UpdateStatus.Downloaded:
-    case UpdateStatus.Updating: return t('settingsTab.updates.status.installing')
-    case UpdateStatus.Failed: return modPreviewUpdate.value.error
     default: return t('settingsTab.updates.status.upToDate')
   }
 })
@@ -105,10 +85,6 @@ async function updateApp() {
 
 watch(appUpdate, () => { appUpdateError.value = null }, { flush: 'sync' })
 
-onMounted(async () => {
-  modPreviewVersion.value = await invoke<string | null>('get_mod_preview_version')
-})
-
 async function onCheckForAppUpdates(value: boolean) {
   await settingsStore.saveSettings({ checkForAppUpdates: value })
 
@@ -117,36 +93,12 @@ async function onCheckForAppUpdates(value: boolean) {
   }
 }
 
-function onAutoUpdateModPreview(value: boolean) {
-  settingsStore.saveSettings({ autoUpdateModPreview: value })
-}
-
 async function onUpdateChannelChanged(value: string) {
   await settingsStore.saveSettings({ updateChannel: value })
 
   checkForAppUpdate()
 }
 
-async function checkModPreviewUpdates() {
-  await checkForModPreviewUpdate()
-
-  if (modPreviewUpdate.value === null) {
-    notificationStore.add({
-      type: "info",
-      title: t("app.notifications.modPreviewUpdate.noUpdateAvailable.title")
-    })
-  }
-}
-
-async function updateModPreview() {
-  await downloadAndInstallModPreview()
-}
-
-watch(modPreviewUpdate, (update) => {
-  if (update?.status === UpdateStatus.Updated) {
-    modPreviewVersion.value = update.update.versionAvailable
-  }
-})
 </script>
 
 <template>
@@ -198,38 +150,7 @@ watch(modPreviewUpdate, (update) => {
         </div>
       </section>
 
-      <section>
-        <div class="-mx-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-md px-2 pt-0 pb-2">
-          <div class="min-w-0">
-            <h2 class="flex items-baseline gap-2 text-[15px] font-semibold text-text-primary">
-              BD2ModPreview
-              <span class="text-xs font-normal text-text-secondary">{{ modPreviewVersion ? `v${modPreviewVersion}` : $t('settingsTab.updates.unknown') }}</span>
-            </h2>
-            <p class="mt-1 text-xs wrap-break-word"
-              :class="modPreviewUpdate?.status === UpdateStatus.Failed ? 'text-error' : modPreviewUpdate?.status === UpdateStatus.UpdateAvailable ? 'text-accent' : 'text-text-secondary'">
-              {{ previewStatus }}</p>
-            <div v-if="modPreviewUpdate?.status === UpdateStatus.Downloading && previewProgress !== null"
-              class="mt-2 h-1.5 rounded-full max-w-65 bg-border-default" role="progressbar" :aria-label="previewStatus"
-              :aria-valuenow="previewProgress" aria-valuemin="0" aria-valuemax="100">
-              <div class="h-full bg-accent rounded-full" :style="{ width: `${previewProgress}%` }" />
-            </div>
-          </div>
-          <Button v-if="modPreviewUpdate?.status === UpdateStatus.UpdateAvailable" variant="primary"
-            :label="$t('settingsTab.updates.sections.updates.actions.update')" @click="updateModPreview" />
-          <Button v-else-if="modPreviewUpdate?.status === UpdateStatus.Failed" variant="default"
-            :label="$t('app.notifications.modPreviewUpdate.retry')" @click="checkForModPreviewUpdate(true)" />
-          <Button v-else variant="default"
-            :label="modPreviewUpdate?.status === UpdateStatus.CheckingForUpdates ? $t('settingsTab.updates.sections.updates.actions.checkingForUpdates') : $t('settingsTab.updates.sections.updates.actions.checkForUpdates')"
-            :disabled="modPreviewUpdate?.status === UpdateStatus.CheckingForUpdates || modPreviewUpdate?.status === UpdateStatus.Downloading || modPreviewUpdate?.status === UpdateStatus.Updating"
-            @click="checkModPreviewUpdates" />
-        </div>
-        <div class="-mx-2 rounded-md p-2">
-          <Checkbox inputId="autoUpdateModPreview" :model-value="settings.autoUpdateModPreview"
-            @update:model-value="onAutoUpdateModPreview"
-            :label="$t('settingsTab.updates.sections.updates.autoUpdateModPreview.label')"
-            :description="$t('settingsTab.updates.sections.updates.autoUpdateModPreview.description')" />
-        </div>
-      </section>
+
     </div>
   </TabPanel>
 </template>

@@ -79,6 +79,7 @@ async function getReleases() {
 
     try {
         const response = await fetch(props.releasesUrl)
+        if (!response.ok) throw new Error(`GitHub returned ${response.status}`)
 
         const data: any[] = await response.json()
         
@@ -86,7 +87,7 @@ async function getReleases() {
         // data.sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())
 
         // filter out pre-releases and limit to 10, then map to our GithubRelease type, filtering the assets
-        releases.value = data.filter((release: any) => !release.prerelease).slice(0, 10).map(release => ({
+        releases.value = data.filter((release: any) => !release.prerelease).map(release => ({
             version: release.tag_name,
             published_at: release.published_at,
             releases_url: release.html_url,
@@ -95,7 +96,7 @@ async function getReleases() {
                 size: asset.size,
                 download_url: asset.browser_download_url
             }))
-        })).filter(release => release.assets.length > 0)
+        })).filter(release => release.assets.length > 0).slice(0, 10)
 
         // put the recommended version on top
         if (props.recommendedVersion !== 'latest') {

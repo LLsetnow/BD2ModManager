@@ -15,7 +15,7 @@
 | `characters.json` | `dating` 提供约会场景到服装的对应关系，`characters` 提供名称、头像、服装归属和造型类型。 |
 | `modmanager.json` | `dating.legacyNativeSceneIds` 用于旧设置迁移，`dating.fallbackScenes` 提供互动插件的本地回退场景。 |
 | `audio/dating/illust_datingN.json`、`audio/dating/index.json` | 检查 P 入口的场景配置、交互和音频索引。 |
-| `index.json` 和当期资产更新记录 | 核对服装别名、资源路径、背景、约会 Lobby 和 Interaction 的对应关系。默认皮肤映射表由 Manager 自己维护。 |
+| `index.json` 和当期资产更新记录 | 核对服装别名、资源路径、背景、约会 Lobby 和 Interaction 的对应关系。固定皮肤映射表随皮肤插件发布。 |
 
 ## 2. 更新约会互动
 
@@ -23,26 +23,26 @@
 2. 核对每个待上线的场景在 `characters.json` 的 `dating` 对象中都有场景编号到服装 ID 的对应项，且该服装出现在 `characters` 数组，有可用的 `assets.character_image`。自 `4.3.6` 起，`load_characters` 也会自动用服装行上的 `dating_id` 回填顶层 `dating` 缺失项，但资产仓库仍建议保持 `dating` 与 `dating_id` 一致。
 3. 打开「约会互动」，确认新增或更新的场景可见、头像和名称正确、场景状态为就绪。P 入口测试场景加载、交互点、姿势切换、音频和 Reset。原生入口独立测试列表、进入场景和交互，并用当期资产记录核对有效 Lobby 行及其 Interaction ID。
 4. 已保存的场景开关按 `sceneId` 保留。若游戏改了场景的服装 ID、头像地址或其他已写入 `settings.json` 的字段，检查旧设置是否仍引用旧值，必要时按场景 ID 迁移受影响的字段，并保留 P / 原生开关及个人参数。
-5. 若本次要更新 Manager 的离线回退，把已确认的资产仓库 `characters.json` 和 `modmanager.json` 同步到 Manager 的 `src-tauri/data/`。互动插件也会内嵌这份 `modmanager.json`，更新包应与新构建的插件一起验收。
+5. 若本次要更新 Manager 的离线回退，把已确认的资产仓库 `characters.json` 和 `modmanager.json` 同步到 Manager 的 `src-tauri/data/`。若要更新互动插件的独立回退，同时更新插件仓库中的 `plugins/BD2PreviewInteractions/data/modmanager.json`。
 
-入口代码见 [约会互动后端](../src-tauri/src/interactions.rs) 和 [互动插件说明](../plugins/BD2PreviewInteractions/README.md)。
+入口代码见 [约会互动后端](../src-tauri/src/interactions.rs) 和 [互动插件说明](https://github.com/LLsetnow/BrownDustPlugin/blob/main/plugins/BD2PreviewInteractions/README.md)。
 
 ## 3. 更新皮肤映射
 
-1. 把资产仓库的 `characters.json` 同步到 Manager 的 `src-tauri/data/characters.json`。当前皮肤映射的下拉列表和后端校验都从这份内嵌目录读取，所以新增服装或造型要在 Manager 重新构建后才会出现在该页。
+1. 发布资产仓库的 `characters.json` 并确认 Manager 已完成目录同步。皮肤页用运行时目录显示来源服装和目标造型。
 2. 根据当期资产的服装关系，核对每一对来源服装和目标造型的 `costume_id`、`character_id`、`skin_type` 及实际立绘、背景、技能资源。用官方关系确认来源与目标，保留六位编号的前导零。同一对映射只出现一次，目标造型也不能同时作为另一条映射的来源。
-3. 需要新增或调整皮肤映射时，更新 `src-tauri/data/costume-skins-default.json`，核对 `mappings` 和 `selectedSkins` 是否一致。该文件也会嵌入 `BD2CostumeSkins.dll`。映射清单作为应用级固定内容，在启动、同步插件或打开皮肤页时自动同步到 `BepInEx/plugins/BD2CostumeSkins/settings.json`，同时保留现有用户的总开关、单项启停与已选皮肤。
+3. 需要新增或调整皮肤映射时，在插件仓库更新 `plugins/BD2CostumeSkins/data/costume-skins-default.json`，核对 `mappings` 和 `selectedSkins` 是否一致。该文件也会嵌入 `BD2CostumeSkins.dll`。官方映射随皮肤发布包提供。安装新版 DLL 后，Manager 同步映射到 `BepInEx/plugins/BD2CostumeSkins/settings.json`，同时保留现有用户的总开关、单项启停与已选皮肤。
 4. 在「皮肤映射」中检查新增造型已自动出现在列表中，能够启停、切换并在重开后保持选择。游戏内验证切到目标、切回原版、停用映射时的立绘、背景和技能表现。
 
-入口代码见 [皮肤映射后端](../src-tauri/src/skins.rs) 和 [皮肤插件说明](../plugins/BD2CostumeSkins/README.md)。若目标是像约会互动一样**只发资产目录就更新皮肤候选项**，需要先让皮肤映射的列表和校验共用运行时目录读取逻辑。
+入口代码见 [皮肤映射后端](../src-tauri/src/skins.rs) 和 [皮肤插件说明](https://github.com/LLsetnow/BrownDustPlugin/blob/main/plugins/BD2CostumeSkins/README.md)。
 
 ## 4. 检查插件兼容并决定是否发布 Manager
 
 | 本次变更 | Manager 要做的事 |
 | --- | --- |
 | 仅调整线上约会目录或场景资源，现有读取和钩子正常 | 确认运行时同步和游戏内表现。按需更新下次发布使用的内嵌回退。 |
-| 新增或变更皮肤候选项、内嵌回退、默认映射 | 更新对应的内嵌 JSON，重新构建 Manager；插件嵌入数据变更时同时验证随附 DLL。 |
-| 新游戏版本改变了游戏程序集、原生入口签名或资源加载方法 | 用目标安装检查 `BD2PreviewInteractions` 和 `BD2CostumeSkins`，有不兼容时修正代码并更新随附插件版本和 DLL。 |
+| 新增皮肤服装资料或固定映射 | 服装资料发布到资产仓库。固定映射变更后，发布独立皮肤插件包并验证同步。 |
+| 新游戏版本改变了游戏程序集、原生入口签名或资源加载方法 | 用目标安装检查 `BD2PreviewInteractions` 和 `BD2CostumeSkins`，有不兼容时修正代码并独立发布该插件。 |
 | 该安装同时使用 BrownDustX | 单独确认 BrownDustX 兼容目标版本。管理器读 Windows DLL 的 `FileVersion`，BepInEx 日志显示插件注册版本。本地适配包应同时核对这两处。 |
 
 ### 更新原生约会奖励钩子（`BD2PreviewInteractions`）
@@ -56,24 +56,20 @@
    - 打开 `SpineInteractionActionController`，筛选签名为 `System.Void (SpineInteractionPoint)` 的方法。
    - 以旧版已知方法（如 `2.40.15` 的 `ὢὫὯὩὡὯὣὭὠὢὧ`、`2.39.10` 的 `ὥὧὭὤὭὯὤὡὭὩὡ`）为基准，对比规范化 IL 指令体（或对照其内部触发奖励请求、访问 `RootUI` / `CurInteractionGroupId` 的逻辑），确认唯一匹配的新方法名。
 3. **更新插件代码与版本号**：
-   - 在 [plugins/BD2PreviewInteractions/Plugin.cs](../plugins/BD2PreviewInteractions/Plugin.cs) 的 `InstallNativeRewardHook` 候选数组最前面加入新方法名，保留旧版本名称以兼容历史客户端。
-   - 同步递增 [plugins/BD2PreviewInteractions/Plugin.cs](../plugins/BD2PreviewInteractions/Plugin.cs) 的 `[BepInPlugin]` 版本号与 [src-tauri/src/interactions.rs](../src-tauri/src/interactions.rs) 的 `PLUGIN_VERSION`。
+   - 在 [plugins/BD2PreviewInteractions/Plugin.cs](https://github.com/LLsetnow/BrownDustPlugin/blob/main/plugins/BD2PreviewInteractions/Plugin.cs) 的 `InstallNativeRewardHook` 候选数组最前面加入新方法名，保留旧版本名称以兼容历史客户端。
+   - 同步递增 [plugins/BD2PreviewInteractions/Plugin.cs](https://github.com/LLsetnow/BrownDustPlugin/blob/main/plugins/BD2PreviewInteractions/Plugin.cs) 的 `[BepInPlugin]` 版本号、对应 `.csproj` 的 `Version` 与插件仓库 `plugin-versions.json`。
 4. **重建并实测验证**：
-   - 将 `BD2_GAME_ROOT` 指向新版客户端，运行 `pnpm build:game-plugin` 重建 DLL，并执行 `NativeDatingEntryTests`、`DatingSettingsTests`、`SpineAssetTests` 等回归测试。
+   - 在插件仓库运行 `scripts/package-plugin.ps1 -Plugin dating -GameRoot <新版游戏目录>`，并执行 `NativeDatingEntryTests`、`DatingSettingsTests`、`SpineAssetTests` 等回归测试。
    - 替换客户端插件后启动游戏，确认 `BepInEx/LogOutput.log` 出现 `Dating native-reward hooks ready.`，且原生约会列表可正常显示并进入新增场景。
 
 ### 构建与发布命令
 
 本仓库**不使用 GitHub Actions**（已删除全部 `.github/workflows/` 工作流）；所有测试、构建与发布均在本地完成，不要新增或触发任何 GitHub Actions。
 
-在 Manager 仓库根目录运行以下命令。`BD2_GAME_ROOT` 指向本次实测游戏安装，构建前确认该目录具备游戏程序集和 BepInEx 引用。日志出现 `using the checked-in plugin DLLs` 时，表示本次使用的是仓库现有 DLL。
+在 [BrownDustPlugin](https://github.com/LLsetnow/BrownDustPlugin) 本地构建、签名并独立发布约会或皮肤插件。BD2ModPreview 继续从独立的 [预览器仓库](https://github.com/LLsetnow/BD2ModPreview/releases/latest) 分发。
 
-```powershell
-$env:BD2_GAME_ROOT = 'F:\Neowiz\Browndust2\BrownDust2_10000002'
-pnpm build
-```
+在 Manager 根目录运行 `pnpm build` 检查前端生产构建。
 
-- 只重建并核对内嵌插件时可运行 `pnpm build:game-plugin`。确认产物进入 `src-tauri/resources/`，随附版本与实际 DLL 一致。具体回归命令见两份插件说明。
 - 每次发布新版本前，必须同步更新应用内「更新内容」弹窗（`src/components/modals/WhatsNewModal.vue` 及全部 `src/locales/*.json` 中的 `whatsNew` 词条），补充本版本的更新日志。
 - 需要正式发布 Manager 时，按 [项目协作与发布规则](../AGENTS.md) 打包。Windows 构建入口是 `pnpm tauri build`，发布时同时核对安装器、`latest.json` 及该清单引用的签名更新包。
 
@@ -82,7 +78,7 @@ pnpm build
 - [ ] 记录目标游戏版本、渠道、资产提交和目录版本，并确认 Manager 读取的是同一份目录。
 - [ ] 核对约会列表与资产目录，选取一个新场景及一个旧场景测试 P / 原生入口和旧开关保留。
 - [ ] 核对皮肤映射列表与最新服装目录，测试新造型、现有映射和原版回退。
-- [ ] 两个随附插件可在目标客户端加载。检查 `BepInEx/LogOutput.log` 中的实际版本和相关钩子（含 `Dating native-reward hooks ready.`），记录尚未验证的游戏内行为。
+- [ ] 两个已安装的插件可在目标客户端加载。检查 `BepInEx/LogOutput.log` 中的实际版本和相关钩子（含 `Dating native-reward hooks ready.`），记录尚未验证的游戏内行为。
 - [ ] 若本次发布 Manager，已同步更新应用内「更新内容」弹窗（`WhatsNewModal.vue` 及 `src/locales/*.json`），并验证安装后的显示和自动更新清单。只发资产时记录本次通过现有 Manager 验收的版本。
 
 ### 2.40.15 的本地示例

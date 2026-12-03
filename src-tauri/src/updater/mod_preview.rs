@@ -87,7 +87,6 @@ pub fn get_mod_preview_version(app_handle: tauri::AppHandle) -> Option<String> {
     let exe_path = get_mod_preview_path(&app_handle)?;
 
     if !exe_path.exists() {
-        log::warn!("Mod preview executable not found at {:?}", exe_path);
         return None;
     }
 
@@ -124,6 +123,8 @@ async fn get_latest_mod_preview_version() -> Result<(Version, String, Option<Str
         .map_err(|e| ModPreviewUpdateError::CheckFailed {
             reason: format!("request failed: {e}"),
         })?
+        .error_for_status()
+        .map_err(|error| ModPreviewUpdateError::CheckFailed { reason: error.to_string() })?
         .json()
         .await
         .map_err(|e| ModPreviewUpdateError::CheckFailed {
@@ -159,11 +160,8 @@ pub async fn check_for_update(
     );
 
     if let Some(local) = local_version {
-        let local_ver = Version::parse(&local).map_err(|e| ModPreviewUpdateError::CheckFailed {
-            reason: format!("invalid local version: {e}"),
-        })?;
-
-        if latest_version <= local_ver {
+        let local_ver = Version::parse(&local).ok().or_else(|| local.strip_suffix(".0").and_then(|value| Version::parse(value).ok()));
+        if local_ver.is_some_and(|version| latest_version <= version) {
             log::info!("Mod preview is up to date");
             return Ok(None);
         }

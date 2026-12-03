@@ -96,9 +96,9 @@ function onProfileSelected(profile_id: string) {
             <NavigationSection :title="$t('sidebar.sections.navigation')">
                 <NavigationButton :icon="Component" :label="$t('sidebar.tabs.mods')" value="mods" />
                 <NavigationButton :icon="Users" :label="$t('sidebar.tabs.characters')" value="characters" />
-                <NavigationButton :icon="Shirt" :label="$t('sidebar.tabs.skins')" value="skins" />
-                <NavigationButton :icon="Heart" :label="$t('sidebar.tabs.interactions')" value="interactions" />
-                <NavigationButton :icon="GalleryHorizontalEnd" :label="$t('sidebar.tabs.officialResources')"
+                <NavigationButton v-if="gameStore.bundledPluginUpdates?.skins.installed" :icon="Shirt" :label="$t('sidebar.tabs.skins')" value="skins" />
+                <NavigationButton v-if="gameStore.bundledPluginUpdates?.dating.installed" :icon="Heart" :label="$t('sidebar.tabs.interactions')" value="interactions" />
+                <NavigationButton v-if="gameStore.modPreviewVersion" :icon="GalleryHorizontalEnd" :label="$t('sidebar.tabs.officialResources')"
                     :disabled="isOpeningResources" @click="openOfficialResources" />
             </NavigationSection>
             <NavigationSection :title="$t('sidebar.sections.settings')">

@@ -38,8 +38,23 @@ export const useGameStore = defineStore("game", () => {
 
     const isGameRunning = ref<boolean>(false)
     const bundledPluginUpdates = ref<BundledGamePlugins | null>(null)
+    const modPreviewVersion = ref<string | null>(null)
+    let pluginStatusRequest = 0
     let retryPluginSync: ReturnType<typeof setTimeout> | undefined
     let syncRequest = 0
+
+    async function refreshPluginStatuses() {
+        const request = ++pluginStatusRequest
+        const [plugins, preview] = await Promise.allSettled([
+            invoke<BundledGamePlugins>('get_bundled_game_plugins'),
+            invoke<string | null>('get_mod_preview_version'),
+        ])
+        if (request !== pluginStatusRequest) return
+        if (plugins.status === 'fulfilled') bundledPluginUpdates.value = plugins.value
+        else loggingStore.logError('Could not read game plugins:', plugins.reason)
+        if (preview.status === 'fulfilled') modPreviewVersion.value = preview.value
+        else loggingStore.logError('Could not read ModPreview version:', preview.reason)
+    }
 
     async function syncBundledPlugins() {
         clearTimeout(retryPluginSync)
@@ -58,10 +73,7 @@ export const useGameStore = defineStore("game", () => {
                 loggingStore.logError('Could not update all bundled game plugins:', result.errors)
                 notificationStore.add({ type: 'warn', message: result.errors.join('\n') })
             }
-            if (result.changed) {
-                const plugins = await invoke<BundledGamePlugins>('get_bundled_game_plugins')
-                if (settingsStore.settings.gameDirectory === gameDirectory) bundledPluginUpdates.value = plugins
-            }
+            await refreshPluginStatuses()
         } catch (error) {
             loggingStore.logError('Could not check bundled game plugins:', error)
         }
@@ -103,6 +115,7 @@ export const useGameStore = defineStore("game", () => {
         () => {
             // always refresh when game directory changes, even if it's null
             bundledPluginUpdates.value = null
+            void refreshPluginStatuses()
             void syncBundledPlugins()
             void refresh()
         },
@@ -118,6 +131,8 @@ export const useGameStore = defineStore("game", () => {
         configurationManagerVersion: readonly(configurationManagerVersion),
         isGameRunning: readonly(isGameRunning),
         bundledPluginUpdates: readonly(bundledPluginUpdates),
+        modPreviewVersion: readonly(modPreviewVersion),
+        refreshPluginStatuses,
         syncBundledPlugins,
         launchGame,
         refresh

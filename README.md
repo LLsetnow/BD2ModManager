@@ -91,7 +91,7 @@
 
 ## 服装外观映射与约会互动插件：文件和安装
 
-两个插件都在游戏中运行，并由 BepInEx 加载。Mod Manager 负责配置、安装和更新。安装时，Manager 会将内置 DLL 及对应的设置文件写入所选游戏目录。
+两个插件都在游戏中运行，并由 BepInEx 加载。Mod Manager 负责配置、安装和更新。安装时，Manager 从 [BrownDustPlugin](https://github.com/LLsetnow/BrownDustPlugin) 下载并验证签名，再将 DLL 及设置文件写入所选游戏目录。BrownDustX 也由同一仓库分发。
 
 | 插件 | 主 DLL | 设置文件 | 用途 |
 | --- | --- | --- | --- |
@@ -116,7 +116,7 @@
         └── local.bd2.previewinteractions.cfg
 ```
 
-请先在「模组加载器」中安装 BepInEx。游戏关闭时，Mod Manager 会自动安装或更新这两个插件。也可以在「模组加载器」中点「刷新」立即检查。BepInEx 会在游戏启动时加载这些 DLL。约会互动插件加载时会生成 `.cfg` 文件，用于保存额外的插件选项和诊断设置。
+在「模组加载器 → 游戏框架与插件」安装 BepInEx，再按需安装约会和皮肤插件。Manager 会检查已安装插件的更新，在游戏关闭时应用，也可以在模组加载器中刷新。安装后，左侧显示对应的管理入口。BepInEx 会在游戏启动时加载这些 DLL。约会互动插件加载时会生成 `.cfg` 文件，用于保存额外的插件选项和诊断设置。
 
 ### 设置文件与外部资源
 
@@ -126,9 +126,9 @@
 
 每个插件的 `settings.json` 用于配置对应插件；`illust_dating*.json` 文件描述互动内容。Mod Manager 还会在应用数据目录保存名为 `costume-skins.json` 和 `local-interactions.json` 的配置副本。
 
-### 构建产物
+### BD2ModPreview
 
-`npm run build:game-plugin` 会构建两个插件。每个项目的 `bin/Release/netstandard2.1/` 目录包含 DLL、`.pdb` 调试符号和 `.deps.json` 依赖元数据。构建脚本会将两个 DLL 复制到 `src-tauri/resources/`，并嵌入 Mod Manager 可执行文件，以供插件安装功能使用。当前安装流程会部署 DLL 和设置文件。
+首次设置时，在「模组加载器 → 工具」下载必装的 BD2ModPreview。预览器由 [BD2ModPreview 独立仓库](https://github.com/LLsetnow/BD2ModPreview/releases/latest) 发布。Manager 会检查版本、验证下载内容并保留已有安装。安装后，侧栏显示「官方资源」。
 
 ## 素材库目录
 

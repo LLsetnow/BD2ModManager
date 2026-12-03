@@ -7,10 +7,12 @@ name = "BD2ModManager"
 version = "4.3.6"
 dependencies = [
  "anyhow",
+ "base64 0.22.1",
  "chrono",
  "dirs 6.0.0",
  "futures-util",
  "log",
+ "minisign-verify",
  "pelite",
  "percent-encoding",
  "rapidhash",

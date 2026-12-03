@@ -42,15 +42,7 @@
     "createUpdaterArtifacts": true,
     "icon": [
       "icons/icon.ico"
-    ],
-    "resources": {
-      "resources/BD2ModPreview.exe": "resources/BD2ModPreview.exe"
-    },
-    "windows": {
-      "nsis": {
-        "installerHooks": "./windows/hooks.nsh"
-      }
-    }
+    ]
   },
   "plugins": {
     "updater": {

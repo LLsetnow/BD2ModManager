@@ -8,7 +8,7 @@ import { open } from '@tauri-apps/plugin-dialog';
 import { listen } from '@tauri-apps/api/event';
 
 import { useSettingsStore } from '../../stores/settings';
-import { type BundledGamePlugins, type BundledGamePluginStatus, useGameStore } from '../../stores/game';
+import { type BundledGamePluginStatus, useGameStore } from '../../stores/game';
 import { LogMessage, useModLoaderLogsStore } from '../../stores/modLoaderLogs';
 import { useHeader } from '../../composables/useHeader';
 import { useConfirm } from '../../plugins/ConfirmService';
@@ -17,6 +17,8 @@ import { globalModals } from '../../composables/useGlobalModals';
 import Button from '../../components/common/Button.vue';
 import GithubInstallModal from './modals/GithubInstallModal.vue';
 import ComponentRow from './ComponentRow.vue';
+import Checkbox from '../../components/common/Checkbox.vue';
+import { UpdateStatus, useUpdater } from '../../composables/useUpdater';
 import { PluginState, Status } from './types';
 
 const { t } = useI18n()
@@ -32,16 +34,17 @@ const defaultState = (): PluginState => ({ status: Status.NotInstalled, version:
 const bepInExState = ref<PluginState>(defaultState())
 const brownDustXState = ref<PluginState>(defaultState())
 const configurationManagerState = ref<PluginState>(defaultState())
-const bundledPlugins = ref<BundledGamePlugins | null>(null)
+const bundledPlugins = computed(() => gameStore.bundledPluginUpdates)
+const { modPreviewUpdate, checkForModPreviewUpdate, downloadAndInstallModPreview } = useUpdater()
 const bundledRows = computed(() => [
-    { route: 'interactions', label: t('sidebar.tabs.interactions'), description: t('modLoaderTab.descriptions.datingInteractions'), plugin: bundledPlugins.value?.dating },
-    { route: 'skins', label: t('modLoaderTab.labels.costumeSkins'), description: t('modLoaderTab.descriptions.costumeSkins'), plugin: bundledPlugins.value?.skins },
+    { route: 'interactions', install: 'install_local_interactions', label: t('sidebar.tabs.interactions'), description: t('modLoaderTab.descriptions.datingInteractions'), plugin: bundledPlugins.value?.dating },
+    { route: 'skins', install: 'install_costume_skins', label: t('modLoaderTab.labels.costumeSkins'), description: t('modLoaderTab.descriptions.costumeSkins'), plugin: bundledPlugins.value?.skins },
 ])
 
 function bundledPluginState(plugin?: BundledGamePluginStatus): PluginState {
     if (!plugin) return defaultState()
     const status = plugin.pluginCurrent ? Status.Installed : plugin.installed ? Status.InstalledButOutdated : Status.NotInstalled
-    return { status, version: plugin.pluginVersion }
+    return { status, version: plugin.pluginVersion || null }
 }
 
 const isBepInExDialogOpen = ref(false)
@@ -57,9 +60,31 @@ const setupError = ref<string | null>(null)
 let refreshRequest = 0
 
 const installedCount = computed(() => [bepInExState, brownDustXState, configurationManagerState]
-    .filter(({ value }) => value.status === Status.Installed || value.status === Status.InstalledButOutdated).length)
+    .filter(({ value }) => value.status === Status.Installed || value.status === Status.InstalledButOutdated).length
+    + Number(Boolean(gameStore.modPreviewVersion)))
+const previewBusy = computed(() => modPreviewUpdate.value?.status === UpdateStatus.CheckingForUpdates
+    || modPreviewUpdate.value?.status === UpdateStatus.Downloading || modPreviewUpdate.value?.status === UpdateStatus.Updating)
+const previewState = computed<PluginState>(() => ({
+    status: !gameStore.modPreviewVersion ? Status.NotInstalled
+        : modPreviewUpdate.value?.status === UpdateStatus.UpdateAvailable ? Status.InstalledButOutdated : Status.Installed,
+    version: gameStore.modPreviewVersion,
+}))
+const previewMessage = computed(() => {
+    const update = modPreviewUpdate.value
+    if (update?.status === UpdateStatus.Failed) return update.error
+    if (update?.status === UpdateStatus.CheckingForUpdates) return t('settingsTab.updates.status.checking')
+    if (update?.status === UpdateStatus.Downloading) {
+        const { total, downloaded } = update.progress
+        return total ? t('settingsTab.updates.status.downloadProgress', { percent: Math.min(100, Math.round(downloaded / total * 100)) })
+            : t('settingsTab.updates.status.downloading')
+    }
+    if (update?.status === UpdateStatus.UpdateAvailable) {
+        return t('settingsTab.updates.sections.updates.status.updateAvailable', { version: update.update.versionAvailable })
+    }
+    return ''
+})
 const componentActionsDisabled = computed(() => !gameDirectorySet.value || isChangingComponents.value || isFinishingSetup.value)
-const canFinishSetup = computed(() => !isRefreshing.value && !componentActionsDisabled.value && installedCount.value === 3)
+const canFinishSetup = computed(() => !isRefreshing.value && !componentActionsDisabled.value && installedCount.value === 4)
 
 function pushLog(level: LogMessage['level'], scope: LogMessage['scope'], message: string) {
     logs.push({ level, scope, message, timestamp: new Date().toISOString() })
@@ -116,26 +141,21 @@ async function initialize(log = true) {
         bepInExState.value = defaultState()
         brownDustXState.value = defaultState()
         configurationManagerState.value = defaultState()
-        bundledPlugins.value = null
         isRefreshing.value = false
         return false
     }
 
     isRefreshing.value = true
-    const [bdx, bepinex, configManager, plugins] = await Promise.all([
+    const [bdx, bepinex, configManager] = await Promise.all([
         getComponentState('get_browndustx_version', 'BrownDustX', [Status.Installed, Status.InstalledButOutdated], log),
         getComponentState('get_bepinex_version', 'BepInEx', [Status.Installed], log),
         getComponentState('get_configmanager_version', 'Configuration Manager', [Status.Installed], log),
-        invoke<typeof bundledPlugins.value>('get_bundled_game_plugins').catch(error => {
-            loggingStore.logError('Could not read bundled plugin status:', error)
-            return null
-        }),
+        gameStore.refreshPluginStatuses(),
     ])
     if (request !== refreshRequest || directory !== settingsStore.settings.gameDirectory) return false
     brownDustXState.value = bdx
     bepInExState.value = bepinex
     configurationManagerState.value = configManager
-    bundledPlugins.value = plugins
     isRefreshing.value = false
     return true
 }
@@ -150,7 +170,7 @@ async function finishSetup() {
             globalModals.welcome.showModal()
             return
         }
-        if (!await initialize(false) || installedCount.value !== 3) return
+        if (!await initialize(false) || installedCount.value !== 4) return
         await settingsStore.saveSettings({ isFirstLaunch: false })
         await router.push({ name: 'mods' })
     } catch (error) {
@@ -175,6 +195,26 @@ async function installComponent(command: string, scope: LogMessage['scope'], sou
     } finally {
         isChangingComponents.value = false
     }
+}
+
+async function installGamePlugin(command: string) {
+    if (componentActionsDisabled.value || !bepInExInstalled.value) return
+    isChangingComponents.value = true
+    setupError.value = null
+    try {
+        await invoke(command)
+        await gameStore.refreshPluginStatuses()
+    } catch (error) {
+        setupError.value = mapInstallError(error)
+    } finally {
+        isChangingComponents.value = false
+    }
+}
+
+async function installOrUpdatePreview() {
+    if (previewBusy.value) return
+    if (modPreviewUpdate.value?.status === UpdateStatus.UpdateAvailable) await downloadAndInstallModPreview()
+    else await checkForModPreviewUpdate(!gameStore.modPreviewVersion)
 }
 
 const installFromArchive = (command: string, scope: LogMessage['scope'], path: string) => installComponent(command, scope, { path })
@@ -260,9 +300,6 @@ watch(() => settingsStore.settings.gameDirectory, async (newPath) => {
     }
 })
 
-watch(() => gameStore.bundledPluginUpdates, plugins => {
-    if (plugins) bundledPlugins.value = plugins
-})
 
 useHeader({
     title: computed(() => t('modLoaderTab.title')),
@@ -273,7 +310,7 @@ useHeader({
         class: "flex justify-center items-center gap-1 mt-1 px-4 py-1 rounded-sm transition-colors duration-200 border border-border-default cursor-pointer",
         action: async () => {
             if (isFinishingSetup.value) return
-            await gameStore.syncBundledPlugins()
+            await Promise.all([gameStore.syncBundledPlugins(), checkForModPreviewUpdate()])
             await initialize(true)
         }
     }]
@@ -289,7 +326,7 @@ const BEPINEX_RELEASES_URL = 'https://api.github.com/repos/BepInEx/BepInEx/relea
 const BEPINEX_RECOMMENDED_VERSION = 'v5.4.22'
 const BEPINEX_ASSETS_FILTER_REGEX = /win[_-]x64|BepInEx_x64_|(?:Mono|IL2CPP)_x64_/i
 
-const BROWNDUSTX_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/BrownDustX/releases'
+const BROWNDUSTX_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/BrownDustPlugin/releases?per_page=100'
 const BROWNDUSTX_RECOMMENDED_VERSION = 'latest'
 const BROWNDUSTX_ASSETS_FILTER_REGEX = /BrownDustX/i
 
@@ -328,7 +365,6 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                     </p>
                 </div>
                 <p class="text-xs text-text-secondary">{{ $t('modLoaderTab.setup.description') }}</p>
-                <p v-if="setupError" role="alert" class="text-xs text-error">{{ setupError }}</p>
                 <div class="flex flex-wrap items-center justify-end gap-2">
                     <Button variant="text" size="sm" :label="$t('modLoaderTab.setup.back')"
                         :disabled="isChangingComponents || isFinishingSetup" @click="globalModals.welcome.showModal()" />
@@ -336,6 +372,8 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                         :disabled="!canFinishSetup" @click="finishSetup" />
                 </div>
             </section>
+
+            <p v-if="setupError" role="alert" class="text-xs text-error">{{ setupError }}</p>
 
             <div>
                 <h3 class="text-text-secondary uppercase text-xs font-semibold tracking-wider mb-1">
@@ -372,14 +410,42 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                         @install="promptForArchive($t('modLoaderTab.fileDialog.configManagerTitle'), 'install_configmanager', 'Configuration Manager')"
                         @remove="uninstallComponent('uninstall_configmanager', 'removeConfigManager', 'Configuration Manager')" />
                     <ComponentRow v-for="row in bundledRows" :key="row.route" :label="row.label"
-                        :description="row.description" :state="bundledPluginState(row.plugin)" bundled>
+                        :description="row.description" :state="bundledPluginState(row.plugin)" managed>
                         <template #actions>
-                            <Button variant="text" size="sm" :label="$t('modLoaderTab.actions.manage')"
+                            <Button v-if="!row.plugin?.installed || !row.plugin.pluginCurrent" variant="text" size="sm"
+                                :label="$t(row.plugin?.installed ? 'settingsTab.updates.sections.updates.actions.update' : 'modLoaderTab.actions.installFromGithub')"
+                                :disabled="componentActionsDisabled || !bepInExInstalled || isRefreshing"
+                                @click="installGamePlugin(row.install)" />
+                            <Button v-if="row.plugin?.installed" variant="text" size="sm" :label="$t('modLoaderTab.actions.manage')"
                                 @click="router.push({ name: row.route })" />
                         </template>
                     </ComponentRow>
                 </div>
             </div>
+
+            <section aria-labelledby="tools-title">
+                <h3 id="tools-title" class="text-text-secondary uppercase text-xs font-semibold tracking-wider mb-1">
+                    {{ $t('modLoaderTab.labels.tools') }}
+                </h3>
+                <ComponentRow label="BD2ModPreview" :description="$t('modLoaderTab.descriptions.modPreview')"
+                    :state="previewState" managed>
+                    <template #actions>
+                        <Button variant="text" size="sm" :disabled="previewBusy || isFinishingSetup"
+                            :label="$t(!gameStore.modPreviewVersion ? 'modLoaderTab.actions.installFromGithub'
+                                : previewState.status === Status.InstalledButOutdated ? 'settingsTab.updates.sections.updates.actions.update'
+                                : 'settingsTab.updates.sections.updates.actions.checkForUpdates')"
+                            @click="installOrUpdatePreview" />
+                    </template>
+                </ComponentRow>
+                <p v-if="previewMessage" class="text-xs pb-2" aria-live="polite"
+                    :class="modPreviewUpdate?.status === UpdateStatus.Failed ? 'text-error' : 'text-text-secondary'">
+                    {{ previewMessage }}
+                </p>
+                <Checkbox input-id="autoUpdateModPreview" :model-value="settingsStore.settings.autoUpdateModPreview"
+                    :label="$t('settingsTab.updates.sections.updates.autoUpdateModPreview.label')"
+                    :description="$t('settingsTab.updates.sections.updates.autoUpdateModPreview.description')"
+                    @update:model-value="settingsStore.saveSettings({ autoUpdateModPreview: $event })" />
+            </section>
 
             <div class="flex flex-col gap-1">
                 <p v-if="bepInExState.status === Status.Installed && brownDustXState.status === Status.NotInstalled"

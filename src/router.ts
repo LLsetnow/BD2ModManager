@@ -9,6 +9,7 @@ import NpcsTab from './pages/npcs/NpcsTab.vue'
 
 import InteractionsTab from './pages/interactions/InteractionsTab.vue'
 import SkinsTab from './pages/skins/SkinsTab.vue'
+import { useGameStore } from './stores/game'
 
 const routes = [
     { name: 'skins', path: '/skins', component: SkinsTab },
@@ -58,6 +59,14 @@ const routes = [
 const router = createRouter({
     history: createMemoryHistory(),
     routes
+})
+
+router.beforeEach(async to => {
+    const plugin = to.name === 'skins' ? 'skins' : to.name === 'interactions' ? 'dating' : null
+    if (!plugin) return
+    const game = useGameStore()
+    if (!game.bundledPluginUpdates) await game.refreshPluginStatuses()
+    if (!game.bundledPluginUpdates?.[plugin].installed) return { name: 'mod-loader' }
 })
 
 export default router

@@ -907,8 +907,8 @@
     "modLoaderTab": {
         "setup": {
             "title": "Configuração inicial · 2 de 2",
-            "description": "Instale o BepInEx primeiro, depois o BrownDustX e o Configuration Manager. Encontre o arquivo do BrownDustX na Wiki ou no Discord.",
-            "progress": "{count} de 3 componentes instalados",
+            "description": "Instale o BepInEx primeiro, depois o BrownDustX e o Configuration Manager. Baixe o BD2ModPreview obrigatório em Ferramentas. Os plugins de encontros e visuais são opcionais.",
+            "progress": "{count} de 4 componentes obrigatórios instalados",
             "back": "Voltar à pasta do jogo",
             "finish": "Concluir configuração"
         },
@@ -924,10 +924,12 @@
             "costumeSkins": "Substituição de visuais",
             "bundledVersion": "Incluído v{version}",
             "gameDirectory": "Diretório do Jogo: ",
-            "frameworkAndPlugins": "Framework e Plugins",
+            "frameworkAndPlugins": "Framework e plugins do jogo",
+            "tools": "Ferramentas",
             "logs": "Logs"
         },
         "descriptions": {
+            "modPreview": "Necessário para visualizar mods e explorar os recursos oficiais.",
             "datingInteractions": "Use entradas oficiais de encontros e prévias P locais no jogo.",
             "costumeSkins": "Substitua a aparência dos trajes no jogo usando os mapeamentos de visuais.",
             "bepinex": "BepInEx é um framework de modding. É necessário para que o BrownDustX funcione corretamente.",
