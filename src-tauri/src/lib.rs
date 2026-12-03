@@ -275,6 +275,8 @@ pub fn run() {
             updater::commands::check_for_mod_preview_update,
             updater::commands::download_mod_preview,
             updater::modder::is_modder_installed,
+            updater::modder::get_modder_version,
+            updater::modder::check_for_modder_update,
             updater::modder::download_modder,
             updater::modder::launch_modder,
             updater::commands::update_game_data,
