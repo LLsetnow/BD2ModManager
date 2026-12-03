@@ -26,8 +26,8 @@
 2. 首次启动时，确认引导中检测到的游戏目录，或手动选择包含 `BrownDust II.exe` 的目录。
    - 示例：`F:/Neowiz/Browndust2/Browndust2_10000001`
 3. 继续前往「模组加载器」，依次安装 BepInEx、BrownDustX 和 Configuration Manager，然后点击「完成设置」。
-   - 在「模组加载器」中从 GitHub 安装 BepInEx，或手动选择本地安装包。
-   - 可从 BrownDustX Discord 下载：[discord.gg/B3Aqz6tDG2](https://discord.gg/B3Aqz6tDG2)
+   - 在「模组加载器」中可直接从 GitHub 安装 BepInEx、BrownDustX（[LLsetnow/BrownDustX](https://github.com/LLsetnow/BrownDustX/releases)）和 Configuration Manager，或手动选择本地安装包。
+   - 也可从 BrownDustX Discord 获取相关资源：[discord.gg/B3Aqz6tDG2](https://discord.gg/B3Aqz6tDG2)
 
    - 手动安装步骤：
 

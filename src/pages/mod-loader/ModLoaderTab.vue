@@ -45,6 +45,7 @@ function bundledPluginState(plugin?: BundledGamePluginStatus): PluginState {
 }
 
 const isBepInExDialogOpen = ref(false)
+const isBrownDustXDialogOpen = ref(false)
 const isConfigManagerDialogOpen = ref(false)
 
 const gameDirectorySet = computed(() => !!settingsStore.settings.gameDirectory)
@@ -288,6 +289,10 @@ const BEPINEX_RELEASES_URL = 'https://api.github.com/repos/BepInEx/BepInEx/relea
 const BEPINEX_RECOMMENDED_VERSION = 'v5.4.22'
 const BEPINEX_ASSETS_FILTER_REGEX = /win[_-]x64|BepInEx_x64_|(?:Mono|IL2CPP)_x64_/i
 
+const BROWNDUSTX_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/BrownDustX/releases'
+const BROWNDUSTX_RECOMMENDED_VERSION = 'latest'
+const BROWNDUSTX_ASSETS_FILTER_REGEX = /BrownDustX/i
+
 const CONFIGMANAGER_RELEASES_URL = 'https://api.github.com/repos/bepinex/BepInEx.ConfigurationManager/releases'
 const CONFIGMANAGER_RECOMMENDED_VERSION = 'v18.2'
 const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
@@ -296,12 +301,17 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
 <template>
     <div class="h-full min-h-0 flex flex-col overflow-x-auto">
         <GithubInstallModal v-model:show="isBepInExDialogOpen"
-            :title="$t('modLoaderTab.modals.installFromGithub.bepinexTitle')" @close="isBepInExDialogOpen = false"
+            :title="$t('modLoaderTab.modals.installFromGithub.bepinexTitle')" component-name="BepInEx" @close="isBepInExDialogOpen = false"
             @on-version-select="(downloadUrl) => installFromUrl('install_bepinex', 'BepInEx', downloadUrl)" :releases-url="BEPINEX_RELEASES_URL"
             :recommended-version="BEPINEX_RECOMMENDED_VERSION" :assets-filter-regex="BEPINEX_ASSETS_FILTER_REGEX" />
 
+        <GithubInstallModal v-model:show="isBrownDustXDialogOpen"
+            :title="$t('modLoaderTab.modals.installFromGithub.browndustxTitle')" component-name="BrownDustX" @close="isBrownDustXDialogOpen = false"
+            @on-version-select="(downloadUrl) => installFromUrl('install_browndustx', 'BrownDustX', downloadUrl)" :releases-url="BROWNDUSTX_RELEASES_URL"
+            :recommended-version="BROWNDUSTX_RECOMMENDED_VERSION" :assets-filter-regex="BROWNDUSTX_ASSETS_FILTER_REGEX" />
+
         <GithubInstallModal v-model:show="isConfigManagerDialogOpen"
-            :title="$t('modLoaderTab.modals.installFromGithub.configManagerTitle')"
+            :title="$t('modLoaderTab.modals.installFromGithub.configManagerTitle')" component-name="Configuration Manager"
             @close="isConfigManagerDialogOpen = false" @on-version-select="(downloadUrl) => installFromUrl('install_configmanager', 'Configuration Manager', downloadUrl)"
             :releases-url="CONFIGMANAGER_RELEASES_URL" :recommended-version="CONFIGMANAGER_RECOMMENDED_VERSION"
             :assets-filter-regex="CONFIGMANAGER_ASSETS_FILTER_REGEX" />
@@ -349,8 +359,9 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                         @install="promptForArchive($t('modLoaderTab.fileDialog.bepinexTitle'), 'install_bepinex', 'BepInEx')"
                         @remove="uninstallComponent('uninstall_bepinex', 'removeBepInEx', 'BepInEx')" />
                     <ComponentRow label="BrownDustX" :description="$t('modLoaderTab.descriptions.browndustx')"
-                        :state="brownDustXState" :disabled="componentActionsDisabled || isRefreshing" :requires-bep-in-ex="true"
+                        :state="brownDustXState" :disabled="componentActionsDisabled || isRefreshing" :show-github="true" :requires-bep-in-ex="true"
                         :bep-in-ex-installed="bepInExInstalled"
+                        @install-from-github="isBrownDustXDialogOpen = true"
                         @install="promptForArchive($t('modLoaderTab.fileDialog.browndustxTitle'), 'install_browndustx', 'BrownDustX')"
                         @remove="uninstallComponent('uninstall_browndustx', 'removeBrownDustX', 'BrownDustX')" />
                     <ComponentRow label="Configuration Manager"

@@ -946,6 +946,7 @@
                 "loading": "GitHub からリリースを読み込み中...",
                 "failedToLoadVersions": "バージョンの読み込みに失敗しました",
                 "bepinexTitle": "BepInEx をインストール",
+                "browndustxTitle": "BrownDustX をインストール",
                 "configManagerTitle": "Configuration Manager をインストール",
                 "badges": {
                     "recommended": "推奨"

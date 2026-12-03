@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { DownloadIcon, TriangleAlert } from '@lucide/vue';
 import Modal from '../../../components/common/Modal.vue';
 import Button from '../../../components/common/Button.vue';
@@ -20,13 +20,22 @@ const emit = defineEmits<{
 }>()
 
 const props = defineProps({
+    title: {
+        type: String,
+        required: false
+    },
+    componentName: {
+        type: String,
+        required: false
+    },
     releasesUrl: {
         type: String,
         required: true
     },
     recommendedVersion: {
         type: String,
-        required: true
+        required: false,
+        default: 'latest'
     },
     assetsFilterRegex: {
         type: RegExp,
@@ -48,6 +57,11 @@ interface GithubRelease {
 const isLoading = ref(false)
 const releases = ref([] as GithubRelease[])
 const enableOtherVersions = ref(false)
+const resolvedRecommendedVersion = computed(() =>
+    props.recommendedVersion === 'latest'
+        ? releases.value[0]?.version ?? ''
+        : props.recommendedVersion
+)
 
 function filterAssets(assets: any[]) {
     if (!props.assetsFilterRegex) return assets
@@ -81,14 +95,16 @@ async function getReleases() {
                 size: asset.size,
                 download_url: asset.browser_download_url
             }))
-        }))
+        })).filter(release => release.assets.length > 0)
 
         // put the recommended version on top
-        releases.value.sort((a, b) => {
-            if (a.version === props.recommendedVersion) return -1
-            if (b.version === props.recommendedVersion) return 1
-            return 0;
-        });
+        if (props.recommendedVersion !== 'latest') {
+            releases.value.sort((a, b) => {
+                if (a.version === props.recommendedVersion) return -1
+                if (b.version === props.recommendedVersion) return 1
+                return 0;
+            });
+        }
     } catch (error) {
         loggingStore.logError(`Error getting github releases from ${props.releasesUrl}:`, error)
     } finally {
@@ -116,7 +132,7 @@ function handleVersionSelected(downloadUrl: string) {
 
 <template>
     <Modal v-model:show="showModal" @close="showModal = false" size="lg"
-        :title="$t('modLoaderTab.modals.installFromGithub.title')">
+        :title="props.title || $t('modLoaderTab.modals.installFromGithub.title')">
         <template #footer>
             <div class="flex justify-end gap-2 p-2">
                 <Button :label="$t('common.actions.cancel')" @click="$emit('close')" />
@@ -140,16 +156,16 @@ function handleVersionSelected(downloadUrl: string) {
                         <div
                             class="w-full flex items-center gap-3 p-3 border border-border-default rounded transition-opacity"
                             :class="[
-                                release.version === recommendedVersion || enableOtherVersions
+                                release.version === resolvedRecommendedVersion || enableOtherVersions
                                     ? ''
                                     : 'opacity-40 cursor-not-allowed select-none'
                             ]"
                         >
                             <div class="flex flex-col flex-1 items-start justify-center">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-primary font-semibold">BepInEx {{ release.version }}</span>
+                                    <span class="text-primary font-semibold">{{ props.componentName ? `${props.componentName} ${release.version}` : release.version }}</span>
                                     <span
-                                        v-if="release.version === recommendedVersion"
+                                        v-if="release.version === resolvedRecommendedVersion"
                                         class="text-xs px-2.5 py-1 rounded-full bg-success-bg font-bold text-success "
                                     >
                                         {{ $t('modLoaderTab.modals.installFromGithub.badges.recommended') }}
@@ -163,7 +179,7 @@ function handleVersionSelected(downloadUrl: string) {
                                 variant="default"
                                 :icon="DownloadIcon"
                                 :label="$t('modLoaderTab.modals.installFromGithub.actions.install')"
-                                :disabled="release.version !== recommendedVersion && !enableOtherVersions"
+                                :disabled="release.version !== resolvedRecommendedVersion && !enableOtherVersions"
                                 @click="handleVersionSelected(release.assets[0].download_url)"
                             />
                         </div>
