@@ -1,10 +1,12 @@
 use super::commands::{install_tool_release, DownloadEvent};
+use crate::config::{is_valid_plugin_repo, read_repo_package_version, DebugModeConfig};
 use crate::utils::path::{bundled_tool_path, get_mod_preview_path};
+use crate::AppState;
 use pelite::{FileMap, PeFile};
 use semver::Version;
 use serde::Deserialize;
 use std::{path::{Path, PathBuf}, process::Command, time::Duration};
-use tauri::{ipc::Channel, AppHandle};
+use tauri::{ipc::Channel, AppHandle, Manager};
 
 const RELEASES: &str = "https://api.github.com/repos/LLsetnow/BD2Modder/releases?per_page=30";
 const ASSET_BASE: &str = "https://github.com/LLsetnow/BD2Modder/releases/download/";
@@ -110,19 +112,41 @@ async fn latest_release() -> Result<(Version, Asset), String> {
         .ok_or_else(|| "No Windows x64 BD Modder release with a checksum is available.".to_string())
 }
 
+fn debug_mode(app: &AppHandle) -> Option<DebugModeConfig> {
+    let state = app.try_state::<AppState>()?;
+    let config = state.config.lock().ok()?;
+    Some(config.debug_mode.clone())
+}
+
 #[tauri::command]
 pub fn is_modder_installed(app: AppHandle) -> bool {
+    if let Some(debug) = debug_mode(&app).filter(|d| d.modder_dev_mode()) {
+        return debug
+            .modder_repo()
+            .is_some_and(|repo| is_valid_plugin_repo("modder", &repo));
+    }
     path(&app).is_some_and(|path| path.is_file())
 }
 
 #[tauri::command]
 pub fn get_modder_version(app: AppHandle) -> Option<String> {
+    if let Some(debug) = debug_mode(&app).filter(|d| d.modder_dev_mode()) {
+        let repo = debug.modder_repo().filter(|repo| is_valid_plugin_repo("modder", repo))?;
+        return Some(
+            read_repo_package_version(&repo)
+                .map(|version| format!("{version}-dev"))
+                .unwrap_or_else(|| "dev".into()),
+        );
+    }
     let executable = path(&app)?;
     read_pe_version(&executable)
 }
 
 #[tauri::command]
 pub async fn check_for_modder_update(app: AppHandle) -> Result<Option<String>, String> {
+    if debug_mode(&app).is_some_and(|d| d.modder_dev_mode()) {
+        return Ok(None);
+    }
     let local_version = get_modder_version(app);
     let (latest_version, _) = latest_release().await?;
     if let Some(local) = local_version {
@@ -135,6 +159,40 @@ pub async fn check_for_modder_update(app: AppHandle) -> Result<Option<String>, S
 
 #[tauri::command]
 pub fn launch_modder(app: AppHandle) -> Result<(), String> {
+    if let Some(debug) = debug_mode(&app).filter(|d| d.modder_dev_mode()) {
+        let repo = debug
+            .modder_repo()
+            .filter(|repo| is_valid_plugin_repo("modder", repo))
+            .ok_or("BD Modder developer mode is enabled, but the repository path is not configured or invalid.")?;
+        let node_exe = crate::utils::dev_launch::find_node_executable();
+        let node_dir = node_exe.as_deref().and_then(Path::parent);
+        let launch_script = repo.join("scripts").join("launch.cjs");
+        let mut command = if launch_script.is_file() {
+            let mut cmd = Command::new(node_exe.as_deref().unwrap_or_else(|| Path::new("node")));
+            cmd.arg(launch_script);
+            cmd
+        } else {
+            let npm_bin = if cfg!(windows) {
+                node_dir
+                    .map(|dir| dir.join("npm.cmd"))
+                    .filter(|p| p.is_file())
+                    .unwrap_or_else(|| PathBuf::from("npm.cmd"))
+            } else {
+                node_dir
+                    .map(|dir| dir.join("npm"))
+                    .filter(|p| p.is_file())
+                    .unwrap_or_else(|| PathBuf::from("npm"))
+            };
+            let mut cmd = Command::new(npm_bin);
+            cmd.arg("start");
+            cmd
+        };
+        crate::utils::dev_launch::prepare_dev_command(&mut command, &repo, node_dir);
+        command
+            .spawn()
+            .map_err(|error| format!("Failed to launch BD Modder in developer mode: {error}"))?;
+        return Ok(());
+    }
     let executable = path(&app).filter(|path| path.is_file())
         .ok_or("BD Modder is not installed.")?;
     Command::new(executable).spawn().map_err(|error| error.to_string())?;

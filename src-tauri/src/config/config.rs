@@ -6,6 +6,80 @@ use tauri_plugin_store::StoreExt;
 
 use crate::utils::path::{get_config_file_path, get_default_asset_library_dir};
 
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct PluginDevConfig {
+    pub enabled: bool,
+    pub repo_path: Option<String>,
+}
+
+impl PluginDevConfig {
+    pub fn trimmed_repo_path(&self) -> Option<PathBuf> {
+        self.repo_path
+            .as_deref()
+            .map(str::trim)
+            .filter(|path| !path.is_empty())
+            .map(PathBuf::from)
+    }
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct DebugModeConfig {
+    pub enabled: bool,
+    pub mod_preview: PluginDevConfig,
+    pub modder: PluginDevConfig,
+}
+
+impl DebugModeConfig {
+    pub fn mod_preview_dev_mode(&self) -> bool {
+        self.enabled && self.mod_preview.enabled
+    }
+
+    pub fn mod_preview_repo(&self) -> Option<PathBuf> {
+        self.mod_preview_dev_mode()
+            .then(|| self.mod_preview.trimmed_repo_path())
+            .flatten()
+    }
+
+    pub fn modder_dev_mode(&self) -> bool {
+        self.enabled && self.modder.enabled
+    }
+
+    pub fn modder_repo(&self) -> Option<PathBuf> {
+        self.modder_dev_mode()
+            .then(|| self.modder.trimmed_repo_path())
+            .flatten()
+    }
+}
+
+pub fn is_valid_plugin_repo(plugin: &str, path: &Path) -> bool {
+    if !path.is_dir() || !path.join("package.json").is_file() {
+        return false;
+    }
+    match plugin {
+        "modPreview" => {
+            let tauri_dir = path.join("src-tauri");
+            tauri_dir.join("tauri.conf.json").is_file() || tauri_dir.join("Cargo.toml").is_file()
+        }
+        "modder" => {
+            path.join("scripts").join("launch.cjs").is_file()
+                || path.join("app").join("main.cjs").is_file()
+        }
+        _ => false,
+    }
+}
+
+pub fn read_repo_package_version(path: &Path) -> Option<String> {
+    let bytes = std::fs::read(path.join("package.json")).ok()?;
+    let json: serde_json::Value = serde_json::from_slice(&bytes).ok()?;
+    json.get("version")
+        .and_then(|v| v.as_str())
+        .map(str::trim)
+        .filter(|v| !v.is_empty())
+        .map(str::to_owned)
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase", default)]
 pub struct AppConfig {
@@ -23,7 +97,8 @@ pub struct AppConfig {
     pub auto_update_mod_preview: bool,
     pub skip_update_version: Option<String>,
     pub is_first_launch: bool,
-    pub update_channel: String
+    pub update_channel: String,
+    pub debug_mode: DebugModeConfig,
 }
 
 #[derive(Deserialize, Serialize, Debug, Clone)]
@@ -43,7 +118,8 @@ pub struct PartialAppConfig {
     pub auto_sync_mods: Option<bool>,
     pub auto_sync_mods_delay: Option<u64>,
     pub is_first_launch: Option<bool>,
-    pub update_channel: Option<String>
+    pub update_channel: Option<String>,
+    pub debug_mode: Option<DebugModeConfig>,
 }
 
 impl AppConfig {
@@ -113,6 +189,9 @@ impl AppConfig {
         if let Some(is_first_launch) = partial.is_first_launch {
             self.is_first_launch = is_first_launch;
         }
+        if let Some(debug_mode) = partial.debug_mode {
+            self.debug_mode = debug_mode;
+        }
     }
 }
 
@@ -133,7 +212,8 @@ impl Default for AppConfig {
             auto_sync_mods: true,
             auto_sync_mods_delay: 3000,
             is_first_launch: true,
-            update_channel: "stable".into()
+            update_channel: "stable".into(),
+            debug_mode: DebugModeConfig::default(),
         }
     }
 }
@@ -155,7 +235,8 @@ impl Default for PartialAppConfig {
             auto_sync_mods: None,
             auto_sync_mods_delay: None,
             is_first_launch: None,
-            update_channel: None
+            update_channel: None,
+            debug_mode: None,
         }
     }
 }
@@ -253,5 +334,46 @@ mod tests {
             "assetLibraryDirectory": selected.path(),
         })).unwrap();
         assert_eq!(settings.asset_library_path(), selected.path());
+    }
+
+    #[test]
+    fn debug_mode_defaults_disabled_and_validates_plugin_repos() {
+        let mut settings: AppConfig = serde_json::from_str("{}").unwrap();
+        assert!(!settings.debug_mode.enabled);
+        assert!(settings.debug_mode.mod_preview_repo().is_none());
+        assert!(settings.debug_mode.modder_repo().is_none());
+
+        let preview_dir = tempfile::tempdir().unwrap();
+        std::fs::write(preview_dir.path().join("package.json"), r#"{"version":"1.0.11"}"#).unwrap();
+        std::fs::create_dir_all(preview_dir.path().join("src-tauri")).unwrap();
+        std::fs::write(preview_dir.path().join("src-tauri").join("tauri.conf.json"), "{}").unwrap();
+        assert!(is_valid_plugin_repo("modPreview", preview_dir.path()));
+        assert!(!is_valid_plugin_repo("modder", preview_dir.path()));
+        assert_eq!(read_repo_package_version(preview_dir.path()).as_deref(), Some("1.0.11"));
+
+        let modder_dir = tempfile::tempdir().unwrap();
+        std::fs::write(modder_dir.path().join("package.json"), r#"{"version":"1.2.5"}"#).unwrap();
+        std::fs::create_dir_all(modder_dir.path().join("scripts")).unwrap();
+        std::fs::write(modder_dir.path().join("scripts").join("launch.cjs"), "").unwrap();
+        assert!(is_valid_plugin_repo("modder", modder_dir.path()));
+        assert!(!is_valid_plugin_repo("modPreview", modder_dir.path()));
+        assert_eq!(read_repo_package_version(modder_dir.path()).as_deref(), Some("1.2.5"));
+
+        settings.merge_from(PartialAppConfig {
+            debug_mode: Some(DebugModeConfig {
+                enabled: true,
+                mod_preview: PluginDevConfig {
+                    enabled: true,
+                    repo_path: Some(preview_dir.path().to_string_lossy().into_owned()),
+                },
+                modder: PluginDevConfig {
+                    enabled: false,
+                    repo_path: Some(modder_dir.path().to_string_lossy().into_owned()),
+                },
+            }),
+            ..Default::default()
+        });
+        assert_eq!(settings.debug_mode.mod_preview_repo().as_deref(), Some(preview_dir.path()));
+        assert!(settings.debug_mode.modder_repo().is_none());
     }
 }
