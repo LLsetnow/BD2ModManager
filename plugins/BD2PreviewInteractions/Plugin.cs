@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace BD2PreviewInteractions;
 
-[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.2")]
+[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.3")]
 [BepInDependency("lynesth.bd2.browndustx", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -100,9 +100,14 @@ public sealed class Plugin : BaseUnityPlugin
     {
         var controller = typeof(SpineInteractionActionController);
         var parameters = new[] { typeof(SpineInteractionPoint) };
-        // These two game builds use different names for the point reward helper.
-        var claimReward = AccessTools.Method(controller, "ὥὧὭὤὭὯὤὡὭὩὡ", parameters)
-            ?? AccessTools.Method(controller, "ὬὣὥὯὠὩὧὦὦὠὡ", parameters);
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        // Game builds use different obfuscated names for the point reward helper.
+        MethodInfo? claimReward = null;
+        foreach (var name in new[] { "ὢὫὯὩὡὯὣὭὠὢὧ", "ὥὧὭὤὭὯὤὡὭὩὡ", "ὬὣὥὯὠὩὧὦὦὠὡ" })
+        {
+            claimReward = controller.GetMethod(name, flags, null, parameters, null);
+            if (claimReward != null) break;
+        }
         if (claimReward?.ReturnType != typeof(void)) throw new MissingMethodException("Spine interaction point reward helper");
         nativeRewardOwner = RequireMethod(controller, "get_RootUI");
         nativeInteractionId = RequireMethod(controller, "get_CurInteractionGroupId");

@@ -37,15 +37,41 @@ fn valid_characters(value: &serde_json::Value) -> bool {
         && value.get("dating").and_then(|dating| dating.as_object()).is_some()
 }
 
+fn backfill_dating_map(value: &mut serde_json::Value) {
+    let entries: Vec<(String, String)> = value
+        .get("characters")
+        .and_then(|characters| characters.as_array())
+        .into_iter()
+        .flatten()
+        .filter_map(|character| {
+            let dating_id = character.get("dating_id")?.as_str()?.trim();
+            let costume_id = character.get("costume_id")?.as_str()?.trim();
+            if dating_id.is_empty() || costume_id.is_empty() {
+                return None;
+            }
+            Some((dating_id.to_string(), costume_id.to_string()))
+        })
+        .collect();
+    if let Some(dating) = value.get_mut("dating").and_then(|dating| dating.as_object_mut()) {
+        for (dating_id, costume_id) in entries {
+            dating
+                .entry(dating_id)
+                .or_insert_with(|| serde_json::Value::String(costume_id));
+        }
+    }
+}
+
 pub fn load_characters(app_handle: &tauri::AppHandle, asset_root: &std::path::Path) -> Result<serde_json::Value, GameDataUpdateError> {
     let installed = super::catalogs::read_installed(asset_root, "characters.json");
     let previous = crate::utils::path::get_characters_path(app_handle)
         .and_then(|path| std::fs::read(path).ok());
-    let value = [installed.as_deref(), previous.as_deref(), Some(BUNDLED_CHARACTERS.as_bytes())]
+    let mut value = [installed.as_deref(), previous.as_deref(), Some(BUNDLED_CHARACTERS.as_bytes())]
         .into_iter().flatten()
         .filter_map(|bytes| serde_json::from_slice(bytes).ok())
-        .find(valid_characters);
-    value.ok_or_else(|| GameDataUpdateError::InvalidData("no usable characters.json catalog is available".into()))
+        .find(valid_characters)
+        .ok_or_else(|| GameDataUpdateError::InvalidData("no usable characters.json catalog is available".into()))?;
+    backfill_dating_map(&mut value);
+    Ok(value)
 }
 
 pub(crate) fn character_image_path(character: &serde_json::Value, category: &str) -> Option<String> {
@@ -304,4 +330,28 @@ pub async fn update_game_data(
     }
     let _ = on_event.send(GameDataEvent::Finished);
     Ok(catalogs_updated || images_updated)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::backfill_dating_map;
+
+    #[test]
+    fn backfills_missing_dating_entries_from_character_rows() {
+        let mut catalog = serde_json::json!({
+            "version": "0.0.35",
+            "characters": [
+                { "costume_id": "000396", "dating_id": "18" },
+                { "costume_id": "067592", "dating_id": "23" },
+                { "costume_id": "003694", "dating_id": null }
+            ],
+            "dating": {
+                "18": "000396"
+            }
+        });
+        backfill_dating_map(&mut catalog);
+        assert_eq!(catalog["dating"]["18"], "000396");
+        assert_eq!(catalog["dating"]["23"], "067592");
+        assert_eq!(catalog["dating"].as_object().unwrap().len(), 2);
+    }
 }

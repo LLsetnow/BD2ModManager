@@ -12,10 +12,12 @@ SkinSettings SampleSettings() => new SkinSettings
 };
 
 var defaults = SkinSettings.Defaults();
-Check(defaults.Enabled && defaults.Mappings.Count == 14, "Bundled settings should enable all 14 mappings");
+Check(defaults.Enabled && defaults.Mappings.Count == 16, "Bundled settings should enable all 16 mappings");
 Check(defaults.SelectedSkins.Count(pair => pair.Key != pair.Value) == 12, "Bundled settings should select 12 alternate skins");
 Check(defaults.Resolve(306, 306) == 396, "Bundled settings should use the current game selection");
 Check(defaults.Resolve(1107, 1107) == 1107, "Bundled settings should preserve an original skin selection");
+Check(defaults.Resolve(3604, 3604) == 3604 && defaults.Next(3604, 3604) == "003694", "Bundled settings should include 003604 -> 003694");
+Check(defaults.Resolve(67502, 67502) == 67502 && defaults.Next(67502, 67502) == "067592", "Bundled settings should include 067502 -> 067592");
 
 var settings = SampleSettings();
 settings.Validate();

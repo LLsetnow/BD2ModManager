@@ -1,6 +1,6 @@
 # BD2 Preview Interactions
 
-BD2ModManager 的约会互动插件 0.5.1。Manager 页面为 22 个场景提供独立的 **官方原生入口** 和 **P 额外入口** 设置。
+BD2ModManager 的约会互动插件 0.5.3。Manager 页面为 23 个场景提供独立的 **官方原生入口** 和 **P 额外入口** 设置。
 
 ## 在游戏中使用
 

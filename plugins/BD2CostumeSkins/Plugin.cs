@@ -14,7 +14,7 @@ using UnityEngine;
 
 namespace BD2CostumeSkins;
 
-[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.1.1")]
+[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.1.2")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static Plugin? instance;
@@ -62,7 +62,7 @@ public sealed class Plugin : BaseUnityPlugin
                 .Single(m => m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == typeof(CutsceneViewerUI));
             harmony.Patch(viewer, transpiler: new HarmonyMethod(typeof(Plugin), nameof(ViewerTranspiler)));
             hooksReady = true;
-            Logger.LogInfo("Skin hooks ready: native Skin button, illustration/background, SD model and skill viewer. Version 0.1.1");
+            Logger.LogInfo("Skin hooks ready: native Skin button, illustration/background, SD model and skill viewer. Version 0.1.2");
         } catch (Exception ex) {
             harmony.UnpatchSelf(); settings = new SkinSettings();
             Logger.LogError("Skin plugin disabled; native character UI preserved: " + ex);
