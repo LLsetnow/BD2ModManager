@@ -30,8 +30,35 @@ const settingsStore = useSettingsStore()
 const gameStore = useGameStore()
 const { logs } = useModLoaderLogsStore()
 const loggingStore = useLoggingStore()
-const { installed: modderInstalled, busy: modderBusy, progress: modderProgress, error: modderError, refreshModder, installModder } = useModder()
-const modderState = computed<PluginState>(() => ({ status: modderInstalled.value ? Status.Installed : Status.NotInstalled, version: null }))
+const {
+    installed: modderInstalled,
+    version: modderVersion,
+    availableVersion: modderAvailableVersion,
+    checking: modderChecking,
+    busy: modderBusy,
+    progress: modderProgress,
+    error: modderError,
+    refreshModder,
+    checkForModderUpdate,
+    installModder,
+} = useModder()
+const modderState = computed<PluginState>(() => ({
+    status: !modderInstalled.value ? Status.NotInstalled
+        : modderAvailableVersion.value ? Status.InstalledButOutdated : Status.Installed,
+    version: modderVersion.value,
+}))
+const modderMessage = computed(() => {
+    if (modderError.value) return modderError.value
+    if (modderChecking.value) return t('settingsTab.updates.status.checking')
+    if (modderBusy.value) {
+        return modderProgress.value === null ? t('settingsTab.updates.status.downloading')
+            : t('settingsTab.updates.status.downloadProgress', { percent: modderProgress.value })
+    }
+    if (modderAvailableVersion.value) {
+        return t('settingsTab.updates.sections.updates.status.updateAvailable', { version: modderAvailableVersion.value })
+    }
+    return ''
+})
 
 const defaultState = (): PluginState => ({ status: Status.NotInstalled, version: null })
 
@@ -229,6 +256,12 @@ async function installOrUpdatePreview() {
     else await checkForModPreviewUpdate(!gameStore.modPreviewVersion)
 }
 
+async function installOrUpdateModder() {
+    if (modderBusy.value || modderChecking.value) return
+    if (!modderInstalled.value || modderAvailableVersion.value) await installModder()
+    else await checkForModderUpdate()
+}
+
 const installFromArchive = (command: string, scope: LogMessage['scope'], path: string) => installComponent(command, scope, { path })
 const installFromUrl = (command: string, scope: LogMessage['scope'], url: string) => installComponent(command, scope, { url })
 
@@ -294,7 +327,9 @@ async function setupDragAndDrop() {
 
 onMounted(async () => {
     if (router.currentRoute.value.hash === '#bd-modder') await nextTick(() => document.getElementById('bd-modder')?.scrollIntoView())
-    refreshModder().catch(error => loggingStore.logError('Could not check BD Modder:', error))
+    refreshModder()
+        .then(() => { if (modderInstalled.value) return checkForModderUpdate() })
+        .catch(error => loggingStore.logError('Could not check BD Modder:', error))
     if (settingsStore.settings.gameDirectory) {
         void gameStore.syncBundledPlugins()
         await initialize(false)
@@ -327,7 +362,11 @@ useHeader({
         class: "flex justify-center items-center gap-1 mt-1 px-4 py-1 rounded-sm transition-colors duration-200 border border-border-default cursor-pointer",
         action: async () => {
             if (isFinishingSetup.value) return
-            await Promise.all([gameStore.syncBundledPlugins(), checkForModPreviewUpdate()])
+            await Promise.all([
+                gameStore.syncBundledPlugins(),
+                checkForModPreviewUpdate(),
+                refreshModder().then(() => modderInstalled.value ? checkForModderUpdate() : null),
+            ])
             await initialize(true)
         }
     }]
@@ -472,14 +511,16 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                     <ComponentRow label="BD Modder" :description="$t('modLoaderTab.descriptions.modder')"
                         :state="modderState" managed>
                         <template #actions>
-                            <Button v-if="!modderInstalled" variant="text" size="sm" :disabled="modderBusy"
-                                :label="$t('modLoaderTab.actions.installFromGithub')" @click="installModder" />
+                            <Button variant="text" size="sm" :disabled="modderBusy || modderChecking"
+                                :label="$t(!modderInstalled ? 'modLoaderTab.actions.installFromGithub'
+                                    : modderState.status === Status.InstalledButOutdated ? 'settingsTab.updates.sections.updates.actions.update'
+                                    : 'settingsTab.updates.sections.updates.actions.checkForUpdates')"
+                                @click="installOrUpdateModder" />
                         </template>
                     </ComponentRow>
-                    <p v-if="modderBusy || modderError" class="text-xs pb-2" aria-live="polite"
+                    <p v-if="modderMessage" class="text-xs pb-2" aria-live="polite"
                         :class="modderError ? 'text-error' : 'text-text-secondary'">
-                        {{ modderError || (modderProgress === null ? $t('settingsTab.updates.status.downloading')
-                            : $t('settingsTab.updates.status.downloadProgress', { percent: modderProgress })) }}
+                        {{ modderMessage }}
                     </p>
                 </div>
             </section>

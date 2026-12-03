@@ -3,12 +3,39 @@ import { readonly, ref } from 'vue'
 import type { DownloadEvent } from './useUpdater'
 
 const installed = ref(false)
+const version = ref<string | null>(null)
+const availableVersion = ref<string | null>(null)
+const checking = ref(false)
 const busy = ref(false)
 const progress = ref<number | null>(null)
 const error = ref('')
 
 async function refreshModder() {
-    installed.value = await invoke<boolean>('is_modder_installed')
+    const [isInstalled, currentVersion] = await Promise.all([
+        invoke<boolean>('is_modder_installed'),
+        invoke<string | null>('get_modder_version'),
+    ])
+    installed.value = isInstalled
+    version.value = isInstalled ? currentVersion : null
+    if (!isInstalled || (version.value && availableVersion.value === version.value)) {
+        availableVersion.value = null
+    }
+}
+
+async function checkForModderUpdate() {
+    if (busy.value || checking.value) return null
+    checking.value = true
+    error.value = ''
+    try {
+        const latest = await invoke<string | null>('check_for_modder_update')
+        availableVersion.value = latest
+        return latest
+    } catch (cause) {
+        error.value = String(cause)
+        return null
+    } finally {
+        checking.value = false
+    }
 }
 
 async function installModder() {
@@ -19,7 +46,11 @@ async function installModder() {
     let total = 0
     let downloaded = 0
     const onEvent = new Channel<DownloadEvent>((event) => {
-        if (event.event === 'Started') total = event.data.totalSize ?? 0
+        if (event.event === 'Started') {
+            total = event.data.totalSize ?? 0
+            downloaded = 0
+            progress.value = total ? 0 : null
+        }
         if (event.event === 'Progress') {
             downloaded += event.data.chunkLength
             if (total) progress.value = Math.min(100, Math.floor(downloaded / total * 100))
@@ -27,6 +58,7 @@ async function installModder() {
     })
     try {
         await invoke('download_modder', { onEvent })
+        availableVersion.value = null
         await refreshModder()
     } catch (cause) {
         error.value = String(cause)
@@ -37,7 +69,15 @@ async function installModder() {
 
 export function useModder() {
     return {
-        installed: readonly(installed), busy: readonly(busy),
-        progress: readonly(progress), error: readonly(error), refreshModder, installModder,
+        installed: readonly(installed),
+        version: readonly(version),
+        availableVersion: readonly(availableVersion),
+        checking: readonly(checking),
+        busy: readonly(busy),
+        progress: readonly(progress),
+        error: readonly(error),
+        refreshModder,
+        checkForModderUpdate,
+        installModder,
     }
 }

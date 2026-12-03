@@ -10,7 +10,6 @@ use tauri::AppHandle;
 #[cfg(not(feature = "portable"))]
 use tauri::State;
 use tauri_plugin_updater::Update;
-use tokio::io::AsyncWriteExt;
 
 mod portable {
     use log::info;
@@ -181,86 +180,26 @@ pub async fn download_mod_preview(
     };
     let dest_path = mod_preview_launch_path(&app_handle)
         .ok_or(ModPreviewUpdateError::InstallationPathNotFound)?;
-    install_tool_release(dest_path, &update.download_url, update.digest.as_deref(), on_event).await?;
+    let mut urls = Vec::with_capacity(2);
+    if let Some(api_url) = update.api_url.as_deref() {
+        urls.push(api_url);
+    }
+    urls.push(update.download_url.as_str());
+    install_tool_release(dest_path, &urls, update.digest.as_deref(), on_event).await?;
     Ok(true)
 }
 
 pub(crate) async fn install_tool_release(
     dest_path: std::path::PathBuf,
-    download_url: &str,
+    download_urls: &[&str],
     digest: Option<&str>,
     on_event: Channel<DownloadEvent>,
 ) -> Result<(), ModPreviewUpdateError> {
-    use futures_util::StreamExt;
-    use sha2::{Digest, Sha256};
-
-    let download_path = dest_path.with_extension("exe.download");
-    let expected_hash = digest
-        .and_then(|digest| digest.strip_prefix("sha256:"))
-        .filter(|hash| hash.len() == 64 && hash.bytes().all(|b| b.is_ascii_hexdigit()))
-        .ok_or_else(|| ModPreviewUpdateError::CheckFailed {
-            reason: "The release does not provide a SHA-256 hash".into(),
-        })?;
-
-    if let Some(parent) = dest_path.parent() {
-        tokio::fs::create_dir_all(parent).await.map_err(|source| {
-            ModPreviewUpdateError::SaveFailed {
-                path: parent.to_string_lossy().into_owned(), source,
-            }
-        })?;
-    }
-
-    // use a completed download
-    let download_matches = match tokio::fs::read(&download_path).await {
-        Ok(bytes) => format!("{:x}", Sha256::digest(&bytes)).eq_ignore_ascii_case(expected_hash),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => false,
-        Err(source) => return Err(ModPreviewUpdateError::SaveFailed {
-            path: download_path.to_string_lossy().into_owned(), source,
-        }),
-    };
-
-    if !download_matches {
-        let response = reqwest::Client::new()
-            .get(download_url)
-            .header("User-Agent", "BD2ModManager")
-            .timeout(std::time::Duration::from_secs(300))
-            .send().await
-            .and_then(|response| response.error_for_status())
-            .map_err(|error| ModPreviewUpdateError::DownloadFailed {
-                reason: error.to_string(),
-            })?;
-        let _ = on_event.send(DownloadEvent::Started { total_size: response.content_length() });
-        let mut file = tokio::fs::File::create(&download_path).await
-            .map_err(|source| ModPreviewUpdateError::SaveFailed {
-                path: download_path.to_string_lossy().into_owned(), source,
-            })?;
-        let mut hash = Sha256::new();
-        let mut stream = response.bytes_stream();
-        while let Some(chunk) = stream.next().await {
-            let chunk = chunk.map_err(|error| ModPreviewUpdateError::DownloadFailed {
-                reason: error.to_string(),
-            })?;
-            file.write_all(&chunk).await.map_err(|source| ModPreviewUpdateError::SaveFailed {
-                path: download_path.to_string_lossy().into_owned(), source,
-            })?;
-            hash.update(&chunk);
-            let _ = on_event.send(DownloadEvent::Progress { chunk_length: chunk.len() });
-        }
-        file.flush().await.map_err(|source| ModPreviewUpdateError::SaveFailed {
-            path: download_path.to_string_lossy().into_owned(), source,
-        })?;
-        drop(file);
-        if !format!("{:x}", hash.finalize()).eq_ignore_ascii_case(expected_hash) {
-            return Err(ModPreviewUpdateError::DownloadFailed {
-                reason: "The downloaded file does not match the release hash".into(),
-            });
-        }
-    }
-
-    tokio::fs::rename(&download_path, &dest_path).await
-        .map_err(|source| ModPreviewUpdateError::InstallFailed { source })?;
-    let _ = on_event.send(DownloadEvent::Finished);
-    Ok(())
+    let callback: std::sync::Arc<dyn Fn(DownloadEvent) + Send + Sync> =
+        std::sync::Arc::new(move |event| {
+            let _ = on_event.send(event);
+        });
+    updater::download::install_tool_release_with_callback(dest_path, download_urls, digest, callback).await
 }
 
 
