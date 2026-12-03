@@ -1,4 +1,4 @@
-use crate::utils::path::get_mod_preview_path;
+use crate::utils::path::mod_preview_launch_path;
 use pelite::{FileMap, PeFile};
 use semver::Version;
 use serde::{Deserialize, Serialize};
@@ -11,11 +11,11 @@ pub enum ModPreviewUpdateError {
     ReleaseFileNotFound,
     #[error("the Mod Preview installation path could not be found")]
     InstallationPathNotFound,
-    #[error("failed to download Mod Preview: {reason}")]
+    #[error("failed to download the release: {reason}")]
     DownloadFailed { reason: String },
-    #[error("failed to install Mod Preview: {source}")]
+    #[error("failed to install the downloaded executable: {source}")]
     InstallFailed { source: std::io::Error },
-    #[error("failed to save Mod Preview to '{path}': {source}")]
+    #[error("failed to save the executable to '{path}': {source}")]
     SaveFailed {
         path: String,
         #[source]
@@ -84,7 +84,7 @@ struct GitHubAsset {
 const RELEASES_URL: &str = "https://api.github.com/repos/LLsetnow/BD2ModPreview/releases/latest";
 
 pub fn get_mod_preview_version(app_handle: tauri::AppHandle) -> Option<String> {
-    let exe_path = get_mod_preview_path(&app_handle)?;
+    let exe_path = mod_preview_launch_path(&app_handle)?;
 
     if !exe_path.exists() {
         return None;

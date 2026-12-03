@@ -21,6 +21,7 @@ import Checkbox from '../../components/common/Checkbox.vue';
 import { getErrorMessage } from '../../utils/errors';
 import { UpdateStatus, useUpdater } from '../../composables/useUpdater';
 import { PluginState, Status } from './types';
+import { useModder } from '../../composables/useModder';
 
 const { t } = useI18n()
 const router = useRouter()
@@ -29,6 +30,8 @@ const settingsStore = useSettingsStore()
 const gameStore = useGameStore()
 const { logs } = useModLoaderLogsStore()
 const loggingStore = useLoggingStore()
+const { installed: modderInstalled, busy: modderBusy, progress: modderProgress, error: modderError, refreshModder, installModder } = useModder()
+const modderState = computed<PluginState>(() => ({ status: modderInstalled.value ? Status.Installed : Status.NotInstalled, version: null }))
 
 const defaultState = (): PluginState => ({ status: Status.NotInstalled, version: null })
 
@@ -290,6 +293,8 @@ async function setupDragAndDrop() {
 }
 
 onMounted(async () => {
+    if (router.currentRoute.value.hash === '#bd-modder') await nextTick(() => document.getElementById('bd-modder')?.scrollIntoView())
+    refreshModder().catch(error => loggingStore.logError('Could not check BD Modder:', error))
     if (settingsStore.settings.gameDirectory) {
         void gameStore.syncBundledPlugins()
         await initialize(false)
@@ -463,6 +468,20 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                     :label="$t('settingsTab.updates.sections.updates.autoUpdateModPreview.label')"
                     :description="$t('settingsTab.updates.sections.updates.autoUpdateModPreview.description')"
                     @update:model-value="settingsStore.saveSettings({ autoUpdateModPreview: $event })" />
+                <div id="bd-modder" class="mt-2">
+                    <ComponentRow label="BD Modder" :description="$t('modLoaderTab.descriptions.modder')"
+                        :state="modderState" managed>
+                        <template #actions>
+                            <Button v-if="!modderInstalled" variant="text" size="sm" :disabled="modderBusy"
+                                :label="$t('modLoaderTab.actions.installFromGithub')" @click="installModder" />
+                        </template>
+                    </ComponentRow>
+                    <p v-if="modderBusy || modderError" class="text-xs pb-2" aria-live="polite"
+                        :class="modderError ? 'text-error' : 'text-text-secondary'">
+                        {{ modderError || (modderProgress === null ? $t('settingsTab.updates.status.downloading')
+                            : $t('settingsTab.updates.status.downloadProgress', { percent: modderProgress })) }}
+                    </p>
+                </div>
             </section>
 
             <div class="flex flex-col gap-1">

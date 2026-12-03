@@ -4,6 +4,12 @@
         "versionLabel": "Versão",
         "changelog": "Alterações",
         "allReleases": "Todas as versões",
+        "release437": {
+            "modderTitle": "Edite com o BD Modder",
+            "modderDescription": "Instale o BD Modder pelo Carregador de Mods e abra-o pela barra lateral.",
+            "previewHandoff": "Abra o recurso Spine atual no BD Modder pelo botão ao lado de Camadas no Mod Preview. Recursos oficiais são abertos como cópias editáveis.",
+            "pluginStatus": "Melhoramos o status e os avisos de atualização dos plugins do jogo."
+        },
         "release436": {
             "game24015Title": "Conteúdo e Plugins para BrownDust2 2.40.15",
             "game24015Description": "Sincronizado o catálogo 2.40.15 (0.0.35 / 2026.12.03.1) e expandidos os mapeamentos integrados de skins para 16 itens (BD2CostumeSkins 0.1.2), adicionando 003604 → 003694 e 067502 → 067592. Adicionada a 23ª cena de encontro (illust_dating23) e atualizado o BD2PreviewInteractions para 0.5.3 com suporte ao novo hook nativo de recompensa da versão 2.40.15.",

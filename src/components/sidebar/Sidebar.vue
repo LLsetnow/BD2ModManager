@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { Bolt, ChevronRight, Component, GalleryHorizontalEnd, Heart, Play, Puzzle, Settings, Users, Shirt } from '@lucide/vue';
+import { Bolt, ChevronRight, Component, GalleryHorizontalEnd, Heart, Play, Puzzle, Settings, Users, Shirt, Pencil } from '@lucide/vue';
 
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 
 import { invoke } from '@tauri-apps/api/core';
@@ -19,6 +20,7 @@ import NavigationButton from './NavigationButton.vue';
 import MultiButton from '../common/MultiButton.vue';
 import Select from '../common/Select.vue';
 import { globalModals } from '../../composables/useGlobalModals.ts';
+import { useModder } from '../../composables/useModder';
 
 const { t } = useI18n()
 const notificationStore = useNotificationStore()
@@ -27,6 +29,22 @@ const loggingStore = useLoggingStore()
 const modsStore = useModsStore()
 const gameStore = useGameStore()
 const isOpeningResources = ref(false)
+const router = useRouter()
+const modder = useModder()
+
+onMounted(() => {
+    modder.refreshModder().catch(error => loggingStore.logError('Could not check BD Modder:', error))
+})
+
+async function openModder() {
+    try {
+        await modder.refreshModder()
+        if (modder.installed.value) await invoke('launch_modder')
+        else await router.push({ name: 'mod-loader', hash: '#bd-modder' })
+    } catch (error) {
+        notificationStore.add({ type: 'error', title: 'BD Modder', message: getErrorMessage(t, error) })
+    }
+}
 
 async function openOfficialResources() {
     if (isOpeningResources.value) return
@@ -100,6 +118,7 @@ function onProfileSelected(profile_id: string) {
                 <NavigationButton v-if="gameStore.bundledPluginUpdates?.dating.installed" :icon="Heart" :label="$t('sidebar.tabs.interactions')" value="interactions" />
                 <NavigationButton v-if="gameStore.modPreviewVersion" :icon="GalleryHorizontalEnd" :label="$t('sidebar.tabs.officialResources')"
                     :disabled="isOpeningResources" @click="openOfficialResources" />
+                <NavigationButton :icon="Pencil" label="BD Modder" @click="openModder" />
             </NavigationSection>
             <NavigationSection :title="$t('sidebar.sections.settings')">
                 <NavigationButton :icon="Bolt" :label="$t('sidebar.tabs.profiles')" value="profiles" />

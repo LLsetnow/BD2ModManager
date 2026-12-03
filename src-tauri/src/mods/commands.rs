@@ -1,7 +1,7 @@
 use std::{collections::HashMap, io::ErrorKind, path::PathBuf};
 
 use crate::{
-    errors::AppError, mods::{BD2Mod, delete::ModDeleteError, preview::{PreviewError, is_texture_mod, preview_image}, sync::{SyncMethod, SyncResult}, types::BD2ModError}, utils::path::{get_game_dir, get_mod_preview_path, get_staging_dir},
+    errors::AppError, mods::{BD2Mod, delete::ModDeleteError, preview::{PreviewError, is_texture_mod, preview_image}, sync::{SyncMethod, SyncResult}, types::BD2ModError}, utils::path::{get_game_dir, get_staging_dir, mod_preview_launch_path},
 };
 use serde::Serialize;
 use tauri::{AppHandle, ipc::Channel};
@@ -68,9 +68,12 @@ fn launch_mod_preview(
     paths: &[PathBuf],
     show_sidebar: bool,
 ) -> Result<(), PreviewError> {
-    let mod_preview_exe = get_mod_preview_path(app_handle)
+    let mod_preview_exe = mod_preview_launch_path(app_handle)
         .ok_or(PreviewError::ModPreviewNotFound)?;
     let mut command = std::process::Command::new(mod_preview_exe);
+    if let Some(modder) = crate::updater::modder::path(app_handle) {
+        command.env("BD2_MODDER_EXE", modder);
+    }
     if show_sidebar {
         command.arg("--show-sidebar");
     }

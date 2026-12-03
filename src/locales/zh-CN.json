@@ -4,6 +4,12 @@
         "versionLabel": "版本",
         "changelog": "更新日志",
         "allReleases": "所有版本",
+        "release437": {
+            "modderTitle": "使用 BD Modder 编辑素材",
+            "modderDescription": "在「模组加载器」下载 BD Modder，安装后可从左侧导航启动。",
+            "previewHandoff": "点击 Mod Preview 图层旁的按钮，即可用 BD Modder 打开当前 Spine 素材。官方素材会先创建可编辑副本。",
+            "pluginStatus": "改进游戏插件的更新状态和反馈。"
+        },
         "release436": {
             "game24015Title": "BrownDust2 2.40.15 内容与插件适配",
             "game24015Description": "同步 2.40.15（目录 0.0.35 / 2026.12.03.1）新增服装与默认皮肤映射（奥利维耶 · 魔法冬日 003604 → 003694、卢班希亚 · 逾矩圣诞 067502 → 067592），内置皮肤映射更新至 16 条（BD2CostumeSkins 0.1.2）；新增第 23 个约会互动场景 illust_dating23，并将 BD2PreviewInteractions 升级至 0.5.3 以适配 2.40.15 原生约会奖励钩子。",
@@ -934,6 +940,7 @@
         },
         "descriptions": {
             "modPreview": "预览模组和浏览官方资源所需的工具。",
+            "modder": "编辑 Spine 贴图和部件，可从 Mod Preview 打开当前素材。",
             "datingInteractions": "在游戏中使用官方约会入口和本地 P 预览。",
             "costumeSkins": "在游戏中按映射替换角色服装的外观。",
             "bepinex": "BepInEx 是一个模组框架，BrownDustX 正常运行需要它。",
