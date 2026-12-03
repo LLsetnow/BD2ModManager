@@ -4,6 +4,12 @@
         "versionLabel": "Version",
         "changelog": "Changelog",
         "allReleases": "All releases",
+        "release437": {
+            "modderTitle": "Edit with BD Modder",
+            "modderDescription": "Install BD Modder from Mod Loader and launch it from the sidebar.",
+            "previewHandoff": "Open the current Spine asset in BD Modder from the button next to Layers in Mod Preview. Official assets are opened as editable copies.",
+            "pluginStatus": "Improved game plugin update status and feedback."
+        },
         "release436": {
             "game24015Title": "BrownDust2 2.40.15 Content and Plugin Updates",
             "game24015Description": "Synced the 2.40.15 catalog (0.0.35 / 2026.12.03.1) and expanded bundled skin mappings to 16 entries (BD2CostumeSkins 0.1.2), adding 003604 → 003694 and 067502 → 067592. Added dating scene 23 (illust_dating23) and upgraded BD2PreviewInteractions to 0.5.3 for the updated 2.40.15 native dating reward hook.",

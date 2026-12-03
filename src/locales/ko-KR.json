@@ -4,6 +4,12 @@
         "versionLabel": "버전",
         "changelog": "변경 사항",
         "allReleases": "모든 릴리스",
+        "release437": {
+            "modderTitle": "BD Modder로 편집",
+            "modderDescription": "모드 로더에서 BD Modder를 설치하고 사이드바에서 실행할 수 있습니다.",
+            "previewHandoff": "Mod Preview의 레이어 옆 버튼으로 현재 Spine 에셋을 BD Modder에서 열 수 있습니다. 공식 에셋은 편집용 사본으로 엽니다.",
+            "pluginStatus": "게임 플러그인 업데이트 상태와 알림을 개선했습니다."
+        },
         "release436": {
             "game24015Title": "BrownDust2 2.40.15 콘텐츠 및 플러그인 대응",
             "game24015Description": "2.40.15 카탈로그(0.0.35 / 2026.12.03.1)와 신규 스킨 매핑(003604 → 003694, 067502 → 067592)을 동기화하여 내장 매핑을 16개로 확장했습니다(BD2CostumeSkins 0.1.2). 23번째 데이트 장면 illust_dating23을 추가하고, BD2PreviewInteractions를 0.5.3으로 업데이트하여 2.40.15 기본 데이트 보상 훅에 대응했습니다.",

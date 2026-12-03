@@ -4,6 +4,12 @@
         "versionLabel": "バージョン",
         "changelog": "変更履歴",
         "allReleases": "すべてのリリース",
+        "release437": {
+            "modderTitle": "BD Modder で編集",
+            "modderDescription": "MOD ローダーから BD Modder をインストールし、サイドバーから起動できます。",
+            "previewHandoff": "Mod Preview のレイヤーボタンの隣から、表示中の Spine 素材を BD Modder で開けます。公式素材は編集用コピーを作成します。",
+            "pluginStatus": "ゲームプラグインの更新状況と通知を改善しました。"
+        },
         "release436": {
             "game24015Title": "BrownDust2 2.40.15 対応とプラグイン更新",
             "game24015Description": "2.40.15 カタログ（0.0.35 / 2026.12.03.1）と新規スキン割り当て（003604 → 003694、067502 → 067592）を同期し、内蔵割り当てを 16 件に更新しました（BD2CostumeSkins 0.1.2）。23 番目のデートシーン illust_dating23 を追加し、BD2PreviewInteractions を 0.5.3 に更新して 2.40.15 のネイティブデート報酬フックに対応しました。",

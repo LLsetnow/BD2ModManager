@@ -4,6 +4,12 @@
         "versionLabel": "版本",
         "changelog": "更新紀錄",
         "allReleases": "所有版本",
+        "release437": {
+            "modderTitle": "使用 BD Modder 編輯素材",
+            "modderDescription": "在「模組載入器」下載 BD Modder，安裝後可從左側導覽啟動。",
+            "previewHandoff": "點擊 Mod Preview 圖層旁的按鈕，即可用 BD Modder 開啟目前的 Spine 素材。官方素材會先建立可編輯副本。",
+            "pluginStatus": "改善遊戲外掛的更新狀態與回饋。"
+        },
         "release436": {
             "game24015Title": "BrownDust2 2.40.15 內容與外掛適配",
             "game24015Description": "同步 2.40.15（目錄 0.0.35 / 2026.12.03.1）新增服裝與預設造型映射（003604 → 003694、067502 → 067592），內建造型映射更新至 16 條（BD2CostumeSkins 0.1.2）；新增第 23 個約會互動場景 illust_dating23，並將 BD2PreviewInteractions 升級至 0.5.3 以適配 2.40.15 原生約會獎勵掛鉤。",
