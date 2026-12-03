@@ -1,6 +1,6 @@
 use crate::{
     updater::{self, game_data::GameDataUpdateError, mod_preview::ModPreviewUpdateError},
-    utils::path::get_mod_preview_path,
+    utils::path::mod_preview_launch_path,
 };
 use log::{debug, info};
 use serde::{Deserialize, Serialize};
@@ -175,18 +175,29 @@ pub async fn download_mod_preview(
     app_handle: AppHandle,
     on_event: Channel<DownloadEvent>,
 ) -> Result<bool, ModPreviewUpdateError> {
-    use futures_util::StreamExt;
-    use sha2::{Digest, Sha256};
-
     let _download = MOD_PREVIEW_DOWNLOAD.lock().await;
     let Some(update) = updater::mod_preview::check_for_update(&app_handle).await? else {
         return Ok(false);
     };
-    let dest_path = get_mod_preview_path(&app_handle)
+    let dest_path = mod_preview_launch_path(&app_handle)
         .ok_or(ModPreviewUpdateError::InstallationPathNotFound)?;
+    install_tool_release(dest_path, &update.download_url, update.digest.as_deref(), on_event).await?;
+    Ok(true)
+}
+
+pub(crate) async fn install_tool_release(
+    dest_path: std::path::PathBuf,
+    download_url: &str,
+    digest: Option<&str>,
+    on_event: Channel<DownloadEvent>,
+) -> Result<(), ModPreviewUpdateError> {
+    use futures_util::StreamExt;
+    use sha2::{Digest, Sha256};
+
     let download_path = dest_path.with_extension("exe.download");
-    let expected_hash = update.digest.as_deref()
+    let expected_hash = digest
         .and_then(|digest| digest.strip_prefix("sha256:"))
+        .filter(|hash| hash.len() == 64 && hash.bytes().all(|b| b.is_ascii_hexdigit()))
         .ok_or_else(|| ModPreviewUpdateError::CheckFailed {
             reason: "The release does not provide a SHA-256 hash".into(),
         })?;
@@ -210,8 +221,9 @@ pub async fn download_mod_preview(
 
     if !download_matches {
         let response = reqwest::Client::new()
-            .get(&update.download_url)
+            .get(download_url)
             .header("User-Agent", "BD2ModManager")
+            .timeout(std::time::Duration::from_secs(300))
             .send().await
             .and_then(|response| response.error_for_status())
             .map_err(|error| ModPreviewUpdateError::DownloadFailed {
@@ -248,7 +260,7 @@ pub async fn download_mod_preview(
     tokio::fs::rename(&download_path, &dest_path).await
         .map_err(|source| ModPreviewUpdateError::InstallFailed { source })?;
     let _ = on_event.send(DownloadEvent::Finished);
-    Ok(true)
+    Ok(())
 }
 
 

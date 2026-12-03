@@ -934,6 +934,7 @@
         },
         "descriptions": {
             "modPreview": "预览模组和浏览官方资源所需的工具。",
+            "modder": "编辑 Spine 贴图和部件，可从 Mod Preview 打开当前素材。",
             "datingInteractions": "在游戏中使用官方约会入口和本地 P 预览。",
             "costumeSkins": "在游戏中按映射替换角色服装的外观。",
             "bepinex": "BepInEx 是一个模组框架，BrownDustX 正常运行需要它。",

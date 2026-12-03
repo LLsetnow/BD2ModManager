@@ -89,3 +89,12 @@ pub fn get_characters_path(app_handle: &AppHandle) -> Option<PathBuf> {
     .ok()
     .map(|dir| dir.join("characters.json"))
 }
+
+pub fn bundled_tool_path(name: &str) -> Option<PathBuf> {
+    let path = env::current_exe().ok()?.parent()?.join("tools").join(name);
+    path.is_file().then_some(path)
+}
+
+pub fn mod_preview_launch_path(app: &AppHandle) -> Option<PathBuf> {
+    bundled_tool_path("BD2ModPreview.exe").or_else(|| get_mod_preview_path(app))
+}

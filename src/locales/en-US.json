@@ -934,6 +934,7 @@
         },
         "descriptions": {
             "modPreview": "Required for mod previews and the official resources browser.",
+            "modder": "Edit Spine textures and parts. Open the current asset from Mod Preview.",
             "datingInteractions": "Use official dating entries and local P previews in the game.",
             "costumeSkins": "Replace costume appearances in the game using skin mappings.",
             "bepinex": "BepInEx is a modding framework. It is required for BrownDustX to work properly.",
