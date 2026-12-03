@@ -4,6 +4,37 @@
         "versionLabel": "Version",
         "changelog": "Changelog",
         "allReleases": "All releases",
+        "release436": {
+            "game24015Title": "BrownDust2 2.40.15 Content and Plugin Updates",
+            "game24015Description": "Synced the 2.40.15 catalog (0.0.35 / 2026.12.03.1) and expanded bundled skin mappings to 16 entries (BD2CostumeSkins 0.1.2), adding 003604 → 003694 and 067502 → 067592. Added dating scene 23 (illust_dating23) and upgraded BD2PreviewInteractions to 0.5.3 for the updated 2.40.15 native dating reward hook.",
+            "fixedSkinsTitle": "Fixed Built-In Skin Mappings with Automatic Sync",
+            "fixedSkinsDescription": "BD2CostumeSkins mappings are now maintained as fixed app-level content and automatically synced on startup, plugin sync, and page load while preserving your master toggle, per-mapping toggles, and selected skins (including in-game Skin button changes). Removed free-form add, delete, and rename controls from the Skin Mappings page.",
+            "browndustxGithubInstall": "Mod Loader can now download and install BrownDustX directly from GitHub Releases (LLsetnow/BrownDustX).",
+            "datingBackfill": "Character catalog loading now backfills missing top-level dating entries from costume dating_id fields.",
+            "skinCardHighlight": "Jumping from Character Details to Skin Mappings automatically scrolls to and highlights the matching built-in mapping card.",
+            "whatsNewUpdated": "Updated the in-app What's New dialog with release history from 4.3.2 through 4.3.6."
+        },
+        "release435": {
+            "removeSponsorLocks": "Removed sponsor prompts, machine-ID checks, and activation gates from both the manager and previewer. Dating Interactions reads scene JSONs directly from the configured asset library.",
+            "modLoaderCleanup": "Removed experimental risk warnings from Mod Loader; Skin Mappings and Dating Interactions now display bundled plugin status and update automatically.",
+            "previewUpgrade": "Updated bundled BD2ModPreview to 1.0.9."
+        },
+        "release434": {
+            "catalogSync": "Added independent startup sync for game asset catalogs matching the installed game version, verified with SHA-256.",
+            "sharedAssetLibrary": "Shared character, standing, skill, dating, and background catalogs with BD2ModPreview 1.0.8.",
+            "interactionsPlugin": "Updated bundled BD2PreviewInteractions plugin to 0.5.2."
+        },
+        "release433": {
+            "autoUpdatePlugins": "Bundled Dating Interactions and Costume Skins plugins now install and update automatically when the game is closed.",
+            "previewSidebar": "Opening BD2ModPreview from Official Resources now shows the sidebar.",
+            "modDefaults": "Enabled recursive mod discovery and auto-sync by default.",
+            "updaterChain": "Established the current signed auto-updater chain for seamless in-app updates starting from 4.3.3."
+        },
+        "release432": {
+            "skinsAndDating": "Integrated Skin Mappings and Local Dating Interactions management pages with bundled BepInEx plugins (BD2CostumeSkins and BD2PreviewInteractions 0.5.1 for Spine 4.2).",
+            "officialResourcesEntry": "Added Official Resources to the sidebar and bundled plugin status entries to Mod Loader.",
+            "firstLaunchSetup": "Added first-launch setup guidance with Simplified Chinese as default language and the local asset folder as default library."
+        },
         "release430": {
             "modShortcuts": "Added mod keyboard shortcuts: Space to enable or disable selected mods, Delete to remove them, P to preview one mod, and Ctrl+R to refresh the mod list.",
             "separateNotifications": "Fixed closing or dismissing one notification also hiding other notifications.",

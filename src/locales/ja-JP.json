@@ -4,6 +4,37 @@
         "versionLabel": "バージョン",
         "changelog": "変更履歴",
         "allReleases": "すべてのリリース",
+        "release436": {
+            "game24015Title": "BrownDust2 2.40.15 対応とプラグイン更新",
+            "game24015Description": "2.40.15 カタログ（0.0.35 / 2026.12.03.1）と新規スキン割り当て（003604 → 003694、067502 → 067592）を同期し、内蔵割り当てを 16 件に更新しました（BD2CostumeSkins 0.1.2）。23 番目のデートシーン illust_dating23 を追加し、BD2PreviewInteractions を 0.5.3 に更新して 2.40.15 のネイティブデート報酬フックに対応しました。",
+            "fixedSkinsTitle": "固定内蔵スキン割り当てと自動同期",
+            "fixedSkinsDescription": "BD2CostumeSkins の割り当て一覧をアプリ内蔵の固定データとし、起動・プラグイン同期・ページ読み込み時に自動同期するようにしました。全体スイッチ・個別有効化・選択中スキン（ゲーム内 Skin ボタンの変更を含む）は保持されます。スキン割り当て画面から自由な追加・削除・名前変更の操作を削除しました。",
+            "browndustxGithubInstall": "MOD ローダーから GitHub Releases（LLsetnow/BrownDustX）経由で BrownDustX を直接ダウンロード・インストールできるようになりました。",
+            "datingBackfill": "キャラクターカタログ読み込み時に衣装データの dating_id からトップレベルの dating 欠落項目を自動補完します。",
+            "skinCardHighlight": "キャラクター詳細からスキン割り当て画面へ移動した際、該当する内蔵割り当てカードへ自動スクロールしてハイライト表示します。",
+            "whatsNewUpdated": "アプリ内の「更新内容」ダイアログに 4.3.2 から 4.3.6 までの変更履歴を追加しました。"
+        },
+        "release435": {
+            "removeSponsorLocks": "マネージャーおよびプレビューアーからスポンサー表示・マシンID確認・アクティベーション制限を削除しました。デートインタラクションは設定済み素材ライブラリの audio/dating から直接シーン JSON を読み込みます。",
+            "modLoaderCleanup": "MOD ローダーの実験的機能に関する警告を削除し、スキン割り当てとデートインタラクション画面でプラグイン状態を表示して自動更新するようにしました。",
+            "previewUpgrade": "同梱の BD2ModPreview を 1.0.9 に更新しました。"
+        },
+        "release434": {
+            "catalogSync": "起動時にインストール済みゲームバージョンと一致するゲーム資産カタログ JSON を個別に確認し、SHA-256 検証後にローカル素材ライブラリへ保存するようにしました。",
+            "sharedAssetLibrary": "BD2ModPreview 1.0.8 とキャラクター・立ち絵・スキル・デート・背景カタログを共有します。",
+            "interactionsPlugin": "内蔵の BD2PreviewInteractions プラグインを 0.5.2 に更新しました。"
+        },
+        "release433": {
+            "autoUpdatePlugins": "ゲーム終了時にデートインタラクションおよび衣装スキンプラグインを自動でインストール・更新するようになりました。",
+            "previewSidebar": "「公式リソース」から BD2ModPreview を開いたときにサイドバーを表示するようにしました。",
+            "modDefaults": "MOD 管理の再帰検索と自動同期をデフォルトで有効にしました。",
+            "updaterChain": "新しい署名付き自動更新チェーンを導入し、4.3.3 以降のアプリ内自動更新に対応しました。"
+        },
+        "release432": {
+            "skinsAndDating": "スキン割り当てとローカルデートインタラクション管理画面、および内蔵 BepInEx プラグイン（BD2CostumeSkins・Spine 4.2 対応 BD2PreviewInteractions 0.5.1）を統合しました。",
+            "officialResourcesEntry": "サイドバーに「公式リソース」を追加し、MOD ローダーに内蔵プラグインの状態表示を追加しました。",
+            "firstLaunchSetup": "初回起動時のゲームフォルダ・ローダー設定ガイドを追加し、既定の素材ライブラリをアプリ同階層の asset フォルダに設定しました。"
+        },
         "release430": {
             "modShortcuts": "MODのキーボードショートカットを追加：Spaceで選択したMODを有効化・無効化、Deleteで削除、Pで単一のMODをプレビュー、Ctrl+RでMOD一覧を更新できます。",
             "separateNotifications": "通知を閉じたときや自動で消えたときに、ほかの通知も消える問題を修正しました。",

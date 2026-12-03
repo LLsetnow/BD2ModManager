@@ -15,6 +15,7 @@
 
 ## 发布与自动更新
 
+- 每次发布新版本前，必须同步更新应用内「更新内容」弹窗（`src/components/modals/WhatsNewModal.vue` 及 `src/locales/*.json` 中的 `whatsNew` 词条），补充本次版本的更新日志。
 - 自动更新源配置在 `src-tauri/tauri.conf.json`，当前指向 `https://github.com/LLsetnow/BD2ModManager/releases/latest/download/latest.json`。
 - 每次发布都必须将有效的 `latest.json` 作为 GitHub Release 附件上传，并同时上传该清单引用的签名更新包及其所需文件。不要只上传安装器。
 - 发布前确认上述 `latest.json` 下载地址可访问并返回有效的 Tauri 更新清单，清单中的版本、下载地址和签名与本次发布匹配。缺少该文件会导致应用显示“Could not fetch a valid release JSON from the remote”，自动更新检查失败。

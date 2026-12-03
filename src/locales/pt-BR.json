@@ -4,6 +4,37 @@
         "versionLabel": "Versão",
         "changelog": "Alterações",
         "allReleases": "Todas as versões",
+        "release436": {
+            "game24015Title": "Conteúdo e Plugins para BrownDust2 2.40.15",
+            "game24015Description": "Sincronizado o catálogo 2.40.15 (0.0.35 / 2026.12.03.1) e expandidos os mapeamentos integrados de skins para 16 itens (BD2CostumeSkins 0.1.2), adicionando 003604 → 003694 e 067502 → 067592. Adicionada a 23ª cena de encontro (illust_dating23) e atualizado o BD2PreviewInteractions para 0.5.3 com suporte ao novo hook nativo de recompensa da versão 2.40.15.",
+            "fixedSkinsTitle": "Mapeamentos Integrados Fixos com Sincronização Automática",
+            "fixedSkinsDescription": "A lista de mapeamentos do BD2CostumeSkins agora é mantida como conteúdo fixo do aplicativo e sincronizada automaticamente na inicialização, sincronização de plugins e abertura da página, preservando a chave geral, ativação individual e skins selecionadas (inclusive alterações feitas pelo botão Skin no jogo). Removidos os controles livres de adicionar, remover e renomear mapeamentos.",
+            "browndustxGithubInstall": "O Carregador de Mods agora baixa e instala o BrownDustX diretamente pelo GitHub Releases (LLsetnow/BrownDustX).",
+            "datingBackfill": "O carregamento do catálogo de personagens agora preenche entradas ausentes de dating no nível superior usando o campo dating_id dos trajes.",
+            "skinCardHighlight": "Ao abrir Mapeamentos de Skins a partir dos detalhes do personagem, a página rola automaticamente e destaca o cartão correspondente.",
+            "whatsNewUpdated": "Atualizada a janela de Novidades no aplicativo com o histórico de versões de 4.3.2 até 4.3.6."
+        },
+        "release435": {
+            "removeSponsorLocks": "Removidos avisos de patrocínio, verificação de ID da máquina e bloqueios de ativação do gerenciador e do visualizador. Interações de Encontro lê os JSONs diretamente de audio/dating na biblioteca de recursos configurada.",
+            "modLoaderCleanup": "Removidos avisos experimentais do Carregador de Mods; as páginas de Skins e Encontros agora exibem o status dos plugins com atualização automática.",
+            "previewUpgrade": "Atualizado o BD2ModPreview integrado para 1.0.9."
+        },
+        "release434": {
+            "catalogSync": "Adicionada sincronização independente na inicialização para os catálogos compatíveis com a versão do jogo instalada, validados por SHA-256.",
+            "sharedAssetLibrary": "Compartilhamento dos catálogos de personagens, ilustrações, habilidades, encontros e fundos com o BD2ModPreview 1.0.8.",
+            "interactionsPlugin": "Plugin integrado BD2PreviewInteractions atualizado para 0.5.2."
+        },
+        "release433": {
+            "autoUpdatePlugins": "Os plugins integrados de Encontros e Skins agora são instalados e atualizados automaticamente com o jogo fechado.",
+            "previewSidebar": "Abrir o BD2ModPreview por Recursos Oficiais agora exibe a barra lateral.",
+            "modDefaults": "Pesquisa recursiva de mods e sincronização automática ativadas por padrão.",
+            "updaterChain": "Nova cadeia assinada de atualização automática a partir da versão 4.3.3."
+        },
+        "release432": {
+            "skinsAndDating": "Integradas as páginas de Mapeamentos de Skins e Interações de Encontro com plugins BepInEx incluídos (BD2CostumeSkins e BD2PreviewInteractions 0.5.1 para Spine 4.2).",
+            "officialResourcesEntry": "Adicionado o atalho Recursos Oficiais na barra lateral e o status dos plugins integrados no Carregador de Mods.",
+            "firstLaunchSetup": "Adicionado assistente de configuração inicial com pasta asset padrão ao lado do executável."
+        },
         "release430": {
             "modShortcuts": "Adicionados atalhos para mods: Espaço para ativar ou desativar os mods selecionados, Delete para removê-los, P para visualizar um mod e Ctrl+R para atualizar a lista.",
             "separateNotifications": "Corrigido um problema em que fechar uma notificação ou aguardar seu desaparecimento também ocultava outras notificações.",

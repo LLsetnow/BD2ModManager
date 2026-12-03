@@ -74,6 +74,7 @@ pnpm build
 ```
 
 - 只重建并核对内嵌插件时可运行 `pnpm build:game-plugin`。确认产物进入 `src-tauri/resources/`，随附版本与实际 DLL 一致。具体回归命令见两份插件说明。
+- 每次发布新版本前，必须同步更新应用内「更新内容」弹窗（`src/components/modals/WhatsNewModal.vue` 及全部 `src/locales/*.json` 中的 `whatsNew` 词条），补充本版本的更新日志。
 - 需要正式发布 Manager 时，按 [项目协作与发布规则](../AGENTS.md) 打包。Windows 构建入口是 `pnpm tauri build`，发布时同时核对安装器、`latest.json` 及该清单引用的签名更新包。
 
 ## 5. 上线验收
@@ -82,7 +83,7 @@ pnpm build
 - [ ] 核对约会列表与资产目录，选取一个新场景及一个旧场景测试 P / 原生入口和旧开关保留。
 - [ ] 核对皮肤映射列表与最新服装目录，测试新造型、现有映射和原版回退。
 - [ ] 两个随附插件可在目标客户端加载。检查 `BepInEx/LogOutput.log` 中的实际版本和相关钩子（含 `Dating native-reward hooks ready.`），记录尚未验证的游戏内行为。
-- [ ] 若本次发布 Manager，验证安装后的显示和自动更新清单。只发资产时记录本次通过现有 Manager 验收的版本。
+- [ ] 若本次发布 Manager，已同步更新应用内「更新内容」弹窗（`WhatsNewModal.vue` 及 `src/locales/*.json`），并验证安装后的显示和自动更新清单。只发资产时记录本次通过现有 Manager 验收的版本。
 
 ### 2.40.15 的本地示例
 
