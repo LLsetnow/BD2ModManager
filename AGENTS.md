@@ -8,9 +8,10 @@
 
 ## GitHub 与合并
 
+- 不要使用 GitHub Actions，也不要新增、恢复或触发任何 GitHub Actions 工作流（`.github/workflows/` 已全部移除）；所有验证、构建与发布均在本地完成。
 - 创建 PR 前，抓取目标远程 `main` 的最新提交，并将工作分支 rebase 到该提交；若 `main` 在开 PR 前又有更新，重新抓取并 rebase。
 - 所有提交到 GitHub 的改动都必须通过 Pull Request（PR）；禁止直接向 `main` 推送改动。
-- 每个 PR 的目标分支必须是 `main`。检查通过并完成审查后，将 PR 合并到 `main`。
+- 每个 PR 的目标分支必须是 `main`。本地检查通过并完成审查后，将 PR 合并到 `main`。
 
 ## 发布与自动更新
 

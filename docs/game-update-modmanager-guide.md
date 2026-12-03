@@ -64,6 +64,8 @@
 
 ### 构建与发布命令
 
+本仓库**不使用 GitHub Actions**（已删除全部 `.github/workflows/` 工作流）；所有测试、构建与发布均在本地完成，不要新增或触发任何 GitHub Actions。
+
 在 Manager 仓库根目录运行以下命令。`BD2_GAME_ROOT` 指向本次实测游戏安装，构建前确认该目录具备游戏程序集和 BepInEx 引用。日志出现 `using the checked-in plugin DLLs` 时，表示本次使用的是仓库现有 DLL。
 
 ```powershell
