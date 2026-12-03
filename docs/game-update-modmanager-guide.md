@@ -31,8 +31,8 @@
 
 1. 把资产仓库的 `characters.json` 同步到 Manager 的 `src-tauri/data/characters.json`。当前皮肤映射的下拉列表和后端校验都从这份内嵌目录读取，所以新增服装或造型要在 Manager 重新构建后才会出现在该页。
 2. 根据当期资产的服装关系，核对每一对来源服装和目标造型的 `costume_id`、`character_id`、`skin_type` 及实际立绘、背景、技能资源。用官方关系确认来源与目标，保留六位编号的前导零。同一对映射只出现一次，目标造型也不能同时作为另一条映射的来源。
-3. 只有当本次需要调整**出厂默认映射**时，才更新 `src-tauri/data/costume-skins-default.json`，核对 `mappings` 和 `selectedSkins` 是否一致。该文件也会嵌入 `BD2CostumeSkins.dll`。现有用户优先读取游戏插件目录的 `settings.json`，再回退到 Manager 的本地设置。默认表变化应分别用全新配置和旧配置验证。
-4. 在「皮肤映射」中检查新增造型能被选作同角色的目标，能够保存、重开后仍存在。游戏内验证切到目标、切回原版、停用映射时的立绘、背景和技能表现。若一项旧映射在新资产目录中失效，先核对官方替代 ID，再单独迁移该项。
+3. 需要新增或调整皮肤映射时，更新 `src-tauri/data/costume-skins-default.json`，核对 `mappings` 和 `selectedSkins` 是否一致。该文件也会嵌入 `BD2CostumeSkins.dll`。映射清单作为应用级固定内容，在启动、同步插件或打开皮肤页时自动同步到 `BepInEx/plugins/BD2CostumeSkins/settings.json`，同时保留现有用户的总开关、单项启停与已选皮肤。
+4. 在「皮肤映射」中检查新增造型已自动出现在列表中，能够启停、切换并在重开后保持选择。游戏内验证切到目标、切回原版、停用映射时的立绘、背景和技能表现。
 
 入口代码见 [皮肤映射后端](../src-tauri/src/skins.rs) 和 [皮肤插件说明](../plugins/BD2CostumeSkins/README.md)。若目标是像约会互动一样**只发资产目录就更新皮肤候选项**，需要先让皮肤映射的列表和校验共用运行时目录读取逻辑。
 
@@ -63,6 +63,8 @@
    - 替换客户端插件后启动游戏，确认 `BepInEx/LogOutput.log` 出现 `Dating native-reward hooks ready.`，且原生约会列表可正常显示并进入新增场景。
 
 ### 构建与发布命令
+
+本仓库**不使用 GitHub Actions**（已删除全部 `.github/workflows/` 工作流）；所有测试、构建与发布均在本地完成，不要新增或触发任何 GitHub Actions。
 
 在 Manager 仓库根目录运行以下命令。`BD2_GAME_ROOT` 指向本次实测游戏安装，构建前确认该目录具备游戏程序集和 BepInEx 引用。日志出现 `using the checked-in plugin DLLs` 时，表示本次使用的是仓库现有 DLL。
 

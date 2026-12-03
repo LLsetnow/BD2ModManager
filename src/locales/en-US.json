@@ -1471,20 +1471,11 @@
         "toggle": "Enable skin mappings",
         "toggleHelp": "Turning this off restores the original appearance and keeps mappings and skin selections. Changes are saved and applied automatically.",
         "plugin": "Skin plugin {version}",
-        "addMapping": "Add mapping",
-        "source": "Source costume",
-        "target": "Target skin",
-        "optionalName": "Skin name (optional)",
-        "newName": "New skin name",
-        "name": "Skin name",
-        "mappingHelp": "Targets use assets for the same character in the game. The Skin button cycles through the list. The original costume’s level and skill values stay unchanged.",
         "sourceId": "Original costume ID: {id}",
         "current": "Current skin",
         "original": "Original · {id}",
         "enable": "Enable {name}",
-        "remove": "Remove {name}",
-        "autoSaveHelp": "Adding, removing and switching are saved automatically. Names are saved when editing is finished.",
-        "autoSaveFailed": "Auto-save failed: {reason}",
-        "duplicate": "This mapping already exists"
+        "autoSaveHelp": "Toggling and switching skins are saved automatically. The mapping list stays synced with the built-in catalog.",
+        "autoSaveFailed": "Auto-save failed: {reason}"
     }
 }

@@ -1493,20 +1493,11 @@
         "toggle": "皮肤映射总开关",
         "toggleHelp": "关闭后恢复游戏原有外观，保留映射和皮肤选择。修改后自动保存并生效。",
         "plugin": "皮肤插件 {version}",
-        "addMapping": "添加映射",
-        "source": "来源服装",
-        "target": "目标皮肤",
-        "optionalName": "皮肤名称（可选）",
-        "newName": "新皮肤名称",
-        "name": "皮肤名称",
-        "mappingHelp": "目标使用游戏内同一角色的资源。游戏中的 Skin 按钮按列表顺序循环切换，原服装的等级和技能数值保持不变。",
         "sourceId": "原服装 ID：{id}",
         "current": "当前皮肤",
         "original": "原版 · {id}",
         "enable": "启用 {name}",
-        "remove": "移除 {name}",
-        "autoSaveHelp": "添加、删除和切换会自动保存；名称编辑完成后自动保存。",
-        "autoSaveFailed": "自动保存失败：{reason}",
-        "duplicate": "该映射已存在"
+        "autoSaveHelp": "启停和切换会自动保存并生效；映射清单随应用内置配置自动同步。",
+        "autoSaveFailed": "自动保存失败：{reason}"
     }
 }
