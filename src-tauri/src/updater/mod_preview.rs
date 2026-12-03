@@ -65,6 +65,7 @@ impl Serialize for ModPreviewUpdateError {
 pub struct ModPreviewUpdate {
     pub version: String,
     pub download_url: String,
+    pub api_url: Option<String>,
     pub digest: Option<String>,
 }
 
@@ -77,11 +78,13 @@ struct GitHubRelease {
 #[derive(Debug, Deserialize)]
 struct GitHubAsset {
     name: String,
+    url: Option<String>,
     browser_download_url: String,
     digest: Option<String>,
 }
 
 const RELEASES_URL: &str = "https://api.github.com/repos/LLsetnow/BD2ModPreview/releases/latest";
+const API_ASSET_BASE: &str = "https://api.github.com/repos/LLsetnow/BD2ModPreview/releases/assets/";
 
 pub fn get_mod_preview_version(app_handle: tauri::AppHandle) -> Option<String> {
     let exe_path = mod_preview_launch_path(&app_handle)?;
@@ -111,7 +114,7 @@ pub fn get_mod_preview_version(app_handle: tauri::AppHandle) -> Option<String> {
     None
 }
 
-async fn get_latest_mod_preview_version() -> Result<(Version, String, Option<String>), ModPreviewUpdateError> {
+async fn get_latest_mod_preview_version() -> Result<(Version, String, Option<String>, Option<String>), ModPreviewUpdateError> {
     let client = reqwest::Client::new();
 
     let release: GitHubRelease = client
@@ -144,14 +147,19 @@ async fn get_latest_mod_preview_version() -> Result<(Version, String, Option<Str
             reason: format!("invalid remote version: {e}"),
         })?;
 
-    Ok((version, asset.browser_download_url.clone(), asset.digest.clone()))
+    let api_url = asset
+        .url
+        .clone()
+        .filter(|url| url.starts_with(API_ASSET_BASE));
+
+    Ok((version, asset.browser_download_url.clone(), api_url, asset.digest.clone()))
 }
 
 pub async fn check_for_update(
     app_handle: &tauri::AppHandle,
 ) -> Result<Option<ModPreviewUpdate>, ModPreviewUpdateError> {
     let local_version = get_mod_preview_version(app_handle.clone());
-    let (latest_version, download_url, digest) = get_latest_mod_preview_version().await?;
+    let (latest_version, download_url, api_url, digest) = get_latest_mod_preview_version().await?;
 
     log::info!(
         "Mod preview update check; local: {}, latest: {}",
@@ -172,6 +180,7 @@ pub async fn check_for_update(
     Ok(Some(ModPreviewUpdate {
         version: latest_version.to_string(),
         download_url,
+        api_url,
         digest,
     }))
 }
