@@ -44,6 +44,7 @@ export function useAppInitializer() {
       while (catalogCheckPending) {
         catalogCheckPending = false
         await updateGameData()
+        void gameStore.syncBundledPlugins()
       }
     })().finally(() => { catalogCheck = undefined })
   }
@@ -92,9 +93,8 @@ export function useAppInitializer() {
     initialized = true
     refreshGameData()
 
-    if (settingsStore.settings.autoUpdateModPreview) {
-      checkForModPreviewUpdate(true)
-    }
+    await gameStore.refreshPluginStatuses()
+    void checkForModPreviewUpdate(Boolean(gameStore.modPreviewVersion && settingsStore.settings.autoUpdateModPreview))
 
     let updateAvailable: AppUpdateAvailable | null = null
 

@@ -2,10 +2,8 @@ use std::{collections::{BTreeMap, HashSet}, fs, path::{Path, PathBuf}};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tauri::Manager;
-use crate::{AppState, game::{bundled_plugins, game::BundledPluginStatus}, utils::path::get_game_dir};
+use crate::{AppState, game::{bundled_plugins, game::BundledPluginStatus, plugin_releases::{self, Package, Plugin}}, utils::path::get_game_dir};
 
-const PLUGIN: &[u8] = include_bytes!("../resources/BD2CostumeSkins.dll");
-const VERSION: &str = "0.1.2";
 const PLUGIN_DLL: &str = "BD2CostumeSkins.dll";
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -97,7 +95,7 @@ fn apply_change(current: &SkinSettings, change: SkinChange) -> Result<SkinSettin
             next.selected_skins.insert(source_id, target_id);
         },
     }
-    validate(&next)?;
+    validate_layout(&next)?;
     Ok(next)
 }
 
@@ -126,8 +124,7 @@ fn defaults() -> SkinSettings {
         .expect("bundled costume skin settings")
 }
 
-fn catalog() -> Vec<Costume> {
-    let data: Value = serde_json::from_str(include_str!("../data/characters.json")).expect("bundled character catalog");
+fn catalog(data: &Value) -> Vec<Costume> {
     data["characters"].as_array().into_iter().flatten().filter_map(|row| Some(Costume {
         id: row["costume_id"].as_str()?.into(), character_id: row["character_id"].as_u64()?,
         name: row.pointer("/character_name/cn")?.as_str()?.into(),
@@ -138,9 +135,8 @@ fn catalog() -> Vec<Costume> {
 
 fn valid_id(id: &str) -> bool { id.len() == 6 && id != "000000" && id.bytes().all(|b| b.is_ascii_digit()) }
 
-fn validate(settings: &SkinSettings) -> Result<(), String> {
+fn validate_layout(settings: &SkinSettings) -> Result<(), String> {
     if settings.schema_version != 1 { return Err("不支持的皮肤配置版本".into()); }
-    let costumes = catalog();
     let mut pairs = HashSet::new();
     let sources: HashSet<_> = settings.mappings.iter().map(|m| &m.source_id).collect();
     for mapping in &settings.mappings {
@@ -149,9 +145,6 @@ fn validate(settings: &SkinSettings) -> Result<(), String> {
             return Err("皮肤映射编号或名称无效，或映射重复".into());
         }
         if sources.contains(&mapping.target_id) { return Err("皮肤目标不能同时作为映射来源".into()); }
-        let source = costumes.iter().find(|c| c.id == mapping.source_id).ok_or("找不到来源服装")?;
-        let target = costumes.iter().find(|c| c.id == mapping.target_id).ok_or("找不到目标服装")?;
-        if source.character_id != target.character_id { return Err("请选择同一角色的皮肤".into()); }
     }
     for (source, target) in &settings.selected_skins {
         if !sources.contains(source) || !valid_id(target) || (source != target
@@ -160,6 +153,26 @@ fn validate(settings: &SkinSettings) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+fn validate_against_catalog(settings: &SkinSettings, costumes: &[Costume]) -> Result<(), String> {
+    validate_layout(settings)?;
+    for mapping in &settings.mappings {
+        let source = costumes.iter().find(|entry| entry.id == mapping.source_id).ok_or("找不到来源服装")?;
+        let target = costumes.iter().find(|entry| entry.id == mapping.target_id).ok_or("找不到目标服装")?;
+        if source.character_id != target.character_id { return Err("请选择同一角色的皮肤".into()); }
+    }
+    Ok(())
+}
+
+fn game_catalog(app: &tauri::AppHandle, assets: &Path) -> Result<Vec<Costume>, String> {
+    let characters = crate::updater::game_data::load_characters(app, assets)
+        .map_err(|error| error.to_string())?;
+    Ok(catalog(&characters))
+}
+
+fn asset_root(state: &AppState) -> Result<PathBuf, String> {
+    Ok(state.config.lock().map_err(|error| error.to_string())?.asset_library_path())
 }
 
 fn plugin_dir(state: &AppState) -> Result<PathBuf, String> {
@@ -173,13 +186,41 @@ fn plugin_dir_for_game(game: &Path) -> PathBuf {
     game.join("BepInEx/plugins/BD2CostumeSkins")
 }
 
-pub(crate) fn bundled_plugin_status(state: &AppState) -> BundledPluginStatus {
+pub(crate) fn bundled_plugin_status(app: &tauri::AppHandle, state: &AppState) -> BundledPluginStatus {
     let dll = plugin_dir(state).ok().map(|dir| dir.join(PLUGIN_DLL));
-    BundledPluginStatus::from_dll(dll, PLUGIN, VERSION)
+    let package = plugin_releases::available(app, Plugin::Skins);
+    BundledPluginStatus::from_release(dll, package.as_ref())
 }
 
-pub(crate) fn plugin_status_for_game(game: &Path) -> BundledPluginStatus {
-    BundledPluginStatus::from_dll(Some(plugin_dir_for_game(game).join(PLUGIN_DLL)), PLUGIN, VERSION)
+pub(crate) fn plugin_status_for_game(game: &Path, package: Option<&Package>) -> BundledPluginStatus {
+    BundledPluginStatus::from_release(Some(plugin_dir_for_game(game).join(PLUGIN_DLL)), package)
+}
+
+pub(crate) fn parse_plugin_mappings(bytes: &[u8]) -> Result<SkinSettings, String> {
+    let settings = serde_json::from_slice(bytes).map_err(|error| error.to_string())?;
+    validate_layout(&settings)?;
+    Ok(settings)
+}
+
+fn package_defaults(package: &Package) -> Result<SkinSettings, String> {
+    package.mappings.as_deref().map(parse_plugin_mappings).transpose().map(|value| value.unwrap_or_else(defaults))
+}
+
+fn fixed_for_installed_plugin(app: &tauri::AppHandle, dir: Option<&Path>) -> Result<SkinSettings, String> {
+    let package = plugin_releases::available(app, Plugin::Skins);
+    if let Some(dir) = dir {
+        match fs::read(dir.join(PLUGIN_DLL)) {
+            Ok(dll) if package.as_ref().is_none_or(|candidate| candidate.dll != dll) => {
+                // Keep the current mappings while the new DLL is waiting to be installed.
+                let path = dir.join("settings.json");
+                if path.is_file() { return read_json_file(&path); }
+                return Ok(defaults());
+            }
+            Err(error) if error.kind() != std::io::ErrorKind::NotFound => return Err(error.to_string()),
+            _ => {}
+        }
+    }
+    package.as_ref().map(package_defaults).unwrap_or_else(|| Ok(defaults()))
 }
 
 fn manager_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
@@ -204,7 +245,7 @@ fn read_reconciled_settings(
         if path.exists() {
             let existing = read_json_file(path)?;
             let reconciled = reconcile_with_fixed(&existing, fixed);
-            validate(&reconciled)?;
+            validate_layout(&reconciled)?;
             let changed = reconciled != existing;
             return Ok((reconciled, changed));
         }
@@ -213,22 +254,24 @@ fn read_reconciled_settings(
         if path.exists() {
             let existing = read_json_file(path)?;
             let reconciled = reconcile_with_fixed(&existing, fixed);
-            validate(&reconciled)?;
+            validate_layout(&reconciled)?;
             return Ok((reconciled, true));
         }
     }
-    validate(fixed)?;
+    validate_layout(fixed)?;
     Ok((fixed.clone(), true))
 }
 
 fn read_settings(app: &tauri::AppHandle, state: &AppState) -> Result<SkinSettings, String> {
-    read_settings_for_dir(app, plugin_dir(state).ok().as_deref())
+    let dir = plugin_dir(state).ok();
+    let fixed = fixed_for_installed_plugin(app, dir.as_deref())?;
+    read_settings_for_dir(app, dir.as_deref(), &fixed)
 }
 
-fn read_settings_for_dir(app: &tauri::AppHandle, dir: Option<&Path>) -> Result<SkinSettings, String> {
+fn read_settings_for_dir(app: &tauri::AppHandle, dir: Option<&Path>, fixed: &SkinSettings) -> Result<SkinSettings, String> {
     let game = dir.map(|dir| dir.join("settings.json"));
     let manager = manager_path(app)?;
-    let (settings, _) = read_reconciled_settings(game.as_deref(), Some(&manager), &defaults())?;
+    let (settings, _) = read_reconciled_settings(game.as_deref(), Some(&manager), fixed)?;
     Ok(settings)
 }
 
@@ -249,10 +292,12 @@ fn sync_settings_in_dir(
     Ok(true)
 }
 
-pub(crate) fn sync_settings_for_game(app: &tauri::AppHandle, game: &Path) -> Result<bool, String> {
+pub(crate) fn sync_settings_for_game(app: &tauri::AppHandle, game: &Path, assets: &Path, package: &Package) -> Result<bool, String> {
     let dir = plugin_dir_for_game(game);
     let manager = manager_path(app)?;
-    sync_settings_in_dir(&dir, Some(&manager), &defaults())
+    let fixed = package_defaults(package)?;
+    validate_against_catalog(&fixed, &game_catalog(app, assets)?)?;
+    sync_settings_in_dir(&dir, Some(&manager), &fixed)
 }
 
 fn write_json(path: &Path, settings: &SkinSettings) -> Result<(), String> {
@@ -264,11 +309,14 @@ fn write_json(path: &Path, settings: &SkinSettings) -> Result<(), String> {
 
 #[tauri::command]
 pub fn get_costume_skins(app: tauri::AppHandle, state: tauri::State<AppState>) -> Result<SkinStatus, String> {
+    let _operation = bundled_plugins::lock_installation()?;
     let dir = plugin_dir(&state).ok();
     let manager = manager_path(&app)?;
-    let fixed = defaults();
+    let fixed = fixed_for_installed_plugin(&app, dir.as_deref())?;
     let game_settings = dir.as_ref().map(|p| p.join("settings.json"));
     let (settings, needs_write) = read_reconciled_settings(game_settings.as_deref(), Some(&manager), &fixed)?;
+    let costumes = game_catalog(&app, &asset_root(&state)?)?;
+    validate_against_catalog(&settings, &costumes)?;
     if needs_write {
         if let Some(dir) = &dir {
             let path = dir.join("settings.json");
@@ -281,45 +329,61 @@ pub fn get_costume_skins(app: tauri::AppHandle, state: tauri::State<AppState>) -
         }
     }
     Ok(SkinStatus {
-        settings, costumes: catalog(), plugin: bundled_plugin_status(&state),
+        settings, costumes, plugin: bundled_plugin_status(&app, &state),
         settings_path: dir.map(|p| p.join("settings.json").to_string_lossy().into_owned()).unwrap_or_default(),
     })
 }
 
 #[tauri::command]
 pub fn update_costume_skins(app: tauri::AppHandle, state: tauri::State<AppState>, change: SkinChange) -> Result<SkinSettings, String> {
+    let _operation = bundled_plugins::lock_installation()?;
     // Apply only this edit to the latest reconciled file, preserving Skin selections made in the game.
     let settings = apply_change(&read_settings(&app, &state)?, change)?;
+    validate_against_catalog(&settings, &game_catalog(&app, &asset_root(&state)?)?)?;
     write_json(&plugin_dir(&state)?.join("settings.json"), &settings)?;
     write_json(&manager_path(&app)?, &settings)?;
     Ok(settings)
 }
 
 #[tauri::command]
-pub fn install_costume_skins(app: tauri::AppHandle, state: tauri::State<AppState>) -> Result<(), String> {
-    let _operation = bundled_plugins::lock_installation()?;
+pub async fn install_costume_skins(app: tauri::AppHandle, state: tauri::State<'_, AppState>) -> Result<(), String> {
     let dir = plugin_dir(&state)?;
     let game = dir.ancestors().nth(3).ok_or("无效游戏路径")?;
     if !bundled_plugins::has_bepinex(game) {
         return Err("请先安装 BepInEx 模组加载器".into());
     }
     bundled_plugins::require_game_closed()?;
-    deploy_bundled_plugin(&app, game, true).map(|_| ())
+    let download = plugin_releases::download_selected(&app, Plugin::Skins).await;
+    let _operation = bundled_plugins::lock_installation()?;
+    if plugin_dir(&state)? != dir || !bundled_plugins::has_bepinex(game) {
+        return Err("游戏目录或模组框架已改变，请重新安装".into());
+    }
+    bundled_plugins::require_game_closed()?;
+    let package = plugin_releases::available(&app, Plugin::Skins)
+        .ok_or_else(|| download.err().unwrap_or_else(|| "没有可用的插件下载包".into()))?;
+    deploy_bundled_plugin(&app, game, &asset_root(&state)?, &package, true).map(|_| ())
 }
 
-pub(crate) fn deploy_bundled_plugin(app: &tauri::AppHandle, game: &Path, force: bool) -> Result<bool, String> {
+pub(crate) fn deploy_bundled_plugin(app: &tauri::AppHandle, game: &Path, assets: &Path, package: &Package, force: bool) -> Result<bool, String> {
     let dir = plugin_dir_for_game(game);
-    let dll_changed = bundled_plugins::deploy_dll(&dir.join(PLUGIN_DLL), PLUGIN, force, |path| {
-        let settings = read_settings_for_dir(app, Some(&dir))?;
+    let fixed = package_defaults(package)?;
+    let settings = read_settings_for_dir(app, Some(&dir), &fixed)?;
+    validate_against_catalog(&settings, &game_catalog(app, assets)?)?;
+    let dll_changed = bundled_plugins::deploy_dll(&dir.join(PLUGIN_DLL), &package.dll, force, |path| {
         bundled_plugins::write_initial_settings(path, &settings)
     })?;
-    let settings_changed = sync_settings_for_game(app, game)?;
+    let settings_changed = sync_settings_in_dir(&dir, Some(&manager_path(app)?), &fixed)?;
     Ok(dll_changed || settings_changed)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn validate(settings: &SkinSettings) -> Result<(), String> {
+        let data = serde_json::from_str(include_str!("../data/characters.json")).unwrap();
+        validate_against_catalog(settings, &catalog(&data))
+    }
 
     fn sample_settings() -> SkinSettings {
         SkinSettings {

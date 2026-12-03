@@ -38,15 +38,23 @@ pub struct VersionResult {
 pub struct BundledPluginStatus {
     pub installed: bool,
     pub plugin_current: bool,
-    pub plugin_version: &'static str,
+    pub plugin_version: String,
 }
 
 impl BundledPluginStatus {
-    pub(crate) fn from_dll(dll: Option<PathBuf>, bundled: &[u8], version: &'static str) -> Self {
+    pub(crate) fn from_release(dll: Option<PathBuf>, package: Option<&super::plugin_releases::Package>) -> Self {
+        if let Some(package) = package {
+            return Self::from_dll(dll, &package.dll, &package.version.to_string());
+        }
+        let installed = dll.is_some_and(|path| path.is_file());
+        Self { installed, plugin_current: installed, plugin_version: String::new() }
+    }
+
+    pub(crate) fn from_dll(dll: Option<PathBuf>, bundled: &[u8], version: &str) -> Self {
         let installed = dll.as_ref().is_some_and(|path| path.is_file());
         let plugin_current = dll.and_then(|path| fs::read(path).ok())
             .is_some_and(|bytes| bytes == bundled);
-        Self { installed, plugin_current, plugin_version: version }
+        Self { installed, plugin_current, plugin_version: version.to_owned() }
     }
 }
 

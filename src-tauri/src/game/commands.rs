@@ -172,10 +172,10 @@ pub struct BundledGamePlugins {
 }
 
 #[tauri::command]
-pub fn get_bundled_game_plugins(state: tauri::State<AppState>) -> BundledGamePlugins {
+pub fn get_bundled_game_plugins(app: tauri::AppHandle, state: tauri::State<AppState>) -> BundledGamePlugins {
     BundledGamePlugins {
-        dating: crate::interactions::bundled_plugin_status(&state),
-        skins: crate::skins::bundled_plugin_status(&state),
+        dating: crate::interactions::bundled_plugin_status(&app, &state),
+        skins: crate::skins::bundled_plugin_status(&app, &state),
     }
 }
 
@@ -185,6 +185,12 @@ pub async fn sync_bundled_game_plugins(
     state: tauri::State<'_, AppState>,
     game_directory: PathBuf,
 ) -> Result<BundledPluginSync, String> {
+    if get_game_path(&state).as_ref() != Some(&game_directory) || !is_valid_game_path(&game_directory)
+        || !bundled_plugins::has_bepinex(&game_directory)
+    {
+        return Ok(BundledPluginSync::default());
+    }
+    super::plugin_releases::refresh_installed(&app, &game_directory).await;
     let config = state.config.clone();
     tauri::async_runtime::spawn_blocking(move || {
         let _operation = bundled_plugins::lock_installation()?;

@@ -907,8 +907,8 @@
     "modLoaderTab": {
         "setup": {
             "title": "首次設定 · 2/2",
-            "description": "先安裝 BepInEx，再安裝 BrownDustX 和 Configuration Manager。BrownDustX 的安裝包可透過 Wiki 或 Discord 取得。",
-            "progress": "已安裝 {count}/3 個元件",
+            "description": "先安裝 BepInEx，再安裝 BrownDustX 和 Configuration Manager。BD2ModPreview 是必裝工具，請在「工具」中下載。約會與造型外掛可按需要安裝。",
+            "progress": "已安裝 {count}/4 個必裝元件",
             "back": "返回遊戲目錄",
             "finish": "完成設定"
         },
@@ -924,10 +924,12 @@
             "costumeSkins": "造型替換",
             "bundledVersion": "隨附 v{version}",
             "gameDirectory": "遊戲目錄：",
-            "frameworkAndPlugins": "框架與外掛",
+            "frameworkAndPlugins": "遊戲框架與外掛",
+            "tools": "工具",
             "logs": "日誌"
         },
         "descriptions": {
+            "modPreview": "預覽模組和瀏覽官方資源所需的工具。",
             "datingInteractions": "在遊戲中使用官方約會入口和本機 P 預覽。",
             "costumeSkins": "在遊戲中依照對應設定替換角色服裝外觀。",
             "bepinex": "BepInEx 是一個模組框架，BrownDustX 正常運作需要它。",

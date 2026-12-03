@@ -1,3 +1,4 @@
+import { useGameStore } from '../stores/game'
 import { computed, reactive, readonly, toRef } from "vue"
 import { useI18n } from "vue-i18n"
 import { Channel, invoke } from "@tauri-apps/api/core"
@@ -379,6 +380,7 @@ export function useUpdater() {
                 return
             }
 
+            await useGameStore().refreshPluginStatuses()
             state.modPreview = {
                 status: UpdateStatus.Updated,
                 update

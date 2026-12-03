@@ -907,8 +907,8 @@
     "modLoaderTab": {
         "setup": {
             "title": "First-time setup · 2 of 2",
-            "description": "Install BepInEx first, then BrownDustX and Configuration Manager. Use the Wiki or Discord link to find the BrownDustX archive.",
-            "progress": "{count} of 3 components installed",
+            "description": "Install BepInEx first, then BrownDustX and Configuration Manager. Download the required BD2ModPreview under Tools. Dating and skin plugins are optional.",
+            "progress": "{count} of 4 required components installed",
             "back": "Back to game folder",
             "finish": "Finish setup"
         },
@@ -924,10 +924,12 @@
             "costumeSkins": "Costume Skin Replacement",
             "bundledVersion": "Bundled v{version}",
             "gameDirectory": "Game Directory: ",
-            "frameworkAndPlugins": "Framework and Plugins",
+            "frameworkAndPlugins": "Game Framework and Plugins",
+            "tools": "Tools",
             "logs": "Logs"
         },
         "descriptions": {
+            "modPreview": "Required for mod previews and the official resources browser.",
             "datingInteractions": "Use official dating entries and local P previews in the game.",
             "costumeSkins": "Replace costume appearances in the game using skin mappings.",
             "bepinex": "BepInEx is a modding framework. It is required for BrownDustX to work properly.",

@@ -907,8 +907,8 @@
     "modLoaderTab": {
         "setup": {
             "title": "初回セットアップ · 2/2",
-            "description": "BepInEx を先にインストールし、その後 BrownDustX と Configuration Manager をインストールしてください。BrownDustX のアーカイブは Wiki または Discord から入手できます。",
-            "progress": "3 件中 {count} 件をインストール済み",
+            "description": "BepInEx を先にインストールし、次に BrownDustX と Configuration Manager をインストールしてください。「ツール」で必須の BD2ModPreview をダウンロードしてください。デートとスキンのプラグインは任意です。",
+            "progress": "必須コンポーネント 4 件中 {count} 件をインストール済み",
             "back": "ゲームフォルダーに戻る",
             "finish": "セットアップを完了"
         },
@@ -924,10 +924,12 @@
             "costumeSkins": "衣装スキン置換",
             "bundledVersion": "同梱 v{version}",
             "gameDirectory": "ゲームディレクトリ：",
-            "frameworkAndPlugins": "フレームワークとプラグイン",
+            "frameworkAndPlugins": "ゲームのフレームワークとプラグイン",
+            "tools": "ツール",
             "logs": "ログ"
         },
         "descriptions": {
+            "modPreview": "MOD のプレビューと公式リソースの閲覧に必要です。",
             "datingInteractions": "ゲーム内で公式デートとローカル P プレビューを利用できます。",
             "costumeSkins": "設定した対応関係に沿ってゲーム内の衣装の外観を置き換えます。",
             "bepinex": "BepInExはMODフレームワークです。BrownDustXの動作に必要です。",
