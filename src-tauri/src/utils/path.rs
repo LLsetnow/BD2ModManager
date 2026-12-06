@@ -70,16 +70,12 @@ pub fn get_game_dir(config: &BD2Config) -> Option<PathBuf> {
     }
 }
 
-pub fn get_mod_preview_path(app: &AppHandle) -> Option<PathBuf> {
-    if let Ok(path) = app
-        .app_handle()
-        .path()
-        .resolve("tools", BaseDirectory::AppData)
-    {
-        Some(path.join("BD2ModPreview.exe").to_path_buf())
-    } else {
-        None
-    }
+pub fn get_tools_dir() -> Option<PathBuf> {
+    env::current_exe().ok()?.parent().map(|dir| dir.join("tools"))
+}
+
+pub fn get_mod_preview_path(_app: &AppHandle) -> Option<PathBuf> {
+    get_tools_dir().map(|dir| dir.join("BD2ModPreview.exe"))
 }
 
 pub fn get_characters_path(app_handle: &AppHandle) -> Option<PathBuf> {
@@ -91,10 +87,22 @@ pub fn get_characters_path(app_handle: &AppHandle) -> Option<PathBuf> {
 }
 
 pub fn bundled_tool_path(name: &str) -> Option<PathBuf> {
-    let path = env::current_exe().ok()?.parent()?.join("tools").join(name);
+    let path = get_tools_dir()?.join(name);
     path.is_file().then_some(path)
 }
 
 pub fn mod_preview_launch_path(app: &AppHandle) -> Option<PathBuf> {
     bundled_tool_path("BD2ModPreview.exe").or_else(|| get_mod_preview_path(app))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tools_dir_resolves_next_to_executable() {
+        let tools_dir = get_tools_dir().expect("tools dir should resolve");
+        let exe_dir = env::current_exe().unwrap().parent().unwrap().to_path_buf();
+        assert_eq!(tools_dir, exe_dir.join("tools"));
+    }
 }
