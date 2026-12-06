@@ -12,21 +12,22 @@ use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use tauri::{AppHandle, Manager};
 
-const VERSIONS_URL: &str = "https://raw.githubusercontent.com/LLsetnow/BrownDustPlugin/main/plugin-versions.json";
+const RELEASE_LIST_URL: &str = "https://api.github.com/repos/LLsetnow/BrownDustPlugin/releases?per_page=100";
 const RELEASES_URL: &str = "https://github.com/LLsetnow/BrownDustPlugin/releases/download";
 const MAX_PACKAGE: usize = 8 * 1024 * 1024;
 const MAX_METADATA: usize = 64 * 1024;
 const CHECK_INTERVAL: Duration = Duration::from_secs(300);
 static LAST_CHECK: tokio::sync::Mutex<Option<Instant>> = tokio::sync::Mutex::const_new(None);
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub(crate) enum Plugin {
     Dating,
     Skins,
 }
 
 impl Plugin {
-    fn id(self) -> &'static str {
+    pub(crate) fn id(self) -> &'static str {
         match self { Self::Dating => "dating", Self::Skins => "skins" }
     }
 
@@ -37,7 +38,7 @@ impl Plugin {
         }
     }
 
-    fn installed(self, game: &Path) -> bool {
+    pub(crate) fn installed(self, game: &Path) -> bool {
         game.join("BepInEx/plugins").join(self.dll_name().trim_end_matches(".dll"))
             .join(self.dll_name()).is_file()
     }
@@ -64,9 +65,33 @@ pub(crate) struct Package {
 }
 
 #[derive(Deserialize)]
-struct Versions {
-    dating: Version,
-    skins: Version,
+struct Release {
+    tag_name: String,
+    draft: bool,
+    prerelease: bool,
+    assets: Vec<ReleaseAsset>,
+}
+
+#[derive(Deserialize)]
+struct ReleaseAsset {
+    name: String,
+}
+
+impl Release {
+    fn plugin_version(&self, plugin: Plugin) -> Option<Version> {
+        if self.draft || self.prerelease {
+            return None;
+        }
+        let prefix = format!("{}-v", plugin.id());
+        let version = Version::parse(self.tag_name.strip_prefix(&prefix)?).ok()?;
+        let dll = plugin.dll_name().trim_end_matches(".dll");
+        let archive = format!("{dll}-{version}.zip");
+        let signature = format!("{archive}.sig");
+        (version.pre.is_empty()
+            && self.assets.iter().any(|asset| asset.name == archive)
+            && self.assets.iter().any(|asset| asset.name == signature))
+            .then_some(version)
+    }
 }
 
 #[derive(Deserialize)]
@@ -171,41 +196,71 @@ async fn update_package(app: &AppHandle, client: &reqwest::Client, plugin: Plugi
     Ok(())
 }
 
-async fn version_index() -> Result<(reqwest::Client, Versions), String> {
+async fn release_list() -> Result<(reqwest::Client, Vec<Release>), String> {
     let client = reqwest::Client::builder().timeout(Duration::from_secs(12))
         .user_agent("BD2ModManager").build().map_err(|error| error.to_string())?;
-    let index = download(&client, VERSIONS_URL, MAX_METADATA).await?;
-    let versions = serde_json::from_slice(&index).map_err(|error| error.to_string())?;
-    Ok((client, versions))
+    let index = download(&client, RELEASE_LIST_URL, MAX_PACKAGE).await?;
+    let releases = serde_json::from_slice(&index).map_err(|error| error.to_string())?;
+    Ok((client, releases))
 }
 
-pub(crate) async fn download_selected(app: &AppHandle, plugin: Plugin) -> Result<(), String> {
+async fn refresh_package(app: &AppHandle, client: &reqwest::Client, releases: &[Release], plugin: Plugin, tag: Option<&str>) -> Result<(), String> {
+    let version = releases.iter()
+        .filter(|release| tag.is_none_or(|tag| tag == release.tag_name))
+        .filter_map(|release| release.plugin_version(plugin))
+        .max()
+        .ok_or("No published signed plugin release found")?;
+    update_package(app, client, plugin, &version).await
+}
+
+pub(crate) async fn download_selected(app: &AppHandle, plugin: Plugin, tag: Option<&str>) -> Result<(), String> {
     let _operation = LAST_CHECK.lock().await;
-    let (client, versions) = version_index().await?;
-    let version = match plugin { Plugin::Dating => &versions.dating, Plugin::Skins => &versions.skins };
-    update_package(app, &client, plugin, version).await
+    let (client, releases) = release_list().await?;
+    refresh_package(app, &client, &releases, plugin, tag).await
 }
 
-pub(crate) async fn refresh_installed(app: &AppHandle, game: &Path) {
-    let dating_installed = Plugin::Dating.installed(game);
-    let skins_installed = Plugin::Skins.installed(game);
+pub(crate) async fn refresh_installed(app: &AppHandle, game: &Path, config: &crate::config::AppConfig) {
+    let dating_installed = config.auto_update_dating && Plugin::Dating.installed(game);
+    let skins_installed = config.auto_update_skins && Plugin::Skins.installed(game);
     if !dating_installed && !skins_installed { return; }
     let mut last_check = LAST_CHECK.lock().await;
     if last_check.is_some_and(|time| time.elapsed() < CHECK_INTERVAL) { return; }
     *last_check = Some(Instant::now());
     let result = async {
-        let (client, versions) = version_index().await?;
+        let (client, releases) = release_list().await?;
         let (dating, skins) = tokio::join!(
             async {
-                if dating_installed { update_package(app, &client, Plugin::Dating, &versions.dating).await?; }
+                if dating_installed { refresh_package(app, &client, &releases, Plugin::Dating, None).await?; }
                 Ok::<_, String>(())
             },
             async {
-                if skins_installed { update_package(app, &client, Plugin::Skins, &versions.skins).await?; }
+                if skins_installed { refresh_package(app, &client, &releases, Plugin::Skins, None).await?; }
                 Ok::<_, String>(())
             },
         );
         dating.and(skins)
     }.await;
     if let Err(error) = result { log::warn!("Could not refresh game plugins: {error}"); }
+}
+
+#[cfg(test)]
+mod release_tests {
+    use super::*;
+
+    #[test]
+    fn only_considers_stable_published_releases_with_signed_archives() {
+        let releases: Vec<Release> = serde_json::from_value(serde_json::json!([
+            { "tag_name": "dating-v0.5.4", "draft": false, "prerelease": false, "assets": [] },
+            { "tag_name": "dating-v0.5.5", "draft": true, "prerelease": false, "assets": [
+                { "name": "BD2PreviewInteractions-0.5.5.zip" },
+                { "name": "BD2PreviewInteractions-0.5.5.zip.sig" }
+            ] },
+            { "tag_name": "dating-v0.5.3", "draft": false, "prerelease": false, "assets": [
+                { "name": "BD2PreviewInteractions-0.5.3.zip" },
+                { "name": "BD2PreviewInteractions-0.5.3.zip.sig" }
+            ] }
+        ])).unwrap();
+        assert_eq!(releases.iter().filter_map(|release| release.plugin_version(Plugin::Dating)).max(),
+            Some(Version::new(0, 5, 3)));
+    }
 }

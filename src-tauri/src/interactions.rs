@@ -247,7 +247,7 @@ pub fn save_local_interactions(app: tauri::AppHandle, state: tauri::State<AppSta
 }
 
 #[tauri::command]
-pub async fn install_local_interactions(app: tauri::AppHandle, state: tauri::State<'_, AppState>) -> Result<(), String> {
+pub async fn install_local_interactions(app: tauri::AppHandle, state: tauri::State<'_, AppState>, tag: Option<String>) -> Result<(), String> {
     let dir = plugin_dir(&state)?;
     let game = dir.ancestors().nth(3).ok_or("无效游戏路径")?;
     if !bundled_plugins::has_bepinex(game) {
@@ -256,7 +256,8 @@ pub async fn install_local_interactions(app: tauri::AppHandle, state: tauri::Sta
 
     bundled_plugins::require_game_closed()?;
     let assets_directory = asset_library_root(&state)?;
-    let download = plugin_releases::download_selected(&app, Plugin::Dating).await;
+    let download = plugin_releases::download_selected(&app, Plugin::Dating, tag.as_deref()).await;
+    if tag.is_some() { download.as_ref().map_err(Clone::clone)?; }
 
     let _operation = bundled_plugins::lock_installation()?;
     if plugin_dir(&state)? != dir || !bundled_plugins::has_bepinex(game) {
@@ -265,7 +266,22 @@ pub async fn install_local_interactions(app: tauri::AppHandle, state: tauri::Sta
     bundled_plugins::require_game_closed()?;
     let package = plugin_releases::available(&app, Plugin::Dating)
         .ok_or_else(|| download.err().unwrap_or_else(|| "没有可用的插件下载包".into()))?;
+    if tag.is_some_and(|tag| tag != format!("dating-v{}", package.version)) {
+        return Err("PluginReleaseChanged".into());
+    }
     deploy_bundled_plugin(&app, game, &assets_directory, &package, true).map(|_| ())
+}
+
+#[tauri::command]
+pub async fn uninstall_local_interactions(state: tauri::State<'_, AppState>) -> Result<(), String> {
+    let _operation = bundled_plugins::lock_installation()?;
+    bundled_plugins::require_game_closed()?;
+    let dir = plugin_dir(&state)?;
+    match fs::remove_file(dir.join(PLUGIN_DLL)) {
+        Ok(()) => Ok(()),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(_) => Err("PluginRemovalFailed".into()),
+    }
 }
 
 pub(crate) fn deploy_bundled_plugin(

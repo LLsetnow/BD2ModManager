@@ -976,6 +976,26 @@
                     "confirm": "移除 BrownDustX"
                 }
             },
+            "removeTool": {
+                "developerMode": "请在「设置 → 高级」关闭此工具的开发者模式，再管理 GitHub 版本。",
+                "title": "移除 {name}？",
+                "message": "移除程序会保留工具设置和文件。之后可从 GitHub 重新安装。",
+                "failed": "无法移除 {name}。如果工具正在运行，请关闭后重试。"
+            },
+            "removeDatingInteractions": {
+                "title": "移除约会互动插件？",
+                "message": "确定要移除约会互动插件吗？这只会删除插件文件，保留现有设置。",
+                "actions": {
+                    "confirm": "移除插件"
+                }
+            },
+            "removeCostumeSkins": {
+                "title": "移除皮肤替换插件？",
+                "message": "确定要移除皮肤替换插件吗？这只会删除插件文件，保留现有设置。",
+                "actions": {
+                    "confirm": "移除插件"
+                }
+            },
             "removeConfigManager": {
                 "title": "移除 Configuration Manager？",
                 "message": "确定要移除 Configuration Manager 吗？此操作将删除游戏目录中所有 Configuration Manager 文件，且无法撤销。",
@@ -1219,6 +1239,11 @@
         },
         "updates": {
             "label": "更新",
+            "automaticComponents": {
+                "title": "组件自动更新",
+                "description": "只自动检查和更新已安装的组件。",
+                "updateFailed": "无法检查或安装更新。请查看日志了解详情。"
+            },
             "sections": {
                 "updates": {
                     "title": "应用程序更新",

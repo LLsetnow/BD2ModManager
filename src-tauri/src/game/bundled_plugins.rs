@@ -113,7 +113,7 @@ pub struct BundledPluginSync {
 pub(crate) fn synchronize(
     app: &AppHandle,
     game: &Path,
-    assets: &Path,
+    config: &crate::config::AppConfig,
 ) -> Result<BundledPluginSync, String> {
     let mut result = BundledPluginSync::default();
     if !has_bepinex(game) {
@@ -123,10 +123,14 @@ pub(crate) fn synchronize(
     let skins = plugin_releases::available(app, Plugin::Skins);
     let dating_status = crate::interactions::plugin_status_for_game(game, dating.as_ref());
     let skins_status = crate::skins::plugin_status_for_game(game, skins.as_ref());
-    let dating_update = dating.as_ref().filter(|_| dating_status.installed && !dating_status.plugin_current);
-    let skins_update = skins.as_ref().filter(|_| skins_status.installed && !skins_status.plugin_current);
-    if let Some(skins) = skins.as_ref().filter(|_| skins_status.installed && skins_status.plugin_current) {
-        match crate::skins::sync_settings_for_game(app, game, assets, skins) {
+    let assets = config.asset_library_path();
+    let dating_update = dating.as_ref().filter(|_| config.auto_update_dating && dating_status.installed && !dating_status.plugin_current);
+    let skins_update = skins.as_ref().filter(|_| config.auto_update_skins && skins_status.installed && !skins_status.plugin_current);
+    if let Some(skins) = skins.as_ref().filter(|_| {
+        skins_status.installed && skins_status.plugin_current
+            && skins_status.available_version.as_deref() == Some(skins_status.plugin_version.as_str())
+    }) {
+        match crate::skins::sync_settings_for_game(app, game, &assets, skins) {
             Ok(changed) => result.changed |= changed,
             Err(error) => result.errors.push(format!("BD2CostumeSkins: {error}")),
         }
@@ -137,13 +141,13 @@ pub(crate) fn synchronize(
     }
 
     if let Some(package) = dating_update {
-        match crate::interactions::deploy_bundled_plugin(app, game, assets, package, false) {
+        match crate::interactions::deploy_bundled_plugin(app, game, &assets, package, false) {
             Ok(changed) => result.changed |= changed,
             Err(error) => result.errors.push(format!("BD2PreviewInteractions: {error}")),
         }
     }
     if let Some(package) = skins_update {
-        match crate::skins::deploy_bundled_plugin(app, game, assets, package, false) {
+        match crate::skins::deploy_bundled_plugin(app, game, &assets, package, false) {
             Ok(changed) => result.changed |= changed,
             Err(error) => result.errors.push(format!("BD2CostumeSkins: {error}")),
         }

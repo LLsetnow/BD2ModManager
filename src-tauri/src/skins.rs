@@ -346,14 +346,15 @@ pub fn update_costume_skins(app: tauri::AppHandle, state: tauri::State<AppState>
 }
 
 #[tauri::command]
-pub async fn install_costume_skins(app: tauri::AppHandle, state: tauri::State<'_, AppState>) -> Result<(), String> {
+pub async fn install_costume_skins(app: tauri::AppHandle, state: tauri::State<'_, AppState>, tag: Option<String>) -> Result<(), String> {
     let dir = plugin_dir(&state)?;
     let game = dir.ancestors().nth(3).ok_or("无效游戏路径")?;
     if !bundled_plugins::has_bepinex(game) {
         return Err("请先安装 BepInEx 模组加载器".into());
     }
     bundled_plugins::require_game_closed()?;
-    let download = plugin_releases::download_selected(&app, Plugin::Skins).await;
+    let download = plugin_releases::download_selected(&app, Plugin::Skins, tag.as_deref()).await;
+    if tag.is_some() { download.as_ref().map_err(Clone::clone)?; }
     let _operation = bundled_plugins::lock_installation()?;
     if plugin_dir(&state)? != dir || !bundled_plugins::has_bepinex(game) {
         return Err("游戏目录或模组框架已改变，请重新安装".into());
@@ -361,7 +362,22 @@ pub async fn install_costume_skins(app: tauri::AppHandle, state: tauri::State<'_
     bundled_plugins::require_game_closed()?;
     let package = plugin_releases::available(&app, Plugin::Skins)
         .ok_or_else(|| download.err().unwrap_or_else(|| "没有可用的插件下载包".into()))?;
+    if tag.is_some_and(|tag| tag != format!("skins-v{}", package.version)) {
+        return Err("PluginReleaseChanged".into());
+    }
     deploy_bundled_plugin(&app, game, &asset_root(&state)?, &package, true).map(|_| ())
+}
+
+#[tauri::command]
+pub async fn uninstall_costume_skins(state: tauri::State<'_, AppState>) -> Result<(), String> {
+    let _operation = bundled_plugins::lock_installation()?;
+    bundled_plugins::require_game_closed()?;
+    let dir = plugin_dir(&state)?;
+    match fs::remove_file(dir.join(PLUGIN_DLL)) {
+        Ok(()) => Ok(()),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(_) => Err("PluginRemovalFailed".into()),
+    }
 }
 
 pub(crate) fn deploy_bundled_plugin(app: &tauri::AppHandle, game: &Path, assets: &Path, package: &Package, force: bool) -> Result<bool, String> {

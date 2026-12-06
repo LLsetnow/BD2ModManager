@@ -9,7 +9,8 @@ import { useNotificationStore } from "../stores/notification";
 import { useI18n } from "vue-i18n";
 import { useGameStore } from "../stores/game";
 import { useLocalStorage } from "@vueuse/core";
-import { watch } from "vue";
+import { onScopeDispose, watch } from "vue";
+import { useModder } from "./useModder";
 
 export function useAppInitializer() {
   const { t } = useI18n()
@@ -33,10 +34,45 @@ export function useAppInitializer() {
     checkForAppUpdate,
     updateGameData,
   } = useUpdater()
+  const modder = useModder()
 
   let initialized = false
+  let toolUpdateTimer: ReturnType<typeof setInterval> | undefined
+  let toolUpdateCheck: Promise<void> | undefined
   let catalogCheck: Promise<void> | undefined
   let catalogCheckPending = false
+
+  function updateInstalledTools() {
+    if (!initialized || toolUpdateCheck) return
+    toolUpdateCheck = Promise.allSettled([
+      (async () => {
+        if (!settingsStore.settings.autoUpdateModPreview) return
+        await gameStore.refreshPluginStatuses()
+        if (gameStore.modPreviewInstalled && settingsStore.settings.autoUpdateModPreview) {
+          await checkForModPreviewUpdate(true, true)
+        }
+      })(),
+      (async () => {
+        if (!settingsStore.settings.autoUpdateModder) return
+        await modder.refreshModder()
+        if (!modder.installed.value) return
+        const latest = await modder.checkForModderUpdate()
+        if (latest && settingsStore.settings.autoUpdateModder) await modder.installModder(true)
+      })(),
+    ]).then(results => {
+      for (const result of results) {
+        if (result.status === 'rejected') loggingStore.logError('Could not update an installed tool:', result.reason)
+      }
+    }).finally(() => { toolUpdateCheck = undefined })
+  }
+
+  watch(() => [
+    settingsStore.settings.autoUpdateModPreview,
+    settingsStore.settings.autoUpdateModder,
+  ] as const, ([preview, modderEnabled], [previousPreview, previousModder]) => {
+    if ((preview && !previousPreview) || (modderEnabled && !previousModder)) updateInstalledTools()
+  })
+  onScopeDispose(() => clearInterval(toolUpdateTimer))
 
   function refreshGameData() {
     catalogCheckPending = true
@@ -94,7 +130,8 @@ export function useAppInitializer() {
     refreshGameData()
 
     await gameStore.refreshPluginStatuses()
-    void checkForModPreviewUpdate(Boolean(gameStore.modPreviewVersion && settingsStore.settings.autoUpdateModPreview))
+    updateInstalledTools()
+    toolUpdateTimer = setInterval(updateInstalledTools, 5 * 60 * 1000)
 
     let updateAvailable: AppUpdateAvailable | null = null
 

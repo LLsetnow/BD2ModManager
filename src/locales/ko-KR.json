@@ -975,6 +975,26 @@
                     "confirm": "BrownDustX 제거"
                 }
             },
+            "removeTool": {
+                "developerMode": "GitHub 버전을 관리하려면 설정 → 고급에서 이 도구의 개발자 모드를 끄세요.",
+                "title": "{name}을(를) 제거하시겠습니까?",
+                "message": "도구의 설정과 파일은 유지됩니다. GitHub에서 다시 설치할 수 있습니다.",
+                "failed": "{name}을(를) 제거하지 못했습니다. 실행 중인 경우 종료한 뒤 다시 시도하세요."
+            },
+            "removeDatingInteractions": {
+                "title": "데이트 상호작용 플러그인을 제거하시겠습니까?",
+                "message": "플러그인 파일만 삭제하고 설정은 유지합니다. 계속하시겠습니까?",
+                "actions": {
+                    "confirm": "플러그인 제거"
+                }
+            },
+            "removeCostumeSkins": {
+                "title": "의상 스킨 플러그인을 제거하시겠습니까?",
+                "message": "플러그인 파일만 삭제하고 설정은 유지합니다. 계속하시겠습니까?",
+                "actions": {
+                    "confirm": "플러그인 제거"
+                }
+            },
             "removeConfigManager": {
                 "title": "Configuration Manager를 제거하시겠습니까?",
                 "message": "Configuration Manager를 제거하시겠습니까? 게임 디렉터리 내 모든 Configuration Manager 파일이 삭제되며, 이 작업은 되돌릴 수 없습니다.",
@@ -1218,6 +1238,11 @@
         },
         "updates": {
             "label": "업데이트",
+            "automaticComponents": {
+                "title": "구성 요소 자동 업데이트",
+                "description": "설치된 구성 요소만 자동으로 확인하고 업데이트합니다.",
+                "updateFailed": "업데이트를 확인하거나 설치하지 못했습니다. 자세한 내용은 로그를 확인하세요."
+            },
             "sections": {
                 "updates": {
                     "title": "애플리케이션 업데이트",

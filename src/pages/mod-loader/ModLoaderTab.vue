@@ -7,7 +7,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
 import { listen } from '@tauri-apps/api/event';
 
-import { useSettingsStore } from '../../stores/settings';
+import { type DebugPluginKey, useSettingsStore } from '../../stores/settings';
 import { type BundledGamePluginStatus, useGameStore } from '../../stores/game';
 import { LogMessage, useModLoaderLogsStore } from '../../stores/modLoaderLogs';
 import { useHeader } from '../../composables/useHeader';
@@ -17,7 +17,6 @@ import { globalModals } from '../../composables/useGlobalModals';
 import Button from '../../components/common/Button.vue';
 import GithubInstallModal from './modals/GithubInstallModal.vue';
 import ComponentRow from './ComponentRow.vue';
-import Checkbox from '../../components/common/Checkbox.vue';
 import { getErrorMessage } from '../../utils/errors';
 import { UpdateStatus, useUpdater } from '../../composables/useUpdater';
 import { PluginState, Status } from './types';
@@ -65,12 +64,16 @@ const defaultState = (): PluginState => ({ status: Status.NotInstalled, version:
 const bepInExState = ref<PluginState>(defaultState())
 const brownDustXState = ref<PluginState>(defaultState())
 const configurationManagerState = ref<PluginState>(defaultState())
+type GamePlugin = 'brownDustX' | 'dating' | 'skins'
+const brownDustXAvailable = ref<string | null>(null)
+const pluginAction = ref<{ plugin: GamePlugin; updating: boolean } | null>(null)
+const lastCheckedPlugin = ref<GamePlugin | null>(null)
 const bundledPlugins = computed(() => gameStore.bundledPluginUpdates)
-const { modPreviewUpdate, checkForModPreviewUpdate, downloadAndInstallModPreview } = useUpdater()
+const { modPreviewUpdate, checkForModPreviewUpdate, downloadAndInstallModPreview, clearModPreviewUpdate } = useUpdater()
 const bundledRows = computed(() => [
-    { route: 'interactions', install: 'install_local_interactions', label: t('sidebar.tabs.interactions'), description: t('modLoaderTab.descriptions.datingInteractions'), plugin: bundledPlugins.value?.dating },
-    { route: 'skins', install: 'install_costume_skins', label: t('modLoaderTab.labels.costumeSkins'), description: t('modLoaderTab.descriptions.costumeSkins'), plugin: bundledPlugins.value?.skins },
-])
+    { id: 'dating', uninstall: 'uninstall_local_interactions', confirmation: 'removeDatingInteractions', label: t('sidebar.tabs.interactions'), description: t('modLoaderTab.descriptions.datingInteractions'), plugin: bundledPlugins.value?.dating },
+    { id: 'skins', uninstall: 'uninstall_costume_skins', confirmation: 'removeCostumeSkins', label: t('modLoaderTab.labels.costumeSkins'), description: t('modLoaderTab.descriptions.costumeSkins'), plugin: bundledPlugins.value?.skins },
+] as const)
 
 function bundledPluginState(plugin?: BundledGamePluginStatus): PluginState {
     if (!plugin) return defaultState()
@@ -88,6 +91,11 @@ function bundledPluginStatusText(plugin?: BundledGamePluginStatus) {
 const isBepInExDialogOpen = ref(false)
 const isBrownDustXDialogOpen = ref(false)
 const isConfigManagerDialogOpen = ref(false)
+const isDatingDialogOpen = ref(false)
+const isSkinsDialogOpen = ref(false)
+const isPreviewDialogOpen = ref(false)
+const isModderDialogOpen = ref(false)
+const removingTool = ref<DebugPluginKey | null>(null)
 
 const gameDirectorySet = computed(() => !!settingsStore.settings.gameDirectory)
 const bepInExInstalled = computed(() => bepInExState.value.status === Status.Installed)
@@ -99,11 +107,11 @@ let refreshRequest = 0
 
 const installedCount = computed(() => [bepInExState, brownDustXState, configurationManagerState]
     .filter(({ value }) => value.status === Status.Installed || value.status === Status.InstalledButOutdated).length
-    + Number(Boolean(gameStore.modPreviewVersion)))
+    + Number(gameStore.modPreviewInstalled))
 const previewBusy = computed(() => modPreviewUpdate.value?.status === UpdateStatus.CheckingForUpdates
     || modPreviewUpdate.value?.status === UpdateStatus.Downloading || modPreviewUpdate.value?.status === UpdateStatus.Updating)
 const previewState = computed<PluginState>(() => ({
-    status: !gameStore.modPreviewVersion ? Status.NotInstalled
+    status: !gameStore.modPreviewInstalled ? Status.NotInstalled
         : modPreviewUpdate.value?.status === UpdateStatus.UpdateAvailable ? Status.InstalledButOutdated : Status.Installed,
     version: gameStore.modPreviewVersion,
 }))
@@ -122,6 +130,22 @@ const previewMessage = computed(() => {
     return ''
 })
 const componentActionsDisabled = computed(() => !gameDirectorySet.value || isChangingComponents.value || isFinishingSetup.value)
+const actionKeys = 'settingsTab.updates.sections.updates.actions'
+const brownDustXHasUpdate = computed(() => brownDustXAvailable.value !== null)
+const brownDustXStatusText = computed(() => {
+    if (brownDustXAvailable.value) {
+        return t(gameStore.isGameRunning ? 'modLoaderTab.status.waitingForGameExit' : 'modLoaderTab.status.pluginVersionAvailable',
+            { version: brownDustXAvailable.value })
+    }
+    if (lastCheckedPlugin.value === 'brownDustX') return t('settingsTab.updates.status.upToDate')
+})
+
+function gamePluginActionLabel(plugin: GamePlugin, hasUpdate: boolean) {
+    if (pluginAction.value?.plugin === plugin) {
+        return t(pluginAction.value.updating ? 'settingsTab.updates.status.installing' : `${actionKeys}.checkingForUpdates`)
+    }
+    return t(`${actionKeys}.${hasUpdate ? 'update' : 'checkForUpdates'}`)
+}
 const canFinishSetup = computed(() => !isRefreshing.value && !componentActionsDisabled.value && installedCount.value === 4)
 
 function pushLog(level: LogMessage['level'], scope: LogMessage['scope'], message: string) {
@@ -235,31 +259,133 @@ async function installComponent(command: string, scope: LogMessage['scope'], sou
     }
 }
 
-async function installGamePlugin(command: string) {
+async function installGamePlugin(command: string, tag: string) {
     if (componentActionsDisabled.value || !bepInExInstalled.value || gameStore.isGameRunning) return
     isChangingComponents.value = true
     setupError.value = null
     try {
-        await invoke(command)
+        await invoke(command, { tag })
         await gameStore.refreshPluginStatuses()
     } catch (error) {
         if (error === 'GameRunning') await gameStore.syncBundledPlugins()
+        else if (error === 'PluginReleaseChanged') setupError.value = t('modLoaderTab.modals.installFromGithub.failedToLoadVersions')
         else setupError.value = getErrorMessage(t, error)
     } finally {
         isChangingComponents.value = false
     }
 }
 
-async function installOrUpdatePreview() {
-    if (previewBusy.value) return
-    if (modPreviewUpdate.value?.status === UpdateStatus.UpdateAvailable) await downloadAndInstallModPreview()
-    else await checkForModPreviewUpdate(!gameStore.modPreviewVersion)
+async function checkOrUpdateGamePlugin(plugin: GamePlugin, updating: boolean) {
+    const gameDirectory = settingsStore.settings.gameDirectory
+    if (componentActionsDisabled.value || !gameDirectory || (updating && gameStore.isGameRunning)) return
+    isChangingComponents.value = true
+    pluginAction.value = { plugin, updating }
+    lastCheckedPlugin.value = null
+    setupError.value = null
+    try {
+        if (plugin === 'brownDustX') {
+            if (updating) {
+                await invoke('update_browndustx', { gameDirectory })
+                if (settingsStore.settings.gameDirectory === gameDirectory) {
+                    brownDustXAvailable.value = null
+                    await initialize(false)
+                }
+            } else {
+                const version = await invoke<string | null>('check_browndustx_update')
+                if (settingsStore.settings.gameDirectory === gameDirectory) brownDustXAvailable.value = version
+            }
+        } else {
+            const command = updating ? 'update_bundled_plugin' : 'check_bundled_plugin_update'
+            await invoke(command, { plugin, gameDirectory })
+            await gameStore.refreshPluginStatuses()
+        }
+        if (settingsStore.settings.gameDirectory === gameDirectory) lastCheckedPlugin.value = plugin
+    } catch (error) {
+        loggingStore.logError('Could not check or update game plugin:', error)
+        setupError.value = error === 'GameRunning'
+            ? t('common.plugin.gameRunning')
+            : t('settingsTab.updates.automaticComponents.updateFailed')
+    } finally {
+        pluginAction.value = null
+        isChangingComponents.value = false
+    }
 }
 
-async function installOrUpdateModder() {
-    if (modderBusy.value || modderChecking.value) return
-    if (!modderInstalled.value || modderAvailableVersion.value) await installModder()
+async function removeGamePlugin(command: string, confirmation: string) {
+    if (componentActionsDisabled.value || gameStore.isGameRunning) return
+    const result = await confirm.confirm({
+        title: t(`modLoaderTab.confirmations.${confirmation}.title`),
+        message: t(`modLoaderTab.confirmations.${confirmation}.message`),
+        acceptButton: { label: t(`modLoaderTab.confirmations.${confirmation}.actions.confirm`) },
+        rejectButton: { label: t('common.actions.cancel') },
+    })
+    if (!result.confirmed || componentActionsDisabled.value || gameStore.isGameRunning) return
+    isChangingComponents.value = true
+    setupError.value = null
+    try {
+        await invoke(command)
+        await gameStore.refreshPluginStatuses()
+    } catch (error) {
+        setupError.value = error === 'PluginRemovalFailed'
+            ? t('errors.AppError.Unknown')
+            : getErrorMessage(t, error)
+    } finally {
+        isChangingComponents.value = false
+    }
+}
+
+function toolInDeveloperMode(tool: DebugPluginKey) {
+    const debug = settingsStore.settings.debugMode
+    return Boolean(debug?.enabled && debug[tool]?.enabled)
+}
+
+async function loadPreviewRelease() {
+    const update = await checkForModPreviewUpdate()
+    return update?.versionAvailable ?? null
+}
+
+async function installOrUpdatePreview(expectedVersion?: string) {
+    if (previewBusy.value || removingTool.value || toolInDeveloperMode('modPreview')) return
+    const pending = modPreviewUpdate.value
+    if (pending?.status === UpdateStatus.UpdateAvailable && (!expectedVersion || pending.update.versionAvailable === expectedVersion)) {
+        try {
+            await downloadAndInstallModPreview(false, expectedVersion)
+        } catch {
+            // The updater reports failed downloads and installations.
+        }
+    } else if (!expectedVersion) {
+        await checkForModPreviewUpdate()
+    }
+}
+
+async function installOrUpdateModder(expectedVersion?: string) {
+    if (modderBusy.value || modderChecking.value || removingTool.value || toolInDeveloperMode('modder')) return
+    if (expectedVersion || modderAvailableVersion.value) await installModder(false, expectedVersion)
     else await checkForModderUpdate()
+}
+
+async function removeTool(tool: DebugPluginKey, name: string) {
+    const busy = () => tool === 'modPreview' ? previewBusy.value : modderBusy.value || modderChecking.value
+    if (busy() || removingTool.value || toolInDeveloperMode(tool)) return
+    const result = await confirm.confirm({
+        title: t('modLoaderTab.confirmations.removeTool.title', { name }),
+        message: t('modLoaderTab.confirmations.removeTool.message', { name }),
+        acceptButton: { label: t('modLoaderTab.actions.remove') },
+        rejectButton: { label: t('common.actions.cancel') },
+    })
+    if (!result.confirmed || busy() || removingTool.value || toolInDeveloperMode(tool)) return
+    removingTool.value = tool
+    setupError.value = null
+    try {
+        await invoke(tool === 'modPreview' ? 'uninstall_mod_preview' : 'uninstall_modder')
+        if (tool === 'modPreview') clearModPreviewUpdate()
+    } catch (error) {
+        loggingStore.logError('Could not remove tool:', name, error)
+        setupError.value = t('modLoaderTab.confirmations.removeTool.failed', { name })
+    } finally {
+        await Promise.allSettled([gameStore.refreshPluginStatuses(), refreshModder()])
+        removingTool.value = null
+    }
 }
 
 const installFromArchive = (command: string, scope: LogMessage['scope'], path: string) => installComponent(command, scope, { path })
@@ -343,6 +469,8 @@ onBeforeUnmount(() => {
 })
 
 watch(() => settingsStore.settings.gameDirectory, async (newPath) => {
+    brownDustXAvailable.value = null
+    lastCheckedPlugin.value = null
     if (newPath) {
         pushLog('info', 'All', t('modLoaderTab.logs.gameDirectorySet', { path: newPath }))
         await initialize()
@@ -350,6 +478,12 @@ watch(() => settingsStore.settings.gameDirectory, async (newPath) => {
         pushLog('warn', 'All', t('modLoaderTab.logs.gameDirectoryUnset'))
         await initialize(false)
     }
+})
+
+watch(() => gameStore.browndustxVersion?.version, (version, previousVersion) => {
+    if (version === previousVersion) return
+    brownDustXAvailable.value = null
+    if (settingsStore.settings.gameDirectory) void initialize(false)
 })
 
 
@@ -363,8 +497,7 @@ useHeader({
         action: async () => {
             if (isFinishingSetup.value) return
             await Promise.all([
-                gameStore.syncBundledPlugins(),
-                checkForModPreviewUpdate(),
+                gameStore.refreshPluginStatuses().then(() => gameStore.modPreviewInstalled ? checkForModPreviewUpdate() : null),
                 refreshModder().then(() => modderInstalled.value ? checkForModderUpdate() : null),
             ])
             await initialize(true)
@@ -389,6 +522,9 @@ const BROWNDUSTX_ASSETS_FILTER_REGEX = /BrownDustX/i
 const CONFIGMANAGER_RELEASES_URL = 'https://api.github.com/repos/bepinex/BepInEx.ConfigurationManager/releases'
 const CONFIGMANAGER_RECOMMENDED_VERSION = 'v18.2'
 const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
+const BUNDLED_PLUGINS_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/BrownDustPlugin/releases?per_page=100'
+const DATING_PLUGIN_ASSETS_FILTER_REGEX = /BD2PreviewInteractions/i
+const SKINS_PLUGIN_ASSETS_FILTER_REGEX = /BD2CostumeSkins/i
 </script>
 
 <template>
@@ -408,6 +544,28 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
             @close="isConfigManagerDialogOpen = false" @on-version-select="(downloadUrl) => installFromUrl('install_configmanager', 'Configuration Manager', downloadUrl)"
             :releases-url="CONFIGMANAGER_RELEASES_URL" :recommended-version="CONFIGMANAGER_RECOMMENDED_VERSION"
             :assets-filter-regex="CONFIGMANAGER_ASSETS_FILTER_REGEX" />
+
+        <GithubInstallModal v-model:show="isDatingDialogOpen"
+            component-name="BD2PreviewInteractions"
+            @close="isDatingDialogOpen = false" @on-version-select="(_url, tag) => installGamePlugin('install_local_interactions', tag)"
+            :releases-url="BUNDLED_PLUGINS_RELEASES_URL" :assets-filter-regex="DATING_PLUGIN_ASSETS_FILTER_REGEX"
+            :install-recommended-only="true" />
+
+        <GithubInstallModal v-model:show="isSkinsDialogOpen"
+            component-name="BD2CostumeSkins"
+            @close="isSkinsDialogOpen = false" @on-version-select="(_url, tag) => installGamePlugin('install_costume_skins', tag)"
+            :releases-url="BUNDLED_PLUGINS_RELEASES_URL" :assets-filter-regex="SKINS_PLUGIN_ASSETS_FILTER_REGEX"
+            :install-recommended-only="true" />
+
+        <GithubInstallModal v-model:show="isPreviewDialogOpen" component-name="BD2ModPreview"
+            :load-recommended="loadPreviewRelease" install-recommended-only
+            @close="isPreviewDialogOpen = false"
+            @on-version-select="(_url, version) => installOrUpdatePreview(version)" />
+
+        <GithubInstallModal v-model:show="isModderDialogOpen" component-name="BD Modder"
+            :load-recommended="checkForModderUpdate" install-recommended-only
+            @close="isModderDialogOpen = false"
+            @on-version-select="(_url, version) => installOrUpdateModder(version)" />
 
         <div class="flex flex-col flex-1 p-4 min-h-0 gap-2">
 
@@ -459,10 +617,16 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                         @remove="uninstallComponent('uninstall_bepinex', 'removeBepInEx', 'BepInEx')" />
                     <ComponentRow label="BrownDustX" :description="$t('modLoaderTab.descriptions.browndustx')"
                         :state="brownDustXState" :disabled="componentActionsDisabled || isRefreshing" :show-github="true" :requires-bep-in-ex="true"
-                        :bep-in-ex-installed="bepInExInstalled"
+                        :bep-in-ex-installed="bepInExInstalled" :status-text="brownDustXStatusText"
                         @install-from-github="isBrownDustXDialogOpen = true"
                         @install="promptForArchive($t('modLoaderTab.fileDialog.browndustxTitle'), 'install_browndustx', 'BrownDustX')"
-                        @remove="uninstallComponent('uninstall_browndustx', 'removeBrownDustX', 'BrownDustX')" />
+                        @remove="uninstallComponent('uninstall_browndustx', 'removeBrownDustX', 'BrownDustX')">
+                        <template #installed-actions>
+                            <Button variant="text" :label="gamePluginActionLabel('brownDustX', brownDustXHasUpdate)"
+                                :disabled="componentActionsDisabled || isRefreshing || (brownDustXHasUpdate && gameStore.isGameRunning)"
+                                @click="checkOrUpdateGamePlugin('brownDustX', brownDustXHasUpdate)" />
+                        </template>
+                    </ComponentRow>
                     <ComponentRow label="Configuration Manager"
                         :description="$t('modLoaderTab.descriptions.configurationManager')"
                         :state="configurationManagerState" :disabled="componentActionsDisabled || isRefreshing" :show-github="true"
@@ -470,16 +634,17 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                         @install-from-github="isConfigManagerDialogOpen = true"
                         @install="promptForArchive($t('modLoaderTab.fileDialog.configManagerTitle'), 'install_configmanager', 'Configuration Manager')"
                         @remove="uninstallComponent('uninstall_configmanager', 'removeConfigManager', 'Configuration Manager')" />
-                    <ComponentRow v-for="row in bundledRows" :key="row.route" :label="row.label"
+                    <ComponentRow v-for="row in bundledRows" :key="row.id" :label="row.label"
                         :description="row.description" :state="bundledPluginState(row.plugin)"
-                        :status-text="bundledPluginStatusText(row.plugin)" managed>
-                        <template #actions>
-                            <Button v-if="!row.plugin?.installed || !row.plugin.pluginCurrent" variant="text" size="sm"
-                                :label="$t(row.plugin?.installed ? 'settingsTab.updates.sections.updates.actions.update' : 'modLoaderTab.actions.installFromGithub')"
-                                :disabled="componentActionsDisabled || !bepInExInstalled || isRefreshing || gameStore.isGameRunning"
-                                @click="installGamePlugin(row.install)" />
-                            <Button v-if="row.plugin?.installed" variant="text" size="sm" :label="$t('modLoaderTab.actions.manage')"
-                                @click="router.push({ name: row.route })" />
+                        :status-text="bundledPluginStatusText(row.plugin) ?? (lastCheckedPlugin === row.id ? $t('settingsTab.updates.status.upToDate') : undefined)"
+                        :disabled="componentActionsDisabled || isRefreshing || gameStore.isGameRunning || (!row.plugin?.installed && !bepInExInstalled)"
+                        managed show-github github-only
+                        @install-from-github="row.id === 'dating' ? isDatingDialogOpen = true : isSkinsDialogOpen = true"
+                        @remove="removeGamePlugin(row.uninstall, row.confirmation)">
+                        <template #installed-actions>
+                            <Button variant="text" :label="gamePluginActionLabel(row.id, row.plugin?.pluginCurrent === false)"
+                                :disabled="componentActionsDisabled || isRefreshing || (row.plugin?.pluginCurrent === false && gameStore.isGameRunning)"
+                                @click="checkOrUpdateGamePlugin(row.id, row.plugin?.pluginCurrent === false)" />
                         </template>
                     </ComponentRow>
                 </div>
@@ -490,35 +655,39 @@ const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
                     {{ $t('modLoaderTab.labels.tools') }}
                 </h3>
                 <ComponentRow label="BD2ModPreview" :description="$t('modLoaderTab.descriptions.modPreview')"
-                    :state="previewState" managed>
-                    <template #actions>
-                        <Button variant="text" size="sm" :disabled="previewBusy || isFinishingSetup"
-                            :label="$t(!gameStore.modPreviewVersion ? 'modLoaderTab.actions.installFromGithub'
-                                : previewState.status === Status.InstalledButOutdated ? 'settingsTab.updates.sections.updates.actions.update'
-                                : 'settingsTab.updates.sections.updates.actions.checkForUpdates')"
-                            @click="installOrUpdatePreview" />
+                    :state="previewState" managed show-github github-only
+                    :disabled="previewBusy || isFinishingSetup || removingTool !== null || toolInDeveloperMode('modPreview')"
+                    @install-from-github="isPreviewDialogOpen = true" @remove="removeTool('modPreview', 'BD2ModPreview')">
+                    <template #installed-actions>
+                        <Button v-if="!toolInDeveloperMode('modPreview')" variant="text"
+                            :disabled="previewBusy || isFinishingSetup || removingTool !== null"
+                            :label="$t(previewState.status === Status.InstalledButOutdated ? `${actionKeys}.update` : `${actionKeys}.checkForUpdates`)"
+                            @click="installOrUpdatePreview()" />
                     </template>
                 </ComponentRow>
-                <p v-if="previewMessage" class="text-xs pb-2" aria-live="polite"
+                <p v-if="toolInDeveloperMode('modPreview')" class="text-xs pb-2 text-text-secondary">
+                    {{ $t('modLoaderTab.confirmations.removeTool.developerMode') }}
+                </p>
+                <p v-else-if="previewMessage" class="text-xs pb-2" aria-live="polite"
                     :class="modPreviewUpdate?.status === UpdateStatus.Failed ? 'text-error' : 'text-text-secondary'">
                     {{ previewMessage }}
                 </p>
-                <Checkbox input-id="autoUpdateModPreview" :model-value="settingsStore.settings.autoUpdateModPreview"
-                    :label="$t('settingsTab.updates.sections.updates.autoUpdateModPreview.label')"
-                    :description="$t('settingsTab.updates.sections.updates.autoUpdateModPreview.description')"
-                    @update:model-value="settingsStore.saveSettings({ autoUpdateModPreview: $event })" />
                 <div id="bd-modder" class="mt-2">
                     <ComponentRow label="BD Modder" :description="$t('modLoaderTab.descriptions.modder')"
-                        :state="modderState" managed>
-                        <template #actions>
-                            <Button variant="text" size="sm" :disabled="modderBusy || modderChecking"
-                                :label="$t(!modderInstalled ? 'modLoaderTab.actions.installFromGithub'
-                                    : modderState.status === Status.InstalledButOutdated ? 'settingsTab.updates.sections.updates.actions.update'
-                                    : 'settingsTab.updates.sections.updates.actions.checkForUpdates')"
-                                @click="installOrUpdateModder" />
+                        :state="modderState" managed show-github github-only
+                        :disabled="modderBusy || modderChecking || removingTool !== null || toolInDeveloperMode('modder')"
+                        @install-from-github="isModderDialogOpen = true" @remove="removeTool('modder', 'BD Modder')">
+                        <template #installed-actions>
+                            <Button v-if="!toolInDeveloperMode('modder')" variant="text"
+                                :disabled="modderBusy || modderChecking || removingTool !== null"
+                                :label="$t(modderState.status === Status.InstalledButOutdated ? `${actionKeys}.update` : `${actionKeys}.checkForUpdates`)"
+                                @click="installOrUpdateModder()" />
                         </template>
                     </ComponentRow>
-                    <p v-if="modderMessage" class="text-xs pb-2" aria-live="polite"
+                    <p v-if="toolInDeveloperMode('modder')" class="text-xs pb-2 text-text-secondary">
+                        {{ $t('modLoaderTab.confirmations.removeTool.developerMode') }}
+                    </p>
+                    <p v-else-if="modderMessage" class="text-xs pb-2" aria-live="polite"
                         :class="modderError ? 'text-error' : 'text-text-secondary'">
                         {{ modderMessage }}
                     </p>

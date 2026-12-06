@@ -215,9 +215,11 @@ pub fn run() {
             interactions::get_local_interactions,
             interactions::save_local_interactions,
             interactions::install_local_interactions,
+            interactions::uninstall_local_interactions,
             skins::get_costume_skins,
             skins::update_costume_skins,
             skins::install_costume_skins,
+            skins::uninstall_costume_skins,
             ipc::start_preview_ipc,
             ipc::publish_preview_mods,
             // mods
@@ -258,6 +260,10 @@ pub fn run() {
             game::commands::get_configmanager_version,
             game::commands::get_bundled_game_plugins,
             game::commands::sync_bundled_game_plugins,
+            game::commands::check_bundled_plugin_update,
+            game::commands::update_bundled_plugin,
+            game::commands::check_browndustx_update,
+            game::commands::update_browndustx,
             game::commands::install_bepinex,
             game::commands::install_browndustx,
             game::commands::install_configmanager,
@@ -268,6 +274,7 @@ pub fn run() {
             game::commands::get_characters,
             // updater
             updater::commands::get_mod_preview_version,
+            updater::commands::is_mod_preview_installed,
             updater::commands::check_for_app_update,
             #[cfg(not(feature = "portable"))]
             updater::commands::download_app_update,
@@ -275,10 +282,12 @@ pub fn run() {
             updater::commands::install_app_update,
             updater::commands::check_for_mod_preview_update,
             updater::commands::download_mod_preview,
+            updater::commands::uninstall_mod_preview,
             updater::modder::is_modder_installed,
             updater::modder::get_modder_version,
             updater::modder::check_for_modder_update,
             updater::modder::download_modder,
+            updater::modder::uninstall_modder,
             updater::modder::launch_modder,
             updater::commands::update_game_data,
             // migration

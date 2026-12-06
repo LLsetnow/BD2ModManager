@@ -59,9 +59,11 @@ impl BundledPluginStatus {
             bytes.as_deref().and_then(|bytes| plugin.legacy_version(bytes)).map(str::to_owned)
                 .or_else(|| dll.as_ref().and_then(get_dll_version))
         };
+        let newer_than_release = plugin_version.as_deref().zip(available_version.as_deref())
+            .is_some_and(|(installed, available)| compare_versions(installed, available).is_gt());
         Self {
             installed,
-            plugin_current: package.map_or(installed, |_| matches_release),
+            plugin_current: package.map_or(installed, |_| matches_release || newer_than_release),
             plugin_version: plugin_version.unwrap_or_default(),
             available_version,
         }

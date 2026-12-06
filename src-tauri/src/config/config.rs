@@ -95,9 +95,12 @@ pub struct AppConfig {
     pub check_for_app_updates: bool,
     pub auto_download_game_data: bool,
     pub auto_update_mod_preview: bool,
+    pub auto_update_brown_dust_x: bool,
+    pub auto_update_dating: bool,
+    pub auto_update_skins: bool,
+    pub auto_update_modder: bool,
     pub skip_update_version: Option<String>,
     pub is_first_launch: bool,
-    pub update_channel: String,
     pub debug_mode: DebugModeConfig,
 }
 
@@ -114,11 +117,14 @@ pub struct PartialAppConfig {
     pub check_for_app_updates: Option<bool>,
     pub auto_download_game_data: Option<bool>,
     pub auto_update_mod_preview: Option<bool>,
+    pub auto_update_brown_dust_x: Option<bool>,
+    pub auto_update_dating: Option<bool>,
+    pub auto_update_skins: Option<bool>,
+    pub auto_update_modder: Option<bool>,
     pub skip_update_version: Option<String>,
     pub auto_sync_mods: Option<bool>,
     pub auto_sync_mods_delay: Option<u64>,
     pub is_first_launch: Option<bool>,
-    pub update_channel: Option<String>,
     pub debug_mode: Option<DebugModeConfig>,
 }
 
@@ -174,8 +180,17 @@ impl AppConfig {
         if let Some(auto_update_mod_preview) = partial.auto_update_mod_preview {
             self.auto_update_mod_preview = auto_update_mod_preview;
         }
-        if let Some(update_channel) = partial.update_channel {
-            self.update_channel = update_channel;
+        if let Some(value) = partial.auto_update_brown_dust_x {
+            self.auto_update_brown_dust_x = value;
+        }
+        if let Some(value) = partial.auto_update_dating {
+            self.auto_update_dating = value;
+        }
+        if let Some(value) = partial.auto_update_skins {
+            self.auto_update_skins = value;
+        }
+        if let Some(value) = partial.auto_update_modder {
+            self.auto_update_modder = value;
         }
         if let Some(skip_update_version) = partial.skip_update_version {
             self.skip_update_version = Some(skip_update_version);
@@ -208,11 +223,14 @@ impl Default for AppConfig {
             check_for_app_updates: true,
             auto_download_game_data: true,
             auto_update_mod_preview: true,
+            auto_update_brown_dust_x: true,
+            auto_update_dating: true,
+            auto_update_skins: true,
+            auto_update_modder: true,
             skip_update_version: None,
             auto_sync_mods: true,
             auto_sync_mods_delay: 3000,
             is_first_launch: true,
-            update_channel: "stable".into(),
             debug_mode: DebugModeConfig::default(),
         }
     }
@@ -231,11 +249,14 @@ impl Default for PartialAppConfig {
             check_for_app_updates: None,
             auto_download_game_data: None,
             auto_update_mod_preview: None,
+            auto_update_brown_dust_x: None,
+            auto_update_dating: None,
+            auto_update_skins: None,
+            auto_update_modder: None,
             skip_update_version: None,
             auto_sync_mods: None,
             auto_sync_mods_delay: None,
             is_first_launch: None,
-            update_channel: None,
             debug_mode: None,
         }
     }

@@ -975,6 +975,26 @@
                     "confirm": "BrownDustX を削除"
                 }
             },
+            "removeTool": {
+                "developerMode": "GitHub 版を管理するには、「設定 → 詳細」でこのツールの開発者モードを無効にしてください。",
+                "title": "{name} を削除しますか？",
+                "message": "ツールの設定とファイルは保持されます。GitHub から再インストールできます。",
+                "failed": "{name} を削除できませんでした。起動中の場合は終了してから再試行してください。"
+            },
+            "removeDatingInteractions": {
+                "title": "デート機能プラグインを削除しますか？",
+                "message": "プラグインファイルのみを削除し、設定は保持します。続行しますか？",
+                "actions": {
+                    "confirm": "プラグインを削除"
+                }
+            },
+            "removeCostumeSkins": {
+                "title": "衣装スキンプラグインを削除しますか？",
+                "message": "プラグインファイルのみを削除し、設定は保持します。続行しますか？",
+                "actions": {
+                    "confirm": "プラグインを削除"
+                }
+            },
             "removeConfigManager": {
                 "title": "Configuration Manager を削除しますか？",
                 "message": "Configuration Manager を削除してもよろしいですか？ゲームディレクトリ内のすべての Configuration Manager ファイルが削除されます。この操作は取り消せません。",
@@ -1218,6 +1238,11 @@
         },
         "updates": {
             "label": "アップデート",
+            "automaticComponents": {
+                "title": "コンポーネントの自動更新",
+                "description": "インストール済みのコンポーネントだけを自動で確認し、更新します。",
+                "updateFailed": "更新の確認またはインストールができませんでした。詳しくはログを確認してください。"
+            },
             "sections": {
                 "updates": {
                     "title": "アプリケーションのアップデート",

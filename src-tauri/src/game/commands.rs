@@ -5,6 +5,7 @@ use log::{info, warn};
 
 use crate::AppState;
 use super::bundled_plugins::{self, BundledPluginSync};
+use super::plugin_releases::{self, Plugin};
 
 fn get_game_path(state: &AppState) -> Option<PathBuf> {
     let config = state.config.lock().unwrap();
@@ -123,7 +124,7 @@ pub fn launch_game(
     }
 
     if !vanilla && is_valid_game_path(&game_path) {
-        match bundled_plugins::synchronize(&app, &game_path, &config.asset_library_path()) {
+        match bundled_plugins::synchronize(&app, &game_path, &config) {
             Ok(result) => {
                 for error in result.errors {
                     warn!("Could not update a bundled plugin before launching the game: {error}");
@@ -180,6 +181,58 @@ pub fn get_bundled_game_plugins(app: tauri::AppHandle, state: tauri::State<AppSt
 }
 
 #[tauri::command]
+pub(crate) async fn check_bundled_plugin_update(
+    app: tauri::AppHandle, state: tauri::State<'_, AppState>, plugin: Plugin,
+) -> Result<(), String> {
+    if get_game_path(&state).is_some_and(|game| plugin.installed(&game)) {
+        plugin_releases::download_selected(&app, plugin, None).await?;
+    }
+    Ok(())
+}
+
+#[tauri::command]
+pub(crate) fn update_bundled_plugin(
+    app: tauri::AppHandle, state: tauri::State<'_, AppState>, plugin: Plugin, game_directory: PathBuf,
+) -> Result<(), String> {
+    let _operation = bundled_plugins::lock_installation()?;
+    let config = state.config.lock().map_err(|error| error.to_string())?;
+    if config.game_directory.as_deref().map(Path::new) != Some(game_directory.as_path())
+        || !is_valid_game_path(&game_directory) || !bundled_plugins::has_bepinex(&game_directory)
+        || !plugin.installed(&game_directory)
+    {
+        return Ok(());
+    }
+    bundled_plugins::require_game_closed()?;
+    let Some(package) = plugin_releases::available(&app, plugin) else { return Ok(()); };
+    let status = match plugin {
+        Plugin::Dating => crate::interactions::plugin_status_for_game(&game_directory, Some(&package)),
+        Plugin::Skins => crate::skins::plugin_status_for_game(&game_directory, Some(&package)),
+    };
+    if status.plugin_current { return Ok(()); }
+    let assets = config.asset_library_path();
+    match plugin {
+        Plugin::Dating => crate::interactions::deploy_bundled_plugin(&app, &game_directory, &assets, &package, false),
+        Plugin::Skins => crate::skins::deploy_bundled_plugin(&app, &game_directory, &assets, &package, false),
+    }.map(|_| ())
+}
+
+#[tauri::command]
+pub async fn check_browndustx_update(state: tauri::State<'_, AppState>) -> Result<Option<String>, String> {
+    let Some(game) = get_game_path(&state) else { return Ok(None); };
+    installer::check_browndustx_update(&game).await.map(|release| release.map(|release| release.version))
+}
+
+#[tauri::command]
+pub async fn update_browndustx(
+    app: tauri::AppHandle, state: tauri::State<'_, AppState>, game_directory: PathBuf,
+) -> Result<bool, String> {
+    if get_game_path(&state).as_ref() != Some(&game_directory) || !is_valid_game_path(&game_directory) {
+        return Ok(false);
+    }
+    installer::update_browndustx(&app, &state, &game_directory, false).await
+}
+
+#[tauri::command]
 pub async fn sync_bundled_game_plugins(
     app: tauri::AppHandle,
     state: tauri::State<'_, AppState>,
@@ -190,7 +243,19 @@ pub async fn sync_bundled_game_plugins(
     {
         return Ok(BundledPluginSync::default());
     }
-    super::plugin_releases::refresh_installed(&app, &game_directory).await;
+    let preferences = state.config.lock().map_err(|error| error.to_string())?.get_config().clone();
+    let (bdx, ()) = tokio::join!(
+        async {
+            if preferences.auto_update_brown_dust_x && bundled_plugins::require_game_closed().is_ok() {
+                match installer::update_browndustx(&app, &state, &game_directory, true).await {
+                    Ok(changed) => return changed,
+                    Err(error) => warn!("Could not automatically update BrownDustX: {error}"),
+                }
+            }
+            false
+        },
+        plugin_releases::refresh_installed(&app, &game_directory, &preferences)
+    );
     let config = state.config.clone();
     tauri::async_runtime::spawn_blocking(move || {
         let _operation = bundled_plugins::lock_installation()?;
@@ -200,7 +265,9 @@ pub async fn sync_bundled_game_plugins(
         {
             return Ok(BundledPluginSync::default());
         }
-        bundled_plugins::synchronize(&app, &game_directory, &config.asset_library_path())
+        let mut result = bundled_plugins::synchronize(&app, &game_directory, &config)?;
+        result.changed |= bdx;
+        Ok(result)
     })
     .await
     .map_err(|e| e.to_string())?

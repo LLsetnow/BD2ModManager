@@ -4,7 +4,6 @@ import { DownloadIcon, TriangleAlert } from '@lucide/vue';
 import Modal from '../../../components/common/Modal.vue';
 import Button from '../../../components/common/Button.vue';
 import Checkbox from '../../../components/common/Checkbox.vue';
-import { platform } from '@tauri-apps/plugin-os';
 import { useLoggingStore } from '../../../stores/logging';
 
 const loggingStore = useLoggingStore()
@@ -16,7 +15,7 @@ const showModal = defineModel('show', {
 
 const emit = defineEmits<{
     close: []
-    onVersionSelect: [downloadUrl: string]
+    onVersionSelect: [downloadUrl: string, tag: string]
 }>()
 
 const props = defineProps({
@@ -30,7 +29,7 @@ const props = defineProps({
     },
     releasesUrl: {
         type: String,
-        required: true
+        required: false
     },
     recommendedVersion: {
         type: String,
@@ -40,18 +39,21 @@ const props = defineProps({
     assetsFilterRegex: {
         type: RegExp,
         required: false
+    },
+    installRecommendedOnly: {
+        type: Boolean,
+        default: false
+    },
+    loadRecommended: {
+        type: Function as import('vue').PropType<() => Promise<string | null>>,
+        required: false
     }
 })
 
 interface GithubRelease {
     version: string;
-    published_at: string;
-    releases_url: string;
-    assets: {
-        name: string;
-        size: number;
-        download_url: string;
-    }[];
+    published_at?: string;
+    downloadUrl: string;
 }
 
 const isLoading = ref(false)
@@ -66,37 +68,42 @@ const resolvedRecommendedVersion = computed(() =>
 function filterAssets(assets: any[]) {
     if (!props.assetsFilterRegex) return assets
 
-    const currentPlatform = platform()
-    return assets.filter(asset => {
-        return currentPlatform === 'windows'
-            ? props.assetsFilterRegex?.test(asset.name) && asset.name.endsWith('.zip')
-            : true;
-    });
+    return assets.filter(asset => props.assetsFilterRegex?.test(asset.name) && asset.name.endsWith('.zip'))
 }
 
 async function getReleases() {
     isLoading.value = true
 
     try {
+        if (props.loadRecommended) {
+            const version = await props.loadRecommended()
+            releases.value = version ? [{ version, downloadUrl: '' }] : []
+            return
+        }
+        if (!props.releasesUrl) return
         const response = await fetch(props.releasesUrl)
         if (!response.ok) throw new Error(`GitHub returned ${response.status}`)
 
         const data: any[] = await response.json()
-        
-        // sort by published date
-        // data.sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())
 
         // filter out pre-releases and limit to 10, then map to our GithubRelease type, filtering the assets
-        releases.value = data.filter((release: any) => !release.prerelease).map(release => ({
+        releases.value = data.filter((release: any) => !release.prerelease && !release.draft).map(release => ({
             version: release.tag_name,
             published_at: release.published_at,
-            releases_url: release.html_url,
-            assets: filterAssets(release.assets).map((asset: any) => ({
-                name: asset.name,
-                size: asset.size,
-                download_url: asset.browser_download_url
-            }))
-        })).filter(release => release.assets.length > 0).slice(0, 10)
+            downloadUrl: filterAssets(release.assets)
+                .find(asset => !props.installRecommendedOnly || release.assets.some((signature: { name: string }) => signature.name === `${asset.name}.sig`))
+                ?.browser_download_url,
+        })).filter(release => release.downloadUrl)
+
+        if (props.installRecommendedOnly) {
+            const components = (tag: string) => tag.match(/-v(\d+)\.(\d+)\.(\d+)$/)?.slice(1).map(Number)
+            releases.value = releases.value.filter(release => components(release.version))
+            releases.value.sort((left, right) => {
+                const a = components(left.version)!
+                const b = components(right.version)!
+                return b[0] - a[0] || b[1] - a[1] || b[2] - a[2]
+            })
+        }
 
         // put the recommended version on top
         if (props.recommendedVersion !== 'latest') {
@@ -106,7 +113,9 @@ async function getReleases() {
                 return 0;
             });
         }
+        releases.value = releases.value.slice(0, 10)
     } catch (error) {
+        releases.value = []
         loggingStore.logError(`Error getting github releases from ${props.releasesUrl}:`, error)
     } finally {
         isLoading.value = false
@@ -115,7 +124,7 @@ async function getReleases() {
 
 watch(() => showModal.value,
     async (newVal) => {
-        if (newVal && releases.value.length === 0) {
+        if (newVal && !isLoading.value) {
             await getReleases();
         }
     }
@@ -125,9 +134,9 @@ function formatDate(dateString: string) {
     return new Date(dateString).toLocaleDateString()
 }
 
-function handleVersionSelected(downloadUrl: string) {
+function handleVersionSelected(downloadUrl: string, tag: string) {
     showModal.value = false
-    emit('onVersionSelect', downloadUrl)
+    emit('onVersionSelect', downloadUrl, tag)
 }
 </script>
 
@@ -146,7 +155,7 @@ function handleVersionSelected(downloadUrl: string) {
             </div>
 
             <div v-else-if="releases.length > 0" class="space-y-4">
-                <div v-if="enableOtherVersions">
+                <div v-if="enableOtherVersions && !props.installRecommendedOnly">
                     <p class="text-sm text-warning flex gap-2">
                         <TriangleAlert class="w-4 h-4 shrink-0 text-warning" />
                         {{ $t('modLoaderTab.modals.installFromGithub.enableOtherVersionsWarning') }}
@@ -172,7 +181,7 @@ function handleVersionSelected(downloadUrl: string) {
                                         {{ $t('modLoaderTab.modals.installFromGithub.badges.recommended') }}
                                     </span>
                                 </div>
-                                <span class="text-sm font-mono text-text-secondary">
+                                <span v-if="release.published_at" class="text-sm font-mono text-text-secondary">
                                     {{ formatDate(release.published_at) }}
                                 </span>
                             </div>
@@ -180,14 +189,14 @@ function handleVersionSelected(downloadUrl: string) {
                                 variant="default"
                                 :icon="DownloadIcon"
                                 :label="$t('modLoaderTab.modals.installFromGithub.actions.install')"
-                                :disabled="release.version !== resolvedRecommendedVersion && !enableOtherVersions"
-                                @click="handleVersionSelected(release.assets[0].download_url)"
+                                :disabled="release.version !== resolvedRecommendedVersion && (props.installRecommendedOnly || !enableOtherVersions)"
+                                @click="handleVersionSelected(release.downloadUrl, release.version)"
                             />
                         </div>
                     </div>
                 </div>
 
-                <div class="border-border-default space-y-2">
+                <div v-if="!props.installRecommendedOnly" class="border-border-default space-y-2">
                     <Checkbox
                         v-model="enableOtherVersions"
                         :label="$t('modLoaderTab.modals.installFromGithub.options.enableOtherVersions')"
