@@ -202,22 +202,24 @@ async function handleOpenFolder(path: string | null | undefined) {
 
 <template>
     <TabPanel>
-        <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-8">
             <Section :title="$t('settingsTab.advanced.sections.debugMode.title')">
                 <div class="flex flex-col gap-4">
-                    <Checkbox
-                        input-id="debug-mode-enabled"
-                        :model-value="debugMode.enabled"
-                        :label="$t('settingsTab.advanced.sections.debugMode.enable.label')"
-                        :description="$t('settingsTab.advanced.sections.debugMode.enable.description')"
-                        @update:model-value="onDebugModeToggle"
-                    />
+                    <div class="flex items-start gap-3">
+                        <Checkbox
+                            input-id="debug-mode-enabled"
+                            :model-value="debugMode.enabled"
+                            :label="$t('settingsTab.advanced.sections.debugMode.enable.label')"
+                            :description="$t('settingsTab.advanced.sections.debugMode.enable.description')"
+                            @update:model-value="onDebugModeToggle"
+                        />
+                    </div>
 
-                    <div v-if="debugMode.enabled" class="flex flex-col gap-3 pt-1">
+                    <div v-if="debugMode.enabled" class="flex flex-col gap-4">
                         <div
                             v-for="plugin in plugins"
                             :key="plugin.key"
-                            class="flex flex-col gap-3 rounded-md border border-border-default bg-surface-panel/60 p-4"
+                            class="flex flex-col gap-4 rounded-lg border border-border-subtle bg-surface-card p-4"
                         >
                             <div class="flex items-start justify-between gap-4">
                                 <Checkbox
@@ -227,18 +229,23 @@ async function handleOpenFolder(path: string | null | undefined) {
                                     :description="$t(plugin.descriptionKey)"
                                     @update:model-value="onPluginDevToggle(plugin.key, $event)"
                                 />
-                                <span class="shrink-0 rounded border border-border-default px-2 py-0.5 font-mono text-xs text-text-secondary">
+                                <span class="shrink-0 rounded border border-border-subtle bg-surface-panel px-2 py-0.5 font-mono text-xs text-text-secondary">
                                     {{ plugin.launchCommand }}
                                 </span>
                             </div>
 
-                            <div v-if="debugMode[plugin.key].enabled" class="flex flex-col gap-2 pl-7">
-                                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[140px_minmax(0,1fr)] sm:items-center">
-                                    <label class="text-sm font-medium text-text-primary">
-                                        {{ $t('settingsTab.advanced.sections.debugMode.repoPath.label') }}
-                                        <span class="text-error">*</span>
-                                    </label>
-                                    <div class="flex items-center gap-2">
+                            <div v-if="debugMode[plugin.key].enabled" class="flex flex-col gap-2">
+                                <div class="grid grid-cols-3 items-center gap-4">
+                                    <div class="flex flex-col gap-0.5">
+                                        <label class="text-sm font-medium text-text-primary">
+                                            {{ $t('settingsTab.advanced.sections.debugMode.repoPath.label') }}
+                                            <span class="text-error">*</span>
+                                        </label>
+                                        <p class="text-xs text-text-secondary">
+                                            {{ $t(plugin.repoHintKey) }}
+                                        </p>
+                                    </div>
+                                    <div class="col-span-2 flex min-w-0 items-center gap-2">
                                         <Input
                                             class="w-full min-w-32"
                                             :model-value="debugMode[plugin.key].repoPath ?? ''"
@@ -248,7 +255,7 @@ async function handleOpenFolder(path: string | null | undefined) {
                                         <Button
                                             :label="$t('common.actions.browse')"
                                             :icon="Folder"
-                                            class="whitespace-nowrap min-w-28"
+                                            class="whitespace-nowrap min-w-32"
                                             @click="handleBrowseRepo(plugin)"
                                         />
                                         <Button
@@ -266,31 +273,31 @@ async function handleOpenFolder(path: string | null | undefined) {
                                     </div>
                                 </div>
 
-                                <p class="text-xs text-text-secondary">
-                                    {{ $t(plugin.repoHintKey) }}
-                                </p>
-
-                                <p
-                                    v-if="!debugMode[plugin.key].repoPath"
-                                    class="flex items-center gap-1.5 text-xs text-warning"
-                                >
-                                    <AlertTriangle class="h-3.5 w-3.5 shrink-0" />
-                                    {{ $t('settingsTab.advanced.sections.debugMode.status.missingRepo') }}
-                                </p>
-                                <p
-                                    v-else-if="repoValid[plugin.key] === false"
-                                    class="flex items-center gap-1.5 text-xs text-error"
-                                >
-                                    <AlertTriangle class="h-3.5 w-3.5 shrink-0" />
-                                    {{ $t('settingsTab.advanced.sections.debugMode.status.invalidRepo', { plugin: plugin.label }) }}
-                                </p>
-                                <p
-                                    v-else-if="repoValid[plugin.key] === true"
-                                    class="flex items-center gap-1.5 text-xs text-success"
-                                >
-                                    <CheckCircle2 class="h-3.5 w-3.5 shrink-0" />
-                                    {{ $t('settingsTab.advanced.sections.debugMode.status.ready') }}
-                                </p>
+                                <div class="grid grid-cols-3 gap-4">
+                                    <div class="col-start-2 col-span-2">
+                                        <p
+                                            v-if="!debugMode[plugin.key].repoPath"
+                                            class="flex items-center gap-1.5 text-xs text-warning"
+                                        >
+                                            <AlertTriangle class="h-3.5 w-3.5 shrink-0" />
+                                            {{ $t('settingsTab.advanced.sections.debugMode.status.missingRepo') }}
+                                        </p>
+                                        <p
+                                            v-else-if="repoValid[plugin.key] === false"
+                                            class="flex items-center gap-1.5 text-xs text-error"
+                                        >
+                                            <AlertTriangle class="h-3.5 w-3.5 shrink-0" />
+                                            {{ $t('settingsTab.advanced.sections.debugMode.status.invalidRepo', { plugin: plugin.label }) }}
+                                        </p>
+                                        <p
+                                            v-else-if="repoValid[plugin.key] === true"
+                                            class="flex items-center gap-1.5 text-xs text-success"
+                                        >
+                                            <CheckCircle2 class="h-3.5 w-3.5 shrink-0" />
+                                            {{ $t('settingsTab.advanced.sections.debugMode.status.ready') }}
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

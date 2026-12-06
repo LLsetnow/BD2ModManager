@@ -13,7 +13,7 @@ defineProps<{
             <span class="text-lg font-semibold text-text-primary">
                 {{ title }}
             </span>
-            <span v-if="description" class="text-text-secondary">
+            <span v-if="description" class="text-xs text-text-secondary">
                 {{ description }}
             </span>
         </div>

@@ -39,36 +39,36 @@ const modTypeDisplayOptions = computed(() => [
 
 <template>
     <TabPanel>
-        <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-8">
             <Section :title="$t('settingsTab.interface.sections.columns.title')">
                 <div class="flex flex-col gap-4">
-                    <div class="flex flex-col gap-1">
-                        <label class="text-sm font-medium">
-                            {{ $t('settingsTab.interface.sections.columns.visibleColumns.label') }}
-                        </label>
-                        <Select v-model="preferencesStore.visibleModListColumns" :options="columnsOptions"
-                            option-label="label" option-value="value" class="w-full" multiple />
-                        <p class="text-xs text-text-secondary">
-                            {{ $t('settingsTab.interface.sections.columns.visibleColumns.description') }}
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col gap-4">
-                        <div class="grid grid-cols-3">
-                            <div class="flex flex-col">
-                                <span class="text-sm font-medium">{{
-                                    $t('settingsTab.interface.sections.modNameColumn.label') }}</span>
-                                <p class="text-xs text-text-secondary">{{
-                                    $t('settingsTab.interface.sections.modNameColumn.description') }}</p>
-                            </div>
-                            <Select :model-value="preferencesStore.modNameDisplay"
-                                @update:model-value="preferencesStore.modNameDisplay = $event"
-                                :options="modNameDisplayOptions" class="col-span-2" />
+                    <div class="grid grid-cols-3 items-center gap-4">
+                        <div class="flex flex-col gap-0.5">
+                            <label class="text-sm font-medium">
+                                {{ $t('settingsTab.interface.sections.columns.visibleColumns.label') }}
+                            </label>
+                            <p class="text-xs text-text-secondary">
+                                {{ $t('settingsTab.interface.sections.columns.visibleColumns.description') }}
+                            </p>
                         </div>
+                        <Select v-model="preferencesStore.visibleModListColumns" :options="columnsOptions"
+                            option-label="label" option-value="value" class="col-span-2 w-full" multiple />
                     </div>
 
-                    <div class="grid grid-cols-3">
-                        <div class="flex flex-col">
+                    <div class="grid grid-cols-3 items-center gap-4">
+                        <div class="flex flex-col gap-0.5">
+                            <span class="text-sm font-medium">{{
+                                $t('settingsTab.interface.sections.modNameColumn.label') }}</span>
+                            <p class="text-xs text-text-secondary">{{
+                                $t('settingsTab.interface.sections.modNameColumn.description') }}</p>
+                        </div>
+                        <Select :model-value="preferencesStore.modNameDisplay"
+                            @update:model-value="preferencesStore.modNameDisplay = $event"
+                            :options="modNameDisplayOptions" class="col-span-2" />
+                    </div>
+
+                    <div class="grid grid-cols-3 items-center gap-4">
+                        <div class="flex flex-col gap-0.5">
                             <span class="text-sm font-medium">{{
                                 $t('settingsTab.interface.sections.characterColumn.label')
                             }}</span>
@@ -81,26 +81,24 @@ const modTypeDisplayOptions = computed(() => [
                             :options="characterDisplayOptions" class="col-span-2" />
                     </div>
 
-                    <div class="flex flex-col gap-4">
-                        <div class="grid grid-cols-3">
-                            <div class="flex flex-col">
-                                <span class="text-sm font-medium">{{
-                                    $t('settingsTab.interface.sections.modTypeColumn.label')
-                                    }}</span>
-                                <p class="text-xs text-text-secondary">{{
-                                    $t('settingsTab.interface.sections.modTypeColumn.description') }}
-                                </p>
-                            </div>
-                            <Select :model-value="preferencesStore.modTypeDisplay"
-                                @update:model-value="preferencesStore.modTypeDisplay = $event"
-                                :options="modTypeDisplayOptions" class="col-span-2" />
+                    <div class="grid grid-cols-3 items-center gap-4">
+                        <div class="flex flex-col gap-0.5">
+                            <span class="text-sm font-medium">{{
+                                $t('settingsTab.interface.sections.modTypeColumn.label')
+                            }}</span>
+                            <p class="text-xs text-text-secondary">{{
+                                $t('settingsTab.interface.sections.modTypeColumn.description') }}
+                            </p>
                         </div>
+                        <Select :model-value="preferencesStore.modTypeDisplay"
+                            @update:model-value="preferencesStore.modTypeDisplay = $event"
+                            :options="modTypeDisplayOptions" class="col-span-2" />
+                    </div>
 
-                        <div class="flex items-start gap-3">
-                            <Checkbox v-model="preferencesStore.enableModTypeColors"
-                                :label="$t('settingsTab.interface.sections.modTypeColumn.enableColors.label')"
-                                :description="$t('settingsTab.interface.sections.modTypeColumn.enableColors.description')" />
-                        </div>
+                    <div class="flex items-start gap-3">
+                        <Checkbox v-model="preferencesStore.enableModTypeColors"
+                            :label="$t('settingsTab.interface.sections.modTypeColumn.enableColors.label')"
+                            :description="$t('settingsTab.interface.sections.modTypeColumn.enableColors.description')" />
                     </div>
                 </div>
             </Section>

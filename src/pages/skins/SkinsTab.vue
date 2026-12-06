@@ -1,14 +1,18 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useCharactersStore } from '../../stores/characters'
+import { useCharactersStore, type Character } from '../../stores/characters'
 import { useGameStore } from '../../stores/game'
+import { useModsStore, type BD2Mod } from '../../stores/mods'
+import { useNotificationStore } from '../../stores/notification'
+import { getErrorMessage } from '../../utils/errors'
 import { getCharName, useLang } from '../../utils/formatCharName'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
-import { Shirt, RefreshCw, ArrowRight } from '@lucide/vue'
+import { Shirt, RefreshCw, ArrowRight, SlidersHorizontal } from '@lucide/vue'
 import { convertFileSrc, invoke } from '@tauri-apps/api/core'
 import Image from '../../components/common/Image.vue'
 import ToggleSwitch from '../../components/common/ToggleSwitch.vue'
+import CharacterModal from '../characters/modals/CharacterModal.vue'
 
 type Mapping = { sourceId: string; targetId: string; label: string; enabled: boolean }
 type Settings = { schemaVersion: number; enabled: boolean; mappings: Mapping[]; selectedSkins: Record<string, string> }
@@ -21,9 +25,58 @@ type Status = { settings: Settings; costumes: Costume[]; installed: boolean; plu
 const { t } = useI18n()
 const lang = useLang()
 const charactersStore = useCharactersStore()
+const modsStore = useModsStore()
+const notificationStore = useNotificationStore()
 const route = useRoute()
 const status = ref<Status>()
 const gameStore = useGameStore()
+const selectedCostume = ref<Character | null>(null)
+const showCostumeModal = ref(false)
+const modsBusy = ref(false)
+const modsError = ref('')
+function targetMods(targetId: string) {
+  const character = charactersStore.getCharacterById(targetId)
+  if (!character) return []
+  const ids = Array.isArray(character.id) ? [...character.id] : [character.id]
+  return modsStore.extendedMods.filter(mod => {
+    if (!mod.modType) return false
+    const { type } = mod.modType
+    if (type === 'Cutscene' || type === 'Standing') {
+      return 'id' in mod.modType && ids.includes(mod.modType.id)
+    }
+    if (type === 'NPC') {
+      if (!mod.character) return false
+      const modCharIds = Array.isArray(mod.character.id) ? [...mod.character.id] : [mod.character.id]
+      return modCharIds.some(id => ids.includes(id))
+    }
+    if (type === 'Dating') {
+      return 'id' in mod.modType && mod.modType.id === character.dating_id
+    }
+    return false
+  })
+}
+function enabledModsCount(targetId: string) {
+  return targetMods(targetId).filter(mod => mod.enabled).length
+}
+function configureMods(targetId: string) {
+  modsError.value = ''
+  selectedCostume.value = charactersStore.getCharacterById(targetId)
+  if (!selectedCostume.value) { modsError.value = t('interactionsTab.characterMissing'); return }
+  showCostumeModal.value = true
+}
+async function runModAction(action: () => Promise<unknown>) {
+  if (modsBusy.value || modsStore.isSyncing) return
+  modsBusy.value = true; modsError.value = ''
+  try { await action() } catch (cause) {
+    modsError.value = getErrorMessage(t, cause)
+    notificationStore.add({ type: 'error', title: t('interactionsTab.modActionFailed'), message: modsError.value })
+  } finally { modsBusy.value = false }
+}
+async function toggleMod(mod: BD2Mod) {
+  const enabled = !mod.enabled
+  if (enabled && mod.errors.some(value => value !== 'UnmanagedButInStaging')) return
+  await runModAction(() => enabled ? modsStore.enableMods([mod.name]) : modsStore.disableMods([mod.name]))
+}
 watch(() => gameStore.bundledPluginUpdates, plugins => {
   if (plugins && status.value) Object.assign(status.value, plugins.skins)
 })
@@ -31,11 +84,8 @@ const settings = ref<Settings>()
 const highlightedSource = ref('')
 const error = ref('')
 const busy = ref(false)
-const pendingSaves = ref(0)
-const saved = ref(false)
 let saveQueue: Promise<void> = Promise.resolve()
 let saveRevision = 0
-const sources = computed(() => [...new Set(settings.value?.mappings.map(m => m.sourceId))])
 function costume(id: string) { return status.value?.costumes.find(c => c.id === id) }
 function costumeNames(c: Costume) {
   const character = charactersStore.getCharacterById(c.id)
@@ -43,7 +93,6 @@ function costumeNames(c: Costume) {
 }
 function title(id: string) { const c = costume(id); return c ? `${costumeNames(c).character} · ${costumeNames(c).costume}` : id }
 function preview(id: string) { return convertFileSrc(`standing/${id}`, 'bd2assets') }
-function choices(id: string) { return settings.value?.mappings.filter(m => m.sourceId === id && m.enabled) ?? [] }
 async function run(action: () => Promise<void>) {
   busy.value = true; error.value = ''
   try { await action() } catch (cause) { error.value = String(cause) } finally { busy.value = false }
@@ -56,22 +105,21 @@ async function refresh() { await saveQueue; await load() }
 async function commit(change: Change) {
   const revision = ++saveRevision
   const payload = JSON.parse(JSON.stringify(change)) as Change
-  error.value = ''; pendingSaves.value++
+  error.value = ''
   const operation = saveQueue.then(() => invoke<Settings>('update_costume_skins', { change: payload }))
   saveQueue = operation.then(() => undefined, () => undefined)
   try {
     const next = await operation
     if (status.value) status.value.settings = structuredClone(next)
-    if (revision === saveRevision) { settings.value = structuredClone(next); saved.value = true }
+    if (revision === saveRevision) { settings.value = structuredClone(next) }
     return true
   } catch (cause) {
     error.value = t('skinsTab.autoSaveFailed', { reason: String(cause) })
     if (revision === saveRevision) {
-      saved.value = false
       try { await load() } catch { if (status.value) settings.value = structuredClone(status.value.settings) }
     }
     return false
-  } finally { pendingSaves.value-- }
+  }
 }
 function enable(row: Mapping) {
   if (!settings.value) return
@@ -79,14 +127,10 @@ function enable(row: Mapping) {
   void commit({ type: 'updateMapping', sourceId: row.sourceId, targetId: row.targetId, enabled: row.enabled })
 }
 function setEnabled(enabled: boolean) { void commit({ type: 'setEnabled', enabled }) }
-function selectSkin(sourceId: string) {
-  const targetId = settings.value?.selectedSkins[sourceId]
-  if (targetId) void commit({ type: 'selectSkin', sourceId, targetId })
-}
 onMounted(() => run(async () => {
   await load()
   const requested = route.query.source
-  if (typeof requested === 'string' && sources.value.includes(requested)) {
+  if (typeof requested === 'string' && settings.value?.mappings.some(m => m.sourceId === requested)) {
     highlightedSource.value = requested
     await nextTick()
     document.querySelector(`[data-skin-source="${requested}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -103,6 +147,7 @@ onBeforeRouteLeave(async () => { await saveQueue })
       <button class="action" :disabled="busy" @click="run(refresh)"><RefreshCw class="w-4 h-4" />{{ t('common.actions.refresh') }}</button>
     </div>
     <p v-if="error" role="alert" class="rounded-lg border border-red-400/40 bg-red-500/10 p-3 text-sm text-red-400">{{ error }}</p>
+    <p v-if="modsError" role="alert" class="rounded-lg border border-red-400/40 bg-red-500/10 p-3 text-sm text-red-400">{{ modsError }}</p>
     <template v-if="status && settings">
       <section class="panel flex items-center justify-between gap-4">
         <div><h2 class="font-semibold">{{ t('skinsTab.toggle') }}</h2>
@@ -116,35 +161,69 @@ onBeforeRouteLeave(async () => { await saveQueue })
         <p class="font-medium">{{ t('skinsTab.plugin', { version: status.pluginVersion }) }}</p>
         <p class="text-sm text-text-secondary mt-1">{{ t(status.pluginCurrent ? 'common.plugin.current' : status.installed ? 'common.plugin.updateAvailable' : 'common.plugin.notInstalled') }}</p>
       </section>
-      <div class="mapping-grid">
-        <section v-for="id in sources" :key="id" :data-skin-source="id" class="panel min-w-0 space-y-4"
-          :class="{ 'ring-2 ring-accent': highlightedSource === id }">
-          <div class="min-w-0"><h2 class="font-semibold break-words">{{ title(id) }}</h2><p class="text-xs text-text-secondary mt-1">{{ t('skinsTab.sourceId', { id }) }}</p></div>
-          <label class="text-sm flex flex-col gap-1.5 min-w-0">{{ t('skinsTab.current') }}
-            <select v-model="settings.selectedSkins[id]" class="field w-full min-w-0" :disabled="busy" @change="selectSkin(id)">
-              <option :value="id">{{ t('skinsTab.original', { id }) }}</option>
-              <option v-for="m in choices(id)" :key="m.targetId" :value="m.targetId">{{ m.label || title(m.targetId) }} · {{ m.targetId }}</option>
-            </select>
-          </label>
-          <div v-for="row in settings.mappings.filter(m => m.sourceId === id)" :key="row.targetId" class="border-t border-border-subtle pt-3 space-y-2.5 min-w-0">
-            <div class="flex items-center gap-2 min-w-0">
-              <input v-model="row.enabled" type="checkbox" class="shrink-0" :aria-label="t('skinsTab.enable', { name: row.label || title(row.targetId) })" :disabled="busy" @change="enable(row)" />
-              <Image :src="preview(row.sourceId)" :alt="title(row.sourceId)" class="w-20 h-24 shrink-0 object-cover rounded-md bg-surface-panel" error-src="characters/standing/placeholder_character.png" />
-              <ArrowRight class="w-4 h-4 shrink-0 text-text-secondary" />
-              <Image :src="preview(row.targetId)" :alt="title(row.targetId)" class="w-20 h-24 shrink-0 object-cover rounded-md bg-surface-panel" error-src="characters/standing/placeholder_character.png" />
+      <section class="panel">
+        <div class="mapping-grid">
+          <article
+            v-for="row in settings.mappings"
+            :key="`${row.sourceId}-${row.targetId}`"
+            :data-skin-source="row.sourceId"
+            class="skin-card group"
+            :class="[
+              row.enabled ? 'skin-card-active' : 'skin-card-inactive',
+              { 'ring-2 ring-accent border-accent/60': highlightedSource === row.sourceId }
+            ]"
+          >
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="w-[4.75rem] h-[6.25rem] overflow-hidden rounded-lg border border-border-subtle bg-surface-panel shadow-xs">
+                <Image :src="preview(row.sourceId)" :alt="title(row.sourceId)" class="w-full h-full object-cover object-top transition-transform duration-200 group-hover:scale-105" error-src="characters/standing/placeholder_character.png" />
+              </div>
+              <ArrowRight class="w-4 h-4 shrink-0 text-text-muted" />
+              <div class="w-[4.75rem] h-[6.25rem] overflow-hidden rounded-lg border border-border-subtle bg-surface-panel shadow-xs">
+                <Image :src="preview(row.targetId)" :alt="title(row.targetId)" class="w-full h-full object-cover object-top transition-transform duration-200 group-hover:scale-105" error-src="characters/standing/placeholder_character.png" />
+              </div>
             </div>
-            <div class="min-w-0">
-              <p class="text-sm font-medium break-words">{{ row.label || title(row.targetId) }}</p>
-              <p class="text-xs text-text-secondary mt-1 break-words">{{ row.sourceId }} → {{ row.targetId }} · {{ title(row.targetId) }}</p>
+            <div class="min-w-0 flex-1 flex flex-col justify-between gap-2.5">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  <p class="text-sm font-semibold text-text-primary leading-snug truncate" :title="row.label || title(row.targetId)">
+                    {{ row.label || title(row.targetId) }}
+                  </p>
+                  <p class="text-xs text-text-secondary truncate" :title="title(row.targetId)">
+                    {{ title(row.targetId) }}
+                  </p>
+                  <p class="text-[11px] font-mono text-text-muted pt-0.5">
+                    {{ row.sourceId }} → {{ row.targetId }}
+                  </p>
+                </div>
+                <ToggleSwitch
+                  v-model="row.enabled"
+                  :label="t('skinsTab.enable', { name: row.label || title(row.targetId) })"
+                  :disabled="busy"
+                  @update:model-value="enable(row)"
+                />
+              </div>
+              <button
+                class="mod-btn"
+                :aria-label="t('interactionsTab.configureModsFor', { name: title(row.targetId) })"
+                @click="configureMods(row.targetId)"
+              >
+                <span class="inline-flex items-center gap-1.5 min-w-0 truncate">
+                  <SlidersHorizontal class="w-3.5 h-3.5 shrink-0 text-text-secondary" />
+                  <span class="truncate">{{ t('interactionsTab.configureMods') }}</span>
+                </span>
+                <span
+                  class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium"
+                  :class="enabledModsCount(row.targetId) > 0 ? 'bg-accent-muted text-accent' : 'bg-surface-panel text-text-muted'"
+                >
+                  {{ t('interactionsTab.modsEnabled', { count: enabledModsCount(row.targetId), total: targetMods(row.targetId).length }) }}
+                </span>
+              </button>
             </div>
-          </div>
-        </section>
-      </div>
-      <div class="flex flex-wrap justify-between items-center gap-2 pb-4 text-xs text-text-secondary">
-        <p :title="status.settingsPath">{{ t('skinsTab.autoSaveHelp') }}</p>
-        <span role="status" aria-live="polite">{{ pendingSaves ? t('common.status.saving') : saved ? t('common.status.autoSaved') : '' }}</span>
-      </div>
+          </article>
+        </div>
+      </section>
     </template>
+    <CharacterModal v-model:show="showCostumeModal" :selected-costume="selectedCostume" :toggle-mod="toggleMod" :busy="modsBusy" />
   </div>
 </template>
 
@@ -152,11 +231,13 @@ onBeforeRouteLeave(async () => { await saveQueue })
 @reference '../../styles/main.css';
 .panel { @apply rounded-xl border border-border-subtle bg-surface-panel p-4; }
 .action { @apply inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-border-subtle px-3 py-2 text-sm cursor-pointer hover:bg-state-hover disabled:opacity-40 disabled:cursor-not-allowed; }
-.field { @apply rounded-md border border-border-subtle bg-surface-panel px-3 py-2 text-sm text-text-primary; }
 .mapping-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1rem;
-  align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 0.875rem;
 }
+.skin-card { @apply min-w-0 rounded-xl border bg-surface-card p-4 flex items-stretch gap-4 transition-all duration-150; }
+.skin-card-active { @apply border-border-subtle hover:border-border-strong hover:shadow-sm; }
+.skin-card-inactive { @apply border-border-subtle/70 opacity-65 hover:opacity-100 hover:border-border-default; }
+.mod-btn { @apply w-full inline-flex items-center justify-between gap-2 rounded-lg border border-border-subtle bg-surface-panel/60 px-2.5 py-1.5 text-xs font-medium text-text-primary cursor-pointer transition-colors hover:bg-state-hover hover:border-border-default; }
 </style>
