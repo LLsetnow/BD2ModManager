@@ -99,7 +99,7 @@ Both plugins run inside the game and are loaded by BepInEx. Manager handles conf
 | Plugin | Main DLL | Settings file | Purpose |
 | --- | --- | --- | --- |
 | **Skin mapping** | `BD2CostumeSkins.dll` | `BepInEx/plugins/BD2CostumeSkins/settings.json` | Applies appearance mappings from source costumes to target skins at runtime and handles the in-game Skin button. |
-| **Dating interactions** | `BD2PreviewInteractions.dll` | `BepInEx/plugins/BD2PreviewInteractions/settings.json` | Manages P and native dating entries, and loads scenes, interaction points, audio, and UI for P mode. |
+| **Dating interactions** | `BD2PreviewInteractions.dll` | `BepInEx/plugins/BD2PreviewInteractions/settings.json` | Manages official native dating entries in the game and per-character dating mod configuration. |
 
 ### Installed directory structure
 
@@ -209,9 +209,9 @@ Skill cutscene previews include a timeline, animated in-game backgrounds, and sk
 
 ### Skin Mapping and Dating Interactions
 
-Dating Interactions has separate switches for official entries in the game's dating sidebar and local P previews. Each character card shows its local JSON status. Select P 预览 (P Preview) on the in-game dating screen to open the local character list.
+Dating Interactions manages official dating entries in the game's dating sidebar, with per-character toggles and quick access to each character's dating mods.
 
-![Dating interaction controls for native and P entries and per-character scene status](./screenshots/v4.3.1-local.6/dating-interactions.png)
+![Dating interaction controls for native entries and per-character dating mods](./screenshots/v4.3.1-local.6/dating-interactions.png)
 
 <details>
 <summary>Costume skin mapping and per-character dating mods</summary>
@@ -248,7 +248,7 @@ The Mod Loader shows the versions and installation status of BepInEx, BrownDustX
 ### Application Settings
 
 <details>
-<summary>Directories, sync, themes, list display, dating controls, updates, and migration</summary>
+<summary>Directories, sync, themes, list display, updates, and migration</summary>
 
 General settings include language, theme, game and staging directories, the artwork library, and the sync method.
 
@@ -261,10 +261,6 @@ Use the theme editor to customize accent colors, borders, text, mod types, and s
 Choose which columns appear in the mod list and how character names, mod type icons, and colors are displayed.
 
 ![Settings for mod list columns and appearance](./screenshots/v4.3.1-local.6/settings-interface.png)
-
-Adjust how long to hold the left mouse button before dragging and set the interaction marker opacity for the extra P entry.
-
-![Dating interaction hold duration and interaction marker opacity](./screenshots/v4.3.1-local.6/settings-dating.png)
 
 See the installed Manager and ModPreview versions. The Updates tab also provides manual checks, an update channel, and automatic update options.
 

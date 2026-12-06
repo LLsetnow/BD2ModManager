@@ -96,7 +96,7 @@
 | 插件 | 主 DLL | 设置文件 | 用途 |
 | --- | --- | --- | --- |
 | **服装外观映射** | `BD2CostumeSkins.dll` | `BepInEx/plugins/BD2CostumeSkins/settings.json` | 运行时将源服装的外观映射到目标皮肤，并处理游戏内的 Skin 按钮。 |
-| **约会互动** | `BD2PreviewInteractions.dll` | `BepInEx/plugins/BD2PreviewInteractions/settings.json` | 管理 P 额外入口和游戏原生约会入口，并为 P 模式加载场景、互动点、音频和界面。 |
+| **约会互动** | `BD2PreviewInteractions.dll` | `BepInEx/plugins/BD2PreviewInteractions/settings.json` | 管理游戏中的官方原生约会入口，并支持按角色配置约会模组。 |
 
 ### 安装后的目录结构
 
@@ -204,9 +204,9 @@
 
 ### 皮肤映射与约会互动
 
-约会互动分别管理游戏左侧列表的官方原生入口和本地 P 入口。每个角色都可独立开关，场景卡片会显示本地 JSON 的状态。在游戏约会界面点击「P 预览」打开本地角色列表。
+约会互动管理游戏左侧列表的官方原生约会入口，每个角色都可独立开关，并可进入该角色的约会模组配置。
 
-![约会互动双入口总开关、角色开关与场景 JSON 状态](./screenshots/v4.3.1-local.6/dating-interactions.png)
+![约会互动总开关与角色原生入口开关](./screenshots/v4.3.1-local.6/dating-interactions.png)
 
 <details>
 <summary>服装皮肤映射与单角色约会 Mod</summary>
@@ -243,7 +243,7 @@
 ### 应用设置
 
 <details>
-<summary>目录、同步、主题、列表显示、约会操作、更新与迁移</summary>
+<summary>目录、同步、主题、列表显示、更新与迁移</summary>
 
 常规设置集中管理语言、主题、游戏目录、Mod 暂存目录、美术素材库和同步方式。
 
@@ -256,10 +256,6 @@
 界面设置可选择 Mod 列表的显示列，并调整角色、类型图标和颜色。
 
 ![Mod 列表的列与样式设置](./screenshots/v4.3.1-local.6/settings-interface.png)
-
-在约会互动设置中调整 P 额外入口的左键长按时间和触点透明度。
-
-![约会互动的长按时间与触点透明度](./screenshots/v4.3.1-local.6/settings-dating.png)
 
 更新页显示管理器和 ModPreview 版本，并提供版本检查、更新渠道和自动更新选项。
 

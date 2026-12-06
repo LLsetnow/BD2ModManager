@@ -941,7 +941,7 @@
         "descriptions": {
             "modPreview": "预览模组和浏览官方资源所需的工具。",
             "modder": "编辑 Spine 贴图和部件，可从 Mod Preview 打开当前素材。",
-            "datingInteractions": "在游戏中使用官方约会入口和本地 P 预览。",
+            "datingInteractions": "管理游戏中的官方原生约会入口。",
             "costumeSkins": "在游戏中按映射替换角色服装的外观。",
             "bepinex": "BepInEx 是一个模组框架，BrownDustX 正常运行需要它。",
             "browndustx": "BrownDustX 是 BepInEx 的插件，为《棕尘2》提供多项品质改善功能并支持模组加载。",
@@ -1344,14 +1344,6 @@
                 }
             }
         },
-        "dating": {
-            "label": "约会互动",
-            "title": "约会互动资源与操作",
-            "description": "以下设置用于 P 额外入口。角色和入口开关在侧栏的「约会互动」中管理。",
-            "dragHold": "左键长按后可拖动",
-            "opacity": "触点透明度",
-            "draftHelp": "两页共用未保存的约会配置，切换页面后仍可继续编辑。"
-        },
         "advanced": {
             "label": "高级",
             "sections": {
@@ -1548,29 +1540,20 @@
     },
     "interactionsTab": {
         "title": "约会互动",
-        "description": "为每位角色独立设置 P 额外入口和官方原生入口，两种方式可以同时开启。",
+        "description": "为每位角色单独设置官方原生约会入口。",
         "management": "约会互动管理",
-        "managementHelp": "关闭后恢复游戏原有列表，保留两种入口的配置。保存后重新进入约会界面生效。",
+        "managementHelp": "关闭后恢复游戏原有列表，并保留你的选择。保存后重新进入约会界面即可生效。",
         "managementToggle": "约会互动管理总开关",
         "native": "官方原生入口",
         "nativeToggle": "官方原生入口总开关",
         "nativeHelp": "在游戏左侧列表显示已启用的官方约会入口。账号已有入口的奖励由游戏处理。",
-        "extra": "P 额外入口",
-        "extraToggle": "P 额外入口总开关",
-        "extraHelp": "在游戏约会界面点击「P 预览」，打开使用本地场景 JSON 和音频的角色列表。",
         "configured": "已配置 {count} / {total} 位角色",
         "plugin": "约会互动插件 {version}",
         "characters": "约会角色 · {count} 项",
         "search": "搜索角色或服装",
         "searchLabel": "搜索约会角色",
         "disabledHelp": "管理总开关已关闭，下方选择已保留。",
-        "exportStatus": {
-            "ready": "P 场景 JSON 可用",
-            "missing": "P 场景缺少 JSON",
-            "invalid": "P 场景 JSON 无效"
-        },
         "nativeFor": "{name}的官方原生入口",
-        "extraFor": "{name}的 P 额外入口",
         "configureMods": "配置模组",
         "configureModsFor": "配置{name}的约会模组",
         "modsEnabled": "{count} / {total} 已启用",
@@ -1581,23 +1564,7 @@
         "synced": "模组已同步",
         "characterMissing": "未找到对应角色数据，请刷新角色数据后重试。",
         "modActionFailed": "模组操作失败",
-        "saved": "已保存约会互动设置。重新打开游戏中的约会界面后生效。",
-        "legacy": {
-            "description": "管理头像栏中的 P 互动。使用本地 JSON 和音频，保留官方约会与账号进度。",
-            "toggle": "本地互动总开关",
-            "toggleHelp": "关闭后隐藏全部 P 互动，保留各条目的配置。保存后重新进入约会界面生效。",
-            "listTitle": "头像栏互动",
-            "enabledCount": "{count} 项已启用",
-            "disabled": "总开关已关闭",
-            "entriesHelp": "新添加的条目默认关闭；启用时可选择原版资源或应用已启用的模组。导出 JSON 本身不会新增条目。",
-            "modeFor": "{name}的互动状态",
-            "original": "启用 · 原版",
-            "modded": "启用 · 应用模组",
-            "empty": "尚未添加互动。可从下方选择。",
-            "selectEntry": "选择要添加的互动",
-            "selectEntryPlaceholder": "选择要添加的互动…",
-            "navigationHelp": "右键移动画面，滚轮缩放；原生 Reset 恢复初始 pose 和好感度。"
-        }
+        "saved": "已保存约会互动设置。重新打开游戏中的约会界面后生效。"
     },
     "skinsTab": {
         "title": "皮肤映射",

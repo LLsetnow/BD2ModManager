@@ -940,7 +940,7 @@
         },
         "descriptions": {
             "modPreview": "預覽模組和瀏覽官方資源所需的工具。",
-            "datingInteractions": "在遊戲中使用官方約會入口和本機 P 預覽。",
+            "datingInteractions": "管理遊戲中的官方原生約會入口。",
             "costumeSkins": "在遊戲中依照對應設定替換角色服裝外觀。",
             "bepinex": "BepInEx 是一個模組框架，BrownDustX 正常運作需要它。",
             "browndustx": "BrownDustX 是一個 BepInEx 外掛，提供各種便利功能，並讓您在《棕色塵埃 II》中使用模組。",
@@ -1343,14 +1343,6 @@
                 }
             }
         },
-        "dating": {
-            "label": "約會互動",
-            "title": "約會互動資源與操作",
-            "description": "以下設定用於 P 額外入口。角色和入口開關可在側欄的「約會互動」中管理。",
-            "dragHold": "左鍵長按後可拖曳",
-            "opacity": "觸點透明度",
-            "draftHelp": "兩頁共用尚未儲存的約會設定，切換頁面後仍可繼續編輯。"
-        },
         "advanced": {
             "label": "進階",
             "sections": {
@@ -1547,29 +1539,20 @@
     },
     "interactionsTab": {
         "title": "約會互動",
-        "description": "為每位角色獨立設定 P 額外入口和官方原生入口，兩種方式可以同時啟用。",
+        "description": "為每位角色個別設定官方原生約會入口。",
         "management": "約會互動管理",
-        "managementHelp": "停用後恢復遊戲原有清單，保留兩種入口的設定。儲存後重新進入約會介面生效。",
+        "managementHelp": "停用後恢復遊戲原有清單，並保留所選設定。儲存後重新進入約會介面即可生效。",
         "managementToggle": "約會互動管理總開關",
         "native": "官方原生入口",
         "nativeToggle": "官方原生入口總開關",
         "nativeHelp": "在遊戲左側清單顯示已啟用的官方約會入口。帳號已有入口的獎勵由遊戲處理。",
-        "extra": "P 額外入口",
-        "extraToggle": "P 額外入口總開關",
-        "extraHelp": "在遊戲約會介面點擊「P 預覽」，開啟使用本機場景 JSON 與音訊的角色清單。",
         "configured": "已設定 {count} / {total} 位角色",
         "plugin": "約會互動外掛 {version}",
         "characters": "約會角色 · {count} 項",
         "search": "搜尋角色或服裝",
         "searchLabel": "搜尋約會角色",
         "disabledHelp": "管理總開關已停用，下方選擇已保留。",
-        "exportStatus": {
-            "ready": "P 場景 JSON 可用",
-            "missing": "P 場景缺少 JSON",
-            "invalid": "P 場景 JSON 無效"
-        },
         "nativeFor": "{name}的官方原生入口",
-        "extraFor": "{name}的 P 額外入口",
         "configureMods": "設定模組",
         "configureModsFor": "設定{name}的約會模組",
         "modsEnabled": "{count} / {total} 已啟用",
@@ -1580,23 +1563,7 @@
         "synced": "模組已同步",
         "characterMissing": "找不到對應角色資料，請重新整理角色資料後再試。",
         "modActionFailed": "模組操作失敗",
-        "saved": "已儲存約會互動設定。重新開啟遊戲中的約會介面後生效。",
-        "legacy": {
-            "description": "管理頭像列中的 P 互動。使用本機 JSON 和音訊，保留官方約會與帳號進度。",
-            "toggle": "本機互動總開關",
-            "toggleHelp": "停用後隱藏全部 P 互動，保留各項目的設定。儲存後重新進入約會介面生效。",
-            "listTitle": "頭像列互動",
-            "enabledCount": "{count} 項已啟用",
-            "disabled": "總開關已停用",
-            "entriesHelp": "新增的項目預設停用；啟用時可選擇原版資源或套用已啟用的模組。匯出 JSON 本身不會新增項目。",
-            "modeFor": "{name}的互動狀態",
-            "original": "啟用 · 原版",
-            "modded": "啟用 · 套用模組",
-            "empty": "尚未新增互動。可從下方選擇。",
-            "selectEntry": "選擇要新增的互動",
-            "selectEntryPlaceholder": "選擇要新增的互動…",
-            "navigationHelp": "右鍵移動畫面，滾輪縮放；原生 Reset 恢復初始姿勢與好感度。"
-        }
+        "saved": "已儲存約會互動設定。重新開啟遊戲中的約會介面後生效。"
     },
     "skinsTab": {
         "title": "造型映射",
