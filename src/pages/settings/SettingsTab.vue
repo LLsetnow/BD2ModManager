@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { Tab, TabGroup, TabList, TabPanels } from '@headlessui/vue';
-import { CircleArrowUp, FlaskConical, Heart, Monitor, Settings, SlidersHorizontal } from '@lucide/vue';
+import { CircleArrowUp, FlaskConical, Monitor, Settings, SlidersHorizontal } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import GeneralTab from './tabs/GeneralTab.vue';
 import InterfaceTab from './tabs/InterfaceTab.vue';
 import UpdateTab from './tabs/UpdateTab.vue';
 import ExperimentalTab from './tabs/ExperimentalTab.vue';
-import DatingInteractionsTab from './tabs/DatingInteractionsTab.vue';
 import AdvancedTab from './tabs/AdvancedTab.vue';
 import { useDev } from '../../composables/useDev.ts';
 
@@ -18,10 +17,6 @@ const tabs = computed(() => [{
     label: t(`settingsTab.general.label`),
     value: 'general',
     icon: Settings,
-}, {
-    label: t('settingsTab.dating.label'),
-    value: 'dating',
-    icon: Heart
 }, {
     label: t('settingsTab.interface.label'),
     value: 'interface',
@@ -84,15 +79,14 @@ onMounted(() => {
                         hover:bg-state-hover
                         flex gap-1.5 items-center"
                             :class="{ 'bg-accent-muted! text-text-primary font-medium': selected, 'text-text-secondary': !selected }">
-                            <component v-if="tab.icon" :is="tab.icon" :class="['w-[1.25em] h-[1.25em] text-text-primar']" />
+                            <component v-if="tab.icon" :is="tab.icon" class="w-[1.25em] h-[1.25em]" />
                             {{ tab.label }}
                         </button>
                     </Tab>
                 </TabList>
             </div>
-            <TabPanels class="flex-1 p-4 py-2 w-full">
+            <TabPanels class="flex-1 px-4 pt-2 pb-6 w-full">
                 <GeneralTab />
-                <DatingInteractionsTab />
                 <InterfaceTab />
                 <UpdateTab />
                 <AdvancedTab />

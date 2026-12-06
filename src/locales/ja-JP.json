@@ -940,7 +940,7 @@
         },
         "descriptions": {
             "modPreview": "MOD のプレビューと公式リソースの閲覧に必要です。",
-            "datingInteractions": "ゲーム内で公式デートとローカル P プレビューを利用できます。",
+            "datingInteractions": "ゲーム内の公式デート項目を管理できます。",
             "costumeSkins": "設定した対応関係に沿ってゲーム内の衣装の外観を置き換えます。",
             "bepinex": "BepInExはMODフレームワークです。BrownDustXの動作に必要です。",
             "browndustx": "BrownDustXはBepInExのプラグインで、様々な利便性向上機能を提供し、ブラウンダスト IIでMODを使用できるようにします。",
@@ -1343,14 +1343,6 @@
                 }
             }
         },
-        "dating": {
-            "label": "デート交流",
-            "title": "デート交流のリソースと操作",
-            "description": "以下は P 追加入り口用の設定です。キャラクターや入り口の切り替えはサイドバーの「デート交流」で管理できます。",
-            "dragHold": "ドラッグ開始まで左ボタンを長押し",
-            "opacity": "交流ポイントの不透明度",
-            "draftHelp": "両ページで未保存のデート設定を共有します。ページを切り替えても編集を続けられます。"
-        },
         "advanced": {
             "label": "詳細設定",
             "sections": {
@@ -1547,29 +1539,20 @@
     },
     "interactionsTab": {
         "title": "デート交流",
-        "description": "キャラクターごとに P 追加入り口と公式の標準入り口を設定できます。両方を同時に有効化できます。",
+        "description": "キャラクターごとに公式デート項目を設定できます。",
         "management": "デート交流の管理",
-        "managementHelp": "無効にするとゲーム本来の一覧に戻り、両方の設定は保持されます。保存後、デート画面を開き直してください。",
+        "managementHelp": "無効にするとゲーム本来の一覧に戻り、選択内容は保持されます。保存後、デート画面を開き直してください。",
         "managementToggle": "デート交流の管理を有効化",
         "native": "公式の標準入り口",
         "nativeToggle": "公式の標準入り口を有効化",
         "nativeHelp": "有効にした公式のデート項目をゲーム内の左側リストに表示します。アカウントで所有している項目の報酬はゲームが管理します。",
-        "extra": "P 追加入り口",
-        "extraToggle": "P 追加入り口を有効化",
-        "extraHelp": "ゲームのデート画面で「P 预览」を押してキャラクターを選びます。プレビューはローカルのシーン JSON と音声を使用します。",
         "configured": "{count} / {total} 人を設定済み",
         "plugin": "デート交流プラグイン {version}",
         "characters": "デートキャラクター · {count} 件",
         "search": "キャラクター・衣装を検索",
         "searchLabel": "デートキャラクターを検索",
         "disabledHelp": "管理は無効です。以下の選択内容は保持されています。",
-        "exportStatus": {
-            "ready": "P シーン JSON 使用可能",
-            "missing": "P シーン JSON なし",
-            "invalid": "P シーン JSON 無効"
-        },
         "nativeFor": "{name}の公式の標準入り口",
-        "extraFor": "{name}の P 追加入り口",
         "configureMods": "Mod を設定",
         "configureModsFor": "{name}のデート Mod を設定",
         "modsEnabled": "{count} / {total} 有効",
@@ -1580,23 +1563,7 @@
         "synced": "Mod 同期済み",
         "characterMissing": "キャラクターデータが見つかりません。データを更新して再試行してください。",
         "modActionFailed": "Mod の操作に失敗しました",
-        "saved": "デート交流の設定を保存しました。ゲームのデート画面を開き直すと反映されます。",
-        "legacy": {
-            "description": "ローカルの JSON と音声を使う、アイコン欄の P 交流を管理します。公式のデートとアカウントの進行状況は保持されます。",
-            "toggle": "ローカル交流を有効化",
-            "toggleHelp": "無効にするとすべての P 交流が非表示になり、各項目の設定は保持されます。保存後、デート画面を開き直してください。",
-            "listTitle": "アイコン欄の交流",
-            "enabledCount": "{count} 件有効",
-            "disabled": "ローカル交流は無効です",
-            "entriesHelp": "追加した項目は初期状態では無効です。有効にする際は元のリソースか有効な Mod を選べます。JSON の書き出しだけでは項目は追加されません。",
-            "modeFor": "{name}の交流モード",
-            "original": "有効 · オリジナル",
-            "modded": "有効 · Mod を適用",
-            "empty": "交流が追加されていません。下の一覧から選択してください。",
-            "selectEntry": "追加する交流を選択",
-            "selectEntryPlaceholder": "追加する交流を選択…",
-            "navigationHelp": "右クリックで移動、ホイールで拡大縮小できます。標準の Reset でポーズと好感度を初期状態に戻せます。"
-        }
+        "saved": "デート交流の設定を保存しました。ゲームのデート画面を開き直すと反映されます。"
     },
     "skinsTab": {
         "title": "スキン割り当て",

@@ -41,17 +41,8 @@ fn default_enabled() -> bool { true }
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct CatalogEntry {
-    #[serde(flatten)]
-    entry: SceneEntry,
-    export_status: String,
-}
-
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
 pub struct InteractionStatus {
     settings: InteractionSettings,
-    available: Vec<CatalogEntry>,
     #[serde(flatten)]
     plugin: BundledPluginStatus,
     settings_path: String,
@@ -185,13 +176,6 @@ fn asset_library_root(state: &AppState) -> Result<PathBuf, String> {
     Ok(path)
 }
 
-fn valid_scene_file(bytes: &[u8], scene_id: &str) -> bool {
-    let Ok(value) = serde_json::from_slice::<Value>(bytes) else { return false; };
-    value["schemaVersion"] == 1 && value["sceneId"] == scene_id
-        && value.pointer("/scene/groups").is_some_and(Value::is_array)
-        && value.pointer("/scene/points").is_some_and(Value::is_array)
-}
-
 fn validate(settings: &InteractionSettings) -> Result<(), String> {
     if settings.schema_version != 2 { return Err("不支持的配置版本".into()); }
     if !settings.drag_hold_seconds.is_finite() || !(0.15..=1.5).contains(&settings.drag_hold_seconds)
@@ -222,23 +206,14 @@ pub async fn get_local_interactions(app: tauri::AppHandle, state: tauri::State<'
     let entries = catalog(&characters);
     let mut settings = read_settings_for_dir(&app, plugin_dir(&state).ok().as_deref(), &assets_directory, &entries)?;
     settings.assets_directory = assets_directory.to_string_lossy().into_owned();
-    let dating_directory = assets_directory.join("audio").join("dating");
-    let available = entries.into_iter().map(|entry| {
-        let path = dating_directory.join(format!("{}.json", entry.scene_id));
-        let status = match fs::read(path) {
-            Ok(bytes) if valid_scene_file(&bytes, &entry.scene_id) => "ready",
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => "missing",
-            _ => "invalid",
-        };
-        CatalogEntry { entry, export_status: status.into() }
-    }).collect();
-    Ok(InteractionStatus { settings, available, plugin: bundled_plugin_status(&app, &state),
+    Ok(InteractionStatus { settings, plugin: bundled_plugin_status(&app, &state),
         settings_path: plugin_dir(&state).map(|p| p.join("settings.json").to_string_lossy().into_owned()).unwrap_or_default() })
 }
 
 #[tauri::command]
 pub fn save_local_interactions(app: tauri::AppHandle, state: tauri::State<AppState>, mut settings: InteractionSettings) -> Result<(), String> {
     settings.assets_directory = asset_library_root(&state)?.to_string_lossy().into_owned();
+    settings.native_entries_enabled = true;
     validate(&settings)?;
     for scene in &mut settings.scenes { scene.use_mods = true; }
     let target = plugin_dir(&state)?.join("settings.json");

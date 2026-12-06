@@ -941,7 +941,7 @@
         "descriptions": {
             "modPreview": "Required for mod previews and the official resources browser.",
             "modder": "Edit Spine textures and parts. Open the current asset from Mod Preview.",
-            "datingInteractions": "Use official dating entries and local P previews in the game.",
+            "datingInteractions": "Manage the official dating entries shown in the game.",
             "costumeSkins": "Replace costume appearances in the game using skin mappings.",
             "bepinex": "BepInEx is a modding framework. It is required for BrownDustX to work properly.",
             "browndustx": "BrownDustX is a plugin for BepInEx that adds various quality of life improvements and allows you to use mods in Brown Dust II.",
@@ -1344,14 +1344,6 @@
                 }
             }
         },
-        "dating": {
-            "label": "Dating interactions",
-            "title": "Dating interaction resources and controls",
-            "description": "These settings apply to P extra entries. Manage characters and entry switches in Dating interactions in the sidebar.",
-            "dragHold": "Hold left mouse button before dragging",
-            "opacity": "Interaction point opacity",
-            "draftHelp": "Both pages share unsaved dating settings. You can keep editing after switching pages."
-        },
         "advanced": {
             "label": "Advanced",
             "sections": {
@@ -1526,29 +1518,20 @@
     },
     "interactionsTab": {
         "title": "Dating interactions",
-        "description": "Configure P extra entries and official native entries for each character. Both can be enabled together.",
+        "description": "Configure official dating entries for each character.",
         "management": "Dating interaction management",
-        "managementHelp": "Turning this off restores the original game list and keeps both entry configurations. Reopen the dating screen after saving.",
+        "managementHelp": "Turning this off restores the game's original list and keeps your selections. Reopen the dating screen after saving.",
         "managementToggle": "Enable dating interaction management",
         "native": "Official native entries",
         "nativeToggle": "Enable official native entries",
         "nativeHelp": "Shows enabled official dating entries in the game's sidebar. The game handles rewards for entries your account owns.",
-        "extra": "P extra entries",
-        "extraToggle": "Enable P extra entries",
-        "extraHelp": "Open P 预览 (P Preview) on the in-game dating screen to choose a character. Previews use local scene JSON and audio.",
         "configured": "Configured {count} / {total} characters",
         "plugin": "Dating interaction plugin {version}",
         "characters": "Dating characters · {count} entries",
         "search": "Search characters or costumes",
         "searchLabel": "Search dating characters",
         "disabledHelp": "Management is off. Your selections below are preserved.",
-        "exportStatus": {
-            "ready": "P scene JSON available",
-            "missing": "P scene JSON missing",
-            "invalid": "P scene JSON invalid"
-        },
         "nativeFor": "Official native entry for {name}",
-        "extraFor": "P extra entry for {name}",
         "configureMods": "Configure mods",
         "configureModsFor": "Configure dating mods for {name}",
         "modsEnabled": "{count} / {total} enabled",
@@ -1559,23 +1542,7 @@
         "synced": "Mods synced",
         "characterMissing": "Character data not found. Refresh character data and try again.",
         "modActionFailed": "Mod operation failed",
-        "saved": "Dating interaction settings saved. Reopen the dating screen in the game to apply them.",
-        "legacy": {
-            "description": "Manage P interactions in the portrait bar using local JSON and audio, while preserving official dating and account progress.",
-            "toggle": "Enable local interactions",
-            "toggleHelp": "Turning this off hides all P interactions and keeps each entry’s settings. Reopen the dating screen after saving.",
-            "listTitle": "Portrait bar interactions",
-            "enabledCount": "{count} enabled",
-            "disabled": "Local interactions are off",
-            "entriesHelp": "New entries are disabled by default. Choose original assets or enabled mods when turning one on. Exporting JSON does not add entries.",
-            "modeFor": "Interaction mode for {name}",
-            "original": "Enabled · Original",
-            "modded": "Enabled · Apply mods",
-            "empty": "No interactions added. Choose one below.",
-            "selectEntry": "Select an interaction to add",
-            "selectEntryPlaceholder": "Select an interaction to add…",
-            "navigationHelp": "Right-click to move the view and scroll to zoom. The native Reset restores the initial pose and affection."
-        }
+        "saved": "Dating interaction settings saved. Reopen the dating screen in the game to apply them."
     },
     "skinsTab": {
         "title": "Skin mappings",
