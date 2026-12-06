@@ -4,6 +4,13 @@
         "versionLabel": "版本",
         "changelog": "更新日志",
         "allReleases": "所有版本",
+        "release438": {
+            "pluginManagementTitle": "统一的 GitHub 插件安装与组件自动更新",
+            "pluginManagementDescription": "BrownDustX、约会互动、皮肤替换、BD2ModPreview 和 BD Modder 现已统一支持从 GitHub 安装、手动检查更新与一键移除，所有组件自动更新开关集中到「设置 → 更新」。",
+            "datingCleanup": "移除约会互动中已废弃的 P 入口开关与旧设置页，优化角色卡片样式，并将约会设置改为自动保存。",
+            "skinModConfig": "重构皮肤映射卡片样式，支持直接在映射卡片内为目标角色配置模组。",
+            "settingsAndSidebar": "统一所有设置页面的布局、字体与间距，并在左侧栏「启动游戏」上方新增「同步模组」和「取消同步」快捷按钮。"
+        },
         "release437": {
             "modderTitle": "使用 BD Modder 编辑素材",
             "modderDescription": "在「模组加载器」下载 BD Modder，安装后可从左侧导航启动。",

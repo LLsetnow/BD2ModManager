@@ -4,6 +4,13 @@
         "versionLabel": "Versão",
         "changelog": "Alterações",
         "allReleases": "Todas as versões",
+        "release438": {
+            "pluginManagementTitle": "Instalações unificadas via GitHub e atualizações automáticas",
+            "pluginManagementDescription": "BrownDustX, Interações de Encontro, Skins de Traje, BD2ModPreview e BD Modder agora usam o mesmo fluxo de instalação via GitHub, verificação manual e remoção, com atualizações automáticas centralizadas em Configurações → Atualizações.",
+            "datingCleanup": "Removidos os controles obsoletos da entrada P em Interações de Encontro e Configurações, com cartões redesenhados e salvamento automático.",
+            "skinModConfig": "Cartões de Mapeamento de Skins redesenhados com configuração direta de mods para o personagem de destino.",
+            "settingsAndSidebar": "Layout e tipografia unificados em todas as abas de Configurações, além dos botões Sincronizar e Dessincronizar acima de Iniciar Jogo na barra lateral."
+        },
         "release437": {
             "modderTitle": "Edite com o BD Modder",
             "modderDescription": "Instale o BD Modder pelo Carregador de Mods e abra-o pela barra lateral.",

@@ -4,6 +4,13 @@
         "versionLabel": "バージョン",
         "changelog": "変更履歴",
         "allReleases": "すべてのリリース",
+        "release438": {
+            "pluginManagementTitle": "GitHub からの統合インストールと自動アップデート",
+            "pluginManagementDescription": "BrownDustX、デートインタラクション、コスチュームスキン、BD2ModPreview、BD Modder の GitHub インストール・更新確認・削除を統一し、自動更新設定を「設定 → 更新」に集約しました。",
+            "datingCleanup": "デートインタラクションから廃止された P エントリー設定を削除し、キャラクターカードを刷新して自動保存に対応しました。",
+            "skinModConfig": "スキンマッピングカードを刷新し、カード内から対象キャラクターの MOD を直接設定できるようになりました。",
+            "settingsAndSidebar": "すべての設定タブのレイアウトと文字サイズを統一し、サイドバーの「ゲームを起動」の上に同期・同期解除ボタンを配置しました。"
+        },
         "release437": {
             "modderTitle": "BD Modder で編集",
             "modderDescription": "MOD ローダーから BD Modder をインストールし、サイドバーから起動できます。",
