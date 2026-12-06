@@ -22,6 +22,17 @@ interface ReleaseEntry {
 
 const versions: ReleaseEntry[] = [
     {
+        version: '4.3.8',
+        highlights: [
+            { title: 'whatsNew.release438.pluginManagementTitle', description: 'whatsNew.release438.pluginManagementDescription' }
+        ],
+        changelog: [
+            'whatsNew.release438.datingCleanup',
+            'whatsNew.release438.skinModConfig',
+            'whatsNew.release438.settingsAndSidebar'
+        ]
+    },
+    {
         version: '4.3.7',
         highlights: [
             { title: 'whatsNew.release437.modderTitle', description: 'whatsNew.release437.modderDescription' }

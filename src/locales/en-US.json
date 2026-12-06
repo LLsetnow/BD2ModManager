@@ -4,6 +4,13 @@
         "versionLabel": "Version",
         "changelog": "Changelog",
         "allReleases": "All releases",
+        "release438": {
+            "pluginManagementTitle": "Unified GitHub Installs & Automatic Component Updates",
+            "pluginManagementDescription": "BrownDustX, Dating Interactions, Costume Skins, BD2ModPreview, and BD Modder now share GitHub release installation, manual update checks, and one-click removal. Automatic update toggles are centralized under Settings → Updates.",
+            "datingCleanup": "Removed deprecated P preview entry controls from Dating Interactions and Settings, redesigned character cards, and switched dating settings to automatic saving.",
+            "skinModConfig": "Redesigned Skin Mappings cards with direct target-character mod configuration and cleaner mapping rows.",
+            "settingsAndSidebar": "Unified layout and typography across all Settings tabs, and placed Sync Mods and Unsync Mods buttons directly above Launch Game in the sidebar."
+        },
         "release437": {
             "modderTitle": "Edit with BD Modder",
             "modderDescription": "Install BD Modder from Mod Loader and launch it from the sidebar.",
