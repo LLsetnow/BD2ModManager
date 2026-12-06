@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Bolt, ChevronRight, Component, GalleryHorizontalEnd, Heart, Play, Puzzle, Settings, Users, Shirt, Pencil } from '@lucide/vue';
+import { Bolt, ChevronRight, Component, FolderMinus, FolderSync, GalleryHorizontalEnd, Heart, Play, Puzzle, Settings, Users, Shirt, Pencil } from '@lucide/vue';
 
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
@@ -17,10 +17,12 @@ import { getErrorMessage } from '../../utils/errors';
 
 import NavigationSection from './NavigationSection.vue'
 import NavigationButton from './NavigationButton.vue';
+import Button from '../common/Button.vue';
 import MultiButton from '../common/MultiButton.vue';
 import Select from '../common/Select.vue';
 import { globalModals } from '../../composables/useGlobalModals.ts';
 import { useModder } from '../../composables/useModder';
+import { useModSync } from '../../composables/useModSync';
 
 const { t } = useI18n()
 const notificationStore = useNotificationStore()
@@ -28,6 +30,7 @@ const confirm = useConfirm()
 const loggingStore = useLoggingStore()
 const modsStore = useModsStore()
 const gameStore = useGameStore()
+const { syncMods, unsyncMods } = useModSync()
 const isOpeningResources = ref(false)
 const router = useRouter()
 const modder = useModder()
@@ -148,7 +151,18 @@ function onProfileSelected(profile_id: string) {
             </button>
         </div>
          
-        <div class="m-2 flex flex-col gap-1">
+        <div class="m-2 flex flex-col gap-1.5">
+            <div class="grid grid-cols-2 gap-1.5">
+                <Button :variant="modsStore.isSyncNeeded ? 'primary' : 'default'" :disabled="modsStore.isSyncing"
+                    :icon="FolderSync" :label="$t('modsTab.actions.syncMods')"
+                    class="w-full min-w-0 justify-center"
+                    :class="{ 'animate-pulse-2 hover:animate-none transition-colors': modsStore.isSyncNeeded }"
+                    @click="syncMods()" />
+                <Button variant="default" :disabled="modsStore.isSyncing"
+                    :icon="FolderMinus" :label="$t('modsTab.actions.unsyncMods')"
+                    class="w-full min-w-0 justify-center"
+                    @click="unsyncMods()" />
+            </div>
             <MultiButton :label="$t('sidebar.actions.launchGame')" :icon="Play" variant="primary" size="lg"
                 class="w-full [&>button:first-child]:flex-1" @click="launchGame()"
                 :actions="[

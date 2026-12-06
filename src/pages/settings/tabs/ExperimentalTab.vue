@@ -118,39 +118,37 @@ async function importModAuthors() {
 
 <template>
     <TabPanel>
-        <div class="flex flex-col">
+        <div class="flex flex-col gap-8">
             <Section :title="t('settingsTab.experimental.sections.migration.title')">
-                <div class="flex flex-col gap-2">
-                    <div class="flex justify-between gap-2">
-                        <div class="flex flex-col min-w-0">
-                            <p class="text-text-primary font-medium shrink-0">{{
-                                t('settingsTab.experimental.sections.migration.profiles.title') }}</p>
-                            <p class="text-text-secondary truncate"
-                                :title="t('settingsTab.experimental.sections.migration.profiles.description')">
+                <div class="flex flex-col gap-4">
+                    <div class="grid grid-cols-3 items-center gap-4">
+                        <div class="flex flex-col gap-0.5 min-w-0">
+                            <span class="text-sm font-medium text-text-primary">{{
+                                t('settingsTab.experimental.sections.migration.profiles.title') }}</span>
+                            <p class="text-xs text-text-secondary">
                                 {{ t('settingsTab.experimental.sections.migration.profiles.description') }}
                             </p>
                         </div>
-                        <div class="flex gap-2 items-center">
-                            <Select class="w-64" :options="legacyProfiles.map(p => ({ label: p.name, value: p.id }))"
+                        <div class="col-span-2 flex min-w-0 items-center gap-2">
+                            <Select class="min-w-0 flex-1" :options="legacyProfiles.map(p => ({ label: p.name, value: p.id }))"
                                 :placeholder="t('settingsTab.experimental.sections.migration.profiles.selectPlaceholder')"
                                 :multiple="true" v-model="profilesIdChoose" />
-                            <Button variant="default" :disabled="isImportingProfiles" @click="importProfiles">{{
+                            <Button variant="default" class="whitespace-nowrap" :disabled="isImportingProfiles" @click="importProfiles">{{
                                 t('settingsTab.experimental.sections.migration.actions.importProfiles') }}</Button>
-                            <Button variant="default" @click="searchLegacyProfiles">{{
+                            <Button variant="default" class="whitespace-nowrap" @click="searchLegacyProfiles">{{
                                 t('settingsTab.experimental.sections.migration.actions.searchProfiles') }}</Button>
                         </div>
                     </div>
-                    <div class="flex justify-between gap-2">
-                        <div class="flex flex-col min-w-0">
-                            <p class="text-text-primary font-medium">{{
-                                t('settingsTab.experimental.sections.migration.modAuthors.title') }}</p>
-                            <p class="text-text-secondary truncate"
-                                :title="t('settingsTab.experimental.sections.migration.modAuthors.description')">
+                    <div class="grid grid-cols-3 items-center gap-4">
+                        <div class="flex flex-col gap-0.5 min-w-0">
+                            <span class="text-sm font-medium text-text-primary">{{
+                                t('settingsTab.experimental.sections.migration.modAuthors.title') }}</span>
+                            <p class="text-xs text-text-secondary">
                                 {{ t('settingsTab.experimental.sections.migration.modAuthors.description') }}
                             </p>
                         </div>
-                        <div>
-                            <Button variant="default" :disabled="isImportingModAuthors" @click="importModAuthors">{{
+                        <div class="col-span-2 flex items-center gap-2">
+                            <Button variant="default" class="whitespace-nowrap" :disabled="isImportingModAuthors" @click="importModAuthors">{{
                                 t('settingsTab.experimental.sections.migration.actions.importModAuthors') }}</Button>
                         </div>
                     </div>
