@@ -1,4 +1,4 @@
-use super::commands::{install_tool_release, DownloadEvent};
+use super::commands::{install_tool_release, remove_tool_files, DownloadEvent};
 use crate::config::{is_valid_plugin_repo, read_repo_package_version, DebugModeConfig};
 use crate::utils::path::{bundled_tool_path, get_mod_preview_path};
 use crate::AppState;
@@ -200,11 +200,21 @@ pub fn launch_modder(app: AppHandle) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub async fn download_modder(app: AppHandle, on_event: Channel<DownloadEvent>) -> Result<(), String> {
+pub async fn download_modder(app: AppHandle, state: tauri::State<'_, crate::AppState>, on_event: Channel<DownloadEvent>, automatic: Option<bool>, expected_version: Option<String>) -> Result<(), String> {
     let _installation = INSTALL.lock().await;
+    let config = state.config.lock().map_err(|error| error.to_string())?.get_config().clone();
+    if config.debug_mode.modder_dev_mode() { return Err("ToolDeveloperMode".into()); }
+    if automatic == Some(true) {
+        if !config.auto_update_modder || !path(&app).is_some_and(|path| path.is_file()) {
+            return Ok(());
+        }
+    }
     let destination = path(&app).or_else(|| install_path(&app))
         .ok_or("BD Modder installation folder is unavailable.")?;
-    let (_, asset) = latest_release().await?;
+    let (version, asset) = latest_release().await?;
+    if expected_version.is_some_and(|expected| expected != version.to_string()) {
+        return Err("PluginReleaseChanged".into());
+    }
     let mut urls = Vec::with_capacity(2);
     if asset.url.starts_with(API_ASSET_BASE) {
         urls.push(asset.url.as_str());
@@ -212,6 +222,15 @@ pub async fn download_modder(app: AppHandle, on_event: Channel<DownloadEvent>) -
     urls.push(asset.browser_download_url.as_str());
     install_tool_release(destination, &urls, asset.digest.as_deref(), on_event)
         .await.map_err(|error| format!("Could not install BD Modder: {error}"))
+}
+
+#[tauri::command]
+pub async fn uninstall_modder(app: AppHandle, state: tauri::State<'_, crate::AppState>) -> Result<(), String> {
+    let _operation = INSTALL.lock().await;
+    if state.config.lock().map_err(|error| error.to_string())?.debug_mode.modder_dev_mode() {
+        return Err("ToolDeveloperMode".into());
+    }
+    remove_tool_files([install_path(&app), bundled_tool_path("BDModder.exe")])
 }
 
 #[cfg(test)]

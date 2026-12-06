@@ -6,7 +6,6 @@ import Tooltip from '../../components/common/Tooltip.vue'
 import { computed } from 'vue';
 import { PluginState, Status } from './types';
 import GithubIcon from '../../components/icons/GithubIcon.vue';
-import DiscordIcon from '../../components/icons/DiscordIcon.vue';
 import { openUrl } from '@tauri-apps/plugin-opener';
 
 const props = defineProps<{
@@ -17,6 +16,7 @@ const props = defineProps<{
     managed?: boolean
     disabled?: boolean
     showGithub?: boolean
+    githubOnly?: boolean
     requiresBepInEx?: boolean
     bepInExInstalled?: boolean
 }>()
@@ -92,24 +92,27 @@ const cantRemoveReason = computed(() =>
             <template v-if="label == 'BrownDustX'">
                 <Button v-if="!canInstall" variant="text" label="GitHub" :icon="GithubIcon" label-class="hidden lg:inline"
                     @click="openUrl('https://github.com/LLsetnow/BrownDustPlugin/releases')" />
-                <Button variant="text" label="Discord" :icon="DiscordIcon" label-class="hidden lg:inline" @click="openUrl('https://discord.gg/B3Aqz6tDG2')"></Button>
             </template>
             <slot v-if="$slots.actions" name="actions" />
             <template v-else-if="canInstall">
                 <Button v-if="showGithub" variant="text" :label="$t('modLoaderTab.actions.installFromGithub')"
+                    :aria-label="$t('modLoaderTab.actions.installFromGithub')"
                     :icon="GithubIcon" label-class="hidden lg:inline" :disabled="disabled"
                     @click="emit('installFromGithub')" />
-                <Button variant="text" :label="$t('modLoaderTab.actions.selectFile')" :icon="Upload"
+                <Button v-if="!githubOnly" variant="text" :label="$t('modLoaderTab.actions.selectFile')" :icon="Upload"
                     label-class="hidden lg:inline" :disabled="disabled" @click="emit('install')" />
             </template>
 
             <template v-else-if="isInstalled(state.status)">
+                <slot name="installed-actions" />
                 <Tooltip v-if="cantRemoveReason" class="hidden lg:inline-flex" :text="cantRemoveReason">
                     <Button variant="text" :label="$t('modLoaderTab.actions.remove')" :icon="Trash2"
+                        :aria-label="$t('modLoaderTab.actions.remove')"
                         label-class="hidden lg:inline" :disabled="disabled || state.canRemove?.type === 'No'"
                         @click="emit('remove')" />
                 </Tooltip>
                 <Button v-else variant="text" :label="$t('modLoaderTab.actions.remove')" :icon="Trash2"
+                    :aria-label="$t('modLoaderTab.actions.remove')"
                     label-class="hidden lg:inline" :disabled="disabled" @click="emit('remove')" />
             </template>
         </div>

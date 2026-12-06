@@ -975,6 +975,26 @@
                     "confirm": "Remover BrownDustX"
                 }
             },
+            "removeTool": {
+                "developerMode": "Desative o modo de desenvolvedor desta ferramenta em Configurações → Avançado para gerenciar a versão do GitHub.",
+                "title": "Remover {name}?",
+                "message": "As configurações e os arquivos da ferramenta serão mantidos. Você poderá reinstalá-la pelo GitHub.",
+                "failed": "Não foi possível remover {name}. Se a ferramenta estiver em execução, feche-a e tente novamente."
+            },
+            "removeDatingInteractions": {
+                "title": "Remover o plugin de interações de namoro?",
+                "message": "Somente o arquivo do plugin será removido; as configurações serão mantidas. Continuar?",
+                "actions": {
+                    "confirm": "Remover plugin"
+                }
+            },
+            "removeCostumeSkins": {
+                "title": "Remover o plugin de skins de trajes?",
+                "message": "Somente o arquivo do plugin será removido; as configurações serão mantidas. Continuar?",
+                "actions": {
+                    "confirm": "Remover plugin"
+                }
+            },
             "removeConfigManager": {
                 "title": "Remover Configuration Manager?",
                 "message": "Tem certeza de que deseja remover o Configuration Manager? Isso removerá todos os arquivos do Configuration Manager do diretório do jogo. Esta ação não pode ser desfeita.",
@@ -1218,6 +1238,11 @@
         },
         "updates": {
             "label": "Atualizações",
+            "automaticComponents": {
+                "title": "Atualização automática de componentes",
+                "description": "Somente os componentes instalados são verificados e atualizados automaticamente.",
+                "updateFailed": "Não foi possível verificar ou instalar a atualização. Consulte os registros para mais detalhes."
+            },
             "sections": {
                 "updates": {
                     "title": "Atualizações do Aplicativo",

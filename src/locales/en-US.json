@@ -976,6 +976,26 @@
                     "confirm": "Remove BrownDustX"
                 }
             },
+            "removeTool": {
+                "developerMode": "Turn off this tool’s developer mode in Settings → Advanced to manage the GitHub version.",
+                "title": "Remove {name}?",
+                "message": "This removes the tool and keeps its settings and files. You can install it again from GitHub.",
+                "failed": "Could not remove {name}. Close the tool if it is running and try again."
+            },
+            "removeDatingInteractions": {
+                "title": "Remove the dating interactions plugin?",
+                "message": "This removes only the plugin file and keeps its settings. Continue?",
+                "actions": {
+                    "confirm": "Remove plugin"
+                }
+            },
+            "removeCostumeSkins": {
+                "title": "Remove the costume skins plugin?",
+                "message": "This removes only the plugin file and keeps its settings. Continue?",
+                "actions": {
+                    "confirm": "Remove plugin"
+                }
+            },
             "removeConfigManager": {
                 "title": "Remove Configuration Manager?",
                 "message": "Are you sure you want to remove Configuration Manager? This will remove all Configuration Manager files from your game directory. This action cannot be undone.",
@@ -1219,6 +1239,11 @@
         },
         "updates": {
             "label": "Updates",
+            "automaticComponents": {
+                "title": "Automatic component updates",
+                "description": "Only installed components are checked and updated automatically.",
+                "updateFailed": "Could not check for or install the update. See the logs for details."
+            },
             "version": "v{version}",
             "unknown": "Unknown",
             "downloadAndInstall": "Download and install",

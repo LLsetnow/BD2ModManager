@@ -4,6 +4,7 @@
 >
 import { computed, ref, watch } from 'vue'
 import { TabPanel } from '@headlessui/vue'
+import { AlertCircle, CheckCircle2, Download, RefreshCw } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 
 import { useSettingsStore } from '../../../stores/settings'
@@ -15,9 +16,10 @@ import { usePortable } from '../../../composables/usePortable'
 import { globalModals } from '../../../composables/useGlobalModals'
 import { getErrorMessage } from '../../../utils/errors'
 
+import Section from '../Section.vue'
 import Checkbox from '../../../components/common/Checkbox.vue'
+import ToggleSwitch from '../../../components/common/ToggleSwitch.vue'
 import Button from '../../../components/common/Button.vue'
-import Select from '../../../components/common/Select.vue'
 
 
 const notificationStore = useNotificationStore()
@@ -39,6 +41,13 @@ const shouldDisable = computed(() => {
 })
 
 const settings = computed(() => settingsStore.settings)
+const automaticUpdates = computed(() => [
+  { key: 'autoUpdateBrownDustX', name: 'BrownDustX', description: t('modLoaderTab.descriptions.browndustx') },
+  { key: 'autoUpdateDating', name: t('sidebar.tabs.interactions'), description: t('modLoaderTab.descriptions.datingInteractions') },
+  { key: 'autoUpdateSkins', name: t('modLoaderTab.labels.costumeSkins'), description: t('modLoaderTab.descriptions.costumeSkins') },
+  { key: 'autoUpdateModPreview', name: 'BD2ModPreview', description: t('modLoaderTab.descriptions.modPreview') },
+  { key: 'autoUpdateModder', name: 'BD Modder', description: t('modLoaderTab.descriptions.modder') },
+] as const)
 
 const { isPortable } = usePortable()
 const appUpdateError = ref<string | null>(null)
@@ -93,76 +102,81 @@ async function onCheckForAppUpdates(value: boolean) {
   }
 }
 
-async function onUpdateChannelChanged(value: string) {
-  await settingsStore.saveSettings({ updateChannel: value })
-
-  checkForAppUpdate()
-}
-
 </script>
 
 <template>
   <TabPanel>
-    <div class="flex flex-col gap-7">
-      <section>
-        <div class="-mx-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-md px-2 pt-0 pb-2">
-          <div class="min-w-0">
-            <h2 class="flex items-baseline gap-2 text-[15px] font-semibold text-text-primary">
-              BD2ModManager
-              <span class="text-xs font-normal text-text-secondary">v{{ version }}</span>
-            </h2>
-            <p class="mt-1 text-xs wrap-break-word"
-              :class="appUpdateError || appUpdate?.status === UpdateStatus.Failed ? 'text-error' : appUpdate?.status === UpdateStatus.UpdateAvailable ? 'text-accent' : 'text-text-secondary'">
-              {{ appStatus }}</p>
-            <div v-if="appUpdate?.status === UpdateStatus.Downloading && appProgress !== null"
-              class="mt-2 h-1.5 rounded-full max-w-65 bg-border-default" role="progressbar" :aria-label="appStatus"
-              :aria-valuenow="appProgress" aria-valuemin="0" aria-valuemax="100">
-              <div class="h-full bg-accent rounded-full" :style="{ width: `${appProgress}%` }" />
+    <div class="flex flex-col gap-8">
+      <Section :title="$t('settingsTab.updates.sections.updates.title')">
+        <div class="flex flex-col gap-4">
+          <div class="rounded-lg border border-border-subtle bg-surface-card p-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-semibold text-text-primary">BD2ModManager</span>
+                  <span class="rounded border border-border-subtle bg-surface-panel px-2 py-0.5 font-mono text-xs text-text-secondary">
+                    v{{ version }}
+                  </span>
+                </div>
+                <p class="mt-1.5 flex items-center gap-1.5 text-xs wrap-break-word"
+                  :class="appUpdateError || appUpdate?.status === UpdateStatus.Failed ? 'text-error' : appUpdate?.status === UpdateStatus.UpdateAvailable ? 'text-accent' : 'text-text-secondary'">
+                  <AlertCircle v-if="appUpdateError || appUpdate?.status === UpdateStatus.Failed" class="h-3.5 w-3.5 shrink-0" />
+                  <Download v-else-if="appUpdate?.status === UpdateStatus.UpdateAvailable" class="h-3.5 w-3.5 shrink-0" />
+                  <RefreshCw v-else-if="shouldDisable" class="h-3.5 w-3.5 shrink-0 animate-spin" />
+                  <CheckCircle2 v-else class="h-3.5 w-3.5 shrink-0 text-success" />
+                  <span>{{ appStatus }}</span>
+                </p>
+                <div v-if="appUpdate?.status === UpdateStatus.Downloading && appProgress !== null"
+                  class="mt-2.5 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-border-default" role="progressbar" :aria-label="appStatus"
+                  :aria-valuenow="appProgress" aria-valuemin="0" aria-valuemax="100">
+                  <div class="h-full rounded-full bg-accent transition-all duration-150" :style="{ width: `${appProgress}%` }" />
+                </div>
+              </div>
+
+              <div class="shrink-0">
+                <Button v-if="appUpdateError" variant="default" :icon="RefreshCw"
+                  :label="$t('app.notifications.modPreviewUpdate.retry')" @click="updateApp" />
+                <Button v-else-if="appUpdate?.status === UpdateStatus.UpdateAvailable" variant="primary" :icon="Download"
+                  :label="$t('settingsTab.updates.downloadAndInstall')" @click="updateApp" />
+                <Button v-else variant="default" :icon="RefreshCw"
+                  :icon-class="{ 'animate-spin': shouldDisable }" :disabled="shouldDisable"
+                  :label="appUpdate?.status === UpdateStatus.CheckingForUpdates ? $t('settingsTab.updates.sections.updates.actions.checkingForUpdates') : appUpdate?.status === UpdateStatus.Downloading ? $t('settingsTab.updates.status.downloading') : appUpdate?.status === UpdateStatus.Downloaded || appUpdate?.status === UpdateStatus.Installing ? $t('settingsTab.updates.status.installing') : appUpdate?.status === UpdateStatus.Failed ? $t('app.notifications.modPreviewUpdate.retry') : $t('settingsTab.updates.sections.updates.actions.checkForUpdates')"
+                  @click="checkForAppUpdate" />
+              </div>
             </div>
           </div>
-          <Button v-if="appUpdateError" variant="default" :label="$t('app.notifications.modPreviewUpdate.retry')"
-            @click="updateApp" />
-          <Button v-else-if="appUpdate?.status === UpdateStatus.UpdateAvailable" variant="primary"
-            :label="$t('settingsTab.updates.downloadAndInstall')" @click="updateApp" />
-          <Button v-else variant="default" :disabled="shouldDisable"
-            :label="appUpdate?.status === UpdateStatus.CheckingForUpdates ? $t('settingsTab.updates.sections.updates.actions.checkingForUpdates') : appUpdate?.status === UpdateStatus.Downloading ? $t('settingsTab.updates.status.downloading') : appUpdate?.status === UpdateStatus.Downloaded || appUpdate?.status === UpdateStatus.Installing ? $t('settingsTab.updates.status.installing') : appUpdate?.status === UpdateStatus.Failed ? $t('app.notifications.modPreviewUpdate.retry') : $t('settingsTab.updates.sections.updates.actions.checkForUpdates')"
-            @click="checkForAppUpdate" />
-        </div>
-        <div class="-mx-2 rounded-md p-2">
-          <Checkbox inputId="checkForAppUpdates" :model-value="settings.checkForAppUpdates"
-            @update:model-value="onCheckForAppUpdates"
-            :label="$t('settingsTab.updates.sections.updates.autoCheckForUpdates.label')"
-            :description="$t('settingsTab.updates.sections.updates.autoCheckForUpdates.description')" />
-        </div>
-        <div class="-mx-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-md p-2">
-          <label id="update-channel-label" class="min-w-0 text-sm text-text-primary">
-            {{ $t('settingsTab.updates.sections.updates.updateChannel.label') }}
-            <p class="mt-1 text-xs text-text-secondary">{{
-              $t(`settingsTab.updates.sections.updates.updateChannel.options.${settings.updateChannel}.description`) }}
-            </p>
-          </label>
-          <Select class="update-channel w-36" aria-labelledby="update-channel-label"
-            :model-value="settings.updateChannel" :disabled="shouldDisable" :options="[
-              { label: $t('settingsTab.updates.sections.updates.updateChannel.options.stable.label'), value: 'stable' },
-              { label: $t('settingsTab.updates.sections.updates.updateChannel.options.beta.label'), value: 'beta' }
-            ]" :placeholder="$t('settingsTab.updates.sections.updates.updateChannel.placeholder')" option-label="label"
-            option-value="value" @update:model-value="onUpdateChannelChanged" />
-        </div>
-      </section>
 
+          <div class="flex items-start gap-3">
+            <Checkbox inputId="checkForAppUpdates" :model-value="settings.checkForAppUpdates"
+              @update:model-value="onCheckForAppUpdates"
+              :label="$t('settingsTab.updates.sections.updates.autoCheckForUpdates.label')"
+              :description="$t('settingsTab.updates.sections.updates.autoCheckForUpdates.description')" />
+          </div>
+        </div>
+      </Section>
 
+      <Section
+        :title="$t('settingsTab.updates.automaticComponents.title')"
+        :description="$t('settingsTab.updates.automaticComponents.description')"
+      >
+        <div class="overflow-hidden rounded-lg border border-border-subtle bg-surface-card divide-y divide-border-subtle">
+          <div
+            v-for="component in automaticUpdates"
+            :key="component.key"
+            class="flex items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-state-hover/40"
+          >
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-text-primary">{{ component.name }}</p>
+              <p class="mt-0.5 text-xs text-text-secondary">{{ component.description }}</p>
+            </div>
+            <ToggleSwitch
+              :model-value="settings[component.key]"
+              :label="component.name"
+              @update:model-value="settingsStore.saveSettings({ [component.key]: $event })"
+            />
+          </div>
+        </div>
+      </Section>
     </div>
   </TabPanel>
 </template>
-
-<style scoped>
-@reference '../../../styles/main.css';
-
-.update-channel :deep(button) {
-  @apply border-0 bg-surface-panel text-text-primary shadow-none
-}
-
-.update-channel :deep([role='listbox']) {
-  @apply border-0 shadow-none;
-}
-</style>

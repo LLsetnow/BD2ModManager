@@ -163,9 +163,7 @@ export function useUpdater() {
         state.app = { status: UpdateStatus.CheckingForUpdates }
 
         try {
-            const result = await invoke<AppUpdateAvailable | null>('check_for_app_update', {
-                updateChannel: settingsStore.settings.updateChannel
-            })
+            const result = await invoke<AppUpdateAvailable | null>('check_for_app_update')
 
             loggingStore.logDebug("Update check result:", result)
 
@@ -285,7 +283,7 @@ export function useUpdater() {
         }
     }
 
-    async function checkForModPreviewUpdate(downloadAndInstall?: boolean) {
+    async function checkForModPreviewUpdate(downloadAndInstall = false, automatic = false) {
         loggingStore.logDebug("Checking for mod preview update...")
 
         if (state.modPreview?.status === UpdateStatus.CheckingForUpdates
@@ -306,7 +304,7 @@ export function useUpdater() {
                 // no update available
                 state.modPreview = null
                 loggingStore.logDebug("No update available for mod preview.")
-                return
+                return null
             }
 
             state.modPreview = {
@@ -315,9 +313,10 @@ export function useUpdater() {
             }
 
             // download and install
-            if (downloadAndInstall) {
-                await downloadAndInstallModPreview()
+            if (downloadAndInstall && (!automatic || settingsStore.settings.autoUpdateModPreview)) {
+                await downloadAndInstallModPreview(automatic)
             }
+            return result
         } catch (error) {
             const errorMessage = getErrorMessage(t, error)
 
@@ -332,7 +331,7 @@ export function useUpdater() {
 
     }
 
-    async function downloadAndInstallModPreview() {
+    async function downloadAndInstallModPreview(automatic = false, expectedVersion?: string) {
         loggingStore.logDebug("Downloading and installing mod preview")
         if (state.modPreview?.status !== UpdateStatus.UpdateAvailable) {
             loggingStore.logDebug(`Update for mod preview is diff of update available ${JSON.stringify(state.modPreview?.status)}`)
@@ -372,7 +371,7 @@ export function useUpdater() {
         })
 
         try {
-            const result = await invoke<boolean>("download_mod_preview", { onEvent })
+            const result = await invoke<boolean>("download_mod_preview", { onEvent, automatic, expectedVersion })
 
             if (!result) {
                 state.modPreview = null
@@ -415,6 +414,10 @@ export function useUpdater() {
             loggingStore.logError("Failed to download and install mod preview")
             throw error
         }
+    }
+
+    function clearModPreviewUpdate() {
+        state.modPreview = null
     }
 
     async function updateGameData() {
@@ -565,6 +568,7 @@ export function useUpdater() {
         installAppUpdate,
         checkForModPreviewUpdate,
         downloadAndInstallModPreview,
+        clearModPreviewUpdate,
         updateGameData,
     }
 }

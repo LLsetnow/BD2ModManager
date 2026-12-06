@@ -38,7 +38,7 @@ async function checkForModderUpdate() {
     }
 }
 
-async function installModder() {
+async function installModder(automatic = false, expectedVersion?: string) {
     if (busy.value) return
     busy.value = true
     error.value = ''
@@ -57,7 +57,7 @@ async function installModder() {
         }
     })
     try {
-        await invoke('download_modder', { onEvent })
+        await invoke('download_modder', { onEvent, automatic, expectedVersion })
         availableVersion.value = null
         await refreshModder()
     } catch (cause) {

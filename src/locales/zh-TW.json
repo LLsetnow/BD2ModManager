@@ -975,6 +975,26 @@
                     "confirm": "移除 BrownDustX"
                 }
             },
+            "removeTool": {
+                "developerMode": "請在「設定 → 進階」關閉此工具的開發者模式，再管理 GitHub 版本。",
+                "title": "移除 {name}？",
+                "message": "移除程式後會保留工具設定與檔案。之後可從 GitHub 重新安裝。",
+                "failed": "無法移除 {name}。如果工具正在執行，請關閉後再試。"
+            },
+            "removeDatingInteractions": {
+                "title": "移除約會互動外掛？",
+                "message": "確定要移除約會互動外掛嗎？此操作只會移除外掛檔案，並保留現有設定。",
+                "actions": {
+                    "confirm": "移除外掛"
+                }
+            },
+            "removeCostumeSkins": {
+                "title": "移除服裝替換外掛？",
+                "message": "確定要移除服裝替換外掛嗎？此操作只會移除外掛檔案，並保留現有設定。",
+                "actions": {
+                    "confirm": "移除外掛"
+                }
+            },
             "removeConfigManager": {
                 "title": "要移除 Configuration Manager 嗎？",
                 "message": "確定要移除 Configuration Manager 嗎？此操作將刪除遊戲目錄中所有 Configuration Manager 檔案，且無法復原。",
@@ -1218,6 +1238,11 @@
         },
         "updates": {
             "label": "更新",
+            "automaticComponents": {
+                "title": "元件自動更新",
+                "description": "只會自動檢查和更新已安裝的元件。",
+                "updateFailed": "無法檢查或安裝更新。請查看記錄以取得詳細資訊。"
+            },
             "sections": {
                 "updates": {
                     "title": "應用程式更新",

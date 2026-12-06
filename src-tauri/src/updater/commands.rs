@@ -1,6 +1,6 @@
 use crate::{
     updater::{self, game_data::GameDataUpdateError, mod_preview::ModPreviewUpdateError},
-    utils::path::mod_preview_launch_path,
+    utils::path::{bundled_tool_path, get_mod_preview_path, mod_preview_launch_path},
 };
 use log::{debug, info};
 use serde::{Deserialize, Serialize};
@@ -138,6 +138,14 @@ pub fn get_mod_preview_version(app_handle: AppHandle) -> Option<String> {
 }
 
 #[tauri::command]
+pub fn is_mod_preview_installed(app_handle: AppHandle, state: tauri::State<'_, crate::AppState>) -> bool {
+    if state.config.lock().is_ok_and(|config| config.debug_mode.mod_preview_dev_mode()) {
+        return get_mod_preview_version(app_handle).is_some();
+    }
+    mod_preview_launch_path(&app_handle).is_some_and(|path| path.is_file())
+}
+
+#[tauri::command]
 pub async fn check_for_mod_preview_update(
     app_handle: AppHandle,
 ) -> Result<Option<ModPreviewUpdateMetadata>, ModPreviewUpdateError> {
@@ -172,12 +180,24 @@ static MOD_PREVIEW_DOWNLOAD: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_
 #[tauri::command]
 pub async fn download_mod_preview(
     app_handle: AppHandle,
+    state: tauri::State<'_, crate::AppState>,
     on_event: Channel<DownloadEvent>,
+    automatic: Option<bool>,
+    expected_version: Option<String>,
 ) -> Result<bool, ModPreviewUpdateError> {
     let _download = MOD_PREVIEW_DOWNLOAD.lock().await;
+    if automatic == Some(true) {
+        let enabled = state.config.lock().is_ok_and(|config| config.auto_update_mod_preview);
+        if !enabled || !mod_preview_launch_path(&app_handle).is_some_and(|path| path.is_file()) {
+            return Ok(false);
+        }
+    }
     let Some(update) = updater::mod_preview::check_for_update(&app_handle).await? else {
         return Ok(false);
     };
+    if expected_version.is_some_and(|expected| expected != update.version) {
+        return Err(ModPreviewUpdateError::CheckFailed { reason: "PluginReleaseChanged".into() });
+    }
     let dest_path = mod_preview_launch_path(&app_handle)
         .ok_or(ModPreviewUpdateError::InstallationPathNotFound)?;
     let mut urls = Vec::with_capacity(2);
@@ -187,6 +207,29 @@ pub async fn download_mod_preview(
     urls.push(update.download_url.as_str());
     install_tool_release(dest_path, &urls, update.digest.as_deref(), on_event).await?;
     Ok(true)
+}
+
+#[tauri::command]
+pub async fn uninstall_mod_preview(app: AppHandle, state: tauri::State<'_, crate::AppState>) -> Result<(), String> {
+    let _operation = MOD_PREVIEW_DOWNLOAD.lock().await;
+    if state.config.lock().map_err(|error| error.to_string())?.debug_mode.mod_preview_dev_mode() {
+        return Err("ToolDeveloperMode".into());
+    }
+    remove_tool_files([get_mod_preview_path(&app), bundled_tool_path("BD2ModPreview.exe")])
+}
+
+pub(crate) fn remove_tool_files(paths: [Option<std::path::PathBuf>; 2]) -> Result<(), String> {
+    for path in paths.into_iter().flatten() {
+        match std::fs::remove_file(&path) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => {
+                log::warn!("Could not remove {}: {error}", path.display());
+                return Err("ToolRemovalFailed".into());
+            }
+        }
+    }
+    Ok(())
 }
 
 pub(crate) async fn install_tool_release(
@@ -255,17 +298,11 @@ pub async fn update_game_data(
 #[tauri::command]
 pub async fn check_for_app_update(
     app_handle: AppHandle,
-    update_channel: Option<String>,
     dev_return_version: Option<String>,
 ) -> AppUpdateResult<Option<AppUpdateMetadata>> {
     let _ = dev_return_version;
 
-    let channel: &str = match update_channel.as_deref() {
-        Some("beta") => "beta",
-        _ => "stable"
-    };
-
-    match portable::fetch_app_latest_version(&app_handle, channel).await {
+    match portable::fetch_app_latest_version(&app_handle, "stable").await {
         Ok((latest_version, download_url, changelog)) => {
             let local_version = get_app_version(&app_handle);
             let local_ver = semver::Version::parse(&local_version)
@@ -292,15 +329,11 @@ pub async fn check_for_app_update(
 pub async fn check_for_app_update(
     app_handle: AppHandle,
     pending_update: State<'_, PendingUpdate>,
-    update_channel: Option<String>,
     dev_return_version: Option<String>,
 ) -> AppUpdateResult<Option<AppUpdateMetadata>> {
     let _ = dev_return_version;
 
-    let channel = match update_channel.as_deref() {
-        Some("beta") => "beta",
-        _ => "stable",
-    };
+    let channel = "stable";
 
     // Local-version builds use the fork's Releases page because they are unsigned.
     let current_version = get_app_version(&app_handle);

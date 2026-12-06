@@ -1,13 +1,17 @@
-use std::{fs, path::PathBuf};
+use std::{fs, path::PathBuf, time::{Duration, Instant}};
 
 use serde::Serialize;
 use serde_json::Map;
 use tauri::Manager;
 use zip::result::ZipError;
 
-use crate::utils::{files::cleanup_empty_dirs, misc::get_dll_version};
+use crate::utils::{files::cleanup_empty_dirs, misc::{compare_versions, get_dll_version}};
 
 use log::error;
+
+static BROWNDUSTX_UPDATE: tokio::sync::Mutex<Option<(PathBuf, Instant)>> = tokio::sync::Mutex::const_new(None);
+const BROWNDUSTX_RELEASES_API: &str = "https://api.github.com/repos/LLsetnow/BrownDustPlugin/releases/latest";
+const BROWNDUSTX_UPDATE_CHECK_INTERVAL: Duration = Duration::from_secs(300);
 
 const BEPINEX_COMMON_FILES: [&str; 2] = [
     "BepInEx/core/BepInEx.dll",
@@ -506,7 +510,22 @@ pub async fn install_browndustx_plugin_from_url(
         return Err(InstallPluginError::PluginAlreadyInstalled);
     }
 
-    let response = reqwest::get(&url)
+    let bytes = download_browndustx_zip(&url).await?;
+    let app = app_handle.clone();
+    let game = game_path.clone();
+    tokio::task::spawn_blocking(move || {
+        let _operation = super::bundled_plugins::lock_installation().map_err(InstallPluginError::Unknown)?;
+        if check_bdx_plugin_installed(&game) {
+            return Err(InstallPluginError::PluginAlreadyInstalled);
+        }
+        deploy_browndustx(&app, &game, bytes, None)
+    }).await.map_err(|error| InstallPluginError::ExtractionFailed(error.to_string()))?
+}
+
+async fn download_browndustx_zip(url: &str) -> Result<Vec<u8>, InstallPluginError> {
+    let client = reqwest::Client::builder().timeout(Duration::from_secs(90)).build()
+        .map_err(|error| InstallPluginError::DownloadFailed(error.to_string()))?;
+    let response = client.get(url).send()
         .await
         .map_err(|e| InstallPluginError::DownloadFailed(e.to_string()))?;
 
@@ -517,27 +536,65 @@ pub async fn install_browndustx_plugin_from_url(
         )));
     }
 
-    let bytes = response
-        .bytes()
-        .await
-        .map_err(|e| InstallPluginError::DownloadFailed(e.to_string()))?
-        .to_vec();
+    response.bytes().await.map(|bytes| bytes.to_vec())
+        .map_err(|error| InstallPluginError::DownloadFailed(error.to_string()))
+}
 
-    let game_path_clone = game_path.clone();
-    let extracted_files = tokio::task::spawn_blocking(move || {
-        let cursor = std::io::Cursor::new(bytes);
-        let mut archive = zip::ZipArchive::new(cursor)
-            .map_err(|_| InstallPluginError::InvalidPluginArchive("Failed to open zip".into()))?;
-        if !is_bdx_archive(&mut archive) {
-            return Err(InstallPluginError::InvalidPluginArchive(
-                "Archive does not contain required BrownDustX files".into(),
-            ));
+fn deploy_browndustx(app_handle: &tauri::AppHandle, game_path: &PathBuf, bytes: Vec<u8>, update_version: Option<&str>) -> Result<(), InstallPluginError> {
+    if !check_bepinex_installed(game_path) {
+        return Err(InstallPluginError::BepInExNotInstalled);
+    }
+    let cursor = std::io::Cursor::new(bytes);
+    let mut archive = zip::ZipArchive::new(cursor)
+        .map_err(|_| InstallPluginError::InvalidPluginArchive("Failed to open zip".into()))?;
+    if !is_bdx_archive(&mut archive) {
+        return Err(InstallPluginError::InvalidPluginArchive(
+            "Archive does not contain required BrownDustX files".into(),
+        ));
+    }
+    let extracted_files = if let Some(expected) = update_version {
+        let staging = tempfile::tempdir().map_err(|error| InstallPluginError::ExtractionFailed(error.to_string()))?;
+        let files = extract_zip(&mut archive, staging.path().to_path_buf())
+            .map_err(|error| InstallPluginError::ExtractionFailed(error.to_string()))?;
+        let staged_dll = staging.path().join(BDX_COMMON_FILES[0]);
+        if !get_dll_version(&staged_dll).is_some_and(|version| compare_versions(&version, expected).is_eq()) {
+            return Err(InstallPluginError::InvalidPluginArchive("BrownDustX DLL version does not match the release".into()));
         }
-        extract_zip(&mut archive, game_path_clone)
-            .map_err(|e| InstallPluginError::ExtractionFailed(e.to_string()))
-    })
-    .await
-    .map_err(|e| InstallPluginError::ExtractionFailed(e.to_string()))??;
+        let plugin_root = std::path::Path::new("BepInEx/plugins/BrownDustX");
+        let mut update_files = Vec::new();
+        for file in files {
+            let relative = std::path::Path::new(&file);
+            if staging.path().join(relative).is_dir() { continue; }
+            let allowed = relative.strip_prefix(plugin_root).is_ok_and(|path| {
+                path == std::path::Path::new("version.txt") || path == std::path::Path::new("K4os.Compression.LZ4.dll")
+                    || path == std::path::Path::new("lynesth.bd2.browndustx.dll")
+                    || path.starts_with("resources") || path.starts_with("volumes")
+            });
+            if !allowed {
+                return Err(InstallPluginError::InvalidPluginArchive(format!("Unexpected BrownDustX update file: {file}")));
+            }
+            update_files.push(file);
+        }
+        // Install the versioned DLL last so a failed resource copy can be retried.
+        update_files.sort_by_key(|file| std::path::Path::new(file) == std::path::Path::new(BDX_COMMON_FILES[0]));
+        for file in &update_files {
+            let destination = game_path.join(file);
+            let parent = destination.parent().ok_or_else(|| InstallPluginError::InvalidPluginArchive(file.clone()))?;
+            let install = || -> std::io::Result<()> {
+                fs::create_dir_all(parent)?;
+                let mut pending = tempfile::NamedTempFile::new_in(parent)?;
+                let mut source = fs::File::open(staging.path().join(file))?;
+                std::io::copy(&mut source, &mut pending)?;
+                pending.persist(&destination)?;
+                Ok(())
+            };
+            install().map_err(|error| InstallPluginError::ExtractionFailed(error.to_string()))?;
+        }
+        update_files
+    } else {
+        extract_zip(&mut archive, game_path.clone())
+            .map_err(|error| InstallPluginError::ExtractionFailed(error.to_string()))?
+    };
 
     let version =
         get_dll_version(&game_path.join("BepInEx/plugins/BrownDustX/lynesth.bd2.browndustx.dll"))
@@ -545,6 +602,91 @@ pub async fn install_browndustx_plugin_from_url(
 
     write_manifest(&app_handle, "BrownDustX", &version, extracted_files)
         .map_err(|e| InstallPluginError::Unknown(e))
+}
+
+pub(crate) struct BrownDustXRelease {
+    pub version: String,
+    asset_url: String,
+}
+
+pub(crate) async fn check_browndustx_update(game_path: &PathBuf) -> Result<Option<BrownDustXRelease>, String> {
+    let Some(installed) = get_dll_version(&game_path.join(BDX_COMMON_FILES[0])) else {
+        return Ok(None);
+    };
+    #[derive(serde::Deserialize)]
+    struct Release {
+        tag_name: String,
+        assets: Vec<Asset>,
+    }
+    #[derive(serde::Deserialize)]
+    struct Asset {
+        name: String,
+        browser_download_url: String,
+    }
+
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(15))
+        .user_agent("BD2ModManager")
+        .build()
+        .map_err(|error| error.to_string())?;
+    let release: Release = client.get(BROWNDUSTX_RELEASES_API).send().await
+        .and_then(reqwest::Response::error_for_status)
+        .map_err(|error| error.to_string())?
+        .json().await.map_err(|error| error.to_string())?;
+    let version = release.tag_name.strip_prefix('v').ok_or("Invalid BrownDustX release tag")?;
+    let version_parts: Vec<_> = version.split('.').collect();
+    if !(3..=4).contains(&version_parts.len()) || version_parts.iter().any(|part| part.parse::<u64>().is_err()) {
+        return Err("Invalid BrownDustX release version".into());
+    }
+    if !compare_versions(version, &installed).is_gt() {
+        return Ok(None);
+    }
+    let expected_asset = format!("BrownDustX-{version}.zip");
+    let asset_url = release.assets.into_iter()
+        .find(|asset| asset.name.eq_ignore_ascii_case(&expected_asset)
+            && asset.browser_download_url == format!("https://github.com/LLsetnow/BrownDustPlugin/releases/download/{}/{expected_asset}", release.tag_name))
+        .map(|asset| asset.browser_download_url)
+        .ok_or_else(|| format!("No BrownDustX ZIP asset found for {}", release.tag_name))?;
+    Ok(Some(BrownDustXRelease { version: version.to_owned(), asset_url }))
+}
+
+pub(crate) async fn update_browndustx(
+    app: &tauri::AppHandle,
+    state: &crate::AppState,
+    game: &PathBuf,
+    automatic: bool,
+) -> Result<bool, String> {
+    let mut last_check = BROWNDUSTX_UPDATE.lock().await;
+    if !check_bdx_plugin_installed(game) { return Ok(false); }
+    super::bundled_plugins::require_game_closed()?;
+    if automatic {
+        if last_check.as_ref().is_some_and(|(path, time)| path == game && time.elapsed() < BROWNDUSTX_UPDATE_CHECK_INTERVAL) {
+            return Ok(false);
+        }
+        *last_check = Some((game.clone(), Instant::now()));
+    }
+    let Some(release) = check_browndustx_update(game).await? else { return Ok(false); };
+    let bytes = download_browndustx_zip(&release.asset_url).await.map_err(|error| error.to_string())?;
+    let app = app.clone();
+    let game = game.clone();
+    let config = state.config.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let _operation = super::bundled_plugins::lock_installation()?;
+        let config = config.lock().map_err(|error| error.to_string())?;
+        if config.game_directory.as_deref().map(std::path::Path::new) != Some(game.as_path())
+            || (automatic && !config.auto_update_brown_dust_x)
+        {
+            return Ok(false);
+        }
+        super::bundled_plugins::require_game_closed()?;
+        if !get_dll_version(&game.join(BDX_COMMON_FILES[0]))
+            .is_some_and(|installed| compare_versions(&release.version, &installed).is_gt())
+        {
+            return Ok(false);
+        }
+        deploy_browndustx(&app, &game, bytes, Some(&release.version)).map_err(|error| error.to_string())?;
+        Ok(true)
+    }).await.map_err(|error| error.to_string())?
 }
 
 #[derive(Serialize, thiserror::Error, Debug)]
@@ -563,6 +705,7 @@ pub async fn uninstall_browndustx_plugin(
     app_handle: &tauri::AppHandle,
     game_path: &PathBuf,
 ) -> Result<(), UninstallPluginError> {
+    let _operation = super::bundled_plugins::lock_installation().map_err(UninstallPluginError::Unknown)?;
     if !check_bdx_plugin_installed(&game_path) {
         return Err(UninstallPluginError::PluginNotInstalled);
     }

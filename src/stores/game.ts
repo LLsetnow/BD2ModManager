@@ -39,21 +39,26 @@ export const useGameStore = defineStore("game", () => {
     const isGameRunning = ref<boolean>(false)
     const bundledPluginUpdates = ref<BundledGamePlugins | null>(null)
     const modPreviewVersion = ref<string | null>(null)
+    const modPreviewInstalled = ref(false)
     let pluginStatusRequest = 0
     let retryPluginSync: ReturnType<typeof setTimeout> | undefined
+    let periodicPluginSync: ReturnType<typeof setInterval> | undefined
     let syncRequest = 0
 
     async function refreshPluginStatuses() {
         const request = ++pluginStatusRequest
-        const [plugins, preview] = await Promise.allSettled([
+        const [plugins, preview, previewInstalled] = await Promise.allSettled([
             invoke<BundledGamePlugins>('get_bundled_game_plugins'),
             invoke<string | null>('get_mod_preview_version'),
+            invoke<boolean>('is_mod_preview_installed'),
         ])
         if (request !== pluginStatusRequest) return
         if (plugins.status === 'fulfilled') bundledPluginUpdates.value = plugins.value
         else loggingStore.logError('Could not read game plugins:', plugins.reason)
         if (preview.status === 'fulfilled') modPreviewVersion.value = preview.value
         else loggingStore.logError('Could not read ModPreview version:', preview.reason)
+        if (previewInstalled.status === 'fulfilled') modPreviewInstalled.value = previewInstalled.value
+        else loggingStore.logError('Could not read ModPreview installation status:', previewInstalled.reason)
     }
 
     async function syncBundledPlugins() {
@@ -74,6 +79,7 @@ export const useGameStore = defineStore("game", () => {
                 loggingStore.logError('Could not update all bundled game plugins:', result.errors)
                 notificationStore.add({ type: 'warn', message: result.errors.join('\n') })
             }
+            if (result.changed) await refresh()
             await refreshPluginStatuses()
         } catch (error) {
             loggingStore.logError('Could not check bundled game plugins:', error)
@@ -113,8 +119,12 @@ export const useGameStore = defineStore("game", () => {
 
     watch(
         () => settingsStore.settings.gameDirectory,
-        () => {
+        (gameDirectory) => {
             // always refresh when game directory changes, even if it's null
+            clearInterval(periodicPluginSync)
+            periodicPluginSync = gameDirectory
+                ? setInterval(() => void syncBundledPlugins(), 5 * 60 * 1000)
+                : undefined
             isGameRunning.value = false
             bundledPluginUpdates.value = null
             void refreshPluginStatuses()
@@ -126,6 +136,14 @@ export const useGameStore = defineStore("game", () => {
         }
     )
 
+    watch(() => [
+        settingsStore.settings.autoUpdateBrownDustX,
+        settingsStore.settings.autoUpdateDating,
+        settingsStore.settings.autoUpdateSkins,
+    ] as const, (current, previous) => {
+        if (current.some((enabled, index) => enabled && !previous[index])) void syncBundledPlugins()
+    })
+
     return {
         gameVersion: readonly(gameVersion),
         bepinexVersion: readonly(bepinexVersion),
@@ -134,6 +152,7 @@ export const useGameStore = defineStore("game", () => {
         isGameRunning: readonly(isGameRunning),
         bundledPluginUpdates: readonly(bundledPluginUpdates),
         modPreviewVersion: readonly(modPreviewVersion),
+        modPreviewInstalled: readonly(modPreviewInstalled),
         refreshPluginStatuses,
         syncBundledPlugins,
         launchGame,
