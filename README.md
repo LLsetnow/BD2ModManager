@@ -20,6 +20,11 @@
 
 ---
 
+## macOS 预览版
+
+从 [macOS Release](https://github.com/LLsetnow/BD2ModManager/releases/tag/v4.3.8-macos.1) 下载 DMG，将应用拖到「应用程序」。打开或拖入 Mod 文件夹、ZIP／RAR／7z 压缩包、Spine 文件或图片。用「官方资源」打开 ModPreview 的角色目录和动画。此版本无需安装游戏。
+
+
 ## 🛠️ 使用方法
 
 1. 从 [GitHub Releases](https://github.com/LLsetnow/BD2ModManager/releases) 下载应用。

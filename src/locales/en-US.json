@@ -1,5 +1,9 @@
 {
     "whatsNew": {
+        "releaseMacPreview": {
+            "title": "macOS Preview",
+            "description": "Open local Spine mods and browse official resources in BD2ModPreview on macOS."
+        },
         "title": "What's New",
         "versionLabel": "Version",
         "changelog": "Changelog",
