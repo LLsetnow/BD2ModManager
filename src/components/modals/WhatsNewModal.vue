@@ -33,13 +33,6 @@ const versions: ReleaseEntry[] = [
         ]
     },
     {
-        version: '4.3.8-macos.1',
-        highlights: [
-            { title: 'whatsNew.releaseMacPreview.title', description: 'whatsNew.releaseMacPreview.description' }
-        ],
-        changelog: []
-    },
-    {
         version: '4.3.7',
         highlights: [
             { title: 'whatsNew.release437.modderTitle', description: 'whatsNew.release437.modderDescription' }
