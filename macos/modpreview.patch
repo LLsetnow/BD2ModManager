@@ -96,10 +96,10 @@ index d75980e..e0fb749 100644
          .file_name()
          .and_then(|s| s.to_str())
 diff --git a/src-tauri/src/lib.rs b/src-tauri/src/lib.rs
-index b7b7522..10e5137 100644
+index b7b7522..b805c92 100644
 --- a/src-tauri/src/lib.rs
 +++ b/src-tauri/src/lib.rs
-@@ -1,15 +1,13 @@
+@@ -1,56 +1,23 @@
  mod commands;
 -mod ipc;
 +mod local_mods;
@@ -116,7 +116,52 @@ index b7b7522..10e5137 100644
  use tauri::Manager;
  
  pub use commands::*;
-@@ -62,41 +60,16 @@ pub fn run() {
+ pub use types::*;
+ 
+-#[cfg(windows)]
+-fn attach_to_parent_console() {
+-    use windows::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
+-    unsafe {
+-        let _ = AttachConsole(ATTACH_PARENT_PROCESS);
+-    }
+-}
+-
+-#[cfg(windows)]
+-fn free_console() {
+-    use windows::Win32::System::Console::FreeConsole;
+-    unsafe {
+-        let _ = FreeConsole();
+-    }
+-}
+-
+-#[cfg_attr(mobile, tauri::mobile_entry_point)]
+ pub fn run() {
+-    let args: Vec<String> = std::env::args().collect();
+-
+-    if args.len() > 1 {
+-        if let Some("--version") = args.get(1).map(|s| s.as_str()) {
+-            #[cfg(windows)]
+-            {
+-                attach_to_parent_console();
+-            }
+-
+-            println!("\n{}", env!("CARGO_PKG_VERSION"));
+-
+-            #[cfg(windows)]
+-            {
+-                free_console();
+-            }
+-
+-            std::process::exit(0);
+-        }
++    let context = tauri::generate_context!();
++    if std::env::args().nth(1).as_deref() == Some("--version") {
++        println!("{}", context.package_info().version);
++        return;
+     }
+ 
+     tauri::Builder::default()
+@@ -62,41 +29,16 @@ pub fn run() {
                  responder.respond(asset_library::serve(root, path).await);
              });
          })
@@ -160,6 +205,14 @@ index b7b7522..10e5137 100644
              game_backgrounds::get_game_background,
              game_backgrounds::has_game_backgrounds,
              get_user_locale,
+@@ -106,6 +48,6 @@ pub fn run() {
+             list_audio_files,
+             read_audio_file
+         ])
+-        .run(tauri::generate_context!())
++        .run(context)
+         .expect("error while running tauri application");
+ }
 diff --git a/src/App.vue b/src/App.vue
 index 2106dd3..9bf36d0 100644
 --- a/src/App.vue

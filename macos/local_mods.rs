@@ -1,7 +1,6 @@
 use serde::Serialize;
 use std::{
-    fs,
-    io,
+    fs, io,
     path::{Path, PathBuf},
     process::Command,
     sync::Mutex,
@@ -57,10 +56,13 @@ pub fn spine_pair(folder: &Path) -> io::Result<Option<(PathBuf, PathBuf)>> {
         let path = entry.path();
         match extension(&path).as_str() {
             "skel" => skeletons.push(path),
-            "json" if fs::read(&path)
-                .ok()
-                .and_then(|bytes| serde_json::from_slice::<serde_json::Value>(&bytes).ok())
-                .is_some_and(|json| json.get("bones").is_some_and(|bones| bones.is_array())) =>
+            "json"
+                if fs::read(&path)
+                    .ok()
+                    .and_then(|bytes| serde_json::from_slice::<serde_json::Value>(&bytes).ok())
+                    .is_some_and(|json| {
+                        json.get("bones").is_some_and(|bones| bones.is_array())
+                    }) =>
             {
                 skeletons.push(path);
             }
@@ -70,7 +72,10 @@ pub fn spine_pair(folder: &Path) -> io::Result<Option<(PathBuf, PathBuf)>> {
     }
     skeletons.sort_by_key(|path| extension(path) != "skel");
     for skeleton in &skeletons {
-        if let Some(atlas) = atlases.iter().find(|atlas| atlas.file_stem() == skeleton.file_stem()) {
+        if let Some(atlas) = atlases
+            .iter()
+            .find(|atlas| atlas.file_stem() == skeleton.file_stem())
+        {
             return Ok(Some((skeleton.clone(), atlas.clone())));
         }
     }
@@ -82,7 +87,11 @@ pub fn spine_pair(folder: &Path) -> io::Result<Option<(PathBuf, PathBuf)>> {
 
 fn discover(folder: &Path, previews: &mut Vec<LocalPreview>, depth: usize) -> io::Result<()> {
     if spine_pair(folder)?.is_some() {
-        previews.push(LocalPreview { name: name(folder), path: folder.into(), image: false });
+        previews.push(LocalPreview {
+            name: name(folder),
+            path: folder.into(),
+            image: false,
+        });
         return Ok(());
     }
     if depth == 0 {
@@ -94,7 +103,11 @@ fn discover(folder: &Path, previews: &mut Vec<LocalPreview>, depth: usize) -> io
         if kind.is_dir() {
             discover(&path, previews, depth - 1)?;
         } else if kind.is_file() && is_image(&path) {
-            previews.push(LocalPreview { name: name(&path), path, image: true });
+            previews.push(LocalPreview {
+                name: name(&path),
+                path,
+                image: true,
+            });
         }
     }
     Ok(())
@@ -110,14 +123,17 @@ fn extract(path: &Path) -> io::Result<TempDir> {
         .arg(directory.path())
         .output()?;
     if !output.status.success() {
-        return Err(io::Error::other(String::from_utf8_lossy(&output.stderr).trim().to_owned()));
+        return Err(io::Error::other(
+            String::from_utf8_lossy(&output.stderr).trim().to_owned(),
+        ));
     }
     Ok(directory)
 }
 
 #[tauri::command]
 pub async fn prepare_local_mod(
-    path: PathBuf, state: State<'_, LocalMods>,
+    path: PathBuf,
+    state: State<'_, LocalMods>,
 ) -> Result<Vec<LocalPreview>, String> {
     let (previews, archive) = tauri::async_runtime::spawn_blocking(move || {
         let path = path.canonicalize()?;
@@ -141,12 +157,22 @@ pub async fn prepare_local_mod(
             }
         } else if matches!(extension(&path).as_str(), "skel" | "json" | "atlas") {
             if let Some(folder) = path.parent() {
-                if spine_pair(folder)?.is_some_and(|(skeleton, atlas)| path == skeleton || path == atlas) {
-                    previews.push(LocalPreview { name: filename, path: folder.into(), image: false });
+                if spine_pair(folder)?
+                    .is_some_and(|(skeleton, atlas)| path == skeleton || path == atlas)
+                {
+                    previews.push(LocalPreview {
+                        name: filename,
+                        path: folder.into(),
+                        image: false,
+                    });
                 }
             }
         } else if is_image(&path) {
-            previews.push(LocalPreview { name: filename, path, image: true });
+            previews.push(LocalPreview {
+                name: filename,
+                path,
+                image: true,
+            });
         }
         // Atlas pages outside an animation folder are typically texture-only mods.
         // Favor animation previews when a package contains both animations and screenshots.
@@ -161,7 +187,11 @@ pub async fn prepare_local_mod(
 
     if !previews.is_empty() {
         if let Some(archive) = archive {
-            state.0.lock().map_err(|error| error.to_string())?.push(archive);
+            state
+                .0
+                .lock()
+                .map_err(|error| error.to_string())?
+                .push(archive);
         }
     }
     Ok(previews)
