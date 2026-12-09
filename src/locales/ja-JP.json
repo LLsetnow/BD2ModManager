@@ -1,5 +1,9 @@
 {
     "whatsNew": {
+        "releaseMacPreview": {
+            "title": "macOSプレビュー版",
+            "description": "macOSのBD2ModPreviewでローカルのSpine Modや公式リソースをプレビューできます。"
+        },
         "title": "更新内容",
         "versionLabel": "バージョン",
         "changelog": "変更履歴",
