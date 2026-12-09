@@ -1,9 +1,5 @@
 {
     "whatsNew": {
-        "releaseMacPreview": {
-            "title": "Prévia para macOS",
-            "description": "Abra mods Spine locais e explore recursos oficiais no BD2ModPreview no macOS."
-        },
         "title": "Novidades",
         "versionLabel": "Versão",
         "changelog": "Alterações",

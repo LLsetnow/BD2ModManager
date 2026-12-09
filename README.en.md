@@ -21,11 +21,6 @@ If you have suggestions or run into any problems with the app, feel free to open
 
 ---
 
-## macOS Preview
-
-Download the DMG from the [macOS Release](https://github.com/LLsetnow/BD2ModManager/releases/tag/v4.3.8-macos.1) and drag the app into Applications. Open or drop a mod folder, ZIP/RAR/7z archive, Spine file, or image. Select **Official Resources** to browse characters and play animations with ModPreview. This edition runs without the game.
-
-
 ## 🛠️ How to Use
 1. **Download** the app from [GitHub Releases](https://github.com/LLsetnow/BD2ModManager/releases).
 2. On first launch, confirm the detected game directory or select the folder containing `BrownDust II.exe`.

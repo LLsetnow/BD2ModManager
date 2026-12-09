@@ -1,9 +1,5 @@
 {
     "whatsNew": {
-        "releaseMacPreview": {
-            "title": "macOS 预览版",
-            "description": "在 macOS 版 BD2ModPreview 中打开本地 Spine Mod，并浏览官方资源。"
-        },
         "title": "更新内容",
         "versionLabel": "版本",
         "changelog": "更新日志",
