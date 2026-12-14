@@ -4,6 +4,13 @@
         "versionLabel": "バージョン",
         "changelog": "変更履歴",
         "allReleases": "すべてのリリース",
+        "release439": {
+            "smartEnableTitle": "キャラクタータブに「スマート一括有効化」を追加",
+            "smartEnableDescription": "「フィルターを非表示」の左側に「スマート一括有効化」ボタンを追加しました。既に有効なスロットは維持しつつ、空のスロットごとに競合しないよう 1 件の MOD を自動で有効化します。",
+            "skinMappingLiberta": "内蔵スキン割り当てにリベルタ（温泉管理人 → 享楽探究者、003802 → 003892）を追加し、既存設定への自動補完に対応しました。",
+            "skinEnableAll": "スキン割り当てタブに件数表示と「すべて有効化」ボタンを追加しました。",
+            "multiModFilter": "キャラクターの追加フィルターに「複数候補の未選択スロットがあるキャラのみ」を追加しました。"
+        },
         "release438": {
             "pluginManagementTitle": "GitHub からの統合インストールと自動アップデート",
             "pluginManagementDescription": "BrownDustX、デートインタラクション、コスチュームスキン、BD2ModPreview、BD Modder の GitHub インストール・更新確認・削除を統一し、自動更新設定を「設定 → 更新」に集約しました。",

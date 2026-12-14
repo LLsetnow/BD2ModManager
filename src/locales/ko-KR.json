@@ -4,6 +4,13 @@
         "versionLabel": "버전",
         "changelog": "변경 사항",
         "allReleases": "모든 릴리스",
+        "release439": {
+            "smartEnableTitle": "캐릭터 탭에 '스마트 모두 활성화' 추가",
+            "smartEnableDescription": "필터 숨기기 왼쪽에 '스마트 모두 활성화' 버튼을 추가했습니다. 이미 활성화된 슬롯은 유지하고, 비어 있는 슬롯마다 충돌 없이 사용 가능한 모드 1개를 자동으로 활성화합니다.",
+            "skinMappingLiberta": "기본 스킨 매핑에 리베르타(온천 관리인 → 쾌락 추구자, 003802 → 003892)를 추가하고 기존 설정에 자동으로 보완되도록 했습니다.",
+            "skinEnableAll": "스킨 매핑 탭에 개수 표시와 '모두 활성화' 버튼을 추가했습니다.",
+            "multiModFilter": "캐릭터 추가 필터에 '선택할 다중 모드 슬롯이 있는 캐릭터만 표시' 옵션을 추가했습니다."
+        },
         "release438": {
             "pluginManagementTitle": "통합 GitHub 플러그인 설치 및 자동 업데이트",
             "pluginManagementDescription": "BrownDustX, 데이트 상호작용, 코스튬 스킨, BD2ModPreview, BD Modder의 GitHub 설치·수동 업데이트 확인·제거 방식을 통합하고 자동 업데이트 스위치를 설정 → 업데이트에 모았습니다.",

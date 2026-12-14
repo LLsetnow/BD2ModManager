@@ -22,6 +22,17 @@ interface ReleaseEntry {
 
 const versions: ReleaseEntry[] = [
     {
+        version: '4.3.9',
+        highlights: [
+            { title: 'whatsNew.release439.smartEnableTitle', description: 'whatsNew.release439.smartEnableDescription' }
+        ],
+        changelog: [
+            'whatsNew.release439.skinMappingLiberta',
+            'whatsNew.release439.skinEnableAll',
+            'whatsNew.release439.multiModFilter'
+        ]
+    },
+    {
         version: '4.3.8',
         highlights: [
             { title: 'whatsNew.release438.pluginManagementTitle', description: 'whatsNew.release438.pluginManagementDescription' }

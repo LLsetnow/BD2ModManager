@@ -4,6 +4,13 @@
         "versionLabel": "Versão",
         "changelog": "Alterações",
         "allReleases": "Todas as versões",
+        "release439": {
+            "smartEnableTitle": "Ativação Inteligente na aba Personagens",
+            "smartEnableDescription": "Adicionado o botão Ativação Inteligente à esquerda de Ocultar Filtros na aba Personagens. Mantém os slots já ativos e ativa automaticamente um mod por slot vazio sem conflitos.",
+            "skinMappingLiberta": "Adicionado o mapeamento integrado de Liberta · Onsen Manager → Hedonist (003802 → 003892) com preenchimento automático em configurações existentes.",
+            "skinEnableAll": "Adicionados contadores e botão Ativar todos na aba Mapeamentos de skins.",
+            "multiModFilter": "Adicionado o filtro extra \"Apenas Personagens com Múltiplos Mods para Escolher\" na aba Personagens."
+        },
         "release438": {
             "pluginManagementTitle": "Instalações unificadas via GitHub e atualizações automáticas",
             "pluginManagementDescription": "BrownDustX, Interações de Encontro, Skins de Traje, BD2ModPreview e BD Modder agora usam o mesmo fluxo de instalação via GitHub, verificação manual e remoção, com atualizações automáticas centralizadas em Configurações → Atualizações.",
