@@ -4,6 +4,13 @@
         "versionLabel": "Version",
         "changelog": "Changelog",
         "allReleases": "All releases",
+        "release439": {
+            "smartEnableTitle": "Smart Enable All on Characters Tab",
+            "smartEnableDescription": "Added a Smart Enable All button to the left of Hide Filters on the Characters tab. It keeps already enabled slots intact and automatically enables one eligible mod per empty slot (auto-picking the first mod for multi-mod slots without conflicts).",
+            "skinMappingLiberta": "Added the built-in skin mapping for Liberta · Onsen Manager → Hedonist (003802 → 003892) and automatic backfilling of newly bundled default mappings.",
+            "skinEnableAll": "Added mapping counts and an Enable All button to the Skin Mappings tab, matching the Dating Interactions layout.",
+            "multiModFilter": "Added an \"Only Characters with Multi-Mod Slots to Pick\" extra filter on the Characters tab."
+        },
         "release438": {
             "pluginManagementTitle": "Unified GitHub Installs & Automatic Component Updates",
             "pluginManagementDescription": "BrownDustX, Dating Interactions, Costume Skins, BD2ModPreview, and BD Modder now share GitHub release installation, manual update checks, and one-click removal. Automatic update toggles are centralized under Settings → Updates.",

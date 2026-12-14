@@ -4,6 +4,13 @@
         "versionLabel": "版本",
         "changelog": "更新紀錄",
         "allReleases": "所有版本",
+        "release439": {
+            "smartEnableTitle": "角色頁新增「智慧全開」",
+            "smartEnableDescription": "在角色頁「隱藏篩選」左側新增「智慧全開」按鈕，自動保留已啟用插槽，並為每個空閒插槽自動啟用 1 個可用模組（多候選插槽預設選用首個，避免衝突）。",
+            "skinMappingLiberta": "內建造型映射補全黎維塔 · 溫泉管理者 → 享樂主義者（003802 → 003892），並自動向既有設定回填新增內建映射。",
+            "skinEnableAll": "造型映射頁面新增清單計數與「全部啟用」按鈕，參考約會互動頁風格，一鍵啟用全部映射。",
+            "multiModFilter": "角色頁額外篩選新增「僅顯示待選多模組角色」，方便快速定位需手動挑選的角色。"
+        },
         "release438": {
             "pluginManagementTitle": "統一的 GitHub 外掛安裝與元件自動更新",
             "pluginManagementDescription": "BrownDustX、約會互動、皮膚替換、BD2ModPreview 與 BD Modder 現已統一支援從 GitHub 安裝、手動檢查更新與一鍵移除，所有元件自動更新開關集中至「設定 → 更新」。",
