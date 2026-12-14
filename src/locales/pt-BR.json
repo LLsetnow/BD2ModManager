@@ -752,6 +752,7 @@
                 "hideWomenCharacters": "Ocultar Personagens Femininos",
                 "onlyCharactersWithMods": "Apenas Personagens com Mods",
                 "onlyCharactersWithoutMods": "Apenas Personagens sem Mods",
+                "onlyUnselectedMultiModSlots": "Apenas Personagens com Múltiplos Mods para Escolher",
                 "onlyCollabCharacters": "Apenas Personagens de Colaboração"
             },
             "releasePeriod": {
@@ -768,9 +769,19 @@
             }
         },
         "actions": {
+            "smartEnableAll": "Ativação Inteligente",
             "addMod": "Adicionar Mod",
             "installFromZip": "Instalar do ZIP",
             "installFromFolder": "Instalar da Pasta"
+        },
+        "notifications": {
+            "smartEnable": {
+                "title": "Ativação Inteligente",
+                "errorTitle": "Falha na Ativação Inteligente",
+                "enabled": "{enabled} mod(s) ativado(s).",
+                "enabledWithAutoPicked": "{enabled} mod(s) ativado(s) (o primeiro mod foi selecionado automaticamente em {autoPicked} slot(s) com múltiplos mods; você pode trocar manualmente).",
+                "nothingToEnable": "Todos os slots elegíveis na lista atual já estão ativados."
+            }
         },
         "tags": {
             "new": "Novo",

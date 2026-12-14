@@ -752,6 +752,7 @@
                 "hideWomenCharacters": "隐藏女性角色",
                 "onlyCharactersWithMods": "仅显示有模组的角色",
                 "onlyCharactersWithoutMods": "仅显示无模组的角色",
+                "onlyUnselectedMultiModSlots": "仅显示待选多模组角色",
                 "onlyCollabCharacters": "仅显示联动角色"
             },
             "releasePeriod": {
@@ -768,9 +769,19 @@
             }
         },
         "actions": {
+            "smartEnableAll": "智能全开",
             "addMod": "添加模组",
             "installFromZip": "从 ZIP 安装",
             "installFromFolder": "从文件夹安装"
+        },
+        "notifications": {
+            "smartEnable": {
+                "title": "智能全开",
+                "errorTitle": "智能全开失败",
+                "enabled": "已智能开启 {enabled} 个模组。",
+                "enabledWithAutoPicked": "已智能开启 {enabled} 个模组（其中 {autoPicked} 个来自多候选插槽，默认选用首个，可按需手动切换）。",
+                "nothingToEnable": "当前列表所有可用插槽均已开启。"
+            }
         },
         "tags": {
             "new": "新",

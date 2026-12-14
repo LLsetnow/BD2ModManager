@@ -752,6 +752,7 @@
                 "hideWomenCharacters": "隱藏女性角色",
                 "onlyCharactersWithMods": "僅顯示有模組的角色",
                 "onlyCharactersWithoutMods": "僅顯示沒有模組的角色",
+                "onlyUnselectedMultiModSlots": "僅顯示待選多模組角色",
                 "onlyCollabCharacters": "僅顯示聯名角色"
             },
             "releasePeriod": {
@@ -768,9 +769,19 @@
             }
         },
         "actions": {
+            "smartEnableAll": "智慧全開",
             "addMod": "新增模組",
             "installFromZip": "從 ZIP 安裝",
             "installFromFolder": "從資料夾安裝"
+        },
+        "notifications": {
+            "smartEnable": {
+                "title": "智慧全開",
+                "errorTitle": "智慧全開失敗",
+                "enabled": "已智慧啟用 {enabled} 個模組。",
+                "enabledWithAutoPicked": "已智慧啟用 {enabled} 個模組（其中 {autoPicked} 個來自多候選插槽，預設選用首個，可依需求手動切換）。",
+                "nothingToEnable": "目前清單所有可用插槽均已啟用。"
+            }
         },
         "tags": {
             "new": "新角色",
