@@ -1578,6 +1578,8 @@
         "toggle": "スキン割り当てを有効化",
         "toggleHelp": "無効にすると本来の外見に戻り、割り当てとスキン選択は保持されます。変更は自動で保存・反映されます。",
         "plugin": "スキンプラグイン {version}",
+        "mappings": "スキン割り当て · {count} 件",
+        "configured": "{count} / {total} 件を有効化済み",
         "sourceId": "元の衣装 ID：{id}",
         "current": "現在のスキン",
         "original": "オリジナル · {id}",

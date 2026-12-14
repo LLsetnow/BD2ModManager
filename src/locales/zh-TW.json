@@ -1578,6 +1578,8 @@
         "toggle": "造型映射總開關",
         "toggleHelp": "停用後恢復遊戲原有外觀，保留映射和造型選擇。修改後自動儲存並生效。",
         "plugin": "造型外掛 {version}",
+        "mappings": "造型映射 · {count} 項",
+        "configured": "已啟用 {count} / {total} 項",
         "sourceId": "原服裝 ID：{id}",
         "current": "目前造型",
         "original": "原版 · {id}",
