@@ -752,6 +752,7 @@
                 "hideWomenCharacters": "여성 캐릭터 숨기기",
                 "onlyCharactersWithMods": "모드가 있는 캐릭터만 표시",
                 "onlyCharactersWithoutMods": "모드가 없는 캐릭터만 표시",
+                "onlyUnselectedMultiModSlots": "선택할 다중 모드 슬롯이 있는 캐릭터만 표시",
                 "onlyCollabCharacters": "콜라보 캐릭터만 표시"
             },
             "releasePeriod": {
@@ -768,9 +769,19 @@
             }
         },
         "actions": {
+            "smartEnableAll": "스마트 모두 활성화",
             "addMod": "모드 추가",
             "installFromZip": "ZIP에서 설치",
             "installFromFolder": "폴더에서 설치"
+        },
+        "notifications": {
+            "smartEnable": {
+                "title": "스마트 모두 활성화",
+                "errorTitle": "스마트 모두 활성화 실패",
+                "enabled": "{enabled}개 모드를 활성화했습니다.",
+                "enabledWithAutoPicked": "{enabled}개 모드를 활성화했습니다(이 중 {autoPicked}개 다중 모드 슬롯은 첫 번째 모드를 자동 선택했으며 필요 시 직접 변경할 수 있습니다).",
+                "nothingToEnable": "현재 목록의 모든 사용 가능한 슬롯이 이미 활성화되어 있습니다."
+            }
         },
         "tags": {
             "new": "신규",

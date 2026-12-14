@@ -752,6 +752,7 @@
                 "hideWomenCharacters": "女性キャラクターを非表示",
                 "onlyCharactersWithMods": "MODがあるキャラクターのみ表示",
                 "onlyCharactersWithoutMods": "MODがないキャラクターのみ表示",
+                "onlyUnselectedMultiModSlots": "複数候補の未選択スロットがあるキャラのみ",
                 "onlyCollabCharacters": "コラボキャラクターのみ表示"
             },
             "releasePeriod": {
@@ -768,9 +769,19 @@
             }
         },
         "actions": {
+            "smartEnableAll": "スマート一括有効化",
             "addMod": "MODを追加",
             "installFromZip": "ZIPからインストール",
             "installFromFolder": "フォルダからインストール"
+        },
+        "notifications": {
+            "smartEnable": {
+                "title": "スマート一括有効化",
+                "errorTitle": "スマート一括有効化に失敗しました",
+                "enabled": "{enabled} 件の MOD を有効化しました。",
+                "enabledWithAutoPicked": "{enabled} 件の MOD を有効化しました（うち {autoPicked} 件は複数候補スロットの先頭を自動選択、必要に応じて手動で変更できます）。",
+                "nothingToEnable": "現在の一覧で有効化可能なスロットはすべて有効です。"
+            }
         },
         "tags": {
             "new": "新キャラ",
