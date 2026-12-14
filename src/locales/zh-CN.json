@@ -1579,6 +1579,8 @@
         "toggle": "皮肤映射总开关",
         "toggleHelp": "关闭后恢复游戏原有外观，保留映射和皮肤选择。修改后自动保存并生效。",
         "plugin": "皮肤插件 {version}",
+        "mappings": "皮肤映射 · {count} 项",
+        "configured": "已开启 {count} / {total} 项",
         "sourceId": "原服装 ID：{id}",
         "current": "当前皮肤",
         "original": "原版 · {id}",

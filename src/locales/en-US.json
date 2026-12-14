@@ -1557,6 +1557,8 @@
         "toggle": "Enable skin mappings",
         "toggleHelp": "Turning this off restores the original appearance and keeps mappings and skin selections. Changes are saved and applied automatically.",
         "plugin": "Skin plugin {version}",
+        "mappings": "Skin mappings · {count}",
+        "configured": "{count} / {total} enabled",
         "sourceId": "Original costume ID: {id}",
         "current": "Current skin",
         "original": "Original · {id}",

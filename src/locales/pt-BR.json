@@ -1578,6 +1578,8 @@
         "toggle": "Ativar mapeamentos de skins",
         "toggleHelp": "Desativar restaura a aparência original e mantém os mapeamentos e seleções de skins. As alterações são salvas e aplicadas automaticamente.",
         "plugin": "Plugin de skins {version}",
+        "mappings": "Mapeamentos de skins · {count}",
+        "configured": "{count} / {total} ativados",
         "sourceId": "ID do traje original: {id}",
         "current": "Skin atual",
         "original": "Original · {id}",

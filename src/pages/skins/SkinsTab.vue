@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useCharactersStore, type Character } from '../../stores/characters'
 import { useGameStore } from '../../stores/game'
@@ -18,6 +18,7 @@ type Mapping = { sourceId: string; targetId: string; label: string; enabled: boo
 type Settings = { schemaVersion: number; enabled: boolean; mappings: Mapping[]; selectedSkins: Record<string, string> }
 type Change =
   | { type: 'setEnabled'; enabled: boolean }
+  | { type: 'setAllMappings'; enabled: boolean }
   | { type: 'updateMapping'; sourceId: string; targetId: string; enabled: boolean }
   | { type: 'selectSkin'; sourceId: string; targetId: string }
 type Costume = { id: string; characterId: number; name: string; costume: string; skinType: string }
@@ -121,10 +122,21 @@ async function commit(change: Change) {
     return false
   }
 }
+const enabledCount = computed(() => settings.value?.mappings.filter(row => row.enabled).length ?? 0)
 function enable(row: Mapping) {
   if (!settings.value) return
   if (!row.enabled && settings.value.selectedSkins[row.sourceId] === row.targetId) settings.value.selectedSkins[row.sourceId] = row.sourceId
   void commit({ type: 'updateMapping', sourceId: row.sourceId, targetId: row.targetId, enabled: row.enabled })
+}
+function setAllMappings(enabled: boolean) {
+  if (!settings.value) return
+  settings.value.mappings.forEach(row => {
+    row.enabled = enabled
+    if (!enabled && settings.value?.selectedSkins[row.sourceId] === row.targetId) {
+      settings.value.selectedSkins[row.sourceId] = row.sourceId
+    }
+  })
+  void commit({ type: 'setAllMappings', enabled })
 }
 function setEnabled(enabled: boolean) { void commit({ type: 'setEnabled', enabled }) }
 onMounted(() => run(async () => {
@@ -161,7 +173,16 @@ onBeforeRouteLeave(async () => { await saveQueue })
         <p class="font-medium">{{ t('skinsTab.plugin', { version: status.pluginVersion }) }}</p>
         <p class="text-sm text-text-secondary mt-1">{{ t(status.pluginCurrent ? 'common.plugin.current' : status.installed ? 'common.plugin.updateAvailable' : 'common.plugin.notInstalled') }}</p>
       </section>
-      <section class="panel">
+      <section class="panel space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 class="font-semibold">{{ t('skinsTab.mappings', { count: settings.mappings.length }) }}</h2>
+            <span class="text-xs text-text-secondary">{{ t('skinsTab.configured', { count: enabledCount, total: settings.mappings.length }) }}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="small-action" :disabled="busy" @click="setAllMappings(true)">{{ t('common.actions.enableAll') }}</button>
+          </div>
+        </div>
         <div class="mapping-grid">
           <article
             v-for="row in settings.mappings"
@@ -231,6 +252,7 @@ onBeforeRouteLeave(async () => { await saveQueue })
 @reference '../../styles/main.css';
 .panel { @apply rounded-xl border border-border-subtle bg-surface-panel p-4; }
 .action { @apply inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-border-subtle px-3 py-2 text-sm cursor-pointer hover:bg-state-hover disabled:opacity-40 disabled:cursor-not-allowed; }
+.small-action { @apply rounded-md border border-border-subtle bg-surface-card px-2.5 py-1.5 text-xs cursor-pointer transition-colors hover:bg-state-hover hover:border-border-default disabled:opacity-40; }
 .mapping-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));

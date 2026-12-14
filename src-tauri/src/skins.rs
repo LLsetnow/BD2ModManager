@@ -33,6 +33,7 @@ fn default_enabled() -> bool { true }
 #[serde(tag = "type", rename_all = "camelCase", rename_all_fields = "camelCase")]
 pub enum SkinChange {
     SetEnabled { enabled: bool },
+    SetAllMappings { enabled: bool },
     UpdateMapping { source_id: String, target_id: String, enabled: bool },
     SelectSkin { source_id: String, target_id: String },
 }
@@ -81,6 +82,14 @@ fn apply_change(current: &SkinSettings, change: SkinChange) -> Result<SkinSettin
     let mut next = current.clone();
     match change {
         SkinChange::SetEnabled { enabled } => next.enabled = enabled,
+        SkinChange::SetAllMappings { enabled } => {
+            for row in &mut next.mappings {
+                row.enabled = enabled;
+                if !enabled && next.selected_skins.get(&row.source_id) == Some(&row.target_id) {
+                    next.selected_skins.insert(row.source_id.clone(), row.source_id.clone());
+                }
+            }
+        },
         SkinChange::UpdateMapping { source_id, target_id, enabled } => {
             let row = next.mappings.iter_mut().find(|m| m.source_id == source_id && m.target_id == target_id).ok_or("该映射已不存在，请刷新页面")?;
             row.enabled = enabled;
@@ -202,8 +211,24 @@ pub(crate) fn parse_plugin_mappings(bytes: &[u8]) -> Result<SkinSettings, String
     Ok(settings)
 }
 
+fn merge_missing_defaults(mut base: SkinSettings, bundled: &SkinSettings) -> SkinSettings {
+    for entry in &bundled.mappings {
+        if !base.mappings.iter().any(|m| m.source_id == entry.source_id && m.target_id == entry.target_id) {
+            base.mappings.push(entry.clone());
+        }
+    }
+    for (source, target) in &bundled.selected_skins {
+        base.selected_skins.entry(source.clone()).or_insert_with(|| target.clone());
+    }
+    base
+}
+
 fn package_defaults(package: &Package) -> Result<SkinSettings, String> {
-    package.mappings.as_deref().map(parse_plugin_mappings).transpose().map(|value| value.unwrap_or_else(defaults))
+    let bundled = defaults();
+    match package.mappings.as_deref() {
+        Some(bytes) => Ok(merge_missing_defaults(parse_plugin_mappings(bytes)?, &bundled)),
+        None => Ok(bundled),
+    }
 }
 
 fn fixed_for_installed_plugin(app: &tauri::AppHandle, dir: Option<&Path>) -> Result<SkinSettings, String> {
@@ -211,9 +236,12 @@ fn fixed_for_installed_plugin(app: &tauri::AppHandle, dir: Option<&Path>) -> Res
     if let Some(dir) = dir {
         match fs::read(dir.join(PLUGIN_DLL)) {
             Ok(dll) if package.as_ref().is_none_or(|candidate| candidate.dll != dll) => {
-                // Keep the current mappings while the new DLL is waiting to be installed.
+                // Keep the current mappings while the new DLL is waiting to be installed,
+                // while still backfilling newly bundled default mappings.
                 let path = dir.join("settings.json");
-                if path.is_file() { return read_json_file(&path); }
+                if path.is_file() {
+                    return Ok(merge_missing_defaults(read_json_file(&path)?, &defaults()));
+                }
                 return Ok(defaults());
             }
             Err(error) if error.kind() != std::io::ErrorKind::NotFound => return Err(error.to_string()),
@@ -536,17 +564,46 @@ mod tests {
         let settings = defaults();
         validate(&settings).unwrap();
         assert!(settings.enabled);
-        assert_eq!(settings.mappings.len(), 16);
+        assert_eq!(settings.mappings.len(), 17);
         assert_eq!(settings.selected_skins["000306"], "000396");
         assert_eq!(settings.selected_skins["001107"], "001107");
         assert_eq!(settings.selected_skins["003604"], "003604");
         assert_eq!(settings.selected_skins["067502"], "067502");
+        assert_eq!(settings.selected_skins["003802"], "003802");
         assert!(settings.mappings.iter().any(|m| m.source_id == "003604" && m.target_id == "003694" && m.enabled));
         assert!(settings.mappings.iter().any(|m| m.source_id == "067502" && m.target_id == "067592" && m.enabled));
+        assert!(settings.mappings.iter().any(|m| m.source_id == "003802" && m.target_id == "003892" && m.label == "享乐主义者" && m.enabled));
         assert_eq!(
             settings.selected_skins.iter().filter(|(source, target)| source != target).count(),
             12
         );
+    }
+    #[test]
+    fn set_all_mappings_toggles_all_entries_and_resets_disabled_selections() {
+        let mut current = defaults();
+        current.mappings[0].enabled = false;
+        current.mappings[1].enabled = false;
+        let enabled = apply_change(&current, SkinChange::SetAllMappings { enabled: true }).unwrap();
+        assert!(enabled.mappings.iter().all(|m| m.enabled));
+        assert_eq!(enabled.selected_skins, current.selected_skins);
+
+        let disabled = apply_change(&enabled, SkinChange::SetAllMappings { enabled: false }).unwrap();
+        assert!(disabled.mappings.iter().all(|m| !m.enabled));
+        assert!(disabled.selected_skins.iter().all(|(source, target)| source == target));
+    }
+    #[test]
+    fn merge_missing_defaults_backfills_new_mappings_without_overwriting_existing() {
+        let mut outdated = defaults();
+        outdated.mappings.retain(|m| m.source_id != "003802");
+        outdated.selected_skins.remove("003802");
+        outdated.mappings[0].enabled = false;
+
+        let merged = merge_missing_defaults(outdated, &defaults());
+        validate(&merged).unwrap();
+        assert_eq!(merged.mappings.len(), 17);
+        assert!(!merged.mappings[0].enabled);
+        assert!(merged.mappings.iter().any(|m| m.source_id == "003802" && m.target_id == "003892" && m.enabled));
+        assert_eq!(merged.selected_skins["003802"], "003802");
     }
     #[test] fn rejects_cross_character_and_unknown_ids() {
         let mut settings = sample_settings(); settings.mappings[0].target_id = "000202".into();

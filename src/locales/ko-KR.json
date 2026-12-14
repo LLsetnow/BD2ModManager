@@ -1578,6 +1578,8 @@
         "toggle": "스킨 매핑 활성화",
         "toggleHelp": "끄면 게임의 원래 외형으로 돌아가며 매핑과 스킨 선택은 유지됩니다. 변경 내용은 자동 저장 및 적용됩니다.",
         "plugin": "스킨 플러그인 {version}",
+        "mappings": "스킨 매핑 · {count}개",
+        "configured": "{count} / {total}개 활성화됨",
         "sourceId": "원본 코스튬 ID: {id}",
         "current": "현재 스킨",
         "original": "기본 · {id}",
