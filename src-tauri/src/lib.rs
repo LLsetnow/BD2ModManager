@@ -290,6 +290,10 @@ pub fn run() {
             updater::modder::uninstall_modder,
             updater::modder::launch_modder,
             updater::commands::update_game_data,
+            updater::commands::check_game_update,
+            updater::commands::run_game_client_update,
+            updater::commands::run_game_resources_update,
+            updater::commands::cancel_game_update,
             // migration
             migrate::commands::get_legacy_profiles,
             migrate::commands::import_legacy_profiles,

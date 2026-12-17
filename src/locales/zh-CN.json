@@ -1313,6 +1313,56 @@
                 "downloading": "正在下载…",
                 "downloadProgress": "正在下载 {percent}%",
                 "installing": "正在安装…"
+            },
+            "gameUpdater": {
+                "title": "游戏客户端与资源更新",
+                "description": "通过官方完整包自动备份更新客户端，并将 Unity 游戏资源预下载并校验至共享缓存。",
+                "updateBadge": "可更新",
+                "gameRunningWarning": "检测到游戏或启动器正在运行，请先关闭后再更新客户端或预下载资源。",
+                "cancelling": "正在取消...",
+                "channels": {
+                    "pc": "独立 PC 版 (10000002)",
+                    "gpg": "Google Play 版 (10000001)"
+                },
+                "voices": {
+                    "auto": "自动（跟随游戏设置）",
+                    "jp": "日语配音 (jp)",
+                    "kr": "韩语配音 (kr)"
+                },
+                "options": {
+                    "channel": "安装渠道",
+                    "voice": "配音语言",
+                    "jobs": "下载并发数"
+                },
+                "client": {
+                    "title": "棕色尘埃 2 客户端",
+                    "notChecked": "点击检查更新以核对本机版本与官方补丁。",
+                    "upToDate": "已是最新官方补丁 ({build})",
+                    "updateAvailable": "发现新官方补丁 {build}（约 {size}）",
+                    "downloadingDetail": "正在下载完整包：{downloaded} / {total}（{speed}）",
+                    "verifying": "正在校验两层压缩包与本地官方文件...",
+                    "applying": "正在备份原文件并应用客户端更新...",
+                    "updateAction": "更新客户端",
+                    "backupLocation": "本次备份位于：{path}"
+                },
+                "resources": {
+                    "title": "游戏内资源预下载",
+                    "notChecked": "检查更新后将统计当前目录缺失的 Unity 资源包。",
+                    "upToDate": "共享缓存已就绪（{cached}/{total} 包）",
+                    "missingSummary": "缺少 {missing}/{total} 包（约 {size}）",
+                    "needsGameRefresh": "请先启动游戏进入下载确认页刷新资源目录，再关闭游戏后重新检查。",
+                    "downloadingDetail": "正在下载 {completed}/{total} 包 · {downloaded} / {totalSize}（{speed}）",
+                    "verifying": "正在校验共享缓存文件（MD5）...",
+                    "downloadAction": "补齐资源",
+                    "verifyAction": "校验缓存",
+                    "cacheDir": "共享缓存：{path}"
+                },
+                "notifications": {
+                    "clientUpdatedTitle": "游戏客户端已更新",
+                    "clientUpdatedMessage": "已更新至 v{version}（{build}）。",
+                    "resourcesUpdatedTitle": "游戏资源校验通过",
+                    "resourcesUpdatedMessage": "共 {total} 个资源包已全部就绪。"
+                }
             }
         },
         "experimental": {

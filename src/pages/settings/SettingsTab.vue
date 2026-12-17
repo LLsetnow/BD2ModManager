@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Tab, TabGroup, TabList, TabPanels } from '@headlessui/vue';
 import { CircleArrowUp, FlaskConical, Monitor, Settings, SlidersHorizontal } from '@lucide/vue';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRoute } from 'vue-router';
 import GeneralTab from './tabs/GeneralTab.vue';
 import InterfaceTab from './tabs/InterfaceTab.vue';
 import UpdateTab from './tabs/UpdateTab.vue';
@@ -12,6 +13,18 @@ import { useDev } from '../../composables/useDev.ts';
 
 
 const { t } = useI18n()
+const route = useRoute()
+
+const tabOrder = ['general', 'interface', 'updates', 'advanced', 'experimental'] as const
+const selectedIndex = ref(0)
+
+function syncTabFromRoute() {
+    const tab = typeof route.query.tab === 'string' ? route.query.tab : ''
+    const idx = tabOrder.indexOf(tab as (typeof tabOrder)[number])
+    if (idx !== -1) selectedIndex.value = idx
+}
+
+watch(() => route.query.tab, syncTabFromRoute, { immediate: true })
 
 const tabs = computed(() => [{
     label: t(`settingsTab.general.label`),
@@ -64,7 +77,7 @@ onMounted(() => {
 
 <template>
     <div class="text-text-primary h-full overflow-y-auto flex flex-col w-full">
-        <TabGroup>
+        <TabGroup :selectedIndex="selectedIndex" @change="selectedIndex = $event">
             <div class="relative flex flex-col p-2">
                 <TabList class="flex gap-1 transition-all">
                     <Tab v-for="tab in tabs" as="template" :key="tab.value" v-slot="{ selected }">

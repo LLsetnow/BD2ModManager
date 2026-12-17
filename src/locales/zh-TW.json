@@ -1312,6 +1312,56 @@
                 "downloading": "正在下載…",
                 "downloadProgress": "正在下載 {percent}%",
                 "installing": "正在安裝…"
+            },
+            "gameUpdater": {
+                "title": "遊戲用戶端與資源更新",
+                "description": "透過官方完整包自動備份更新用戶端，並將 Unity 遊戲資源預下載與驗證至共用快取。",
+                "updateBadge": "可更新",
+                "gameRunningWarning": "偵測到遊戲或啟動器正在執行，請先關閉後再更新用戶端或預下載資源。",
+                "cancelling": "正在取消...",
+                "channels": {
+                    "pc": "獨立 PC 版 (10000002)",
+                    "gpg": "Google Play 版 (10000001)"
+                },
+                "voices": {
+                    "auto": "自動（跟隨遊戲設定）",
+                    "jp": "日語配音 (jp)",
+                    "kr": "韓語配音 (kr)"
+                },
+                "options": {
+                    "channel": "安裝渠道",
+                    "voice": "配音語言",
+                    "jobs": "下載並行數"
+                },
+                "client": {
+                    "title": "棕色塵埃 2 用戶端",
+                    "notChecked": "點擊檢查更新以核對本機版本與官方補丁。",
+                    "upToDate": "已是最新官方補丁 ({build})",
+                    "updateAvailable": "發現新官方補丁 {build}（約 {size}）",
+                    "downloadingDetail": "正在下載完整包：{downloaded} / {total}（{speed}）",
+                    "verifying": "正在驗證雙層壓縮包與本機官方檔案...",
+                    "applying": "正在備份原檔案並套用用戶端更新...",
+                    "updateAction": "更新用戶端",
+                    "backupLocation": "本次備份位於：{path}"
+                },
+                "resources": {
+                    "title": "遊戲內資源預下載",
+                    "notChecked": "檢查更新後將統計目前目錄缺少的 Unity 資源包。",
+                    "upToDate": "共用快取已就緒（{cached}/{total} 包）",
+                    "missingSummary": "缺少 {missing}/{total} 包（約 {size}）",
+                    "needsGameRefresh": "請先啟動遊戲進入下載確認頁重新整理資源目錄，再關閉遊戲後重新檢查。",
+                    "downloadingDetail": "正在下載 {completed}/{total} 包 · {downloaded} / {totalSize}（{speed}）",
+                    "verifying": "正在驗證共用快取檔案（MD5）...",
+                    "downloadAction": "補齊資源",
+                    "verifyAction": "驗證快取",
+                    "cacheDir": "共用快取：{path}"
+                },
+                "notifications": {
+                    "clientUpdatedTitle": "遊戲用戶端已更新",
+                    "clientUpdatedMessage": "已更新至 v{version}（{build}）。",
+                    "resourcesUpdatedTitle": "遊戲資源驗證通過",
+                    "resourcesUpdatedMessage": "共 {total} 個資源包已全部就緒。"
+                }
             }
         },
         "experimental": {

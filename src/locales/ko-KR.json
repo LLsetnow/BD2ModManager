@@ -1312,6 +1312,56 @@
                 "downloading": "다운로드 중…",
                 "downloadProgress": "다운로드 중 {percent}%",
                 "installing": "설치 중…"
+            },
+            "gameUpdater": {
+                "title": "게임 클라이언트 및 리소스 업데이트",
+                "description": "공식 전체 패키지로 자동 백업 후 클라이언트를 업데이트하고 Unity 리소스 번들을 공유 캐시에 미리 다운로드합니다.",
+                "updateBadge": "업데이트",
+                "gameRunningWarning": "클라이언트 업데이트나 리소스 다운로드 전에 브라운더스트 2와 런처를 종료해 주세요.",
+                "cancelling": "취소 중...",
+                "channels": {
+                    "pc": "독립 PC 버전 (10000002)",
+                    "gpg": "Google Play 버전 (10000001)"
+                },
+                "voices": {
+                    "auto": "자동 (게임 설정 따름)",
+                    "jp": "일본어 음성 (jp)",
+                    "kr": "한국어 음성 (kr)"
+                },
+                "options": {
+                    "channel": "채널",
+                    "voice": "음성 언어",
+                    "jobs": "동시 다운로드 수"
+                },
+                "client": {
+                    "title": "브라운더스트 2 클라이언트",
+                    "notChecked": "업데이트 확인을 눌러 설치된 빌드를 확인하세요.",
+                    "upToDate": "최신 상태입니다 (빌드 {build})",
+                    "updateAvailable": "공식 빌드 {build} 사용 가능 ({size})",
+                    "downloadingDetail": "패키지 다운로드 중: {downloaded} / {total} ({speed})",
+                    "verifying": "패키지 아카이브 및 로컬 파일 검증 중...",
+                    "applying": "원본 파일 백업 및 업데이트 적용 중...",
+                    "updateAction": "클라이언트 업데이트",
+                    "backupLocation": "백업 위치: {path}"
+                },
+                "resources": {
+                    "title": "인게임 리소스 사전 다운로드",
+                    "notChecked": "업데이트 확인 시 누락된 Unity 번들을 집계합니다.",
+                    "upToDate": "전체 {cached}/{total} 번들 캐시됨",
+                    "missingSummary": "누락 {missing}/{total} 번들 ({size})",
+                    "needsGameRefresh": "게임을 실행해 다운로드 확인 화면에서 카탈로그를 갱신한 뒤 종료하고 다시 확인하세요.",
+                    "downloadingDetail": "{completed}/{total} 번들 다운로드 중 · {downloaded} / {totalSize} ({speed})",
+                    "verifying": "캐시된 번들 검증 중 (MD5)...",
+                    "downloadAction": "리소스 다운로드",
+                    "verifyAction": "캐시 검증",
+                    "cacheDir": "공유 캐시: {path}"
+                },
+                "notifications": {
+                    "clientUpdatedTitle": "게임 클라이언트 업데이트 완료",
+                    "clientUpdatedMessage": "v{version} ({build}) 버전으로 업데이트되었습니다.",
+                    "resourcesUpdatedTitle": "게임 리소스 검증 완료",
+                    "resourcesUpdatedMessage": "총 {total}개 번들이 공유 캐시에 준비되었습니다."
+                }
             }
         },
         "experimental": {
