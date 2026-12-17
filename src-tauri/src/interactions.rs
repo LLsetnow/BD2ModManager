@@ -303,14 +303,17 @@ mod tests {
     #[test]
     fn catalog_covers_all_dating_scenes_with_independent_modes() {
         let entries = catalog();
-        assert_eq!(entries.len(), 23);
+        assert_eq!(entries.len(), 24);
         let settings = defaults();
-        assert_eq!(settings.scenes.len(), 23);
+        assert_eq!(settings.scenes.len(), 24);
         assert!(settings.scenes.iter().all(|s| s.native_enabled && !s.enabled));
         assert_eq!(entries.iter().find(|s| s.scene_id == "illust_dating18").unwrap().costume_id, 396);
         let dating23 = entries.iter().find(|s| s.scene_id == "illust_dating23").unwrap();
         assert_eq!(dating23.costume_id, 67592);
         assert_eq!(dating23.avatar_address, "IllustInventory_1/illust_inven_char067592_233.png");
+        let dating24 = entries.iter().find(|s| s.scene_id == "illust_dating24").unwrap();
+        assert_eq!(dating24.costume_id, 61103);
+        assert_eq!(dating24.avatar_address, "IllustInventory_1/illust_inven_char061103_187.png");
     }
     #[test]
     fn legacy_native_and_p_profiles_keep_their_behavior() {
@@ -319,11 +322,11 @@ mod tests {
         old.scenes.retain(|s| matches!(scene_number(&s.scene_id), Some(7|9|12|18|19|21)));
         for s in &mut old.scenes { s.enabled = true; }
         let native = normalize(old.clone(), true).unwrap();
-        assert_eq!(native.scenes.len(), 23);
+        assert_eq!(native.scenes.len(), 24);
         assert!(native.scenes.iter().all(|s| s.native_enabled && !s.enabled));
         let p = normalize(old, false).unwrap();
         assert_eq!(p.scenes.iter().filter(|s| s.enabled).count(), 6);
-        assert_eq!(p.scenes.iter().filter(|s| s.native_enabled).count(), 17);
+        assert_eq!(p.scenes.iter().filter(|s| s.native_enabled).count(), 18);
     }
     #[test]
     fn independent_toggles_and_global_switches_round_trip() {

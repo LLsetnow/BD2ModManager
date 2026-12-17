@@ -564,15 +564,19 @@ mod tests {
         let settings = defaults();
         validate(&settings).unwrap();
         assert!(settings.enabled);
-        assert_eq!(settings.mappings.len(), 17);
+        assert_eq!(settings.mappings.len(), 19);
         assert_eq!(settings.selected_skins["000306"], "000396");
         assert_eq!(settings.selected_skins["001107"], "001107");
         assert_eq!(settings.selected_skins["003604"], "003604");
         assert_eq!(settings.selected_skins["067502"], "067502");
         assert_eq!(settings.selected_skins["003802"], "003802");
+        assert_eq!(settings.selected_skins["004202"], "004202");
+        assert_eq!(settings.selected_skins["068002"], "068002");
         assert!(settings.mappings.iter().any(|m| m.source_id == "003604" && m.target_id == "003694" && m.enabled));
         assert!(settings.mappings.iter().any(|m| m.source_id == "067502" && m.target_id == "067592" && m.enabled));
         assert!(settings.mappings.iter().any(|m| m.source_id == "003802" && m.target_id == "003892" && m.label == "享乐主义者" && m.enabled));
+        assert!(settings.mappings.iter().any(|m| m.source_id == "004202" && m.target_id == "004292" && m.label == "奇迹馈赠" && m.enabled));
+        assert!(settings.mappings.iter().any(|m| m.source_id == "068002" && m.target_id == "068092" && m.label == "王牌猎人" && m.enabled));
         assert_eq!(
             settings.selected_skins.iter().filter(|(source, target)| source != target).count(),
             12
@@ -600,7 +604,7 @@ mod tests {
 
         let merged = merge_missing_defaults(outdated, &defaults());
         validate(&merged).unwrap();
-        assert_eq!(merged.mappings.len(), 17);
+        assert_eq!(merged.mappings.len(), 19);
         assert!(!merged.mappings[0].enabled);
         assert!(merged.mappings.iter().any(|m| m.source_id == "003802" && m.target_id == "003892" && m.enabled));
         assert_eq!(merged.selected_skins["003802"], "003802");
