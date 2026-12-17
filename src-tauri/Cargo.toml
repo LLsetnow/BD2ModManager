@@ -8,7 +8,8 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [features]
-portable = []
+# Embed the built frontend even when Cargo is invoked without the Tauri CLI.
+portable = ["tauri/custom-protocol"]
 
 [lib]
 # The `_lib` suffix may seem redundant but it is necessary

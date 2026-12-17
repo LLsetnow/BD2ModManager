@@ -4,9 +4,15 @@
   "version": "4.3.9",
   "identifier": "com.bruhnn.BD2ModManager",
   "build": {
-    "beforeDevCommand": "npm run dev",
+    "beforeDevCommand": {
+      "script": "node ./node_modules/vite/bin/vite.js",
+      "cwd": ".."
+    },
     "devUrl": "http://localhost:1421",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": {
+      "script": "npm run build",
+      "cwd": ".."
+    },
     "frontendDist": "../dist"
   },
   "app": {
