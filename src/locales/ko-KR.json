@@ -461,7 +461,8 @@
                 "previewMod": "모드 미리보기",
                 "previewModShortcut": "더블클릭",
                 "migrateModId": "복사 후 캐릭터 ID 변경…"
-            }
+            },
+            "partBadge": "파트 {index}/{total}"
         },
         "confirmations": {
             "syncMods": {
@@ -830,7 +831,11 @@
             "compareAll": "모두 비교",
             "previewMod": "모드 미리보기",
             "deleteFromLibrary": "모드 라이브러리에서 원본 파일 삭제",
-            "manageSkins": "스킨 매핑 관리"
+            "manageSkins": "스킨 매핑 관리",
+            "partsCount": "{count}개 파트",
+            "partialEnabled": "일부 활성화",
+            "expandParts": "파트 보기",
+            "collapseParts": "파트 접기"
         }
     },
     "profilesTab": {

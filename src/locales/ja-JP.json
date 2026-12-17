@@ -461,7 +461,8 @@
                 "previewMod": "MODをプレビュー",
                 "previewModShortcut": "ダブルクリック",
                 "migrateModId": "コピーしてキャラクター ID を変更…"
-            }
+            },
+            "partBadge": "パート {index}/{total}"
         },
         "confirmations": {
             "syncMods": {
@@ -830,7 +831,11 @@
             "compareAll": "すべて比較",
             "previewMod": "MODをプレビュー",
             "deleteFromLibrary": "MODライブラリから元ファイルを削除",
-            "manageSkins": "スキン割り当てを管理"
+            "manageSkins": "スキン割り当てを管理",
+            "partsCount": "{count} パート",
+            "partialEnabled": "一部有効",
+            "expandParts": "パートを表示",
+            "collapseParts": "パートを隠す"
         }
     },
     "profilesTab": {

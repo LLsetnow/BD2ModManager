@@ -35,6 +35,7 @@ import { useModInstall } from "../../composables/useModInstall.ts";
 import { useModSync } from "../../composables/useModSync.ts";
 import { globalModals } from "../../composables/useGlobalModals.ts";
 import { getErrorMessage } from "../../utils/errors";
+import { expandModsWithGroup, isModEnableable } from "../../utils/modGrouping";
 
 let unlistenFns: Array<() => void> = []
 
@@ -55,6 +56,18 @@ const {
   renameMod,
   previewMod
 } = useModActions()
+
+function handleEnableMods(mods: BD2Mod[]) {
+  const expanded = expandModsWithGroup(mods, modsStore.mods)
+    .filter(mod => !mod.enabled && isModEnableable(mod))
+  if (expanded.length) void enableMods(expanded)
+}
+
+function handleDisableMods(mods: BD2Mod[]) {
+  const expanded = expandModsWithGroup(mods, modsStore.mods)
+    .filter(mod => mod.enabled)
+  if (expanded.length) void disableMods(expanded)
+}
 
 const {
   deleteMods
@@ -579,8 +592,8 @@ useHeader({
     </div>
 
     <div class="flex-1 overflow-hidden min-h-0 mb-2">
-      <Modlist :mods="filteredMods" :isSyncing="modsStore.isSyncing" @refresh-mods="handleRefreshMods" @enable-mods="enableMods"
-        @disable-mods="disableMods" @change-mod-author="handleUpdateModAuthor" @delete-mods="deleteMods"
+      <Modlist :mods="filteredMods" :isSyncing="modsStore.isSyncing" @refresh-mods="handleRefreshMods" @enable-mods="handleEnableMods"
+        @disable-mods="handleDisableMods" @change-mod-author="handleUpdateModAuthor" @delete-mods="deleteMods"
         @open-mod-folder="handleOpenModFolder" @preview-mod="previewMod" @rename-mod="handleRenameMod"
         @migrate-mod-id="handleMigrateModId" @show-mod-conflicts="handleShowModConflicts" />
     </div>

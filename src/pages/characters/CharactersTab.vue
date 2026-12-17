@@ -26,6 +26,7 @@ import Popover from '../../components/common/Popover.vue';
 import { Language } from '../../stores/settings.ts';
 import { useModActions } from '../../composables/useModActions.ts';
 import { useModInstall } from '../../composables/useModInstall.ts';
+import { groupDatingChoices, isModEnableable, smartDatingChoices } from '../../utils/modGrouping';
 
 const { t } = useI18n()
 const lang = useLang()
@@ -255,10 +256,6 @@ function getInstalledModsCount(id: string | readonly string[]) {
     return ids.reduce((sum, i) => sum + (modIndex.value.get(i)?.mods.length ?? 0), 0);
 }
 
-function isModEnableable(mod: BD2Mod) {
-    return !mod.errors.some(err => err !== 'UnmanagedButInStaging');
-}
-
 function getCharacterSlotMods(id: string | readonly string[]) {
     const uniqueMods = new Map<string, BD2Mod>();
     for (const mod of getInstalledMods(id)) {
@@ -280,13 +277,26 @@ function getCharacterSlotMods(id: string | readonly string[]) {
     return slots;
 }
 
+function getDatingSlotChoices(mods: readonly BD2Mod[]): BD2Mod[][] {
+    return groupDatingChoices(mods).sort((a, b) => {
+        const labelA = a[0]?.modGroup?.name || a[0]?.displayName || a[0]?.name || '';
+        const labelB = b[0]?.modGroup?.name || b[0]?.displayName || b[0]?.name || '';
+        return labelA.localeCompare(labelB);
+    });
+}
+
 function hasUnselectedMultiModSlot(id: string | readonly string[]) {
     const slots = getCharacterSlotMods(id);
-    return (['Standing', 'Cutscene', 'Dating'] as const).some(slot => {
+    const hasAmbiguousStandardSlot = (['Standing', 'Cutscene'] as const).some(slot => {
         const mods = slots[slot];
         if (mods.some(mod => mod.enabled)) return false;
         return mods.filter(mod => !mod.enabled && isModEnableable(mod)).length > 1;
     });
+    if (hasAmbiguousStandardSlot) return true;
+
+    const datingMods = slots.Dating;
+    if (datingMods.some(mod => mod.enabled)) return false;
+    return smartDatingChoices(getDatingSlotChoices(datingMods), new Map()).length > 1;
 }
 
 async function smartEnableAll() {
@@ -298,7 +308,7 @@ async function smartEnableAll() {
 
         for (const char of filteredCharacters.value) {
             const slots = getCharacterSlotMods(char.id);
-            for (const slot of ['Standing', 'Cutscene', 'Dating'] as const) {
+            for (const slot of ['Standing', 'Cutscene'] as const) {
                 const mods = slots[slot];
                 if (mods.some(mod => mod.enabled || toEnable.has(mod.name))) continue;
                 const eligible = mods
@@ -311,6 +321,13 @@ async function smartEnableAll() {
                     autoPickedMultiSlots++;
                 }
             }
+
+            const choices = smartDatingChoices(getDatingSlotChoices(slots.Dating), toEnable);
+            if (!choices.length) continue;
+            for (const mod of choices[0]) {
+                if (!mod.enabled) toEnable.set(mod.name, mod);
+            }
+            if (choices.length > 1) autoPickedMultiSlots++;
         }
 
         const modsToEnable = Array.from(toEnable.values());

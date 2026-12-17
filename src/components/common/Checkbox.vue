@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed } from "vue"
-import { Check } from "@lucide/vue"
+import { Check, Minus } from "@lucide/vue"
 
 const props = defineProps<{
   modelValue: boolean
+  indeterminate?: boolean
   label?: string
   description?: string
   disabled?: boolean
@@ -19,10 +20,12 @@ const onChange = (event: Event) => {
   emit("update:modelValue", (event.target as HTMLInputElement).checked)
 }
 
+const isActive = computed(() => props.modelValue || Boolean(props.indeterminate))
+
 const classList = computed(() => [
   "w-5 h-5 rounded-sm flex items-center justify-center border border-border-default transition-all duration-150 ease-in-out focus:outline-none shrink-0",
-  props.modelValue ? "bg-accent text-text-on-accent border-transparent!" : "bg-surface-input",
-  !props.disabled && !props.modelValue? "hover:border-border-strong hover:bg-state-hover focus:border-border-focus": "",
+  isActive.value ? "bg-accent text-text-on-accent border-transparent!" : "bg-surface-input",
+  !props.disabled && !isActive.value ? "hover:border-border-strong hover:bg-state-hover focus:border-border-focus" : "",
   props.disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
 ])
 
@@ -40,6 +43,7 @@ const id = `checkbox-${Math.random().toString(36).substring(2, 9)}`
       type="checkbox"
       class="sr-only peer"
       :checked="modelValue"
+      :indeterminate.prop="Boolean(indeterminate)"
       :disabled="disabled"
       @change="onChange"
       :id="id"
@@ -63,6 +67,12 @@ const id = `checkbox-${Math.random().toString(36).substring(2, 9)}`
 
         <Check
           v-else-if="modelValue"
+          class="w-3.5 h-3.5 text-text-on-accent min-w-0 shrink-0"
+          stroke-width="3"
+        />
+
+        <Minus
+          v-else-if="indeterminate"
           class="w-3.5 h-3.5 text-text-on-accent min-w-0 shrink-0"
           stroke-width="3"
         />

@@ -461,7 +461,8 @@
                 "previewMod": "預覽模組",
                 "previewModShortcut": "雙擊",
                 "migrateModId": "複製並遷移角色 ID…"
-            }
+            },
+            "partBadge": "部件 {index}/{total}"
         },
         "confirmations": {
             "syncMods": {
@@ -830,7 +831,11 @@
             "compareAll": "比較全部",
             "previewMod": "預覽模組",
             "deleteFromLibrary": "刪除模組庫中的來源檔案",
-            "manageSkins": "管理造型映射"
+            "manageSkins": "管理造型映射",
+            "partsCount": "{count} 個部件",
+            "partialEnabled": "部分啟用",
+            "expandParts": "展開部件",
+            "collapseParts": "收起部件"
         }
     },
     "profilesTab": {

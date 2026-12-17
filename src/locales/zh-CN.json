@@ -461,7 +461,8 @@
                 "openModFolder": "打开模组文件夹",
                 "previewMod": "预览模组",
                 "previewModShortcut": "双击"
-            }
+            },
+            "partBadge": "部件 {index}/{total}"
         },
         "confirmations": {
             "syncMods": {
@@ -830,7 +831,11 @@
             "compareAll": "比较全部",
             "previewMod": "预览模组",
             "deleteFromLibrary": "删除库中的源文件",
-            "manageSkins": "管理皮肤映射"
+            "manageSkins": "管理皮肤映射",
+            "partsCount": "{count} 个部件",
+            "partialEnabled": "部分启用",
+            "expandParts": "展开部件",
+            "collapseParts": "收起部件"
         }
     },
     "profilesTab": {

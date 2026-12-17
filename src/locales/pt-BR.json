@@ -461,7 +461,8 @@
                 "previewMod": "Visualizar Mod",
                 "previewModShortcut": "Duplo Clique",
                 "migrateModId": "Copiar e migrar ID do personagem…"
-            }
+            },
+            "partBadge": "Parte {index}/{total}"
         },
         "confirmations": {
             "syncMods": {
@@ -830,7 +831,11 @@
             "compareAll": "Comparar todos",
             "previewMod": "Visualizar Mod",
             "deleteFromLibrary": "Excluir arquivo original da biblioteca de mods",
-            "manageSkins": "Gerenciar mapeamentos de skins"
+            "manageSkins": "Gerenciar mapeamentos de skins",
+            "partsCount": "{count} partes",
+            "partialEnabled": "Parcial",
+            "expandParts": "Mostrar partes",
+            "collapseParts": "Ocultar partes"
         }
     },
     "profilesTab": {
