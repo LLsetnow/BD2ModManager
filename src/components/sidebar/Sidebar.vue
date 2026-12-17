@@ -23,6 +23,7 @@ import Select from '../common/Select.vue';
 import { globalModals } from '../../composables/useGlobalModals.ts';
 import { useModder } from '../../composables/useModder';
 import { useModSync } from '../../composables/useModSync';
+import { useGameUpdater } from '../../composables/useGameUpdater';
 
 const { t } = useI18n()
 const notificationStore = useNotificationStore()
@@ -34,6 +35,11 @@ const { syncMods, unsyncMods } = useModSync()
 const isOpeningResources = ref(false)
 const router = useRouter()
 const modder = useModder()
+const { hasPendingGameUpdate } = useGameUpdater()
+
+function openGameUpdates() {
+    void router.push({ name: 'settings', query: { tab: 'updates' } })
+}
 
 onMounted(() => {
     modder.refreshModder().catch(error => loggingStore.logError('Could not check BD Modder:', error))
@@ -107,6 +113,14 @@ function onProfileSelected(profile_id: string) {
             <span class="font-cinzel font-bold text-xl z-2">BROWNDUST II</span>
             <span v-if="gameStore.gameVersion" class="text-xs font-semibold flex gap-2 items-center justify-center z-2">
                 {{ $t('sidebar.gameVersion', { version: gameStore.gameVersion }) }}
+                <button
+                    v-if="hasPendingGameUpdate"
+                    type="button"
+                    class="rounded-full bg-accent/20 px-1.5 py-0.5 text-[10px] font-medium text-accent hover:bg-accent/30 transition-colors cursor-pointer"
+                    @click="openGameUpdates"
+                >
+                    {{ $t('settingsTab.updates.gameUpdater.updateBadge') }}
+                </button>
             </span>
             <img :src="headerImage"
                 class="absolute top-0 inset-x-0 w-full h-48 object-cover opacity-60 group-hover:opacity-100 mask-[linear-gradient(to_bottom,black_0%,rgba(0,0,0,.6)_45%,rgba(0,0,0,.2)_75%,transparent_100%)] pointer-events-none select-none" />

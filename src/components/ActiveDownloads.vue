@@ -5,11 +5,13 @@ import { computed, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { UpdateStatus, useUpdater } from '../composables/useUpdater'
+import { useGameUpdater } from '../composables/useGameUpdater'
 
 import Popover from './common/Popover.vue'
 
 const { t } = useI18n()
 const { appUpdate, modPreviewUpdate, gameDataUpdate } = useUpdater()
+const { stage: gameUpdateStage, progress: gameUpdateProgress } = useGameUpdater()
 
 function getProgress(downloaded: number, total: number | null) {
   if (!total) return null
@@ -92,6 +94,30 @@ const liveDownloads = computed(() => {
         })
       }
     }
+  }
+
+  if (gameUpdateStage.value === 'downloadingClient') {
+    const { downloadedBytes, totalBytes } = gameUpdateProgress.value
+    items.push({
+      id: 'game-client-update',
+      name: t('settingsTab.updates.gameUpdater.client.title'),
+      detail: totalBytes
+        ? `${formatBytes(downloadedBytes)} / ${formatBytes(totalBytes)}`
+        : formatBytes(downloadedBytes),
+      progress: getProgress(downloadedBytes, totalBytes || null),
+    })
+  }
+
+  if (gameUpdateStage.value === 'downloadingResources') {
+    const { completedBundles, totalBundles, downloadedBytes, totalBytes } = gameUpdateProgress.value
+    items.push({
+      id: 'game-resources-update',
+      name: t('settingsTab.updates.gameUpdater.resources.title'),
+      detail: totalBundles
+        ? `${completedBundles} / ${totalBundles}`
+        : formatBytes(downloadedBytes),
+      progress: getProgress(downloadedBytes, totalBytes || null),
+    })
   }
 
   return items

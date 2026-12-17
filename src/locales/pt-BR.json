@@ -1312,6 +1312,56 @@
                 "downloading": "Baixando…",
                 "downloadProgress": "Baixando {percent}%",
                 "installing": "Instalando…"
+            },
+            "gameUpdater": {
+                "title": "Cliente do Jogo e Recursos",
+                "description": "Atualize o cliente oficial de PC com backup automático e pré-carregue os pacotes Unity no cache compartilhado.",
+                "updateBadge": "Atualizar",
+                "gameRunningWarning": "Feche o BrownDust II e o inicializador antes de aplicar atualizações do cliente ou baixar recursos.",
+                "cancelling": "Cancelando...",
+                "channels": {
+                    "pc": "PC Independente (10000002)",
+                    "gpg": "Google Play Games (10000001)"
+                },
+                "voices": {
+                    "auto": "Automático (Seguir Jogo)",
+                    "jp": "Japonês (jp)",
+                    "kr": "Coreano (kr)"
+                },
+                "options": {
+                    "channel": "Canal",
+                    "voice": "Pacote de Voz",
+                    "jobs": "Concorrência"
+                },
+                "client": {
+                    "title": "Cliente BrownDust II",
+                    "notChecked": "Clique em Verificar atualizações para inspecionar a versão instalada.",
+                    "upToDate": "Atualizado (compilação {build})",
+                    "updateAvailable": "Compilação oficial {build} disponível ({size})",
+                    "downloadingDetail": "Baixando pacote: {downloaded} / {total} ({speed})",
+                    "verifying": "Verificando arquivos do pacote e arquivos locais do jogo...",
+                    "applying": "Fazendo backup dos arquivos originais e aplicando atualização...",
+                    "updateAction": "Atualizar Cliente",
+                    "backupLocation": "Backup salvo em: {path}"
+                },
+                "resources": {
+                    "title": "Pré-download de Recursos do Jogo",
+                    "notChecked": "Verifique atualizações para inspecionar os pacotes Unity ausentes.",
+                    "upToDate": "Todos os {cached}/{total} pacotes em cache",
+                    "missingSummary": "Faltam {missing}/{total} pacotes ({size})",
+                    "needsGameRefresh": "Abra o jogo até a tela de confirmação de download para atualizar o catálogo, depois feche o jogo e verifique novamente.",
+                    "downloadingDetail": "Baixando {completed}/{total} pacotes · {downloaded} / {totalSize} ({speed})",
+                    "verifying": "Verificando pacotes em cache (MD5)...",
+                    "downloadAction": "Baixar Recursos",
+                    "verifyAction": "Verificar Cache",
+                    "cacheDir": "Cache compartilhado: {path}"
+                },
+                "notifications": {
+                    "clientUpdatedTitle": "Cliente do jogo atualizado",
+                    "clientUpdatedMessage": "Atualizado para v{version} ({build}).",
+                    "resourcesUpdatedTitle": "Recursos do jogo verificados",
+                    "resourcesUpdatedMessage": "Todos os {total} pacotes estão prontos no cache compartilhado."
+                }
             }
         },
         "experimental": {

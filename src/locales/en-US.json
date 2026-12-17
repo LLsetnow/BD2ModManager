@@ -1313,6 +1313,56 @@
                         "update": "Update"
                     }
                 }
+            },
+            "gameUpdater": {
+                "title": "Game Client & Resources",
+                "description": "Update the official PC client with automatic backup and preload Unity asset bundles into the shared cache.",
+                "updateBadge": "Update",
+                "gameRunningWarning": "Close BrownDust II and its launcher before applying client updates or downloading game resources.",
+                "cancelling": "Cancelling...",
+                "channels": {
+                    "pc": "Standalone PC (10000002)",
+                    "gpg": "Google Play Games (10000001)"
+                },
+                "voices": {
+                    "auto": "Auto (Follow Game)",
+                    "jp": "Japanese (jp)",
+                    "kr": "Korean (kr)"
+                },
+                "options": {
+                    "channel": "Channel",
+                    "voice": "Voice Pack",
+                    "jobs": "Concurrency"
+                },
+                "client": {
+                    "title": "BrownDust II Client",
+                    "notChecked": "Click Check for Updates to inspect the installed build.",
+                    "upToDate": "Up to date (build {build})",
+                    "updateAvailable": "Official build {build} available ({size})",
+                    "downloadingDetail": "Downloading package: {downloaded} / {total} ({speed})",
+                    "verifying": "Verifying package archives and local game files...",
+                    "applying": "Backing up original files and applying update...",
+                    "updateAction": "Update Client",
+                    "backupLocation": "Backup saved to: {path}"
+                },
+                "resources": {
+                    "title": "In-Game Resource Preload",
+                    "notChecked": "Check updates to inspect missing Unity bundles.",
+                    "upToDate": "All {cached}/{total} bundles cached",
+                    "missingSummary": "Missing {missing}/{total} bundles ({size})",
+                    "needsGameRefresh": "Launch the game to its download confirmation screen to refresh the catalog, then close the game and re-check.",
+                    "downloadingDetail": "Downloading {completed}/{total} bundles · {downloaded} / {totalSize} ({speed})",
+                    "verifying": "Verifying cached bundles (MD5)...",
+                    "downloadAction": "Download Resources",
+                    "verifyAction": "Verify Cache",
+                    "cacheDir": "Shared cache: {path}"
+                },
+                "notifications": {
+                    "clientUpdatedTitle": "Game client updated",
+                    "clientUpdatedMessage": "Updated to v{version} ({build}).",
+                    "resourcesUpdatedTitle": "Game resources verified",
+                    "resourcesUpdatedMessage": "All {total} bundles are ready in the shared cache."
+                }
             }
         },
         "experimental": {

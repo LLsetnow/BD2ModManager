@@ -1312,6 +1312,56 @@
                 "downloading": "ダウンロード中…",
                 "downloadProgress": "ダウンロード中 {percent}%",
                 "installing": "インストール中…"
+            },
+            "gameUpdater": {
+                "title": "ゲームクライアントとリソース更新",
+                "description": "公式フルパッケージで自動バックアップ付き更新を行い、Unity アセットバンドルを共有キャッシュへ事前ダウンロードします。",
+                "updateBadge": "更新あり",
+                "gameRunningWarning": "クライアント更新やリソースダウンロードの前に、ブラウンダスト2とランチャーを終了してください。",
+                "cancelling": "キャンセル中...",
+                "channels": {
+                    "pc": "スタンドアロン PC 版 (10000002)",
+                    "gpg": "Google Play 版 (10000001)"
+                },
+                "voices": {
+                    "auto": "自動（ゲーム設定に従う）",
+                    "jp": "日本語ボイス (jp)",
+                    "kr": "韓国語ボイス (kr)"
+                },
+                "options": {
+                    "channel": "チャネル",
+                    "voice": "音声言語",
+                    "jobs": "同時ダウンロード数"
+                },
+                "client": {
+                    "title": "BrownDust II クライアント",
+                    "notChecked": "更新を確認してインストール済みビルドをチェックします。",
+                    "upToDate": "最新です (ビルド {build})",
+                    "updateAvailable": "公式ビルド {build} が利用可能です ({size})",
+                    "downloadingDetail": "パッケージをダウンロード中: {downloaded} / {total} ({speed})",
+                    "verifying": "パッケージアーカイブとローカルファイルを検証中...",
+                    "applying": "元のファイルをバックアップして更新を適用中...",
+                    "updateAction": "クライアントを更新",
+                    "backupLocation": "バックアップ先: {path}"
+                },
+                "resources": {
+                    "title": "ゲーム内リソース事前ダウンロード",
+                    "notChecked": "更新を確認して不足している Unity バンドルを調べます。",
+                    "upToDate": "全 {cached}/{total} バンドルがキャッシュ済みです",
+                    "missingSummary": "不足 {missing}/{total} バンドル ({size})",
+                    "needsGameRefresh": "ゲームを起動してダウンロード確認画面でカタログを更新し、終了後に再確認してください。",
+                    "downloadingDetail": "{completed}/{total} バンドルをダウンロード中 · {downloaded} / {totalSize} ({speed})",
+                    "verifying": "キャッシュ済みバンドルを検証中 (MD5)...",
+                    "downloadAction": "リソースを取得",
+                    "verifyAction": "キャッシュを検証",
+                    "cacheDir": "共有キャッシュ: {path}"
+                },
+                "notifications": {
+                    "clientUpdatedTitle": "ゲームクライアントを更新しました",
+                    "clientUpdatedMessage": "v{version} ({build}) に更新しました。",
+                    "resourcesUpdatedTitle": "ゲームリソースを検証しました",
+                    "resourcesUpdatedMessage": "全 {total} バンドルが共有キャッシュに準備されました。"
+                }
             }
         },
         "experimental": {

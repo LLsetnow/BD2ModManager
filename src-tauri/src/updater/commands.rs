@@ -482,3 +482,137 @@ pub async fn install_app_update(
 
     app_handle.restart();
 }
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GameUpdateCheckResult {
+    pub client: updater::game_client::GameClientStatus,
+    pub resources: Option<updater::game_resources::GameResourcesStatus>,
+    pub resources_error: Option<String>,
+}
+
+static GAME_UPDATE_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+static GAME_UPDATE_CANCEL: std::sync::OnceLock<std::sync::Arc<std::sync::atomic::AtomicBool>> =
+    std::sync::OnceLock::new();
+
+fn game_update_cancel_flag() -> std::sync::Arc<std::sync::atomic::AtomicBool> {
+    GAME_UPDATE_CANCEL
+        .get_or_init(|| std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false)))
+        .clone()
+}
+
+fn game_dir_hint(state: &tauri::State<'_, crate::AppState>) -> Option<String> {
+    state
+        .config
+        .lock()
+        .ok()
+        .and_then(|c| c.game_directory.clone())
+}
+
+#[tauri::command]
+pub async fn check_game_update(
+    state: tauri::State<'_, crate::AppState>,
+    channel: Option<String>,
+    include_resources: Option<bool>,
+    resource_version: Option<String>,
+    voice: Option<String>,
+) -> Result<GameUpdateCheckResult, String> {
+    let hint = game_dir_hint(&state);
+    let parsed_channel =
+        updater::game_client::GameChannel::parse(channel.as_deref(), hint.as_deref())?;
+    let client = updater::game_client::check_client_status(parsed_channel).await?;
+
+    let (resources, resources_error) = if include_resources.unwrap_or(true) {
+        match updater::game_resources::check_resources_status(
+            parsed_channel,
+            resource_version.as_deref(),
+            voice.as_deref(),
+        )
+        .await
+        {
+            Ok(res) => (Some(res), None),
+            Err(err) => (None, Some(err)),
+        }
+    } else {
+        (None, None)
+    };
+
+    Ok(GameUpdateCheckResult {
+        client,
+        resources,
+        resources_error,
+    })
+}
+
+#[tauri::command]
+pub async fn run_game_client_update(
+    app_handle: AppHandle,
+    state: tauri::State<'_, crate::AppState>,
+    channel: Option<String>,
+    apply: Option<bool>,
+    on_event: Channel<updater::game_client::GameUpdateEvent>,
+) -> Result<updater::game_client::GameClientUpdateResult, String> {
+    let _guard = GAME_UPDATE_LOCK
+        .try_lock()
+        .map_err(|_| "Another game update operation is already running.".to_string())?;
+    let cancel = game_update_cancel_flag();
+    cancel.store(false, std::sync::atomic::Ordering::Relaxed);
+
+    let hint = game_dir_hint(&state);
+    let parsed_channel =
+        updater::game_client::GameChannel::parse(channel.as_deref(), hint.as_deref())?;
+    let cache_dir = tauri::Manager::path(&app_handle)
+        .app_data_dir()
+        .map_err(|e| format!("Failed to resolve app data dir: {e}"))?
+        .join("game-updater")
+        .join("packages");
+
+    updater::game_client::run_client_update(
+        parsed_channel,
+        cache_dir,
+        apply.unwrap_or(true),
+        cancel,
+        move |event| {
+            let _ = on_event.send(event);
+        },
+    )
+    .await
+}
+
+#[tauri::command]
+pub async fn run_game_resources_update(
+    state: tauri::State<'_, crate::AppState>,
+    channel: Option<String>,
+    resource_version: Option<String>,
+    voice: Option<String>,
+    jobs: Option<usize>,
+    on_event: Channel<updater::game_client::GameUpdateEvent>,
+) -> Result<updater::game_resources::GameResourcesUpdateResult, String> {
+    let _guard = GAME_UPDATE_LOCK
+        .try_lock()
+        .map_err(|_| "Another game update operation is already running.".to_string())?;
+    let cancel = game_update_cancel_flag();
+    cancel.store(false, std::sync::atomic::Ordering::Relaxed);
+
+    let hint = game_dir_hint(&state);
+    let parsed_channel =
+        updater::game_client::GameChannel::parse(channel.as_deref(), hint.as_deref())?;
+
+    updater::game_resources::run_resources_update(
+        parsed_channel,
+        resource_version.as_deref(),
+        voice.as_deref(),
+        jobs.unwrap_or(12),
+        cancel,
+        move |event| {
+            let _ = on_event.send(event);
+        },
+    )
+    .await
+}
+
+#[tauri::command]
+pub fn cancel_game_update() -> Result<(), String> {
+    game_update_cancel_flag().store(true, std::sync::atomic::Ordering::Relaxed);
+    Ok(())
+}
