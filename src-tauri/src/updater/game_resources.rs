@@ -328,19 +328,6 @@ async fn read_metadata(client: &Client, path: &str, limit: usize) -> Result<Vec<
     Err(format!("Failed to fetch metadata {path}"))
 }
 
-fn shared_cache_root(game_root: &Path) -> Result<PathBuf, String> {
-    let mut comps = game_root.components();
-    let prefix = comps
-        .next()
-        .ok_or_else(|| format!("Invalid game root path: {}", game_root.display()))?;
-    let mut disk = PathBuf::new();
-    disk.push(prefix.as_os_str());
-    disk.push(std::path::MAIN_SEPARATOR_STR);
-    disk.push("Gamfs_BrownDust II");
-    ensure_real_path(&disk)?;
-    Ok(disk)
-}
-
 fn bundle_destination(disk: &Path, row: &BundleRow) -> PathBuf {
     disk.join(&row.bundle_name).join(&row.hash)
 }
@@ -528,7 +515,7 @@ pub async fn check_resources_status(
     voice_override: Option<&str>,
 ) -> Result<GameResourcesStatus, String> {
     let (root, _) = read_installed(channel)?;
-    let disk = shared_cache_root(&root)?;
+    let disk = super::shared_cache::location(&root)?.0;
     let disk_str = disk.to_string_lossy().to_string();
 
     let (version, voice) = match read_game_prefs(resource_version, voice_override) {
@@ -847,8 +834,8 @@ where
             e
         }
     })?;
-    let disk = shared_cache_root(&root)?;
     check_game_idle()?;
+    let disk = super::shared_cache::prepare(&root)?;
 
     let client = build_strict_http_client(Duration::from_secs(35))?;
     let explicit = resource_version.is_some_and(|s| !s.trim().is_empty());
@@ -868,7 +855,7 @@ where
         );
     }
 
-    let stage = root
+    let stage = disk
         .parent()
         .ok_or_else(|| "Invalid game root parent directory".to_string())?
         .join(".bd2-resource-stage");

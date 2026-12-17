@@ -616,3 +616,30 @@ pub fn cancel_game_update() -> Result<(), String> {
     game_update_cancel_flag().store(true, std::sync::atomic::Ordering::Relaxed);
     Ok(())
 }
+
+#[tauri::command]
+pub async fn shared_cache_location(
+    channel: String,
+) -> Result<(std::path::PathBuf, std::path::PathBuf, bool), String> {
+    let channel =
+        updater::game_client::GameChannel::parse(Some(&channel), None).map_err(|_| "invalid")?;
+    let (root, _) = updater::game_client::read_installed(channel).map_err(|_| "invalid")?;
+    let (path, default) = updater::shared_cache::location(&root)?;
+    Ok((path, default, updater::shared_cache::configured(&root)?))
+}
+
+#[tauri::command]
+pub async fn set_shared_cache_location(
+    channel: String,
+    parent: Option<std::path::PathBuf>,
+) -> Result<Option<std::path::PathBuf>, String> {
+    let channel =
+        updater::game_client::GameChannel::parse(Some(&channel), None).map_err(|_| "invalid")?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let _guard = GAME_UPDATE_LOCK.try_lock().map_err(|_| "busy")?;
+        let (root, _) = updater::game_client::read_installed(channel).map_err(|_| "invalid")?;
+        updater::shared_cache::change(&root, parent)
+    })
+    .await
+    .map_err(|_| "io")?
+}
