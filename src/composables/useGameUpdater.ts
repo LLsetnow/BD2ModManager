@@ -4,7 +4,7 @@ import { useGameStore } from '../stores/game'
 import { useLoggingStore } from '../stores/logging'
 
 export type GameChannel = 'pc' | 'gpg'
-export type GameVoiceOption = 'auto' | 'jp' | 'kr'
+export type GameVoiceOption = 'auto' | 'jp' | 'kr' | 'all'
 
 export interface GameClientStatus {
   channel: GameChannel

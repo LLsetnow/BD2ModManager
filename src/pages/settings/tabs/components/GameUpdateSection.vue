@@ -51,6 +51,7 @@ const voiceOptions = computed(() => [
   { label: t('settingsTab.updates.gameUpdater.voices.auto'), value: 'auto' },
   { label: t('settingsTab.updates.gameUpdater.voices.jp'), value: 'jp' },
   { label: t('settingsTab.updates.gameUpdater.voices.kr'), value: 'kr' },
+  { label: t('settingsTab.updates.gameUpdater.voices.all'), value: 'all' },
 ])
 
 const jobsOptions = computed(() => [
@@ -200,11 +201,20 @@ async function onDownloadResources() {
 }
 
 function onChannelChange(val: string) {
+  if (channel.value === val) return
   channel.value = val as GameChannel
+  if (!isBusy.value) void checkForGameUpdate(true)
 }
 
 function onVoiceChange(val: string) {
+  if (voice.value === val) return
   voice.value = val as GameVoiceOption
+  if (!isBusy.value) void checkForGameUpdate(true)
+}
+
+function formatVoiceBadge(raw: string | null): string {
+  if (raw === 'all') return 'jp + kr'
+  return raw ?? ''
 }
 
 function onJobsChange(val: string) {
@@ -322,7 +332,7 @@ onMounted(() => {
                 v-if="resourcesInfo?.catalogVersion"
                 class="rounded border border-border-subtle bg-surface-panel px-2 py-0.5 font-mono text-xs text-text-secondary"
               >
-                {{ resourcesInfo.catalogVersion }} · {{ resourcesInfo.voice }}
+                {{ resourcesInfo.catalogVersion }} · {{ formatVoiceBadge(resourcesInfo.voice) }}
               </span>
             </div>
 
