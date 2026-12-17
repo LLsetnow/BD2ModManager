@@ -26,7 +26,7 @@ import Popover from '../../components/common/Popover.vue';
 import { Language } from '../../stores/settings.ts';
 import { useModActions } from '../../composables/useModActions.ts';
 import { useModInstall } from '../../composables/useModInstall.ts';
-import { groupDatingChoices, isModEnableable } from '../../utils/modGrouping';
+import { groupDatingChoices, isModEnableable, smartDatingChoices } from '../../utils/modGrouping';
 
 const { t } = useI18n()
 const lang = useLang()
@@ -296,9 +296,7 @@ function hasUnselectedMultiModSlot(id: string | readonly string[]) {
 
     const datingMods = slots.Dating;
     if (datingMods.some(mod => mod.enabled)) return false;
-    const datingChoices = getDatingSlotChoices(datingMods)
-        .filter(choice => choice.some(mod => !mod.enabled && isModEnableable(mod)));
-    return datingChoices.length > 1;
+    return smartDatingChoices(getDatingSlotChoices(datingMods), new Map()).length > 1;
 }
 
 async function smartEnableAll() {
@@ -324,36 +322,12 @@ async function smartEnableAll() {
                 }
             }
 
-            const datingChoices = getDatingSlotChoices(slots.Dating);
-            const partialChoice = datingChoices.find(choice =>
-                choice.some(mod => mod.enabled || toEnable.has(mod.name))
-            );
-            if (partialChoice) {
-                for (const mod of partialChoice) {
-                    if (!mod.enabled && isModEnableable(mod) && !toEnable.has(mod.name)) {
-                        toEnable.set(mod.name, mod);
-                    }
-                }
-                continue;
+            const choices = smartDatingChoices(getDatingSlotChoices(slots.Dating), toEnable);
+            if (!choices.length) continue;
+            for (const mod of choices[0]) {
+                if (!mod.enabled) toEnable.set(mod.name, mod);
             }
-
-            const eligibleChoices = datingChoices.filter(choice =>
-                choice.every(mod => isModEnableable(mod)) && choice.some(mod => !mod.enabled)
-            );
-            const fallbackChoices = eligibleChoices.length > 0
-                ? eligibleChoices
-                : datingChoices.filter(choice => choice.some(mod => !mod.enabled && isModEnableable(mod)));
-
-            if (fallbackChoices.length >= 1) {
-                for (const mod of fallbackChoices[0]) {
-                    if (!mod.enabled && isModEnableable(mod)) {
-                        toEnable.set(mod.name, mod);
-                    }
-                }
-                if (fallbackChoices.length > 1) {
-                    autoPickedMultiSlots++;
-                }
-            }
+            if (choices.length > 1) autoPickedMultiSlots++;
         }
 
         const modsToEnable = Array.from(toEnable.values());

@@ -127,3 +127,13 @@ export function groupDatingChoices<T extends BD2Mod>(mods: readonly T[]): T[][] 
     const items = groupModsForDisplay(mods);
     return items.map((item) => (item.kind === "group" ? item.mods : [item.mod]));
 }
+
+export function smartDatingChoices(choices: BD2Mod[][], pending: ReadonlyMap<string, BD2Mod>): BD2Mod[][] {
+    const active = choices.filter(choice => choice.some(mod => mod.enabled || pending.has(mod.name)));
+    // Never mix sets or replace an existing selection, even if it cannot be completed.
+    if (active.length > 1) return [];
+    return (active.length ? active : choices).filter(choice =>
+        choice.every((mod, index) => isModEnableable(mod) && (!mod.modGroup ||
+            (mod.modGroup.partCount === choice.length && mod.modGroup.partIndex === index)))
+    );
+}
