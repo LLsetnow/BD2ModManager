@@ -4,6 +4,11 @@
         "versionLabel": "Version",
         "changelog": "Changelog",
         "allReleases": "All releases",
+        "release4311": {
+            "cacheTitle": "Choose a shared cache location",
+            "cacheDescription": "Move the shared cache in game update settings. It defaults to the parent of the game folder. Transfers between drives verify the copy and keep a backup.",
+            "dating": "Manage multi-part dating mods as sets. Smart Enable skips incomplete sets."
+        },
         "release4310": {
             "game24112Title": "Game 2.41.12 Support: New Dating Entry & Two Prestige Skin Mappings",
             "game24112Description": "Added dating entry #24 (Eleaneer - Shadow Bunny, 061103) and two new 2.41.12 prestige skin mappings (004202 → 004292, 068002 → 068092), now covering 24 dating scenes and 19 built-in skin mappings.",

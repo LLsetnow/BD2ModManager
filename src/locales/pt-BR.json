@@ -4,6 +4,11 @@
         "versionLabel": "Versão",
         "changelog": "Alterações",
         "allReleases": "Todas as versões",
+        "release4311": {
+            "cacheTitle": "Escolha o local do cache compartilhado",
+            "cacheDescription": "Mova o cache nas configurações de atualização do jogo. Por padrão, ele fica na pasta superior à do jogo. Ao mudar de unidade, a cópia é verificada e um backup é mantido.",
+            "dating": "Gerencie mods de encontro com várias partes em conjuntos. A ativação inteligente ignora conjuntos incompletos."
+        },
         "release4310": {
             "game24112Title": "Suporte ao Jogo 2.41.12: Novo Encontro e Dois Mapeamentos de Skins",
             "game24112Description": "Adicionada a entrada de encontro #24 (Eleaneer - Shadow Bunny, 061103) e dois novos mapeamentos de skins da versão 2.41.12 (004202 → 004292, 068002 → 068092), cobrindo agora 24 encontros e 19 mapeamentos de skins.",
