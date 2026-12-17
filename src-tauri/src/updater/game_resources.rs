@@ -89,6 +89,9 @@ fn is_valid_catalog_version(version: &str) -> bool {
 }
 
 pub fn selected_for_voice(readable_name: &str, voice: &str) -> bool {
+    if voice == "all" {
+        return true;
+    }
     let group = readable_name.split("_assets").next().unwrap_or(readable_name);
     if group.ends_with("-localvoice_jp") || group.ends_with("_localvoice_jp") {
         return voice == "jp";
@@ -205,7 +208,7 @@ pub fn read_game_prefs(
     if !is_valid_catalog_version(&version) {
         return Err(format!("Invalid resource catalog version: {version}"));
     }
-    if voice != "jp" && voice != "kr" {
+    if voice != "jp" && voice != "kr" && voice != "all" {
         return Err(format!("Unsupported voice setting: {voice}"));
     }
     Ok((version, voice))
@@ -1107,10 +1110,13 @@ mod tests {
     fn filters_voice_bundles_correctly() {
         assert!(selected_for_voice("story1-localvoice_jp_assets_all.bundle", "jp"));
         assert!(!selected_for_voice("story1-localvoice_jp_assets_all.bundle", "kr"));
+        assert!(selected_for_voice("story1-localvoice_jp_assets_all.bundle", "all"));
         assert!(selected_for_voice("story1-localvoice_assets_all.bundle", "kr"));
         assert!(!selected_for_voice("story1-localvoice_assets_all.bundle", "jp"));
+        assert!(selected_for_voice("story1-localvoice_assets_all.bundle", "all"));
         assert!(selected_for_voice("shared_sfx_assets_all.bundle", "jp"));
         assert!(selected_for_voice("shared_sfx_assets_all.bundle", "kr"));
+        assert!(selected_for_voice("shared_sfx_assets_all.bundle", "all"));
     }
 
     #[test]

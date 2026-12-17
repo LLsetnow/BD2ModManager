@@ -1327,7 +1327,8 @@
                 "voices": {
                     "auto": "Auto (Follow Game)",
                     "jp": "Japanese (jp)",
-                    "kr": "Korean (kr)"
+                    "kr": "Korean (kr)",
+                    "all": "All Voices (JP + KR)"
                 },
                 "options": {
                     "channel": "Channel",
