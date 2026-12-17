@@ -4,6 +4,13 @@
         "versionLabel": "Versão",
         "changelog": "Alterações",
         "allReleases": "Todas as versões",
+        "release4310": {
+            "game24112Title": "Suporte ao Jogo 2.41.12: Novo Encontro e Dois Mapeamentos de Skins",
+            "game24112Description": "Adicionada a entrada de encontro #24 (Eleaneer - Shadow Bunny, 061103) e dois novos mapeamentos de skins da versão 2.41.12 (004202 → 004292, 068002 → 068092), cobrindo agora 24 encontros e 19 mapeamentos de skins.",
+            "datingAndSkinsBackfill": "As configurações existentes de encontros e skins recebem automaticamente as novas entradas sem sobrescrever opções salvas.",
+            "pluginCompat": "Compatível com BD2PreviewInteractions v0.5.6 (fallback de animações _v3/_v2), BD2CostumeSkins v0.1.3 e BrownDustX v2.41.12.1.",
+            "devLaunchAndPortable": "Aprimorados o script de inicialização do Windows e a feature portable para garantir o empacotamento do frontend."
+        },
         "release439": {
             "smartEnableTitle": "Ativação Inteligente na aba Personagens",
             "smartEnableDescription": "Adicionado o botão Ativação Inteligente à esquerda de Ocultar Filtros na aba Personagens. Mantém os slots já ativos e ativa automaticamente um mod por slot vazio sem conflitos.",

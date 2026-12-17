@@ -22,6 +22,17 @@ interface ReleaseEntry {
 
 const versions: ReleaseEntry[] = [
     {
+        version: '4.3.10',
+        highlights: [
+            { title: 'whatsNew.release4310.game24112Title', description: 'whatsNew.release4310.game24112Description' }
+        ],
+        changelog: [
+            'whatsNew.release4310.datingAndSkinsBackfill',
+            'whatsNew.release4310.pluginCompat',
+            'whatsNew.release4310.devLaunchAndPortable'
+        ]
+    },
+    {
         version: '4.3.9',
         highlights: [
             { title: 'whatsNew.release439.smartEnableTitle', description: 'whatsNew.release439.smartEnableDescription' }
