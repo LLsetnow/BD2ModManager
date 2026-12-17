@@ -1367,6 +1367,17 @@
                     "verifying": "Verificando pacotes em cache (MD5)...",
                     "downloadAction": "Baixar Recursos",
                     "verifyAction": "Verificar Cache",
+                    "pick": "Escolher pasta do cache",
+                    "resetPath": "Usar pasta padrão",
+                    "defaultPath": "Padrão: {path}",
+                    "move": "Mover o cache compartilhado para este local?\n{path}\nO jogo usará uma junção na raiz da unidade. A transferência entre unidades mantém um backup. Mantenha o gerenciador aberto e o jogo fechado até o fim.",
+                    "moving": "Configurando o cache. Mantenha o gerenciador aberto.",
+                    "backup": "Backup do cache anterior: {path}",
+                    "invalid": "Verifique os caminhos do jogo e do cache. Escolha uma pasta local válida.",
+                    "busy": "Feche o jogo e o inicializador e aguarde o fim das atualizações.",
+                    "occupied": "Destino ocupado. Escolha uma pasta vazia.",
+                    "io": "Falha ao mover. Verifique permissões, espaço e suporte a junções.",
+                    "rollback": "Falha ao restaurar. Confira o cache e o backup antes de iniciar o jogo.",
                     "cacheDir": "Cache compartilhado: {path}"
                 },
                 "notifications": {

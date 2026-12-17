@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import {
   AlertCircle,
   AlertTriangle,
@@ -11,6 +11,7 @@ import {
 } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 
+import CacheLocation from './CacheLocation.vue'
 import Section from '../../Section.vue'
 import Button from '../../../../components/common/Button.vue'
 import Select from '../../../../components/common/Select.vue'
@@ -35,12 +36,15 @@ const {
   lastClientResult,
   error,
   progress,
-  isBusy,
+  isBusy: updaterBusy,
   checkForGameUpdate,
   runClientUpdate,
   runResourcesUpdate,
   cancelGameUpdate,
 } = useGameUpdater()
+
+const cacheBusy = ref(false)
+const isBusy = computed(() => updaterBusy.value || cacheBusy.value)
 
 const channelOptions = computed(() => [
   { label: t('settingsTab.updates.gameUpdater.channels.pc'), value: 'pc' },
@@ -363,9 +367,6 @@ onMounted(() => {
               />
             </div>
 
-            <p v-if="resourcesInfo?.cacheDir" class="mt-1.5 font-mono text-[11px] text-text-secondary break-all">
-              {{ $t('settingsTab.updates.gameUpdater.resources.cacheDir', { path: resourcesInfo.cacheDir }) }}
-            </p>
           </div>
 
           <div class="flex shrink-0 items-center gap-2">
@@ -388,6 +389,13 @@ onMounted(() => {
           </div>
         </div>
       </div>
+
+      <CacheLocation
+        :channel="channel"
+        :disabled="updaterBusy || gameStore.isGameRunning"
+        @busy="cacheBusy = $event"
+        @changed="checkForGameUpdate(true)"
+      />
 
       <!-- Options row -->
       <div class="grid grid-cols-1 gap-3 rounded-lg border border-border-subtle bg-surface-card p-4 sm:grid-cols-3">

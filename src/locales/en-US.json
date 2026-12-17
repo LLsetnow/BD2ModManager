@@ -1368,6 +1368,17 @@
                     "verifying": "Verifying cached bundles (MD5)...",
                     "downloadAction": "Download Resources",
                     "verifyAction": "Verify Cache",
+                    "pick": "Choose cache folder",
+                    "resetPath": "Use default folder",
+                    "defaultPath": "Default location: {path}",
+                    "move": "Move shared cache here?\n{path}\nThe game will use a junction at the drive root. Moving across drives keeps a backup. Keep the manager open and the game closed until finished.",
+                    "moving": "Setting up the cache. Keep the manager open.",
+                    "backup": "Old cache backup: {path}",
+                    "invalid": "Check the game installation and cache paths. Choose a valid local folder.",
+                    "busy": "Close the game and launcher and wait for updates to finish.",
+                    "occupied": "Destination is occupied. Choose an empty folder.",
+                    "io": "Move failed. Check permissions, free space and junction support.",
+                    "rollback": "Restore failed. Check the cache and backup before starting the game.",
                     "cacheDir": "Shared cache: {path}"
                 },
                 "notifications": {
