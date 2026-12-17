@@ -72,11 +72,13 @@ export function useModActions() {
         }
     }
 
-    function previewMod(mod: BD2Mod) {
-        loggingStore.logDebug(`Previewing mod: ${mod.name}`);
+    function previewMod(modOrMods: BD2Mod | BD2Mod[]) {
+        const mods = Array.isArray(modOrMods) ? modOrMods : [modOrMods]
+        const label = mods.map(m => m.name).join(', ')
+        loggingStore.logDebug(`Previewing mod: ${label}`);
 
-        modsStore.previewMods([mod.name]).then(() => {
-            loggingStore.logDebug(`Mod previewed successfully: ${mod.name}`);
+        modsStore.previewMods(mods.map(m => m.name)).then(() => {
+            loggingStore.logDebug(`Mod previewed successfully: ${label}`);
         }).catch((error) => {
             // errors that can happen: just some errors like no permission to open the file, or the file doesn't exist anymore, or the file is not a valid mod file
             // no custom errors here
@@ -85,12 +87,12 @@ export function useModActions() {
             notificationStore.add({
                 type: "error",
                 closable: true,
-                title: t("modsTab.notifications.previewMod.error.title", {modName: mod.name}),
+                title: t("modsTab.notifications.previewMod.error.title", {modName: label}),
                 message: errorMsg,
                 duration: 5000
             })
 
-            loggingStore.logError(`An error occured while previewing the mod ${mod.name}: ${JSON.stringify(error)}`);
+            loggingStore.logError(`An error occured while previewing the mod ${label}: ${JSON.stringify(error)}`);
         })
     }
 

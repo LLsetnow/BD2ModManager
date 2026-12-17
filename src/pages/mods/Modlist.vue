@@ -102,6 +102,10 @@ const columns = [
                         disabled: props.isSyncing
                     }),
                 h('span', { class: 'truncate flex-1' }, preferencesStore.modNameDisplay === "short" ? mod.displayName : mod.name),
+                mod.modGroup ? h('span', {
+                    class: 'shrink-0 text-[11px] font-mono px-1.5 py-0.5 rounded bg-surface-card text-text-secondary border border-border-default',
+                    title: `${mod.modGroup.name} (${mod.modGroup.partIndex + 1}/${mod.modGroup.partCount})`
+                }, t('modsTab.modlist.partBadge', { index: mod.modGroup.partIndex + 1, total: mod.modGroup.partCount })) : null,
                 mod.conflictingMods && mod.conflictingMods.length > 0 ? h('button', {
                     onClick: (e: Event) => {
                         emit('show-mod-conflicts', mod)
@@ -390,6 +394,15 @@ onActivated(() => {
 
 const { t } = useI18n()
 
+const canPreviewSelection = computed(() => {
+    if (selectedMods.value.length === 1) return true
+    if (selectedMods.value.length > 1) {
+        const groupId = selectedMods.value[0]?.modGroup?.id
+        return Boolean(groupId && selectedMods.value.every(mod => mod.modGroup?.id === groupId))
+    }
+    return false
+})
+
 const contextMenuItems = computed<ContextMenuItem[]>(() => {
     const hasSelection = selectedMods.value.length > 0
     const isSingleSelection = selectedMods.value.length === 1
@@ -464,7 +477,7 @@ const contextMenuItems = computed<ContextMenuItem[]>(() => {
         {
             type: 'divider' as const,
             key: 'd4',
-            show: isSingleSelection
+            show: isSingleSelection || canPreviewSelection.value
         } as ContextMenuItem,
         {
             label: t('modsTab.modlist.contextMenu.openModFolder'),
@@ -475,7 +488,7 @@ const contextMenuItems = computed<ContextMenuItem[]>(() => {
             label: t('modsTab.modlist.contextMenu.previewMod'),
             key: 'preview',
             shortcut: 'P',
-            show: isSingleSelection
+            show: canPreviewSelection.value
         } as ContextMenuItem,
     ].filter(item => item.show !== false)
 })
@@ -543,7 +556,7 @@ function handleSelect(key: string) {
             emit('delete-mods', selectedMods.value)
         },
         'preview': () => {
-            emit('preview-mod', selectedMods.value[0])
+            emit('preview-mod', selectedMods.value)
         },
         'open-folder': () => {
             emit('open-mod-folder', selectedMods.value[0])
@@ -579,7 +592,7 @@ function handleKeyDown(event: KeyboardEvent) {
         else emit('disable-mods', mods)
     } else if (key === 'delete') {
         handleSelect('delete')
-    } else if (selectedMods.value.length === 1) {
+    } else if (canPreviewSelection.value) {
         handleSelect('preview')
     }
 }

@@ -461,7 +461,8 @@
                 "openModFolder": "Open Mod Folder",
                 "previewMod": "Preview Mod",
                 "previewModShortcut": "Double-Click"
-            }
+            },
+            "partBadge": "Part {index}/{total}"
         },
         "confirmations": {
             "syncMods": {
@@ -830,7 +831,11 @@
             "compareAll": "Compare all",
             "previewMod": "Preview Mod",
             "deleteFromLibrary": "Delete source from mod library",
-            "manageSkins": "Manage skin mappings"
+            "manageSkins": "Manage skin mappings",
+            "partsCount": "{count} parts",
+            "partialEnabled": "Partial",
+            "expandParts": "Show parts",
+            "collapseParts": "Hide parts"
         }
     },
     "profilesTab": {

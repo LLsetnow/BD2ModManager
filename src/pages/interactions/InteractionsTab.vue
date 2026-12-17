@@ -11,6 +11,7 @@ import { useCharactersStore, type Character } from '../../stores/characters'
 import { useNotificationStore } from '../../stores/notification'
 import { getErrorMessage } from '../../utils/errors'
 import { formatCharName, getCharName, useLang } from '../../utils/formatCharName'
+import { splitModToggleTargets } from '../../utils/modGrouping'
 import Image from '../../components/common/Image.vue'
 import ToggleSwitch from '../../components/common/ToggleSwitch.vue'
 import CharacterModal from '../characters/modals/CharacterModal.vue'
@@ -59,10 +60,13 @@ async function runModAction(action: () => Promise<unknown>) {
     notificationStore.add({ type: 'error', title: t('interactionsTab.modActionFailed'), message: modsError.value })
   } finally { modsBusy.value = false }
 }
-async function toggleMod(mod: BD2Mod) {
-  const enabled = !mod.enabled
-  if (enabled && mod.errors.some(value => value !== 'UnmanagedButInStaging')) return
-  await runModAction(() => enabled ? modsStore.enableMods([mod.name]) : modsStore.disableMods([mod.name]))
+async function toggleMod(modOrMods: BD2Mod | BD2Mod[]) {
+  const { toEnable, toDisable } = splitModToggleTargets(modOrMods)
+  if (!toEnable.length && !toDisable.length) return
+  await runModAction(async () => {
+    if (toEnable.length) await modsStore.enableMods(toEnable.map(mod => mod.name))
+    if (toDisable.length) await modsStore.disableMods(toDisable.map(mod => mod.name))
+  })
 }
 const visibleScenes = computed(() => settings.value?.scenes.filter(s => `${sceneTitle(s)} ${s.title} ${s.sceneId}`.toLowerCase().includes(search.value.trim().toLowerCase())) ?? [])
 const nativeCount = computed(() => settings.value?.scenes.filter(s => s.nativeEnabled).length ?? 0)
