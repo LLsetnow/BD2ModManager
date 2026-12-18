@@ -1,3 +1,4 @@
+import { preparePages } from './scripts/plugin-pages.mjs'
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import tailwindcss from "@tailwindcss/vite";
@@ -8,7 +9,17 @@ const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
-  plugins: [vue(), tailwindcss(), vueDevTools(), svgLoader()],
+  plugins: [{
+    name: 'plugin-pages',
+    config() { preparePages() },
+    configureServer(server) {
+      const inputs = preparePages()
+      server.watcher.add(inputs)
+      server.watcher.on('change', file => {
+        if (inputs.includes(file)) preparePages()
+      })
+    }
+  }, vue(), tailwindcss(), vueDevTools(), svgLoader()],
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //

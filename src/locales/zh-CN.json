@@ -4,6 +4,12 @@
         "versionLabel": "版本",
         "changelog": "更新日志",
         "allReleases": "所有版本",
+        "release4313": {
+            "title": "插件管理",
+            "description": "在模组加载器的插件卡片中统一检查插件程序、设置页面和数据更新。",
+            "skins": "皮肤映射支持 21 组服装，保留已有选择和大厅动画开关。",
+            "settings": "移除设置中的「实验性功能」和旧版导入入口。"
+        },
         "release4312": {
             "title": "席比雅·红莲",
             "description": "在「剑后」的皮肤映射中新增「红莲」，默认保留原版外观。",
@@ -959,6 +965,18 @@
         }
     },
     "modLoaderTab": {
+        "pageUpdate": {
+            "checking": "正在检查页面与数据…",
+            "updated": "已更新，重新进入设置页后生效。",
+            "current": "已是最新版本。",
+            "unavailable": "暂时无法获取或验证更新，继续使用现有版本。",
+            "page": "页面 · {result}",
+            "mappings": "皮肤映射表 · {result}",
+            "missing": "未找到线上更新包，继续使用当前版本。",
+            "network": "网络请求失败，请稍后重试。",
+            "unsigned": "更新包缺少签名，未安装。",
+            "invalid": "签名验证失败，未安装。"
+        },
         "setup": {
             "title": "首次设置 · 2/2",
             "description": "先安装 BepInEx，再安装 BrownDustX 和 Configuration Manager。BD2ModPreview 为必装工具，请在「工具」中下载。约会和皮肤插件可按需安装。",
@@ -981,7 +999,8 @@
             "costumeSkins": "皮肤替换",
             "bundledVersion": "随附 v{version}",
             "gameDirectory": "游戏目录：",
-            "frameworkAndPlugins": "游戏框架与插件",
+            "frameworkAndPlugins": "游戏框架",
+            "pluginManager": "插件管理",
             "tools": "工具",
             "logs": "日志"
         },
@@ -1399,60 +1418,6 @@
                 }
             }
         },
-        "experimental": {
-            "label": "实验性功能",
-            "sections": {
-                "migration": {
-                    "title": "从旧版本导入",
-                    "profiles": {
-                        "title": "配置文件",
-                        "description": "选择要从 v3.2.4 或更早版本导入的配置文件。",
-                        "selectPlaceholder": "选择要导入的配置文件"
-                    },
-                    "modAuthors": {
-                        "title": "模组作者",
-                        "description": "从 v3.2.4 或更早版本导入模组作者。"
-                    },
-                    "actions": {
-                        "importProfiles": "导入配置文件",
-                        "importModAuthors": "导入模组作者",
-                        "searchProfiles": "搜索配置文件"
-                    },
-                    "confirmations": {
-                        "importModAuthors": {
-                            "title": "导入模组作者？",
-                            "message": "确定要从旧版本导入模组作者吗？这将用旧版本的作者名称覆盖现有模组的作者名称。此操作无法撤销。",
-                            "actions": {
-                                "importModAuthors": "导入模组作者",
-                                "cancel": "取消"
-                            }
-                        }
-                    },
-                    "notifications": {
-                        "importProfilesSuccess": {
-                            "title": "配置文件已导入",
-                            "message": "配置文件已成功从旧版本导入。"
-                        },
-                        "importModAuthorsSuccess": {
-                            "title": "模组作者已导入",
-                            "message": "模组作者已成功从旧版本导入。"
-                        },
-                        "noProfilesToImport": {
-                            "title": "没有可导入的配置文件",
-                            "message": "在旧版本中未找到可导入的配置文件。"
-                        },
-                        "noProfilesSelected": {
-                            "title": "未选择配置文件",
-                            "message": "请至少选择一个要导入的配置文件。"
-                        },
-                        "noModAuthorsToImport": {
-                            "title": "没有可导入的 Mod 作者",
-                            "message": "在旧版本中未找到可导入的 Mod 作者。"
-                        }
-                    }
-                }
-            }
-        },
         "advanced": {
             "label": "高级",
             "sections": {
@@ -1646,48 +1611,5 @@
         "unmanaged": "此模组位于游戏文件夹中，但未由 BD2MM 管理，无法在此启用或禁用。",
         "noDescription": "暂无描述。",
         "unmanagedButInStaging": "此模组已在游戏文件夹中，但未由 BD2MM 安装，启用后同步也不会修改它。请使用“同步并删除未托管模组”进行替换。"
-    },
-    "interactionsTab": {
-        "title": "约会互动",
-        "description": "为每位角色单独设置官方原生约会入口。",
-        "management": "约会互动管理",
-        "managementHelp": "关闭后恢复游戏原有列表，并保留你的选择。保存后重新进入约会界面即可生效。",
-        "managementToggle": "约会互动管理总开关",
-        "native": "官方原生入口",
-        "nativeToggle": "官方原生入口总开关",
-        "nativeHelp": "在游戏左侧列表显示已启用的官方约会入口。账号已有入口的奖励由游戏处理。",
-        "configured": "已配置 {count} / {total} 位角色",
-        "plugin": "约会互动插件 {version}",
-        "characters": "约会角色 · {count} 项",
-        "search": "搜索角色或服装",
-        "searchLabel": "搜索约会角色",
-        "disabledHelp": "管理总开关已关闭，下方选择已保留。",
-        "nativeFor": "{name}的官方原生入口",
-        "configureMods": "配置模组",
-        "configureModsFor": "配置{name}的约会模组",
-        "modsEnabled": "{count} / {total} 已启用",
-        "empty": "没有匹配的约会角色。",
-        "saveHelp": "入口设置保存后重新进入约会界面。模组选择自动保存到当前配置，同步后应用到游戏。",
-        "syncing": "正在同步…",
-        "syncMods": "同步模组",
-        "synced": "模组已同步",
-        "characterMissing": "未找到对应角色数据，请刷新角色数据后重试。",
-        "modActionFailed": "模组操作失败",
-        "saved": "已保存约会互动设置。重新打开游戏中的约会界面后生效。"
-    },
-    "skinsTab": {
-        "title": "皮肤映射",
-        "description": "在游戏角色小人上方点击 Skin，切换立绘、背景、小人及技能演出。",
-        "toggle": "皮肤映射总开关",
-        "toggleHelp": "关闭后恢复游戏原有外观，保留映射和皮肤选择。修改后自动保存并生效。",
-        "plugin": "皮肤插件 {version}",
-        "mappings": "皮肤映射 · {count} 项",
-        "configured": "已开启 {count} / {total} 项",
-        "sourceId": "原服装 ID：{id}",
-        "current": "当前皮肤",
-        "original": "原版 · {id}",
-        "enable": "启用 {name}",
-        "autoSaveHelp": "启停和切换会自动保存并生效；映射清单随应用内置配置自动同步。",
-        "autoSaveFailed": "自动保存失败：{reason}"
     }
 }

@@ -4,6 +4,12 @@
         "versionLabel": "Version",
         "changelog": "Changelog",
         "allReleases": "All releases",
+        "release4313": {
+            "title": "Plugin manager",
+            "description": "Check for plugin, settings page and data updates together on each plugin card in Mod Loader.",
+            "skins": "Supports 21 skin mappings and preserves existing selections and lobby animation preferences.",
+            "settings": "Removed the Experimental settings tab and its legacy import controls."
+        },
         "release4312": {
             "title": "Crimson Lotus Sylvia",
             "description": "Crimson Lotus is now available for Sword Queen Sylvia. The original look stays selected by default.",
@@ -959,6 +965,18 @@
         }
     },
     "modLoaderTab": {
+        "pageUpdate": {
+            "checking": "Checking page and data…",
+            "updated": "Updated. Reopen settings to apply.",
+            "current": "Up to date.",
+            "unavailable": "Could not fetch or verify the update. Keeping the current version.",
+            "page": "Page · {result}",
+            "mappings": "Skin mappings · {result}",
+            "missing": "No online package found. Keeping the current version.",
+            "network": "Request failed. Try again later.",
+            "unsigned": "Missing signature. Update skipped.",
+            "invalid": "Invalid signature. Update skipped."
+        },
         "setup": {
             "title": "First-time setup · 2 of 2",
             "description": "Install BepInEx first, then BrownDustX and Configuration Manager. Download the required BD2ModPreview under Tools. Dating and skin plugins are optional.",
@@ -981,7 +999,8 @@
             "costumeSkins": "Costume Skin Replacement",
             "bundledVersion": "Bundled v{version}",
             "gameDirectory": "Game Directory: ",
-            "frameworkAndPlugins": "Game Framework and Plugins",
+            "frameworkAndPlugins": "Game framework",
+            "pluginManager": "Plugin manager",
             "tools": "Tools",
             "logs": "Logs"
         },
@@ -1399,60 +1418,6 @@
                 }
             }
         },
-        "experimental": {
-            "label": "Experimental",
-            "sections": {
-                "migration": {
-                    "title": "Import from Legacy Version",
-                    "profiles": {
-                        "title": "Profiles",
-                        "description": "Select the profiles you want to import from v3.2.4 or earlier.",
-                        "selectPlaceholder": "Select a profile to import"
-                    },
-                    "modAuthors": {
-                        "title": "Mod Authors",
-                        "description": "Import mod authors from v3.2.4 or earlier."
-                    },
-                    "actions": {
-                        "importProfiles": "Import Profiles",
-                        "importModAuthors": "Import Mod Authors",
-                        "searchProfiles": "Search for Profiles"
-                    },
-                    "confirmations": {
-                        "importModAuthors": {
-                            "title": "Import Mod Authors?",
-                            "message": "Are you sure you want to import mod authors from the legacy version? This will overwrite the author names of your existing mods with the ones from the legacy version. This action cannot be undone.",
-                            "actions": {
-                                "importModAuthors": "Import Mod Authors",
-                                "cancel": "Cancel"
-                            }
-                        }
-                    },
-                    "notifications": {
-                        "importProfilesSuccess": {
-                            "title": "Profiles Imported",
-                            "message": "Profiles have been successfully imported from the legacy version."
-                        },
-                        "importModAuthorsSuccess": {
-                            "title": "Mod Authors Imported",
-                            "message": "Mod authors have been successfully imported from the legacy version."
-                        },
-                        "noProfilesToImport": {
-                            "title": "No Profiles to Import",
-                            "message": "No profiles were found in the legacy version to import."
-                        },
-                        "noProfilesSelected": {
-                            "title": "No Profiles Selected",
-                            "message": "Please select at least one profile to import."
-                        },
-                        "noModAuthorsToImport": {
-                            "title": "No Mod Authors to Import",
-                            "message": "No mod authors were found in the legacy version to import."
-                        }
-                    }
-                }
-            }
-        },
         "advanced": {
             "label": "Advanced",
             "sections": {
@@ -1624,48 +1589,5 @@
         "unmanaged": "This mod is in the game folder but is not managed by BD2MM. It cannot be enabled or disabled here.",
         "unmanagedButInStaging": "This mod is already in the game folder but not installed by BD2MM, so sync won't change it even if enabled. Use \"Sync and Remove unmanaged mods\" to replace it.",
         "noDescription": "No description provided."
-    },
-    "interactionsTab": {
-        "title": "Dating interactions",
-        "description": "Configure official dating entries for each character.",
-        "management": "Dating interaction management",
-        "managementHelp": "Turning this off restores the game's original list and keeps your selections. Reopen the dating screen after saving.",
-        "managementToggle": "Enable dating interaction management",
-        "native": "Official native entries",
-        "nativeToggle": "Enable official native entries",
-        "nativeHelp": "Shows enabled official dating entries in the game's sidebar. The game handles rewards for entries your account owns.",
-        "configured": "Configured {count} / {total} characters",
-        "plugin": "Dating interaction plugin {version}",
-        "characters": "Dating characters · {count} entries",
-        "search": "Search characters or costumes",
-        "searchLabel": "Search dating characters",
-        "disabledHelp": "Management is off. Your selections below are preserved.",
-        "nativeFor": "Official native entry for {name}",
-        "configureMods": "Configure mods",
-        "configureModsFor": "Configure dating mods for {name}",
-        "modsEnabled": "{count} / {total} enabled",
-        "empty": "No matching dating characters.",
-        "saveHelp": "Reopen the dating screen after saving entry settings. Mod selections are saved to the current profile automatically and applied to the game after syncing.",
-        "syncing": "Syncing…",
-        "syncMods": "Sync mods",
-        "synced": "Mods synced",
-        "characterMissing": "Character data not found. Refresh character data and try again.",
-        "modActionFailed": "Mod operation failed",
-        "saved": "Dating interaction settings saved. Reopen the dating screen in the game to apply them."
-    },
-    "skinsTab": {
-        "title": "Skin mappings",
-        "description": "Click Skin above the in-game character to switch illustrations, backgrounds, character models and skill cutscenes.",
-        "toggle": "Enable skin mappings",
-        "toggleHelp": "Turning this off restores the original appearance and keeps mappings and skin selections. Changes are saved and applied automatically.",
-        "plugin": "Skin plugin {version}",
-        "mappings": "Skin mappings · {count}",
-        "configured": "{count} / {total} enabled",
-        "sourceId": "Original costume ID: {id}",
-        "current": "Current skin",
-        "original": "Original · {id}",
-        "enable": "Enable {name}",
-        "autoSaveHelp": "Toggling and switching skins are saved automatically. The mapping list stays synced with the built-in catalog.",
-        "autoSaveFailed": "Auto-save failed: {reason}"
     }
 }

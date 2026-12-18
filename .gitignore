@@ -34,3 +34,6 @@ src-tauri/2
 /target
 /.vscode
 /src-tauri/resources
+
+/src/pages/generated-plugins/
+/dist-pages/

@@ -12,6 +12,8 @@ pub struct SkinMapping {
     source_id: String,
     target_id: String,
     label: String,
+    #[serde(flatten)]
+    extra: BTreeMap<String, Value>,
     enabled: bool,
 }
 
@@ -40,15 +42,14 @@ pub enum SkinChange {
 
 fn reconcile_with_fixed(existing: &SkinSettings, fixed: &SkinSettings) -> SkinSettings {
     let mappings: Vec<SkinMapping> = fixed.mappings.iter().map(|entry| {
-        let enabled = existing.mappings.iter()
-            .find(|m| m.source_id == entry.source_id && m.target_id == entry.target_id)
-            .map(|m| m.enabled)
-            .unwrap_or(entry.enabled);
+        let previous = existing.mappings.iter()
+            .find(|m| m.source_id == entry.source_id && m.target_id == entry.target_id);
         SkinMapping {
             source_id: entry.source_id.clone(),
             target_id: entry.target_id.clone(),
             label: entry.label.clone(),
-            enabled,
+            enabled: previous.map_or(entry.enabled, |m| m.enabled),
+            extra: previous.unwrap_or(entry).extra.clone(),
         }
     }).collect();
 
@@ -129,7 +130,7 @@ pub struct SkinStatus {
 }
 
 fn defaults() -> SkinSettings {
-    serde_json::from_str(include_str!("../data/costume-skins-default.json"))
+    serde_json::from_str(include_str!(env!("SKIN_DEFAULTS")))
         .expect("bundled costume skin settings")
 }
 
@@ -223,6 +224,31 @@ fn merge_missing_defaults(mut base: SkinSettings, bundled: &SkinSettings) -> Ski
     base
 }
 
+pub(crate) fn validate_download(app: &tauri::AppHandle, settings: &SkinSettings) -> Result<(), String> {
+    let assets = asset_root(&app.state::<AppState>())?;
+    let catalog = game_catalog(app, &assets)?;
+    let merged = append_mappings(defaults(), settings);
+    validate_against_catalog(&merged, &catalog)
+}
+
+fn append_mappings(mut fixed: SkinSettings, download: &SkinSettings) -> SkinSettings {
+    for row in &download.mappings {
+        if fixed.mappings.iter().any(|m| m.source_id == row.source_id && m.target_id == row.target_id) {
+            continue;
+        }
+        fixed.mappings.push(row.clone());
+        fixed.selected_skins.entry(row.source_id.clone()).or_insert_with(|| row.source_id.clone());
+    }
+    fixed
+}
+
+fn with_download(app: &tauri::AppHandle, fixed: SkinSettings) -> SkinSettings {
+    match crate::plugin_pages::mappings(app) {
+        Some(data) => append_mappings(fixed, &data),
+        None => fixed,
+    }
+}
+
 fn package_defaults(package: &Package) -> Result<SkinSettings, String> {
     let bundled = defaults();
     match package.mappings.as_deref() {
@@ -232,6 +258,10 @@ fn package_defaults(package: &Package) -> Result<SkinSettings, String> {
 }
 
 fn fixed_for_installed_plugin(app: &tauri::AppHandle, dir: Option<&Path>) -> Result<SkinSettings, String> {
+    Ok(with_download(app, installed_defaults(app, dir)?))
+}
+
+fn installed_defaults(app: &tauri::AppHandle, dir: Option<&Path>) -> Result<SkinSettings, String> {
     let package = plugin_releases::available(app, Plugin::Skins);
     if let Some(dir) = dir {
         match fs::read(dir.join(PLUGIN_DLL)) {
@@ -323,7 +353,7 @@ fn sync_settings_in_dir(
 pub(crate) fn sync_settings_for_game(app: &tauri::AppHandle, game: &Path, assets: &Path, package: &Package) -> Result<bool, String> {
     let dir = plugin_dir_for_game(game);
     let manager = manager_path(app)?;
-    let fixed = package_defaults(package)?;
+    let fixed = with_download(app, package_defaults(package)?);
     validate_against_catalog(&fixed, &game_catalog(app, assets)?)?;
     sync_settings_in_dir(&dir, Some(&manager), &fixed)
 }
@@ -410,7 +440,7 @@ pub async fn uninstall_costume_skins(state: tauri::State<'_, AppState>) -> Resul
 
 pub(crate) fn deploy_bundled_plugin(app: &tauri::AppHandle, game: &Path, assets: &Path, package: &Package, force: bool) -> Result<bool, String> {
     let dir = plugin_dir_for_game(game);
-    let fixed = package_defaults(package)?;
+    let fixed = with_download(app, package_defaults(package)?);
     let settings = read_settings_for_dir(app, Some(&dir), &fixed)?;
     validate_against_catalog(&settings, &game_catalog(app, assets)?)?;
     let dll_changed = bundled_plugins::deploy_dll(&dir.join(PLUGIN_DLL), &package.dll, force, |path| {
@@ -434,6 +464,7 @@ mod tests {
             schema_version: 1,
             enabled: true,
             mappings: vec![SkinMapping {
+                extra: BTreeMap::new(),
                 source_id: "001207".into(),
                 target_id: "001297".into(),
                 label: "甜蜜的诱惑".into(),
@@ -473,12 +504,14 @@ mod tests {
             enabled: false,
             mappings: vec![
                 SkinMapping {
+                    extra: BTreeMap::new(),
                     source_id: "001207".into(),
                     target_id: "001297".into(),
                     label: "用户改过名".into(),
                     enabled: false,
                 },
                 SkinMapping {
+                    extra: BTreeMap::new(),
                     source_id: "000206".into(),
                     target_id: "000201".into(),
                     label: "自定义映射".into(),
@@ -524,6 +557,7 @@ mod tests {
             schema_version: 1,
             enabled: true,
             mappings: vec![SkinMapping {
+                extra: BTreeMap::new(),
                 source_id: "001207".into(),
                 target_id: "001297".into(),
                 label: "旧名称".into(),
@@ -560,11 +594,33 @@ mod tests {
         assert_eq!(loaded.selected_skins["001207"], "001297");
     }
     #[test]
+    fn additions_keep_user_selection_and_default_to_base() {
+        let mut fixed = defaults();
+        let last = fixed.mappings.pop().unwrap();
+        fixed.selected_skins.remove(&last.source_id);
+        fixed.mappings[0].enabled = false;
+        let updated = append_mappings(fixed, &defaults());
+        assert_eq!(updated.mappings.len(), 21);
+        assert!(!updated.mappings[0].enabled);
+        assert_eq!(updated.selected_skins[&last.source_id], last.source_id);
+        assert_eq!(append_mappings(updated.clone(), &defaults()), updated);
+    }
+
+    #[test]
+    fn preserve_plugin_fields() {
+        let mut existing = defaults();
+        existing.mappings[0].extra.insert("animationEnabled".into(), Value::Bool(false));
+        let updated = reconcile_with_fixed(&existing, &defaults());
+        let data = serde_json::to_value(updated).unwrap();
+        assert_eq!(data["mappings"][0]["animationEnabled"], false);
+    }
+
+    #[test]
     fn bundled_skin_settings_are_valid() {
         let settings = defaults();
         validate(&settings).unwrap();
         assert!(settings.enabled);
-        assert_eq!(settings.mappings.len(), 20);
+        assert_eq!(settings.mappings.len(), 21);
         assert_eq!(settings.selected_skins["001002"], "001002");
         assert!(settings.mappings.iter().any(|m| m.source_id == "001002" && m.target_id == "001092" && m.label == "红莲" && m.enabled));
         assert_eq!(settings.selected_skins["000306"], "000396");
@@ -608,7 +664,7 @@ mod tests {
 
         let merged = merge_missing_defaults(outdated, &defaults());
         validate(&merged).unwrap();
-        assert_eq!(merged.mappings.len(), 20);
+        assert_eq!(merged.mappings.len(), 21);
         assert_eq!(merged.selected_skins["001002"], "001002");
         assert!(!merged.mappings[0].enabled);
         assert!(merged.mappings.iter().any(|m| m.source_id == "003802" && m.target_id == "003892" && m.enabled));

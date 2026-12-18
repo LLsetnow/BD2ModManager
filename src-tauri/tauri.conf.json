@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "BD2ModManager",
-  "version": "4.3.12",
+  "version": "4.3.13",
   "identifier": "com.bruhnn.BD2ModManager",
   "build": {
     "beforeDevCommand": {
@@ -33,7 +33,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https://api.github.com; img-src 'self' asset: http://asset.localhost bd2assets: http://bd2assets.localhost",
+      "csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self' http://bd2page.localhost; style-src 'self' http://bd2page.localhost; connect-src 'self' ipc: http://ipc.localhost https://api.github.com; img-src 'self' asset: http://asset.localhost bd2assets: http://bd2assets.localhost",
       "assetProtocol": {
         "enable": true,
         "scope": [

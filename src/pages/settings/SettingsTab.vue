@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { Tab, TabGroup, TabList, TabPanels } from '@headlessui/vue';
-import { CircleArrowUp, FlaskConical, Monitor, Settings, SlidersHorizontal } from '@lucide/vue';
+import { CircleArrowUp, Monitor, Settings, SlidersHorizontal } from '@lucide/vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import GeneralTab from './tabs/GeneralTab.vue';
 import InterfaceTab from './tabs/InterfaceTab.vue';
 import UpdateTab from './tabs/UpdateTab.vue';
-import ExperimentalTab from './tabs/ExperimentalTab.vue';
 import AdvancedTab from './tabs/AdvancedTab.vue';
 import { useDev } from '../../composables/useDev.ts';
 
@@ -15,7 +14,7 @@ import { useDev } from '../../composables/useDev.ts';
 const { t } = useI18n()
 const route = useRoute()
 
-const tabOrder = ['general', 'interface', 'updates', 'advanced', 'experimental'] as const
+const tabOrder = ['general', 'interface', 'updates', 'advanced'] as const
 const selectedIndex = ref(0)
 
 function syncTabFromRoute() {
@@ -42,10 +41,6 @@ const tabs = computed(() => [{
     label: t('settingsTab.advanced.label'),
     value: 'advanced',
     icon: SlidersHorizontal
-}, {
-    label: t('settingsTab.experimental.label'),
-    value: 'experimental',
-    icon: FlaskConical
 }
 ])
 
@@ -103,7 +98,6 @@ onMounted(() => {
                 <InterfaceTab />
                 <UpdateTab />
                 <AdvancedTab />
-                <ExperimentalTab />
             </TabPanels>
         </TabGroup>
     </div>

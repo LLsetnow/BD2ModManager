@@ -4,6 +4,12 @@
         "versionLabel": "Versão",
         "changelog": "Alterações",
         "allReleases": "Todas as versões",
+        "release4313": {
+            "title": "Gerenciador de plugins",
+            "description": "Verifique atualizações de plugins, páginas de configuração e dados nos cartões do carregador de mods.",
+            "skins": "Suporte a 21 mapeamentos de visuais, preservando escolhas e animações do lobby.",
+            "settings": "Removida a aba experimental e os controles de importação de versões antigas."
+        },
         "release4312": {
             "title": "Lótus Carmesim de Sylvia",
             "description": "A skin Lótus Carmesim está disponível para Sylvia Rainha da Espada. O visual original permanece selecionado por padrão.",
@@ -959,6 +965,18 @@
         }
     },
     "modLoaderTab": {
+        "pageUpdate": {
+            "checking": "Verificando atualizações…",
+            "updated": "Atualizado. Reabra as configurações para aplicar.",
+            "current": "Versão atualizada.",
+            "unavailable": "Falha ao obter ou verificar a atualização. A versão atual será mantida.",
+            "page": "Página · {result}",
+            "mappings": "Mapeamentos · {result}",
+            "missing": "Pacote não encontrado. Versão atual mantida.",
+            "network": "Falha na solicitação. Tente novamente.",
+            "unsigned": "Assinatura ausente. Atualização ignorada.",
+            "invalid": "Assinatura inválida. Atualização ignorada."
+        },
         "setup": {
             "title": "Configuração inicial · 2 de 2",
             "description": "Instale o BepInEx primeiro, depois o BrownDustX e o Configuration Manager. Baixe o BD2ModPreview obrigatório em Ferramentas. Os plugins de encontros e visuais são opcionais.",
@@ -981,7 +999,8 @@
             "costumeSkins": "Substituição de visuais",
             "bundledVersion": "Incluído v{version}",
             "gameDirectory": "Diretório do Jogo: ",
-            "frameworkAndPlugins": "Framework e plugins do jogo",
+            "frameworkAndPlugins": "Estrutura do jogo",
+            "pluginManager": "Gerenciar plugins",
             "tools": "Ferramentas",
             "logs": "Logs"
         },
@@ -1398,60 +1417,6 @@
                 }
             }
         },
-        "experimental": {
-            "label": "Experimental",
-            "sections": {
-                "migration": {
-                    "title": "Importar da Versão Legada",
-                    "profiles": {
-                        "title": "Perfis",
-                        "description": "Selecione os perfis que deseja importar da versão v3.2.4 ou anterior.",
-                        "selectPlaceholder": "Selecione um perfil para importar"
-                    },
-                    "modAuthors": {
-                        "title": "Autores de Mods",
-                        "description": "Importe autores de mods da versão v3.2.4 ou anterior."
-                    },
-                    "actions": {
-                        "importProfiles": "Importar Perfis",
-                        "importModAuthors": "Importar Autores de Mods",
-                        "searchProfiles": "Buscar Perfis"
-                    },
-                    "confirmations": {
-                        "importModAuthors": {
-                            "title": "Importar Autores de Mods?",
-                            "message": "Tem certeza que deseja importar os autores de mods da versão legada? Isso irá sobrescrever os nomes dos autores dos seus mods atuais com os da versão legada. Esta ação não pode ser desfeita.",
-                            "actions": {
-                                "importModAuthors": "Importar Autores de Mods",
-                                "cancel": "Cancelar"
-                            }
-                        }
-                    },
-                    "notifications": {
-                        "importProfilesSuccess": {
-                            "title": "Perfis Importados",
-                            "message": "Os perfis foram importados com sucesso da versão legada."
-                        },
-                        "importModAuthorsSuccess": {
-                            "title": "Autores de Mods Importados",
-                            "message": "Os autores de mods foram importados com sucesso da versão legada."
-                        },
-                        "noProfilesToImport": {
-                            "title": "Nenhum Perfil para Importar",
-                            "message": "Nenhum perfil foi encontrado na versão legada para importar."
-                        },
-                        "noProfilesSelected": {
-                            "title": "Nenhum Perfil Selecionado",
-                            "message": "Selecione pelo menos um perfil para importar."
-                        },
-                        "noModAuthorsToImport": {
-                            "title": "Nenhum Autor de Mod para Importar",
-                            "message": "Nenhum autor de mod foi encontrado na versão legada para importar."
-                        }
-                    }
-                }
-            }
-        },
         "advanced": {
             "label": "Avançado",
             "sections": {
@@ -1645,48 +1610,5 @@
         "unmanaged": "Este mod está na pasta do jogo, mas não é gerenciado pelo BD2MM. Não é possível ativá-lo ou desativá-lo por aqui.",
         "noDescription": "Nenhuma descrição fornecida.",
         "unmanagedButInStaging": "Este mod já está na pasta do jogo, mas não foi instalado pelo BD2MM. A sincronização não o altera, mesmo ativado. Use “Sincronizar e remover não gerenciados” para substituí-lo."
-    },
-    "interactionsTab": {
-        "title": "Interações de encontro",
-        "description": "Configure as entradas oficiais de encontro de cada personagem.",
-        "management": "Gerenciar interações de encontro",
-        "managementHelp": "Desativar restaura a lista original do jogo e mantém suas seleções. Reabra a tela de encontros após salvar.",
-        "managementToggle": "Ativar gerenciamento de encontros",
-        "native": "Entradas nativas oficiais",
-        "nativeToggle": "Ativar entradas nativas oficiais",
-        "nativeHelp": "Mostra as entradas oficiais de encontros ativadas na lista lateral do jogo. O jogo gerencia as recompensas das entradas que sua conta possui.",
-        "configured": "{count} / {total} personagens configurados",
-        "plugin": "Plugin de encontros {version}",
-        "characters": "Personagens de encontro · {count} entradas",
-        "search": "Buscar personagens ou trajes",
-        "searchLabel": "Buscar personagens de encontro",
-        "disabledHelp": "O gerenciamento está desativado. Suas seleções abaixo foram mantidas.",
-        "nativeFor": "Entrada nativa oficial de {name}",
-        "configureMods": "Configurar mods",
-        "configureModsFor": "Configurar mods de encontro de {name}",
-        "modsEnabled": "{count} / {total} ativados",
-        "empty": "Nenhum personagem de encontro encontrado.",
-        "saveHelp": "Reabra a tela de encontros após salvar as entradas. As seleções de mods são salvas automaticamente no perfil atual e aplicadas ao jogo após sincronizar.",
-        "syncing": "Sincronizando…",
-        "syncMods": "Sincronizar mods",
-        "synced": "Mods sincronizados",
-        "characterMissing": "Dados do personagem não encontrados. Atualize os dados e tente novamente.",
-        "modActionFailed": "Falha na operação do mod",
-        "saved": "Configurações de encontro salvas. Reabra a tela de encontros no jogo para aplicá-las."
-    },
-    "skinsTab": {
-        "title": "Mapeamentos de skins",
-        "description": "Clique em Skin acima do personagem no jogo para trocar ilustrações, fundos, modelos e cenas de habilidade.",
-        "toggle": "Ativar mapeamentos de skins",
-        "toggleHelp": "Desativar restaura a aparência original e mantém os mapeamentos e seleções de skins. As alterações são salvas e aplicadas automaticamente.",
-        "plugin": "Plugin de skins {version}",
-        "mappings": "Mapeamentos de skins · {count}",
-        "configured": "{count} / {total} ativados",
-        "sourceId": "ID do traje original: {id}",
-        "current": "Skin atual",
-        "original": "Original · {id}",
-        "enable": "Ativar {name}",
-        "autoSaveHelp": "Ativar, desativar e trocar skins são salvos automaticamente. A lista de mapeamentos é sincronizada com o catálogo integrado.",
-        "autoSaveFailed": "Falha ao salvar automaticamente: {reason}"
     }
 }

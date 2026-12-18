@@ -7,6 +7,7 @@ mod state;
 mod ipc;
 mod interactions;
 mod skins;
+mod plugin_pages;
 
 pub mod config;
 pub mod errors;
@@ -50,6 +51,9 @@ pub fn run() {
             .expect("no main window")
             .set_focus();
         }))
+        .register_uri_scheme_protocol("bd2page", |ctx, request| {
+            plugin_pages::asset(ctx.app_handle(), request.uri().path())
+        })
         .register_uri_scheme_protocol("bd2assets", |ctx, request| {
             // standing/065001,065002
             // standing/065001
@@ -260,6 +264,8 @@ pub fn run() {
             game::commands::get_configmanager_version,
             game::commands::get_bundled_game_plugins,
             game::commands::sync_bundled_game_plugins,
+            plugin_pages::plugin_page,
+            plugin_pages::refresh_plugin_page,
             game::commands::check_bundled_plugin_update,
             game::commands::update_bundled_plugin,
             game::commands::check_browndustx_update,

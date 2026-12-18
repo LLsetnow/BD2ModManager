@@ -6,6 +6,8 @@
 @import "./themes/light-1.css";
 @import "./themes/light-2.css";
 
+@source "../pages/generated-plugins";
+
 html,
 body {
   margin: 0;
