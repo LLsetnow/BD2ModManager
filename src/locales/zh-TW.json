@@ -4,6 +4,11 @@
         "versionLabel": "版本",
         "changelog": "更新紀錄",
         "allReleases": "所有版本",
+        "release4312": {
+            "title": "席比雅・紅蓮",
+            "description": "「劍后」新增「紅蓮」造型，預設保留原本外觀。",
+            "owned": "搭配造型外掛 0.1.4，已擁有的造型由遊戲管理，修正頭像白塊。"
+        },
         "release4311": {
             "cacheTitle": "自訂共用快取位置",
             "cacheDescription": "可在遊戲更新設定中移動共用快取，預設放在遊戲安裝目錄的上一層。跨磁碟移動會驗證副本並保留備份。",
