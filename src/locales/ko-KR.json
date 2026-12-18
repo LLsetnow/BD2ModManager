@@ -4,6 +4,12 @@
         "versionLabel": "버전",
         "changelog": "변경 사항",
         "allReleases": "모든 릴리스",
+        "release4313": {
+            "title": "플러그인 관리",
+            "description": "모드 로더 카드에서 플러그인, 설정 화면 및 데이터 업데이트를 함께 확인합니다.",
+            "skins": "스킨 매핑 21개를 지원하며 기존 선택과 로비 애니메이션 설정을 유지합니다.",
+            "settings": "실험실 탭과 이전 버전 가져오기 메뉴를 삭제했습니다."
+        },
         "release4312": {
             "title": "실비아 홍련",
             "description": "검후 실비아에 홍련 스킨을 추가했습니다. 기본 외형은 유지됩니다.",
@@ -959,6 +965,18 @@
         }
     },
     "modLoaderTab": {
+        "pageUpdate": {
+            "checking": "업데이트 확인 중…",
+            "updated": "업데이트했습니다. 설정을 다시 열면 적용됩니다.",
+            "current": "최신 버전입니다.",
+            "unavailable": "업데이트를 가져오거나 검증할 수 없어 현재 버전을 유지합니다.",
+            "page": "페이지 · {result}",
+            "mappings": "스킨 매핑 · {result}",
+            "missing": "업데이트 패키지가 없어 현재 버전을 유지합니다.",
+            "network": "요청 실패. 잠시 후 다시 시도하세요.",
+            "unsigned": "서명이 없어 설치하지 않았습니다.",
+            "invalid": "서명이 유효하지 않아 설치하지 않았습니다."
+        },
         "setup": {
             "title": "초기 설정 · 2/2",
             "description": "BepInEx를 먼저 설치한 뒤 BrownDustX와 Configuration Manager를 설치하세요. 도구에서 필수 항목인 BD2ModPreview를 다운로드하세요. 데이트와 스킨 플러그인은 선택 사항입니다.",
@@ -981,7 +999,8 @@
             "costumeSkins": "의상 스킨 교체",
             "bundledVersion": "포함 버전 v{version}",
             "gameDirectory": "게임 디렉토리: ",
-            "frameworkAndPlugins": "게임 프레임워크 및 플러그인",
+            "frameworkAndPlugins": "게임 프레임워크",
+            "pluginManager": "플러그인 관리",
             "tools": "도구",
             "logs": "로그"
         },
@@ -1398,60 +1417,6 @@
                 }
             }
         },
-        "experimental": {
-            "label": "실험적 기능",
-            "sections": {
-                "migration": {
-                    "title": "이전 버전에서 가져오기",
-                    "profiles": {
-                        "title": "프로필",
-                        "description": "v3.2.4 이하에서 가져올 프로필을 선택하세요.",
-                        "selectPlaceholder": "가져올 프로필 선택"
-                    },
-                    "modAuthors": {
-                        "title": "모드 제작자",
-                        "description": "v3.2.4 이하에서 모드 제작자를 가져옵니다."
-                    },
-                    "actions": {
-                        "importProfiles": "프로필 가져오기",
-                        "importModAuthors": "모드 제작자 가져오기",
-                        "searchProfiles": "프로필 검색"
-                    },
-                    "confirmations": {
-                        "importModAuthors": {
-                            "title": "모드 제작자를 가져오시겠습니까?",
-                            "message": "이전 버전에서 모드 제작자를 가져오시겠습니까? 기존 모드의 제작자 이름이 이전 버전의 것으로 덮어씌워집니다. 이 작업은 취소할 수 없습니다.",
-                            "actions": {
-                                "importModAuthors": "모드 제작자 가져오기",
-                                "cancel": "취소"
-                            }
-                        }
-                    },
-                    "notifications": {
-                        "importProfilesSuccess": {
-                            "title": "프로필 가져오기 완료",
-                            "message": "이전 버전에서 프로필을 성공적으로 가져왔습니다."
-                        },
-                        "importModAuthorsSuccess": {
-                            "title": "모드 제작자 가져오기 완료",
-                            "message": "이전 버전에서 모드 제작자를 성공적으로 가져왔습니다."
-                        },
-                        "noProfilesToImport": {
-                            "title": "가져올 프로필 없음",
-                            "message": "이전 버전에서 가져올 프로필을 찾을 수 없습니다."
-                        },
-                        "noProfilesSelected": {
-                            "title": "선택된 프로필 없음",
-                            "message": "가져올 프로필을 하나 이상 선택해 주세요."
-                        },
-                        "noModAuthorsToImport": {
-                            "title": "가져올 Mod 제작자 없음",
-                            "message": "이전 버전에서 가져올 수 있는 Mod 제작자를 찾을 수 없습니다."
-                        }
-                    }
-                }
-            }
-        },
         "advanced": {
             "label": "고급",
             "sections": {
@@ -1645,48 +1610,5 @@
         "unmanaged": "이 모드는 게임 폴더에 있지만 BD2MM에서 관리하지 않습니다. 여기서는 활성화하거나 비활성화할 수 없습니다.",
         "noDescription": "설명이 없습니다.",
         "unmanagedButInStaging": "이 모드는 게임 폴더에 있지만 BD2MM으로 설치되지 않아 활성화 후 동기화해도 변경되지 않습니다. “동기화 및 관리되지 않는 모드 삭제”로 교체하세요."
-    },
-    "interactionsTab": {
-        "title": "데이트 상호작용",
-        "description": "캐릭터별로 공식 데이트 항목을 설정합니다.",
-        "management": "데이트 상호작용 관리",
-        "managementHelp": "끄면 게임의 기본 목록으로 돌아가며 선택한 설정은 유지됩니다. 저장 후 데이트 화면을 다시 여세요.",
-        "managementToggle": "데이트 상호작용 관리 활성화",
-        "native": "공식 기본 항목",
-        "nativeToggle": "공식 기본 항목 활성화",
-        "nativeHelp": "활성화한 공식 데이트 항목을 게임 왼쪽 목록에 표시합니다. 계정에서 보유한 항목의 보상은 게임에서 처리합니다.",
-        "configured": "{count} / {total}명 설정됨",
-        "plugin": "데이트 상호작용 플러그인 {version}",
-        "characters": "데이트 캐릭터 · {count}개",
-        "search": "캐릭터 또는 코스튬 검색",
-        "searchLabel": "데이트 캐릭터 검색",
-        "disabledHelp": "관리가 꺼져 있습니다. 아래 선택 내용은 유지됩니다.",
-        "nativeFor": "{name}의 공식 기본 항목",
-        "configureMods": "모드 설정",
-        "configureModsFor": "{name}의 데이트 모드 설정",
-        "modsEnabled": "{count} / {total}개 활성화됨",
-        "empty": "일치하는 데이트 캐릭터가 없습니다.",
-        "saveHelp": "항목 설정을 저장한 후 데이트 화면을 다시 여세요. 모드 선택은 현재 프로필에 자동 저장되며 동기화 후 게임에 적용됩니다.",
-        "syncing": "동기화 중…",
-        "syncMods": "모드 동기화",
-        "synced": "모드 동기화됨",
-        "characterMissing": "해당 캐릭터 데이터를 찾을 수 없습니다. 캐릭터 데이터를 새로 고친 후 다시 시도하세요.",
-        "modActionFailed": "모드 작업 실패",
-        "saved": "데이트 상호작용 설정을 저장했습니다. 게임에서 데이트 화면을 다시 열면 적용됩니다."
-    },
-    "skinsTab": {
-        "title": "스킨 매핑",
-        "description": "게임 캐릭터 위의 Skin을 눌러 일러스트, 배경, 캐릭터 모델 및 스킬 연출을 전환합니다.",
-        "toggle": "스킨 매핑 활성화",
-        "toggleHelp": "끄면 게임의 원래 외형으로 돌아가며 매핑과 스킨 선택은 유지됩니다. 변경 내용은 자동 저장 및 적용됩니다.",
-        "plugin": "스킨 플러그인 {version}",
-        "mappings": "스킨 매핑 · {count}개",
-        "configured": "{count} / {total}개 활성화됨",
-        "sourceId": "원본 코스튬 ID: {id}",
-        "current": "현재 스킨",
-        "original": "기본 · {id}",
-        "enable": "{name} 활성화",
-        "autoSaveHelp": "활성화/비활성화 및 스킨 전환은 자동 저장됩니다. 매핑 목록은 앱 기본 데이터와 자동으로 동기화됩니다.",
-        "autoSaveFailed": "자동 저장 실패: {reason}"
     }
 }

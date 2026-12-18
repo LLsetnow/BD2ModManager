@@ -4,6 +4,12 @@
         "versionLabel": "バージョン",
         "changelog": "変更履歴",
         "allReleases": "すべてのリリース",
+        "release4313": {
+            "title": "プラグイン管理",
+            "description": "Mod ローダーのカードからプラグイン本体、設定画面、データの更新をまとめて確認できます。",
+            "skins": "スキン対応を21組に拡張し、選択とロビー演出設定を保持します。",
+            "settings": "設定から実験的機能タブと旧版のインポート項目を削除しました。"
+        },
         "release4312": {
             "title": "シルヴィアの紅蓮",
             "description": "剣后シルヴィアのスキンに紅蓮を追加しました。初期設定では元の外見を維持します。",
@@ -959,6 +965,18 @@
         }
     },
     "modLoaderTab": {
+        "pageUpdate": {
+            "checking": "更新を確認中…",
+            "updated": "更新しました。設定を開き直すと反映されます。",
+            "current": "最新です。",
+            "unavailable": "更新を取得または検証できません。現在のバージョンを使用します。",
+            "page": "ページ · {result}",
+            "mappings": "スキン対応表 · {result}",
+            "missing": "更新パッケージが見つかりません。現在のバージョンを使用します。",
+            "network": "通信に失敗しました。後でもう一度お試しください。",
+            "unsigned": "署名がないため更新しませんでした。",
+            "invalid": "署名が無効なため更新しませんでした。"
+        },
         "setup": {
             "title": "初回セットアップ · 2/2",
             "description": "BepInEx を先にインストールし、次に BrownDustX と Configuration Manager をインストールしてください。「ツール」で必須の BD2ModPreview をダウンロードしてください。デートとスキンのプラグインは任意です。",
@@ -981,7 +999,8 @@
             "costumeSkins": "衣装スキン置換",
             "bundledVersion": "同梱 v{version}",
             "gameDirectory": "ゲームディレクトリ：",
-            "frameworkAndPlugins": "ゲームのフレームワークとプラグイン",
+            "frameworkAndPlugins": "ゲームフレームワーク",
+            "pluginManager": "プラグイン管理",
             "tools": "ツール",
             "logs": "ログ"
         },
@@ -1398,60 +1417,6 @@
                 }
             }
         },
-        "experimental": {
-            "label": "実験的機能",
-            "sections": {
-                "migration": {
-                    "title": "旧バージョンからインポート",
-                    "profiles": {
-                        "title": "プロフィール",
-                        "description": "v3.2.4以前からインポートするプロフィールを選択してください。",
-                        "selectPlaceholder": "インポートするプロフィールを選択"
-                    },
-                    "modAuthors": {
-                        "title": "Mod作者",
-                        "description": "v3.2.4以前のMod作者をインポートします。"
-                    },
-                    "actions": {
-                        "importProfiles": "プロフィールをインポート",
-                        "importModAuthors": "Mod作者をインポート",
-                        "searchProfiles": "プロファイルを検索"
-                    },
-                    "confirmations": {
-                        "importModAuthors": {
-                            "title": "Mod作者をインポートしますか？",
-                            "message": "旧バージョンからMod作者をインポートしますか？既存のModの作者名が旧バージョンのものに上書きされます。この操作は元に戻せません。",
-                            "actions": {
-                                "importModAuthors": "Mod作者をインポート",
-                                "cancel": "キャンセル"
-                            }
-                        }
-                    },
-                    "notifications": {
-                        "importProfilesSuccess": {
-                            "title": "プロフィールをインポートしました",
-                            "message": "旧バージョンからプロフィールのインポートが完了しました。"
-                        },
-                        "importModAuthorsSuccess": {
-                            "title": "Mod作者をインポートしました",
-                            "message": "旧バージョンからMod作者のインポートが完了しました。"
-                        },
-                        "noProfilesToImport": {
-                            "title": "インポートするプロフィールがありません",
-                            "message": "旧バージョンにインポートできるプロフィールが見つかりませんでした。"
-                        },
-                        "noProfilesSelected": {
-                            "title": "プロファイルが選択されていません",
-                            "message": "インポートするプロファイルを1つ以上選択してください。"
-                        },
-                        "noModAuthorsToImport": {
-                            "title": "インポートできる Mod 作者がありません",
-                            "message": "旧バージョンにインポート可能な Mod 作者が見つかりませんでした。"
-                        }
-                    }
-                }
-            }
-        },
         "advanced": {
             "label": "詳細設定",
             "sections": {
@@ -1645,48 +1610,5 @@
         "unmanaged": "このMODはゲームフォルダ内にありますが、BD2MMでは管理されていません。ここでは有効化や無効化はできません。",
         "noDescription": "説明はありません。",
         "unmanagedButInStaging": "この Mod はゲームフォルダーにありますが、BD2MM でインストールされていないため、有効にして同期しても変更されません。「同期して管理対象外の Mod を削除」で置き換えてください。"
-    },
-    "interactionsTab": {
-        "title": "デート交流",
-        "description": "キャラクターごとに公式デート項目を設定できます。",
-        "management": "デート交流の管理",
-        "managementHelp": "無効にするとゲーム本来の一覧に戻り、選択内容は保持されます。保存後、デート画面を開き直してください。",
-        "managementToggle": "デート交流の管理を有効化",
-        "native": "公式の標準入り口",
-        "nativeToggle": "公式の標準入り口を有効化",
-        "nativeHelp": "有効にした公式のデート項目をゲーム内の左側リストに表示します。アカウントで所有している項目の報酬はゲームが管理します。",
-        "configured": "{count} / {total} 人を設定済み",
-        "plugin": "デート交流プラグイン {version}",
-        "characters": "デートキャラクター · {count} 件",
-        "search": "キャラクター・衣装を検索",
-        "searchLabel": "デートキャラクターを検索",
-        "disabledHelp": "管理は無効です。以下の選択内容は保持されています。",
-        "nativeFor": "{name}の公式の標準入り口",
-        "configureMods": "Mod を設定",
-        "configureModsFor": "{name}のデート Mod を設定",
-        "modsEnabled": "{count} / {total} 有効",
-        "empty": "一致するデートキャラクターがありません。",
-        "saveHelp": "入り口の設定を保存したら、デート画面を開き直してください。Mod の選択は現在のプロファイルに自動保存され、同期後にゲームへ反映されます。",
-        "syncing": "同期中…",
-        "syncMods": "Mod を同期",
-        "synced": "Mod 同期済み",
-        "characterMissing": "キャラクターデータが見つかりません。データを更新して再試行してください。",
-        "modActionFailed": "Mod の操作に失敗しました",
-        "saved": "デート交流の設定を保存しました。ゲームのデート画面を開き直すと反映されます。"
-    },
-    "skinsTab": {
-        "title": "スキン割り当て",
-        "description": "ゲーム内のキャラクター上部の Skin を押すと、立ち絵・背景・キャラクターモデル・スキル演出を切り替えられます。",
-        "toggle": "スキン割り当てを有効化",
-        "toggleHelp": "無効にすると本来の外見に戻り、割り当てとスキン選択は保持されます。変更は自動で保存・反映されます。",
-        "plugin": "スキンプラグイン {version}",
-        "mappings": "スキン割り当て · {count} 件",
-        "configured": "{count} / {total} 件を有効化済み",
-        "sourceId": "元の衣装 ID：{id}",
-        "current": "現在のスキン",
-        "original": "オリジナル · {id}",
-        "enable": "{name}を有効化",
-        "autoSaveHelp": "有効・無効の切り替えとスキン選択は自動保存されます。割り当て一覧はアプリ内蔵データと自動同期されます。",
-        "autoSaveFailed": "自動保存に失敗しました：{reason}"
     }
 }

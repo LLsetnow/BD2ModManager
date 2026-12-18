@@ -7,13 +7,12 @@ import ModLoaderTab from './pages/mod-loader/ModLoaderTab.vue'
 import ScenesTab from './pages/scenes/ScenesTab.vue'
 import NpcsTab from './pages/npcs/NpcsTab.vue'
 
-import InteractionsTab from './pages/interactions/InteractionsTab.vue'
-import SkinsTab from './pages/skins/SkinsTab.vue'
+import { pluginRoute } from './plugins/pageRuntime'
+import { plugins } from './pages/generated-plugins'
 import { useGameStore } from './stores/game'
 
 const routes = [
-    { name: 'skins', path: '/skins', component: SkinsTab },
-    { name: 'interactions', path: '/interactions', component: InteractionsTab },
+    ...plugins.map(entry => ({ name: entry.route, path: '/' + entry.route, component: pluginRoute(entry) })),
     {
         path: '/',
         redirect: '/mods'
@@ -62,11 +61,11 @@ const router = createRouter({
 })
 
 router.beforeEach(async to => {
-    const plugin = to.name === 'skins' ? 'skins' : to.name === 'interactions' ? 'dating' : null
+    const plugin = plugins.find(entry => entry.route === to.name)?.id
     if (!plugin) return
     const game = useGameStore()
     if (!game.bundledPluginUpdates) await game.refreshPluginStatuses()
-    if (!game.bundledPluginUpdates?.[plugin].installed) return { name: 'mod-loader' }
+    if (!game.bundledPluginUpdates?.[plugin]?.installed) return { name: 'mod-loader' }
 })
 
 export default router

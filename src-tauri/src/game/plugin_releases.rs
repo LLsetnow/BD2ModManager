@@ -106,17 +106,20 @@ fn cache_path(app: &AppHandle, plugin: Plugin) -> Result<PathBuf, String> {
     Ok(directory.join("game-plugins").join(format!("{}.pkg", plugin.id())))
 }
 
-fn load_package(plugin: Plugin, bytes: &[u8], signature: &[u8]) -> Result<Package, String> {
+pub(crate) fn verify_signature(bytes: &[u8], signature: &[u8], public_key: &[u8]) -> Result<(), String> {
     let decode = |text: &[u8]| -> Result<String, String> {
         let text = std::str::from_utf8(text).map_err(|error| error.to_string())?;
         let decoded = STANDARD.decode(text.trim()).map_err(|error| error.to_string())?;
         String::from_utf8(decoded).map_err(|error| error.to_string())
     };
-    let key = decode(include_bytes!("../../data/plugin-signing.pub"))?;
+    let key = decode(public_key)?;
     let key = PublicKey::decode(&key).map_err(|error| error.to_string())?;
     let signature = Signature::decode(&decode(signature)?).map_err(|error| error.to_string())?;
-    key.verify(bytes, &signature, false).map_err(|error| error.to_string())?;
+    key.verify(bytes, &signature, false).map_err(|error| error.to_string())
+}
 
+fn load_package(plugin: Plugin, bytes: &[u8], signature: &[u8]) -> Result<Package, String> {
+    verify_signature(bytes, signature, include_bytes!("../../data/plugin-signing.pub"))?;
     let mut archive = zip::ZipArchive::new(Cursor::new(bytes)).map_err(|error| error.to_string())?;
     let mut read_file = |name: &str, limit: usize| -> Result<Vec<u8>, String> {
         let file = archive.by_name(name).map_err(|error| error.to_string())?;
@@ -163,8 +166,12 @@ pub(crate) fn available(app: &AppHandle, plugin: Plugin) -> Option<Package> {
 }
 
 async fn download(client: &reqwest::Client, url: &str, limit: usize) -> Result<Vec<u8>, String> {
-    let mut response = client.get(url).send().await.and_then(reqwest::Response::error_for_status)
+    let response = client.get(url).send().await.and_then(reqwest::Response::error_for_status)
         .map_err(|error| error.to_string())?;
+    read_limited(response, limit).await
+}
+
+pub(crate) async fn read_limited(mut response: reqwest::Response, limit: usize) -> Result<Vec<u8>, String> {
     let mut bytes = Vec::new();
     while let Some(chunk) = response.chunk().await.map_err(|error| error.to_string())? {
         if bytes.len() + chunk.len() > limit { return Err("Plugin download is too large".into()); }
@@ -226,6 +233,15 @@ pub(crate) async fn refresh_installed(app: &AppHandle, game: &Path, config: &cra
     let mut last_check = LAST_CHECK.lock().await;
     if last_check.is_some_and(|time| time.elapsed() < CHECK_INTERVAL) { return; }
     *last_check = Some(Instant::now());
+    for (enabled, plugin) in [(dating_installed, Plugin::Dating), (skins_installed, Plugin::Skins)] {
+        if enabled {
+            let handle = app.clone();
+            tauri::async_runtime::spawn(async move {
+                let status = crate::plugin_pages::refresh(&handle, plugin).await;
+                log::debug!("Page check for {}: {:?}", plugin.id(), status);
+            });
+        }
+    }
     let result = async {
         let (client, releases) = release_list().await?;
         let (dating, skins) = tokio::join!(

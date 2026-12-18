@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Bolt, ChevronRight, Component, FolderMinus, FolderSync, GalleryHorizontalEnd, Heart, Play, Puzzle, Settings, Users, Shirt, Pencil } from '@lucide/vue';
 
+import { plugins } from '../../pages/generated-plugins'
+const pluginIcons: Record<string, typeof Heart> = { Heart, Shirt }
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
@@ -131,8 +133,10 @@ function onProfileSelected(profile_id: string) {
             <NavigationSection :title="$t('sidebar.sections.navigation')">
                 <NavigationButton :icon="Component" :label="$t('sidebar.tabs.mods')" value="mods" />
                 <NavigationButton :icon="Users" :label="$t('sidebar.tabs.characters')" value="characters" />
-                <NavigationButton v-if="gameStore.bundledPluginUpdates?.skins.installed" :icon="Shirt" :label="$t('sidebar.tabs.skins')" value="skins" />
-                <NavigationButton v-if="gameStore.bundledPluginUpdates?.dating.installed" :icon="Heart" :label="$t('sidebar.tabs.interactions')" value="interactions" />
+                <template v-for="entry in plugins" :key="entry.id">
+                    <NavigationButton v-if="entry.sidebar && gameStore.bundledPluginUpdates?.[entry.id]?.installed"
+                        :icon="pluginIcons[entry.icon] ?? Puzzle" :label="$t(entry.label)" :value="entry.route" />
+                </template>
                 <NavigationButton v-if="gameStore.modPreviewVersion" :icon="GalleryHorizontalEnd" :label="$t('sidebar.tabs.officialResources')"
                     :disabled="isOpeningResources" @click="openOfficialResources" />
                 <NavigationButton :icon="Pencil" label="BD Modder" @click="openModder" />

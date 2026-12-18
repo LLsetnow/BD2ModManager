@@ -1,5 +1,6 @@
 ﻿<script setup lang="ts">
-import { RefreshCcw, AlertTriangle } from '@lucide/vue';
+import { plugins } from '../../pages/generated-plugins'
+import { RefreshCcw, AlertTriangle, Heart, Shirt, Puzzle, Settings, Trash2 } from '@lucide/vue';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
@@ -64,22 +65,39 @@ const defaultState = (): PluginState => ({ status: Status.NotInstalled, version:
 const bepInExState = ref<PluginState>(defaultState())
 const brownDustXState = ref<PluginState>(defaultState())
 const configurationManagerState = ref<PluginState>(defaultState())
-type GamePlugin = 'brownDustX' | 'dating' | 'skins'
+type GamePlugin = 'brownDustX' | typeof plugins[number]['id']
 const brownDustXAvailable = ref<string | null>(null)
 const pluginAction = ref<{ plugin: GamePlugin; updating: boolean } | null>(null)
 const lastCheckedPlugin = ref<GamePlugin | null>(null)
 const bundledPlugins = computed(() => gameStore.bundledPluginUpdates)
 const { modPreviewUpdate, checkForModPreviewUpdate, downloadAndInstallModPreview, clearModPreviewUpdate } = useUpdater()
-const bundledRows = computed(() => [
-    { id: 'dating', uninstall: 'uninstall_local_interactions', confirmation: 'removeDatingInteractions', label: t('sidebar.tabs.interactions'), description: t('modLoaderTab.descriptions.datingInteractions'), plugin: bundledPlugins.value?.dating },
-    { id: 'skins', uninstall: 'uninstall_costume_skins', confirmation: 'removeCostumeSkins', label: t('modLoaderTab.labels.costumeSkins'), description: t('modLoaderTab.descriptions.costumeSkins'), plugin: bundledPlugins.value?.skins },
-] as const)
-
-function bundledPluginState(plugin?: BundledGamePluginStatus): PluginState {
-    if (!plugin) return defaultState()
-    const status = plugin.pluginCurrent ? Status.Installed : plugin.installed ? Status.InstalledButOutdated : Status.NotInstalled
-    return { status, version: plugin.pluginVersion || null }
+const pluginIcons: Record<string, typeof Heart> = { Heart, Shirt }
+const dialog = ref<Record<string, boolean>>(Object.fromEntries(plugins.map(entry => [entry.id, false])))
+type PageCheck = 'checking' | 'updated' | 'current' | 'unavailable' | 'network' | 'unsigned' | 'invalid' | 'missing'
+type PageResults = Partial<Record<'page' | 'mappings', PageCheck>>
+const pageChecks = ref<Record<string, PageResults>>({})
+async function refreshPage(id: typeof plugins[number]['id']) {
+    const directory = settingsStore.settings.gameDirectory
+    pageChecks.value[id] = { page: 'checking' }
+    try {
+        const result = await invoke<PageResults>('refresh_plugin_page', { plugin: id })
+        if (settingsStore.settings.gameDirectory === directory) pageChecks.value[id] = result
+    } catch (error) {
+        if (settingsStore.settings.gameDirectory === directory) pageChecks.value[id] = { page: 'unavailable' }
+        console.warn('Plugin page update unavailable', id, error)
+    }
 }
+function pageStatusText(id: string) {
+    return Object.entries(pageChecks.value[id] ?? {})
+        .sort(([a], [b]) => b.localeCompare(a))
+        .map(([kind, status]) => t('modLoaderTab.pageUpdate.' + kind, {
+            result: t('modLoaderTab.pageUpdate.' + status),
+        }))
+        .join('  ·  ')
+}
+const bundledRows = computed(() => plugins.map(entry => ({
+    ...entry, plugin: bundledPlugins.value?.[entry.id]
+})))
 
 function bundledPluginStatusText(plugin?: BundledGamePluginStatus) {
     if (!plugin?.installed || plugin.pluginCurrent) return undefined
@@ -91,8 +109,7 @@ function bundledPluginStatusText(plugin?: BundledGamePluginStatus) {
 const isBepInExDialogOpen = ref(false)
 const isBrownDustXDialogOpen = ref(false)
 const isConfigManagerDialogOpen = ref(false)
-const isDatingDialogOpen = ref(false)
-const isSkinsDialogOpen = ref(false)
+
 const isPreviewDialogOpen = ref(false)
 const isModderDialogOpen = ref(false)
 const removingTool = ref<DebugPluginKey | null>(null)
@@ -296,7 +313,13 @@ async function checkOrUpdateGamePlugin(plugin: GamePlugin, updating: boolean) {
             }
         } else {
             const command = updating ? 'update_bundled_plugin' : 'check_bundled_plugin_update'
-            await invoke(command, { plugin, gameDirectory })
+            // Let both independent requests finish before releasing the shared button.
+            const [program] = await Promise.allSettled([
+                invoke(command, { plugin, gameDirectory }),
+                refreshPage(plugin),
+            ])
+            if (program.status === 'rejected') throw program.reason
+            if (settingsStore.settings.gameDirectory !== gameDirectory) return
             await gameStore.refreshPluginStatuses()
         }
         if (settingsStore.settings.gameDirectory === gameDirectory) lastCheckedPlugin.value = plugin
@@ -469,6 +492,7 @@ onBeforeUnmount(() => {
 })
 
 watch(() => settingsStore.settings.gameDirectory, async (newPath) => {
+    pageChecks.value = {}
     brownDustXAvailable.value = null
     lastCheckedPlugin.value = null
     if (newPath) {
@@ -523,8 +547,6 @@ const CONFIGMANAGER_RELEASES_URL = 'https://api.github.com/repos/bepinex/BepInEx
 const CONFIGMANAGER_RECOMMENDED_VERSION = 'v18.2'
 const CONFIGMANAGER_ASSETS_FILTER_REGEX = /BepInEx/i
 const BUNDLED_PLUGINS_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/BrownDustPlugin/releases?per_page=100'
-const DATING_PLUGIN_ASSETS_FILTER_REGEX = /BD2PreviewInteractions/i
-const SKINS_PLUGIN_ASSETS_FILTER_REGEX = /BD2CostumeSkins/i
 </script>
 
 <template>
@@ -545,17 +567,11 @@ const SKINS_PLUGIN_ASSETS_FILTER_REGEX = /BD2CostumeSkins/i
             :releases-url="CONFIGMANAGER_RELEASES_URL" :recommended-version="CONFIGMANAGER_RECOMMENDED_VERSION"
             :assets-filter-regex="CONFIGMANAGER_ASSETS_FILTER_REGEX" />
 
-        <GithubInstallModal v-model:show="isDatingDialogOpen"
-            component-name="BD2PreviewInteractions"
-            @close="isDatingDialogOpen = false" @on-version-select="(_url, tag) => installGamePlugin('install_local_interactions', tag)"
-            :releases-url="BUNDLED_PLUGINS_RELEASES_URL" :assets-filter-regex="DATING_PLUGIN_ASSETS_FILTER_REGEX"
-            :install-recommended-only="true" />
-
-        <GithubInstallModal v-model:show="isSkinsDialogOpen"
-            component-name="BD2CostumeSkins"
-            @close="isSkinsDialogOpen = false" @on-version-select="(_url, tag) => installGamePlugin('install_costume_skins', tag)"
-            :releases-url="BUNDLED_PLUGINS_RELEASES_URL" :assets-filter-regex="SKINS_PLUGIN_ASSETS_FILTER_REGEX"
-            :install-recommended-only="true" />
+        <GithubInstallModal v-for="entry in plugins" :key="entry.id" v-model:show="dialog[entry.id]"
+            :component-name="entry.name" :assets-filter-regex="new RegExp(entry.name, 'i')"
+            :releases-url="BUNDLED_PLUGINS_RELEASES_URL" install-recommended-only
+            @close="dialog[entry.id] = false"
+            @on-version-select="(_url, tag) => installGamePlugin(entry.install, tag)" />
 
         <GithubInstallModal v-model:show="isPreviewDialogOpen" component-name="BD2ModPreview"
             :load-recommended="loadPreviewRelease" install-recommended-only
@@ -567,7 +583,7 @@ const SKINS_PLUGIN_ASSETS_FILTER_REGEX = /BD2CostumeSkins/i
             @close="isModderDialogOpen = false"
             @on-version-select="(_url, version) => installOrUpdateModder(version)" />
 
-        <div class="flex flex-col flex-1 p-4 min-h-0 gap-2">
+        <div class="flex flex-col flex-1 p-4 min-h-min gap-2">
 
             <section v-if="settingsStore.settings.isFirstLaunch"
                 class="rounded-md border border-border-default bg-surface-card p-3 flex flex-col gap-2"
@@ -634,19 +650,6 @@ const SKINS_PLUGIN_ASSETS_FILTER_REGEX = /BD2CostumeSkins/i
                         @install-from-github="isConfigManagerDialogOpen = true"
                         @install="promptForArchive($t('modLoaderTab.fileDialog.configManagerTitle'), 'install_configmanager', 'Configuration Manager')"
                         @remove="uninstallComponent('uninstall_configmanager', 'removeConfigManager', 'Configuration Manager')" />
-                    <ComponentRow v-for="row in bundledRows" :key="row.id" :label="row.label"
-                        :description="row.description" :state="bundledPluginState(row.plugin)"
-                        :status-text="bundledPluginStatusText(row.plugin) ?? (lastCheckedPlugin === row.id ? $t('settingsTab.updates.status.upToDate') : undefined)"
-                        :disabled="componentActionsDisabled || isRefreshing || gameStore.isGameRunning || (!row.plugin?.installed && !bepInExInstalled)"
-                        managed show-github github-only
-                        @install-from-github="row.id === 'dating' ? isDatingDialogOpen = true : isSkinsDialogOpen = true"
-                        @remove="removeGamePlugin(row.uninstall, row.confirmation)">
-                        <template #installed-actions>
-                            <Button variant="text" :label="gamePluginActionLabel(row.id, row.plugin?.pluginCurrent === false)"
-                                :disabled="componentActionsDisabled || isRefreshing || (row.plugin?.pluginCurrent === false && gameStore.isGameRunning)"
-                                @click="checkOrUpdateGamePlugin(row.id, row.plugin?.pluginCurrent === false)" />
-                        </template>
-                    </ComponentRow>
                 </div>
             </div>
 
@@ -694,6 +697,48 @@ const SKINS_PLUGIN_ASSETS_FILTER_REGEX = /BD2CostumeSkins/i
                 </div>
             </section>
 
+            <section aria-labelledby="plugin-manager-title">
+                <h3 id="plugin-manager-title" class="text-text-secondary text-xs font-semibold tracking-wider mb-2">
+                    {{ $t('modLoaderTab.labels.pluginManager') }}
+                </h3>
+                <div class="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))]">
+                    <article v-for="row in bundledRows" :key="row.id" class="rounded-xl overflow-hidden border border-border-default">
+                        <div class="relative isolate overflow-hidden text-white px-4 py-3"
+                            :style="{ background: 'linear-gradient(115deg, #171b29, ' + row.color + ')' }">
+                            <component :is="pluginIcons[row.icon] ?? Puzzle" aria-hidden="true"
+                                class="absolute -right-3 -bottom-6 size-36 opacity-15 -rotate-12 -z-10" />
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="rounded-full px-2 py-0.5" :class="!row.plugin?.installed ? 'bg-white/15' : row.plugin.pluginCurrent ? 'bg-emerald-700' : 'bg-amber-800'">
+                                    {{ bundledPluginStatusText(row.plugin) ?? (lastCheckedPlugin === row.id && Object.values(pageChecks[row.id] ?? {}).every(status => status === 'current' || status === 'updated') ? $t('settingsTab.updates.status.upToDate') : $t(row.plugin?.installed ? 'modLoaderTab.status.installed' : 'modLoaderTab.status.notInstalled')) }}
+                                </span>
+                                <span v-if="row.plugin?.pluginVersion">v{{ row.plugin.pluginVersion }}</span>
+                                <span class="ml-auto opacity-80">{{ row.author }}</span>
+                            </div>
+                            <h4 class="font-semibold mt-4">{{ $t(row.label) }}</h4>
+                            <p class="text-xs mt-1 opacity-90">{{ $t(row.description) }}</p>
+                        </div>
+                        <div class="flex min-w-0 items-center gap-1 px-2 py-1.5 [&>button]:shrink-0">
+                            <template v-if="row.plugin?.installed">
+                                <Button variant="text" :icon="Settings" :label="$t('sidebar.tabs.settings')"
+                                    @click="router.push({ name: row.route })" />
+                                <span role="status" class="min-w-0 flex-1 truncate text-xs text-text-secondary"
+                                    :title="pageStatusText(row.id)">{{ pageStatusText(row.id) }}</span>
+                                <Button variant="text" class="ml-auto"
+                                    :label="gamePluginActionLabel(row.id, !row.plugin.pluginCurrent && !gameStore.isGameRunning)"
+                                    :disabled="componentActionsDisabled || isRefreshing"
+                                    @click="checkOrUpdateGamePlugin(row.id, !row.plugin.pluginCurrent && !gameStore.isGameRunning)" />
+                                <Button variant="text" :icon="Trash2" :label="$t('modLoaderTab.actions.remove')"
+                                    :disabled="componentActionsDisabled || isRefreshing || gameStore.isGameRunning"
+                                    @click="removeGamePlugin(row.uninstall, row.confirmation)" />
+                            </template>
+                            <Button v-else variant="text" :label="$t('modLoaderTab.actions.installFromGithub')"
+                                :disabled="!row.plugin || componentActionsDisabled || isRefreshing || gameStore.isGameRunning || !bepInExInstalled"
+                                @click="dialog[row.id] = true" />
+                        </div>
+                    </article>
+                </div>
+            </section>
+
             <div class="flex flex-col gap-1">
                 <p v-if="bepInExState.status === Status.Installed && brownDustXState.status === Status.NotInstalled"
                     class="text-warning flex gap-1.5 items-center text-xs">
@@ -717,7 +762,7 @@ const SKINS_PLUGIN_ASSETS_FILTER_REGEX = /BD2CostumeSkins/i
                 {{ $t("modLoaderTab.messages.dragAndDrop") }}
             </div>
 
-            <div class="flex-1 flex flex-col min-h-0">
+            <div class="flex-1 flex flex-col min-h-32">
                 <h3 class="text-text-secondary uppercase text-xs tracking-wider mb-2">
                     {{ $t('modLoaderTab.labels.logs') }}
                 </h3>

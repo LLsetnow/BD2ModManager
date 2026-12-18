@@ -1,14 +1,15 @@
 {
   "name": "bd2modmanager",
   "private": true,
-  "version": "4.3.12",
+  "version": "4.3.13",
   "type": "module",
   "scripts": {
     "dev": "node ./node_modules/vite/bin/vite.js",
     "build": "npm run type-check && vite build",
     "preview": "vite preview",
     "tauri": "tauri",
-    "type-check": "vue-tsc --noEmit",
+    "build:pages": "node scripts/build-pages.mjs",
+    "type-check": "node scripts/plugin-pages.mjs && vue-tsc --noEmit",
     "i18n:check": "i18n-check --locales src/locales -s en-US"
   },
   "dependencies": {
