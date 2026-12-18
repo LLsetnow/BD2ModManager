@@ -4,6 +4,11 @@
         "versionLabel": "版本",
         "changelog": "更新日志",
         "allReleases": "所有版本",
+        "release4312": {
+            "title": "席比雅·红莲",
+            "description": "在「剑后」的皮肤映射中新增「红莲」，默认保留原版外观。",
+            "owned": "搭配皮肤插件 0.1.4，已拥有的皮肤由游戏管理，修复头像白块。"
+        },
         "release4311": {
             "cacheTitle": "自定义共享缓存位置",
             "cacheDescription": "可在游戏更新设置中迁移共享缓存，默认放在游戏安装目录的上一级。跨盘迁移会校验副本并保留备份。",

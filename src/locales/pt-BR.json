@@ -4,6 +4,11 @@
         "versionLabel": "Versão",
         "changelog": "Alterações",
         "allReleases": "Todas as versões",
+        "release4312": {
+            "title": "Lótus Carmesim de Sylvia",
+            "description": "A skin Lótus Carmesim está disponível para Sylvia Rainha da Espada. O visual original permanece selecionado por padrão.",
+            "owned": "O plugin de skins 0.1.4 deixa o jogo gerenciar as skins adquiridas para evitar blocos brancos nos retratos."
+        },
         "release4311": {
             "cacheTitle": "Escolha o local do cache compartilhado",
             "cacheDescription": "Mova o cache nas configurações de atualização do jogo. Por padrão, ele fica na pasta superior à do jogo. Ao mudar de unidade, a cópia é verificada e um backup é mantido.",

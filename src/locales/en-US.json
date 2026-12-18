@@ -4,6 +4,11 @@
         "versionLabel": "Version",
         "changelog": "Changelog",
         "allReleases": "All releases",
+        "release4312": {
+            "title": "Crimson Lotus Sylvia",
+            "description": "Crimson Lotus is now available for Sword Queen Sylvia. The original look stays selected by default.",
+            "owned": "Skin plugin 0.1.4 lets the game manage owned skins to prevent white blocks on portraits."
+        },
         "release4311": {
             "cacheTitle": "Choose a shared cache location",
             "cacheDescription": "Move the shared cache in game update settings. It defaults to the parent of the game folder. Transfers between drives verify the copy and keep a backup.",
