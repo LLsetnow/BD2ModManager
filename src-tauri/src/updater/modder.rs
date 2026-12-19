@@ -71,11 +71,15 @@ fn read_pe_version(exe_path: &Path) -> Option<String> {
 }
 
 async fn latest_release() -> Result<(Version, Asset), String> {
-    let client = reqwest::Client::builder()
-        .connect_timeout(Duration::from_secs(15))
-        .timeout(Duration::from_secs(20))
-        .build()
-        .map_err(|error| format!("Could not check BD Modder releases: {error}"))?;
+    let client = super::http::build_github_client(
+        RELEASES,
+        Duration::from_secs(15),
+        None,
+        Some(Duration::from_secs(20)),
+        None,
+    )
+    .await
+    .map_err(|error| format!("Could not check BD Modder releases: {error}"))?;
     let mut last_error = String::new();
     let mut releases: Option<Vec<Release>> = None;
     for attempt in 0..3 {

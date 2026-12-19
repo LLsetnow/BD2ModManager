@@ -1087,7 +1087,8 @@
                 "enableOtherVersionsWarning": "Other versions may cause compatibility issues with BrownDustX. If you run into problems, switch back to the recommended version before reporting.",
                 "actions": {
                     "install": "Install",
-                    "retry": "Retry"
+                    "retry": "Retry",
+                    "openReleasesPage": "Open GitHub Releases"
                 }
             }
         },
@@ -1119,9 +1120,11 @@
         },
         "fileDialog": {
             "archiveFilter": "Archive Files",
+            "modPreviewFilter": "Executable or Archive Files",
             "bepinexTitle": "Select BepInEx Archive File",
             "browndustxTitle": "Select BrownDustX Archive File",
-            "configManagerTitle": "Select Configuration Manager Archive File"
+            "configManagerTitle": "Select Configuration Manager Archive File",
+            "modPreviewTitle": "Select BD2ModPreview Executable or Archive"
         },
         "canRemoveReasons": {
             "VersionMismatch": "Installed outside BD2ModManager",
@@ -1415,6 +1418,15 @@
                     "clientUpdatedMessage": "Updated to v{version} ({build}).",
                     "resourcesUpdatedTitle": "Game resources verified",
                     "resourcesUpdatedMessage": "All {total} bundles are ready in the shared cache."
+                },
+                "errors": {
+                    "missingRegistry": "BrownDust II launcher registry entry not found for {channel} ({ssn}). Launch the official launcher once, or switch to the installed channel.",
+                    "missingDirectory": "The installation folder for {channel} ({ssn}) does not exist: {path}. Launch the official launcher to repair the install path, or switch to the installed channel.",
+                    "incompleteInstallation": "Incomplete installation (missing {file}) at {path}.",
+                    "channelMismatch": "Selected channel does not match the game registry entry: {path}. Try switching channels.",
+                    "serviceMismatch": "Launcher configuration mismatch in launcher.settings: expected {expected}, found {actual}.",
+                    "packageMismatch": "Version package mismatch in {path}: expected only {expected}.",
+                    "closeGameFirst": "Close the game and official launcher first: {processes}"
                 }
             }
         },
@@ -1468,6 +1480,7 @@
             "CheckFailed": "Failed to check for Mod Preview updates. {reason}",
             "ReleaseFileNotFound": "The release does not contain BD2ModPreview.exe.",
             "InstallationPathNotFound": "Could not find the Mod Preview installation path.",
+            "InvalidExecutable": "The selected file is not a valid BD2ModPreview.exe executable or archive containing it.",
             "DownloadFailed": "Failed to download Mod Preview. {reason}",
             "SaveFailed": "Failed to save Mod Preview to \"{path}\". {reason}"
         },

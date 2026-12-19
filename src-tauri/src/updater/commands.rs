@@ -201,12 +201,29 @@ pub async fn download_mod_preview(
     let dest_path = mod_preview_launch_path(&app_handle)
         .ok_or(ModPreviewUpdateError::InstallationPathNotFound)?;
     let mut urls = Vec::with_capacity(2);
+    urls.push(update.download_url.as_str());
     if let Some(api_url) = update.api_url.as_deref() {
         urls.push(api_url);
     }
-    urls.push(update.download_url.as_str());
     install_tool_release(dest_path, &urls, update.digest.as_deref(), on_event).await?;
     Ok(true)
+}
+
+#[tauri::command]
+pub async fn install_mod_preview_from_file(
+    app_handle: AppHandle,
+    state: tauri::State<'_, crate::AppState>,
+    path: std::path::PathBuf,
+) -> Result<String, ModPreviewUpdateError> {
+    let _download = MOD_PREVIEW_DOWNLOAD.lock().await;
+    if state.config.lock().is_ok_and(|config| config.debug_mode.mod_preview_dev_mode()) {
+        return Err(ModPreviewUpdateError::CheckFailed { reason: "ToolDeveloperMode".into() });
+    }
+    tokio::task::spawn_blocking(move || {
+        updater::mod_preview::install_from_local_file(&app_handle, &path)
+    })
+    .await
+    .map_err(|error| ModPreviewUpdateError::CheckFailed { reason: error.to_string() })?
 }
 
 #[tauri::command]
@@ -518,8 +535,14 @@ pub async fn check_game_update(
     voice: Option<String>,
 ) -> Result<GameUpdateCheckResult, String> {
     let hint = game_dir_hint(&state);
-    let parsed_channel =
-        updater::game_client::GameChannel::parse(channel.as_deref(), hint.as_deref())?;
+    let parsed_channel = match channel
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty() && !s.eq_ignore_ascii_case("auto"))
+    {
+        Some(raw) => updater::game_client::GameChannel::parse(Some(raw), hint.as_deref())?,
+        None => updater::game_client::detect_installed_channel(hint.as_deref()),
+    };
     let client = updater::game_client::check_client_status(parsed_channel).await?;
 
     let (resources, resources_error) = if include_resources.unwrap_or(true) {

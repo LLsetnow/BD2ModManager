@@ -1086,7 +1086,8 @@
                 "enableOtherVersionsWarning": "Outras versões podem causar problemas de compatibilidade com o BrownDustX. Se encontrar problemas, volte para a versão recomendada antes de reportar.",
                 "actions": {
                     "install": "Instalar",
-                    "retry": "Tentar Novamente"
+                    "retry": "Tentar Novamente",
+                    "openReleasesPage": "Abrir GitHub Releases"
                 }
             }
         },
@@ -1118,9 +1119,11 @@
         },
         "fileDialog": {
             "archiveFilter": "Arquivos Compactados",
+            "modPreviewFilter": "Arquivos Executáveis ou Compactados",
             "bepinexTitle": "Selecionar Arquivo Compactado do BepInEx",
             "browndustxTitle": "Selecionar Arquivo Compactado do BrownDustX",
-            "configManagerTitle": "Selecionar Arquivo Compactado do Configuration Manager"
+            "configManagerTitle": "Selecionar Arquivo Compactado do Configuration Manager",
+            "modPreviewTitle": "Selecionar Executável ou Arquivo do BD2ModPreview"
         },
         "canRemoveReasons": {
             "VersionMismatch": "Instalado fora do BD2ModManager",
@@ -1414,6 +1417,15 @@
                     "clientUpdatedMessage": "Atualizado para v{version} ({build}).",
                     "resourcesUpdatedTitle": "Recursos do jogo verificados",
                     "resourcesUpdatedMessage": "Todos os {total} pacotes estão prontos no cache compartilhado."
+                },
+                "errors": {
+                    "missingRegistry": "Entrada de registro do inicializador de BrownDust II não encontrada para {channel} ({ssn}). Abra o inicializador oficial uma vez ou alterne para o canal instalado.",
+                    "missingDirectory": "A pasta de instalação de {channel} ({ssn}) não existe: {path}. Abra o inicializador oficial para reparar o caminho ou alterne para o canal instalado.",
+                    "incompleteInstallation": "Instalação incompleta (ausente: {file}) em {path}.",
+                    "channelMismatch": "O canal selecionado não corresponde ao diretório no registro do jogo: {path}. Tente alternar o canal.",
+                    "serviceMismatch": "Incompatibilidade de canal em launcher.settings: esperado {expected}, encontrado {actual}.",
+                    "packageMismatch": "Incompatibilidade de pacote de versão em {path}: esperado apenas {expected}.",
+                    "closeGameFirst": "Feche o jogo e o inicializador oficial primeiro: {processes}"
                 }
             }
         },
@@ -1467,6 +1479,7 @@
             "CheckFailed": "Falha ao verificar atualizações do Mod Preview. {reason}",
             "ReleaseFileNotFound": "A versão não contém BD2ModPreview.exe.",
             "InstallationPathNotFound": "Não foi possível encontrar o caminho de instalação do Mod Preview.",
+            "InvalidExecutable": "O arquivo selecionado não é um executável BD2ModPreview.exe válido nem um arquivo compactado que o contenha.",
             "DownloadFailed": "Falha ao baixar o Mod Preview. {reason}",
             "SaveFailed": "Falha ao salvar o Mod Preview em \"{path}\". {reason}"
         },

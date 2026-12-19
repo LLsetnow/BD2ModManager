@@ -18,6 +18,7 @@ import Select from '../../../../components/common/Select.vue'
 import { useGameStore } from '../../../../stores/game'
 import { useNotificationStore } from '../../../../stores/notification'
 import {
+  formatGameUpdaterError,
   type GameChannel,
   type GameVoiceOption,
   useGameUpdater,
@@ -37,6 +38,7 @@ const {
   error,
   progress,
   isBusy: updaterBusy,
+  setChannel,
   checkForGameUpdate,
   runClientUpdate,
   runResourcesUpdate,
@@ -128,7 +130,7 @@ const clientStatusText = computed(() => {
   if (stage.value === 'verifyingClient') return t('settingsTab.updates.gameUpdater.client.verifying')
   if (stage.value === 'applyingClient') return t('settingsTab.updates.gameUpdater.client.applying')
   if (stage.value === 'cancelling') return t('settingsTab.updates.gameUpdater.cancelling')
-  if (error.value) return error.value
+  if (error.value) return formatGameUpdaterError(error.value, t)
   if (!clientInfo.value) return t('settingsTab.updates.gameUpdater.client.notChecked')
   if (clientInfo.value.updateAvailable) {
     return t('settingsTab.updates.gameUpdater.client.updateAvailable', {
@@ -153,7 +155,7 @@ const resourcesStatusText = computed(() => {
       speed: formatSpeed(progress.value.speedBytesPerSec),
     })
   }
-  if (resourcesError.value) return resourcesError.value
+  if (resourcesError.value) return formatGameUpdaterError(resourcesError.value, t)
   if (!resourcesInfo.value) return t('settingsTab.updates.gameUpdater.resources.notChecked')
   if (resourcesInfo.value.needsGameRefresh) {
     return t('settingsTab.updates.gameUpdater.resources.needsGameRefresh')
@@ -206,7 +208,7 @@ async function onDownloadResources() {
 
 function onChannelChange(val: string) {
   if (channel.value === val) return
-  channel.value = val as GameChannel
+  setChannel(val as GameChannel)
   if (!isBusy.value) void checkForGameUpdate(true)
 }
 
