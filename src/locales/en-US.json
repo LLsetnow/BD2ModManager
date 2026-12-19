@@ -4,6 +4,12 @@
         "versionLabel": "Version",
         "changelog": "Changelog",
         "allReleases": "All releases",
+        "release4314": {
+            "title": "Updater & Skin Selection Fixes",
+            "description": "Preserves your selected skins when turning off skin mappings, and improves reliability for game client checks and BD2ModPreview downloads.",
+            "clientCheck": "Client updater auto-selects the valid installed channel, separates missing install folders from missing executables, and displays localized guidance.",
+            "modPreview": "BD2ModPreview downloads now follow Windows system/PAC proxies, fall back to direct/single-stream downloads, and support local .exe/.zip installation or drag-and-drop."
+        },
         "release4313": {
             "title": "Plugin manager",
             "description": "Check for plugin, settings page and data updates together on each plugin card in Mod Loader.",

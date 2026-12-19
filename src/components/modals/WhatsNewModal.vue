@@ -22,6 +22,13 @@ interface ReleaseEntry {
 
 const versions: ReleaseEntry[] = [
     {
+        version: '4.3.14',
+        highlights: [
+            { title: 'whatsNew.release4314.title', description: 'whatsNew.release4314.description' }
+        ],
+        changelog: ['whatsNew.release4314.clientCheck', 'whatsNew.release4314.modPreview']
+    },
+    {
         version: '4.3.13',
         highlights: [
             { title: 'whatsNew.release4313.title', description: 'whatsNew.release4313.description' }

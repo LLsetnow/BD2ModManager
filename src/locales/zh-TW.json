@@ -4,6 +4,12 @@
         "versionLabel": "版本",
         "changelog": "更新紀錄",
         "allReleases": "所有版本",
+        "release4314": {
+            "title": "更新器與造型選擇修正",
+            "description": "停用造型映射時保留已選擇的造型外觀，並改進遊戲用戶端更新檢查與 BD2ModPreview 下載相容性。",
+            "clientCheck": "用戶端更新會自動比對本機實際已安裝的通路，區分安裝目錄遺失與缺少主程式，並顯示中文錯誤指引。",
+            "modPreview": "BD2ModPreview 支援讀取 Windows 系統/PAC 代理與下載備援路徑，同時開放本機 .exe/.zip 選擇與拖曳安裝備案。"
+        },
         "release4313": {
             "title": "外掛管理",
             "description": "在模組載入器的外掛卡片中一併檢查外掛、設定頁面與資料更新。",

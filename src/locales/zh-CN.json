@@ -4,6 +4,12 @@
         "versionLabel": "版本",
         "changelog": "更新日志",
         "allReleases": "所有版本",
+        "release4314": {
+            "title": "更新器与皮肤选择修复",
+            "description": "停用皮肤映射时保留已选择的皮肤外观，并改进游戏客户端更新校验与 BD2ModPreview 下载兼容性。",
+            "clientCheck": "客户端更新会自动匹配本地实际已安装的渠道，区分安装目录缺失与缺少主程序，并显示中文错误指引。",
+            "modPreview": "BD2ModPreview 支持读取 Windows 系统/PAC 代理并增加下载回退链路，同时开放本地 .exe/.zip 选择及拖拽安装兜底。"
+        },
         "release4313": {
             "title": "插件管理",
             "description": "在模组加载器的插件卡片中统一检查插件程序、设置页面和数据更新。",
