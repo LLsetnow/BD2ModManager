@@ -86,17 +86,11 @@ fn apply_change(current: &SkinSettings, change: SkinChange) -> Result<SkinSettin
         SkinChange::SetAllMappings { enabled } => {
             for row in &mut next.mappings {
                 row.enabled = enabled;
-                if !enabled && next.selected_skins.get(&row.source_id) == Some(&row.target_id) {
-                    next.selected_skins.insert(row.source_id.clone(), row.source_id.clone());
-                }
             }
         },
         SkinChange::UpdateMapping { source_id, target_id, enabled } => {
             let row = next.mappings.iter_mut().find(|m| m.source_id == source_id && m.target_id == target_id).ok_or("该映射已不存在，请刷新页面")?;
             row.enabled = enabled;
-            if !enabled && next.selected_skins.get(&source_id) == Some(&target_id) {
-                next.selected_skins.insert(source_id.clone(), source_id);
-            }
         },
         SkinChange::SelectSkin { source_id, target_id } => {
             if source_id != target_id && !next.mappings.iter().any(|m| m.enabled && m.source_id == source_id && m.target_id == target_id) {
@@ -483,12 +477,22 @@ mod tests {
         assert_eq!(toggled.selected_skins, current.selected_skins);
         assert_eq!(toggled.mappings[0].label, "甜蜜的诱惑");
     }
-    #[test] fn disabling_selected_mapping_restores_valid_choice() {
+    #[test] fn disabling_mapping_preserves_selected_skin() {
         let mut current = sample_settings();
         current.selected_skins.insert("001207".into(), "001297".into());
         let disabled = apply_change(&current, SkinChange::UpdateMapping { source_id: "001207".into(), target_id: "001297".into(), enabled: false }).unwrap();
-        assert_eq!(disabled.selected_skins["001207"], "001207");
+        assert!(!disabled.mappings[0].enabled);
+        assert_eq!(disabled.selected_skins["001207"], "001297");
         assert!(apply_change(&disabled, SkinChange::SelectSkin { source_id: "001207".into(), target_id: "001297".into() }).is_err());
+
+        let synced = reconcile_with_fixed(&disabled, &defaults());
+        let row = synced.mappings.iter().find(|m| m.source_id == "001207" && m.target_id == "001297").unwrap();
+        assert!(!row.enabled);
+        assert_eq!(synced.selected_skins["001207"], "001297");
+
+        let re_enabled = apply_change(&disabled, SkinChange::UpdateMapping { source_id: "001207".into(), target_id: "001297".into(), enabled: true }).unwrap();
+        assert!(re_enabled.mappings[0].enabled);
+        assert_eq!(re_enabled.selected_skins["001207"], "001297");
     }
     #[test] fn camel_case_actions_deserialize_and_reject_removed_actions() {
         let current = sample_settings();
@@ -641,7 +645,7 @@ mod tests {
         );
     }
     #[test]
-    fn set_all_mappings_toggles_all_entries_and_resets_disabled_selections() {
+    fn set_all_mappings_toggles_all_entries_while_preserving_selections() {
         let mut current = defaults();
         current.mappings[0].enabled = false;
         current.mappings[1].enabled = false;
@@ -651,7 +655,11 @@ mod tests {
 
         let disabled = apply_change(&enabled, SkinChange::SetAllMappings { enabled: false }).unwrap();
         assert!(disabled.mappings.iter().all(|m| !m.enabled));
-        assert!(disabled.selected_skins.iter().all(|(source, target)| source == target));
+        assert_eq!(disabled.selected_skins, current.selected_skins);
+
+        let re_enabled = apply_change(&disabled, SkinChange::SetAllMappings { enabled: true }).unwrap();
+        assert!(re_enabled.mappings.iter().all(|m| m.enabled));
+        assert_eq!(re_enabled.selected_skins, current.selected_skins);
     }
     #[test]
     fn merge_missing_defaults_backfills_new_mappings_without_overwriting_existing() {
