@@ -1086,7 +1086,8 @@
                 "enableOtherVersionsWarning": "他のバージョンは BrownDustX との互換性に問題が生じる場合があります。問題が発生した場合は、報告前に推奨バージョンに戻してください。",
                 "actions": {
                     "install": "インストール",
-                    "retry": "再試行"
+                    "retry": "再試行",
+                    "openReleasesPage": "GitHub Releases を開く"
                 }
             }
         },
@@ -1118,9 +1119,11 @@
         },
         "fileDialog": {
             "archiveFilter": "アーカイブファイル",
+            "modPreviewFilter": "実行ファイルまたはアーカイブ",
             "bepinexTitle": "BepInEx アーカイブファイルを選択",
             "browndustxTitle": "BrownDustX アーカイブファイルを選択",
-            "configManagerTitle": "Configuration Manager アーカイブファイルを選択"
+            "configManagerTitle": "Configuration Manager アーカイブファイルを選択",
+            "modPreviewTitle": "BD2ModPreview 実行ファイルまたはアーカイブを選択"
         },
         "canRemoveReasons": {
             "VersionMismatch": "BD2ModManager 以外でインストールされています",
@@ -1414,6 +1417,15 @@
                     "clientUpdatedMessage": "v{version} ({build}) に更新しました。",
                     "resourcesUpdatedTitle": "ゲームリソースを検証しました",
                     "resourcesUpdatedMessage": "全 {total} バンドルが共有キャッシュに準備されました。"
+                },
+                "errors": {
+                    "missingRegistry": "{channel}（{ssn}）チャネルの BrownDust II ランチャーのレジストリ項目が見つかりません。公式ランチャーを一度起動するか、インストール済みのチャネルに切り替えてください。",
+                    "missingDirectory": "{channel}（{ssn}）チャネルのインストールフォルダが存在しません：{path}。公式ランチャーを起動してパスを修復するか、インストール済みのチャネルに切り替えてください。",
+                    "incompleteInstallation": "インストールが不完全です（{path} に {file} が見つかりません）。",
+                    "channelMismatch": "選択したチャネルがレジストリのインストール先と一致しません：{path}。チャネルを切り替えてみてください。",
+                    "serviceMismatch": "launcher.settings のチャネル設定が一致しません（想定: {expected} / 実際: {actual}）。",
+                    "packageMismatch": "{path} 内のバージョンパッケージが一致しません（想定: {expected} のみ）。",
+                    "closeGameFirst": "先にゲームと公式ランチャーを終了してください：{processes}"
                 }
             }
         },
@@ -1467,6 +1479,7 @@
             "CheckFailed": "Mod Preview の更新確認に失敗しました。{reason}",
             "ReleaseFileNotFound": "リリースに BD2ModPreview.exe がありません。",
             "InstallationPathNotFound": "Mod Preview のインストール先が見つかりません。",
+            "InvalidExecutable": "選択されたファイルは有効な BD2ModPreview.exe またはそれを含むアーカイブではありません。",
             "DownloadFailed": "Mod Preview のダウンロードに失敗しました。{reason}",
             "SaveFailed": "Mod Preview を「{path}」に保存できませんでした。{reason}"
         },

@@ -2,6 +2,7 @@ import { computed, reactive, toRefs } from 'vue'
 import { Channel, invoke } from '@tauri-apps/api/core'
 import { useGameStore } from '../stores/game'
 import { useLoggingStore } from '../stores/logging'
+import { useSettingsStore } from '../stores/settings'
 
 export type GameChannel = 'pc' | 'gpg'
 export type GameVoiceOption = 'auto' | 'jp' | 'kr' | 'all'
@@ -186,9 +187,69 @@ function handleEvent(event: GameUpdateEvent) {
   }
 }
 
+let channelPinnedByUser = false
+let lastObservedGameDir: string | null | undefined
+
+function inferChannelFromPath(gameDirectory: string | null | undefined): GameChannel {
+  return gameDirectory?.toLowerCase().includes('10000001') ? 'gpg' : 'pc'
+}
+
+export function formatGameUpdaterError(
+  raw: string,
+  t: (key: string, params?: Record<string, unknown>) => string,
+): string {
+  const base = 'settingsTab.updates.gameUpdater.errors.'
+  let match = raw.match(/^Missing BrownDust2 registry entry for channel (\S+) \((\d+)\)$/)
+  if (match) return t(base + 'missingRegistry', { channel: match[1], ssn: match[2] })
+
+  match = raw.match(/^Missing installation directory for channel (\S+) \((\d+)\) at (.+)$/)
+  if (match) return t(base + 'missingDirectory', { channel: match[1], ssn: match[2], path: match[3] })
+
+  match = raw.match(/^Incomplete installation \(missing (.+?)\) at (.+)$/)
+  if (match) return t(base + 'incompleteInstallation', { file: match[1], path: match[2] })
+
+  match = raw.match(/^Installation directory or registry channel mismatch: (.+)$/)
+  if (match) return t(base + 'channelMismatch', { path: match[1] })
+
+  match = raw.match(/^Channel service mismatch in launcher\.settings: expected (.+), got (.+)$/)
+  if (match) return t(base + 'serviceMismatch', { expected: match[1], actual: match[2] })
+
+  match = raw.match(/^Version package mismatch in (.+?): expected only (.+)$/)
+  if (match) return t(base + 'packageMismatch', { path: match[1], expected: match[2] })
+
+  match = raw.match(/^Close the game and launcher first: (.+)$/)
+  if (match) return t(base + 'closeGameFirst', { processes: match[1] })
+
+  return raw
+}
+
 export function useGameUpdater() {
   const gameStore = useGameStore()
   const loggingStore = useLoggingStore()
+  const settingsStore = useSettingsStore()
+
+  function syncChannelFromSettings() {
+    const currentDir = settingsStore.settings.gameDirectory ?? null
+    if (lastObservedGameDir === undefined) {
+      lastObservedGameDir = currentDir
+      if (!channelPinnedByUser) {
+        state.channel = inferChannelFromPath(currentDir)
+      }
+      return
+    }
+    if (lastObservedGameDir !== currentDir) {
+      lastObservedGameDir = currentDir
+      channelPinnedByUser = false
+      state.channel = inferChannelFromPath(currentDir)
+      state.checkResult = null
+      state.error = null
+    }
+  }
+
+  function setChannel(channel: GameChannel) {
+    channelPinnedByUser = true
+    state.channel = channel
+  }
 
   const isBusy = computed(() => state.stage !== 'idle')
   const isDownloading = computed(
@@ -208,14 +269,16 @@ export function useGameUpdater() {
 
   async function checkForGameUpdate(includeResources = true) {
     if (isBusy.value) return null
+    syncChannelFromSettings()
     state.stage = 'checking'
     state.error = null
     try {
       const result = await invoke<GameUpdateCheckResult>('check_game_update', {
-        channel: state.channel,
+        channel: channelPinnedByUser ? state.channel : null,
         includeResources,
         voice: state.voice === 'auto' ? null : state.voice,
       })
+      state.channel = result.client.channel
       state.checkResult = result
       return result
     } catch (error) {
@@ -313,6 +376,7 @@ export function useGameUpdater() {
     isBusy,
     isDownloading,
     hasPendingGameUpdate,
+    setChannel,
     checkForGameUpdate,
     runClientUpdate,
     runResourcesUpdate,

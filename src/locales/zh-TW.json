@@ -1086,7 +1086,8 @@
                 "enableOtherVersionsWarning": "其他版本可能會與 BrownDustX 產生相容性問題。若遇到問題，請在回報前先切換回推薦版本。",
                 "actions": {
                     "install": "安裝",
-                    "retry": "重試"
+                    "retry": "重試",
+                    "openReleasesPage": "開啟 GitHub Releases"
                 }
             }
         },
@@ -1118,9 +1119,11 @@
         },
         "fileDialog": {
             "archiveFilter": "壓縮檔",
+            "modPreviewFilter": "執行檔或壓縮檔",
             "bepinexTitle": "選擇 BepInEx 壓縮檔",
             "browndustxTitle": "選擇 BrownDustX 壓縮檔",
-            "configManagerTitle": "選擇 Configuration Manager 壓縮檔"
+            "configManagerTitle": "選擇 Configuration Manager 壓縮檔",
+            "modPreviewTitle": "選擇 BD2ModPreview 執行檔或壓縮檔"
         },
         "canRemoveReasons": {
             "VersionMismatch": "在 BD2ModManager 之外安裝",
@@ -1414,6 +1417,15 @@
                     "clientUpdatedMessage": "已更新至 v{version}（{build}）。",
                     "resourcesUpdatedTitle": "遊戲資源驗證通過",
                     "resourcesUpdatedMessage": "共 {total} 個資源包已全部就緒。"
+                },
+                "errors": {
+                    "missingRegistry": "找不到 {channel}（{ssn}）通路的 BrownDust II 啟動器登錄機碼。請先執行一次官方啟動器，或切換至實際安裝的通路。",
+                    "missingDirectory": "{channel}（{ssn}）通路指向的遊戲安裝目錄不存在：{path}。請執行官方啟動器修復路徑，或切換至實際安裝的通路。",
+                    "incompleteInstallation": "遊戲安裝不完整，在 {path} 缺少 {file}。",
+                    "channelMismatch": "目前選擇的通路與遊戲登錄安裝目錄不符：{path}，請嘗試切換通路。",
+                    "serviceMismatch": "launcher.settings 中的通路設定不符：預期為 {expected}，實際為 {actual}。",
+                    "packageMismatch": "{path} 中的版本套件不符：預期僅為 {expected}。",
+                    "closeGameFirst": "請先關閉遊戲與官方啟動器：{processes}"
                 }
             }
         },
@@ -1467,6 +1479,7 @@
             "CheckFailed": "檢查 Mod Preview 更新失敗。{reason}",
             "ReleaseFileNotFound": "此版本不包含 BD2ModPreview.exe。",
             "InstallationPathNotFound": "找不到 Mod Preview 安裝路徑。",
+            "InvalidExecutable": "所選檔案不是有效的 BD2ModPreview.exe 或未包含該執行檔的壓縮檔。",
             "DownloadFailed": "下載 Mod Preview 失敗。{reason}",
             "SaveFailed": "無法將 Mod Preview 儲存至「{path}」。{reason}"
         },

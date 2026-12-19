@@ -1087,7 +1087,8 @@
                 "enableOtherVersionsWarning": "其他版本可能与 BrownDustX 产生兼容性问题。如遇到问题，请在反馈前切换回推荐版本。",
                 "actions": {
                     "install": "安装",
-                    "retry": "重试"
+                    "retry": "重试",
+                    "openReleasesPage": "打开 GitHub Releases"
                 }
             }
         },
@@ -1119,9 +1120,11 @@
         },
         "fileDialog": {
             "archiveFilter": "压缩包文件",
+            "modPreviewFilter": "可执行文件或压缩包",
             "bepinexTitle": "选择 BepInEx 压缩包文件",
             "browndustxTitle": "选择 BrownDustX 压缩包文件",
-            "configManagerTitle": "选择 Configuration Manager 压缩包文件"
+            "configManagerTitle": "选择 Configuration Manager 压缩包文件",
+            "modPreviewTitle": "选择 BD2ModPreview 可执行文件或压缩包"
         },
         "canRemoveReasons": {
             "VersionMismatch": "在 BD2ModManager 之外安装",
@@ -1415,6 +1418,15 @@
                     "clientUpdatedMessage": "已更新至 v{version}（{build}）。",
                     "resourcesUpdatedTitle": "游戏资源校验通过",
                     "resourcesUpdatedMessage": "共 {total} 个资源包已全部就绪。"
+                },
+                "errors": {
+                    "missingRegistry": "未找到 {channel}（{ssn}）渠道的 BrownDust II 启动器注册表项。请先运行一次官方启动器，或切换到你实际安装的渠道。",
+                    "missingDirectory": "{channel}（{ssn}）渠道指向的游戏安装目录不存在：{path}。请运行官方启动器修复路径，或切换到你实际安装的渠道。",
+                    "incompleteInstallation": "游戏安装不完整，在 {path} 缺少 {file}。",
+                    "channelMismatch": "当前所选渠道与游戏注册表安装目录不匹配：{path}，请尝试切换渠道。",
+                    "serviceMismatch": "launcher.settings 中的渠道配置不匹配：期望 {expected}，实际为 {actual}。",
+                    "packageMismatch": "{path} 中的版本包不匹配：期望仅为 {expected}。",
+                    "closeGameFirst": "请先关闭游戏和官方启动器：{processes}"
                 }
             }
         },
@@ -1468,6 +1480,7 @@
             "CheckFailed": "检查 Mod Preview 更新失败。{reason}",
             "ReleaseFileNotFound": "此版本不包含 BD2ModPreview.exe。",
             "InstallationPathNotFound": "找不到 Mod Preview 安装路径。",
+            "InvalidExecutable": "所选文件不是有效的 BD2ModPreview.exe 或不包含它的压缩包。",
             "DownloadFailed": "下载 Mod Preview 失败。{reason}",
             "SaveFailed": "无法将 Mod Preview 保存到“{path}”。{reason}"
         },

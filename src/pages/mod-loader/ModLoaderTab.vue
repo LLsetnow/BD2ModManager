@@ -6,6 +6,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
+import { openUrl } from '@tauri-apps/plugin-opener';
 import { listen } from '@tauri-apps/api/event';
 
 import { type DebugPluginKey, useSettingsStore } from '../../stores/settings';
@@ -14,6 +15,7 @@ import { LogMessage, useModLoaderLogsStore } from '../../stores/modLoaderLogs';
 import { useHeader } from '../../composables/useHeader';
 import { useConfirm } from '../../plugins/ConfirmService';
 import { useLoggingStore } from '../../stores/logging';
+import { useNotificationStore } from '../../stores/notification';
 import { globalModals } from '../../composables/useGlobalModals';
 import Button from '../../components/common/Button.vue';
 import GithubInstallModal from './modals/GithubInstallModal.vue';
@@ -30,6 +32,7 @@ const settingsStore = useSettingsStore()
 const gameStore = useGameStore()
 const { logs } = useModLoaderLogsStore()
 const loggingStore = useLoggingStore()
+const notificationStore = useNotificationStore()
 const {
     installed: modderInstalled,
     version: modderVersion,
@@ -110,9 +113,12 @@ const isBepInExDialogOpen = ref(false)
 const isBrownDustXDialogOpen = ref(false)
 const isConfigManagerDialogOpen = ref(false)
 
+const MOD_PREVIEW_RELEASES_URL = 'https://github.com/LLsetnow/BD2ModPreview/releases'
 const isPreviewDialogOpen = ref(false)
 const isModderDialogOpen = ref(false)
 const removingTool = ref<DebugPluginKey | null>(null)
+const previewLocalInstalling = ref(false)
+const previewLocalError = ref<string | null>(null)
 
 const gameDirectorySet = computed(() => !!settingsStore.settings.gameDirectory)
 const bepInExInstalled = computed(() => bepInExState.value.status === Status.Installed)
@@ -125,14 +131,21 @@ let refreshRequest = 0
 const installedCount = computed(() => [bepInExState, brownDustXState, configurationManagerState]
     .filter(({ value }) => value.status === Status.Installed || value.status === Status.InstalledButOutdated).length
     + Number(gameStore.modPreviewInstalled))
-const previewBusy = computed(() => modPreviewUpdate.value?.status === UpdateStatus.CheckingForUpdates
-    || modPreviewUpdate.value?.status === UpdateStatus.Downloading || modPreviewUpdate.value?.status === UpdateStatus.Updating)
+const previewBusy = computed(() => previewLocalInstalling.value
+    || modPreviewUpdate.value?.status === UpdateStatus.CheckingForUpdates
+    || modPreviewUpdate.value?.status === UpdateStatus.Downloading
+    || modPreviewUpdate.value?.status === UpdateStatus.Updating)
 const previewState = computed<PluginState>(() => ({
     status: !gameStore.modPreviewInstalled ? Status.NotInstalled
         : modPreviewUpdate.value?.status === UpdateStatus.UpdateAvailable ? Status.InstalledButOutdated : Status.Installed,
     version: gameStore.modPreviewVersion,
 }))
+const previewReleaseError = computed(() =>
+    modPreviewUpdate.value?.status === UpdateStatus.Failed ? modPreviewUpdate.value.error : null
+)
 const previewMessage = computed(() => {
+    if (previewLocalInstalling.value) return t('settingsTab.updates.status.installing')
+    if (previewLocalError.value) return previewLocalError.value
     const update = modPreviewUpdate.value
     if (update?.status === UpdateStatus.Failed) return update.error
     if (update?.status === UpdateStatus.CheckingForUpdates) return t('settingsTab.updates.status.checking')
@@ -363,12 +376,14 @@ function toolInDeveloperMode(tool: DebugPluginKey) {
 }
 
 async function loadPreviewRelease() {
+    previewLocalError.value = null
     const update = await checkForModPreviewUpdate()
     return update?.versionAvailable ?? null
 }
 
 async function installOrUpdatePreview(expectedVersion?: string) {
     if (previewBusy.value || removingTool.value || toolInDeveloperMode('modPreview')) return
+    previewLocalError.value = null
     const pending = modPreviewUpdate.value
     if (pending?.status === UpdateStatus.UpdateAvailable && (!expectedVersion || pending.update.versionAvailable === expectedVersion)) {
         try {
@@ -378,6 +393,48 @@ async function installOrUpdatePreview(expectedVersion?: string) {
         }
     } else if (!expectedVersion) {
         await checkForModPreviewUpdate()
+    }
+}
+
+async function installModPreviewFromFile(path: string) {
+    if (previewBusy.value || removingTool.value || toolInDeveloperMode('modPreview')) return
+    previewLocalInstalling.value = true
+    previewLocalError.value = null
+    setupError.value = null
+    try {
+        const version = await invoke<string>('install_mod_preview_from_file', { path })
+        clearModPreviewUpdate()
+        await gameStore.refreshPluginStatuses()
+        pushLog('success', 'All', t('modLoaderTab.logs.installedSuccess', { scope: 'BD2ModPreview' }))
+        notificationStore.add({
+            type: 'success',
+            title: 'BD2ModPreview',
+            message: t('modLoaderTab.logs.versionInstalled', { scope: 'BD2ModPreview', version }),
+        })
+    } catch (error) {
+        const message = getErrorMessage(t, error)
+        previewLocalError.value = message
+        loggingStore.logError('Could not install BD2ModPreview from file:', error)
+        pushLog('error', 'All', t('modLoaderTab.logs.installError', { scope: 'BD2ModPreview', error: message }))
+        notificationStore.add({
+            type: 'error',
+            title: 'BD2ModPreview',
+            message,
+        })
+    } finally {
+        previewLocalInstalling.value = false
+    }
+}
+
+async function promptForModPreviewFile() {
+    if (previewBusy.value || removingTool.value || toolInDeveloperMode('modPreview')) return
+    const selected = await open({
+        title: t('modLoaderTab.fileDialog.modPreviewTitle'),
+        multiple: false,
+        filters: [{ name: t('modLoaderTab.fileDialog.modPreviewFilter'), extensions: ['exe', 'zip'] }]
+    })
+    if (selected && typeof selected === 'string') {
+        await installModPreviewFromFile(selected)
     }
 }
 
@@ -454,6 +511,11 @@ async function setupDragAndDrop() {
     unlistenDragDrop.value = await listen<{ paths: string[] }>("tauri://drag-drop", async (event) => {
         for (const path of event.payload?.paths as string[]) {
             const lower = path.toLowerCase()
+            const filename = lower.split(/[\\/]/).pop() ?? lower
+            if (filename.includes('modpreview') && (lower.endsWith('.exe') || lower.endsWith('.zip'))) {
+                await installModPreviewFromFile(path)
+                continue
+            }
             if (!lower.endsWith('.zip') && !lower.endsWith('.rar') && !lower.endsWith('.7z')) {
                 pushLog('warn', 'All', t('modLoaderTab.logs.unsupportedFile', { path }))
                 continue
@@ -575,7 +637,11 @@ const BUNDLED_PLUGINS_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/Brow
 
         <GithubInstallModal v-model:show="isPreviewDialogOpen" component-name="BD2ModPreview"
             :load-recommended="loadPreviewRelease" install-recommended-only
+            :error-message="previewReleaseError"
+            :releases-page-url="MOD_PREVIEW_RELEASES_URL"
+            allow-local-install
             @close="isPreviewDialogOpen = false"
+            @install-from-file="promptForModPreviewFile"
             @on-version-select="(_url, version) => installOrUpdatePreview(version)" />
 
         <GithubInstallModal v-model:show="isModderDialogOpen" component-name="BD Modder"
@@ -658,8 +724,9 @@ const BUNDLED_PLUGINS_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/Brow
                     {{ $t('modLoaderTab.labels.tools') }}
                 </h3>
                 <ComponentRow label="BD2ModPreview" :description="$t('modLoaderTab.descriptions.modPreview')"
-                    :state="previewState" managed show-github github-only
+                    :state="previewState" managed show-github
                     :disabled="previewBusy || isFinishingSetup || removingTool !== null || toolInDeveloperMode('modPreview')"
+                    @install="promptForModPreviewFile"
                     @install-from-github="isPreviewDialogOpen = true" @remove="removeTool('modPreview', 'BD2ModPreview')">
                     <template #installed-actions>
                         <Button v-if="!toolInDeveloperMode('modPreview')" variant="text"
@@ -671,10 +738,23 @@ const BUNDLED_PLUGINS_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/Brow
                 <p v-if="toolInDeveloperMode('modPreview')" class="text-xs pb-2 text-text-secondary">
                     {{ $t('modLoaderTab.confirmations.removeTool.developerMode') }}
                 </p>
-                <p v-else-if="previewMessage" class="text-xs pb-2" aria-live="polite"
-                    :class="modPreviewUpdate?.status === UpdateStatus.Failed ? 'text-error' : 'text-text-secondary'">
-                    {{ previewMessage }}
-                </p>
+                <div v-else-if="previewMessage" class="flex flex-wrap items-center gap-2 pb-2" aria-live="polite">
+                    <p class="text-xs"
+                        :class="previewLocalError || modPreviewUpdate?.status === UpdateStatus.Failed ? 'text-error' : 'text-text-secondary'">
+                        {{ previewMessage }}
+                    </p>
+                    <Button
+                        v-if="!toolInDeveloperMode('modPreview') && (previewLocalError || modPreviewUpdate?.status === UpdateStatus.Failed)"
+                        variant="text" size="sm"
+                        :disabled="previewBusy || isFinishingSetup || removingTool !== null"
+                        :label="$t('modLoaderTab.actions.selectFile')"
+                        @click="promptForModPreviewFile" />
+                    <Button
+                        v-if="!toolInDeveloperMode('modPreview') && (previewLocalError || modPreviewUpdate?.status === UpdateStatus.Failed)"
+                        variant="text" size="sm"
+                        :label="$t('modLoaderTab.modals.installFromGithub.actions.openReleasesPage')"
+                        @click="openUrl(MOD_PREVIEW_RELEASES_URL)" />
+                </div>
                 <div id="bd-modder" class="mt-2">
                     <ComponentRow label="BD Modder" :description="$t('modLoaderTab.descriptions.modder')"
                         :state="modderState" managed show-github github-only

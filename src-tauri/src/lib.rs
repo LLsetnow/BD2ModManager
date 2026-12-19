@@ -288,6 +288,7 @@ pub fn run() {
             updater::commands::install_app_update,
             updater::commands::check_for_mod_preview_update,
             updater::commands::download_mod_preview,
+            updater::commands::install_mod_preview_from_file,
             updater::commands::uninstall_mod_preview,
             updater::modder::is_modder_installed,
             updater::modder::get_modder_version,

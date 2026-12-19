@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { DownloadIcon, TriangleAlert } from '@lucide/vue';
+import { DownloadIcon, SquareArrowOutUpRight, TriangleAlert, Upload } from '@lucide/vue';
+import { openUrl } from '@tauri-apps/plugin-opener';
 import Modal from '../../../components/common/Modal.vue';
 import Button from '../../../components/common/Button.vue';
 import Checkbox from '../../../components/common/Checkbox.vue';
@@ -16,6 +17,7 @@ const showModal = defineModel('show', {
 const emit = defineEmits<{
     close: []
     onVersionSelect: [downloadUrl: string, tag: string]
+    installFromFile: []
 }>()
 
 const props = defineProps({
@@ -47,6 +49,19 @@ const props = defineProps({
     loadRecommended: {
         type: Function as import('vue').PropType<() => Promise<string | null>>,
         required: false
+    },
+    errorMessage: {
+        type: String as import('vue').PropType<string | null>,
+        required: false,
+        default: null
+    },
+    releasesPageUrl: {
+        type: String,
+        required: false
+    },
+    allowLocalInstall: {
+        type: Boolean,
+        default: false
     }
 })
 
@@ -59,6 +74,8 @@ interface GithubRelease {
 const isLoading = ref(false)
 const releases = ref([] as GithubRelease[])
 const enableOtherVersions = ref(false)
+const loadError = ref<string | null>(null)
+const displayedError = computed(() => props.errorMessage || loadError.value)
 const resolvedRecommendedVersion = computed(() =>
     props.recommendedVersion === 'latest'
         ? releases.value[0]?.version ?? ''
@@ -73,6 +90,7 @@ function filterAssets(assets: any[]) {
 
 async function getReleases() {
     isLoading.value = true
+    loadError.value = null
 
     try {
         if (props.loadRecommended) {
@@ -116,6 +134,7 @@ async function getReleases() {
         releases.value = releases.value.slice(0, 10)
     } catch (error) {
         releases.value = []
+        loadError.value = error instanceof Error ? error.message : String(error)
         loggingStore.logError(`Error getting github releases from ${props.releasesUrl}:`, error)
     } finally {
         isLoading.value = false
@@ -138,13 +157,25 @@ function handleVersionSelected(downloadUrl: string, tag: string) {
     showModal.value = false
     emit('onVersionSelect', downloadUrl, tag)
 }
+
+function handleInstallFromFile() {
+    showModal.value = false
+    emit('installFromFile')
+}
 </script>
 
 <template>
     <Modal v-model:show="showModal" @close="showModal = false" size="lg"
         :title="props.title || $t('modLoaderTab.modals.installFromGithub.title')">
         <template #footer>
-            <div class="flex justify-end gap-2 p-2">
+            <div class="flex justify-between items-center gap-2 p-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <Button v-if="props.allowLocalInstall && releases.length > 0" variant="text" :icon="Upload"
+                        :label="$t('modLoaderTab.actions.selectFile')" @click="handleInstallFromFile" />
+                    <Button v-if="props.releasesPageUrl && releases.length > 0" variant="text" :icon="SquareArrowOutUpRight"
+                        :label="$t('modLoaderTab.modals.installFromGithub.actions.openReleasesPage')"
+                        @click="openUrl(props.releasesPageUrl)" />
+                </div>
                 <Button :label="$t('common.actions.cancel')" @click="$emit('close')" />
             </div>
         </template>
@@ -204,9 +235,22 @@ function handleVersionSelected(downloadUrl: string, tag: string) {
                 </div>
             </div>
 
-            <div v-else class="text-center py-8">
-                <p class="text-text-secondary mb-2">{{ $t('modLoaderTab.modals.installFromGithub.failedToLoadVersions') }}</p>
-                <Button variant="primary" :label="$t('modLoaderTab.modals.installFromGithub.actions.retry')" @click="getReleases" />
+            <div v-else class="text-center py-8 space-y-4">
+                <div class="space-y-2">
+                    <p class="text-text-secondary">{{ $t('modLoaderTab.modals.installFromGithub.failedToLoadVersions') }}</p>
+                    <p v-if="displayedError"
+                        class="text-xs text-error bg-surface-primary border border-border-default rounded px-3 py-2 max-w-md mx-auto break-words">
+                        {{ displayedError }}
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <Button variant="primary" :label="$t('modLoaderTab.modals.installFromGithub.actions.retry')" @click="getReleases" />
+                    <Button v-if="props.allowLocalInstall" variant="default" :icon="Upload"
+                        :label="$t('modLoaderTab.actions.selectFile')" @click="handleInstallFromFile" />
+                    <Button v-if="props.releasesPageUrl" variant="text" :icon="SquareArrowOutUpRight"
+                        :label="$t('modLoaderTab.modals.installFromGithub.actions.openReleasesPage')"
+                        @click="openUrl(props.releasesPageUrl)" />
+                </div>
             </div>
         </div>
     </Modal>

@@ -379,6 +379,14 @@ pub fn read_installed(channel: GameChannel) -> Result<(PathBuf, String), String>
         ));
     }
     ensure_real_path(&root)?;
+    if !root.is_dir() {
+        return Err(format!(
+            "Missing installation directory for channel {} ({}) at {}",
+            channel.as_str(),
+            channel.ssn(),
+            root.display()
+        ));
+    }
 
     for req in REQUIRED_FILES.iter().chain(std::iter::once(&"launcher.settings")) {
         if !root.join(req).is_file() {
@@ -431,6 +439,67 @@ pub fn read_installed(channel: GameChannel) -> Result<(PathBuf, String), String>
 #[cfg(not(windows))]
 pub fn read_installed(_channel: GameChannel) -> Result<(PathBuf, String), String> {
     Err("Game client updater is only supported on Windows.".to_string())
+}
+
+fn channel_preference_order(game_dir_hint: Option<&str>) -> [GameChannel; 2] {
+    if game_dir_hint.is_some_and(|hint| hint.to_ascii_lowercase().contains("10000001")) {
+        [GameChannel::Gpg, GameChannel::Pc]
+    } else {
+        [GameChannel::Pc, GameChannel::Gpg]
+    }
+}
+
+fn select_channel_from_roots(
+    game_dir_hint: Option<&str>,
+    pc_root: Option<&str>,
+    gpg_root: Option<&str>,
+) -> GameChannel {
+    let order = channel_preference_order(game_dir_hint);
+    let root_for = |ch: GameChannel| match ch {
+        GameChannel::Pc => pc_root,
+        GameChannel::Gpg => gpg_root,
+    };
+
+    if let Some(hint_norm) = game_dir_hint.map(str::trim).filter(|s| !s.is_empty()) {
+        for ch in order {
+            if root_for(ch).is_some_and(|root| root.eq_ignore_ascii_case(hint_norm)) {
+                return ch;
+            }
+        }
+    }
+
+    for ch in order {
+        if root_for(ch).is_some() {
+            return ch;
+        }
+    }
+
+    order[0]
+}
+
+#[cfg(windows)]
+pub fn detect_installed_channel(game_dir_hint: Option<&str>) -> GameChannel {
+    let normalized_hint = game_dir_hint
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(|s| normalize_windows_path(Path::new(s)));
+    let pc_root = read_installed(GameChannel::Pc)
+        .ok()
+        .map(|(root, _)| normalize_windows_path(&root));
+    let gpg_root = read_installed(GameChannel::Gpg)
+        .ok()
+        .map(|(root, _)| normalize_windows_path(&root));
+
+    select_channel_from_roots(
+        normalized_hint.as_deref(),
+        pc_root.as_deref(),
+        gpg_root.as_deref(),
+    )
+}
+
+#[cfg(not(windows))]
+pub fn detect_installed_channel(game_dir_hint: Option<&str>) -> GameChannel {
+    channel_preference_order(game_dir_hint)[0]
 }
 
 #[cfg(windows)]
@@ -1555,5 +1624,34 @@ mod tests {
         assert!(safe_zip_name("BrownDust II_Data/CON.txt", None).is_err());
         assert!(safe_zip_name("BepInEx/core/BepInEx.dll", None).is_err());
         assert!(safe_zip_name("BrownDust II.exe", Some(0o120777)).is_err());
+    }
+
+    #[test]
+    fn selects_valid_installed_channel_matching_hint_or_available_install() {
+        assert_eq!(
+            select_channel_from_roots(
+                Some(r"d:\games\browndust2_10000001"),
+                Some(r"e:\neowiz\browndust2_10000002"),
+                Some(r"d:\games\browndust2_10000001"),
+            ),
+            GameChannel::Gpg
+        );
+        // Falls back to the actually installed channel when the hinted one is broken.
+        assert_eq!(
+            select_channel_from_roots(
+                Some(r"d:\steam\browndust ii"),
+                None,
+                Some(r"d:\games\browndust2_10000001"),
+            ),
+            GameChannel::Gpg
+        );
+        assert_eq!(
+            select_channel_from_roots(
+                Some(r"d:\games\browndust2_10000001"),
+                None,
+                None,
+            ),
+            GameChannel::Gpg
+        );
     }
 }
