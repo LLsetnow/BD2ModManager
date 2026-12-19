@@ -4,6 +4,12 @@
         "versionLabel": "Versão",
         "changelog": "Alterações",
         "allReleases": "Todas as versões",
+        "release4314": {
+            "title": "Correções do Atualizador e Seleção de Skins",
+            "description": "Preserva suas skins selecionadas ao desativar mapeamentos e melhora a confiabilidade da verificação do cliente e do download do BD2ModPreview.",
+            "clientCheck": "O atualizador do jogo seleciona automaticamente o canal instalado válido, diferencia pasta ausente de executável ausente e exibe instruções localizadas.",
+            "modPreview": "Os downloads do BD2ModPreview agora seguem proxies do Windows/PAC, usam download direto/em fluxo único como fallback e permitem instalação local por .exe/.zip ou arrastar e soltar."
+        },
         "release4313": {
             "title": "Gerenciador de plugins",
             "description": "Verifique atualizações de plugins, páginas de configuração e dados nos cartões do carregador de mods.",

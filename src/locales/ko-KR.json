@@ -4,6 +4,12 @@
         "versionLabel": "버전",
         "changelog": "변경 사항",
         "allReleases": "모든 릴리스",
+        "release4314": {
+            "title": "업데이터 및 스킨 선택 수정",
+            "description": "스킨 매핑을 꺼도 선택한 스킨을 유지하며, 게임 클라이언트 확인 및 BD2ModPreview 다운로드 안정성을 개선했습니다.",
+            "clientCheck": "설치된 유효 채널을 자동으로 선택하고 폴더 누락 오류를 구분해 안내 메시지를 표시합니다.",
+            "modPreview": "BD2ModPreview 다운로드가 Windows 시스템/PAC 프록시와 단일 스트림 폴백을 지원하며, 로컬 .exe/.zip 파일 선택 및 드래그 설치를 허용합니다."
+        },
         "release4313": {
             "title": "플러그인 관리",
             "description": "모드 로더 카드에서 플러그인, 설정 화면 및 데이터 업데이트를 함께 확인합니다.",
