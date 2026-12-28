@@ -167,7 +167,9 @@ const brownDustXStatusText = computed(() => {
         return t(gameStore.isGameRunning ? 'modLoaderTab.status.waitingForGameExit' : 'modLoaderTab.status.pluginVersionAvailable',
             { version: brownDustXAvailable.value })
     }
-    if (lastCheckedPlugin.value === 'brownDustX') return t('settingsTab.updates.status.upToDate')
+    if (lastCheckedPlugin.value === 'brownDustX' && brownDustXState.value.status !== Status.InstalledButOutdated) {
+        return t('settingsTab.updates.status.upToDate')
+    }
 })
 
 function gamePluginActionLabel(plugin: GamePlugin, hasUpdate: boolean) {
@@ -338,9 +340,12 @@ async function checkOrUpdateGamePlugin(plugin: GamePlugin, updating: boolean) {
         if (settingsStore.settings.gameDirectory === gameDirectory) lastCheckedPlugin.value = plugin
     } catch (error) {
         loggingStore.logError('Could not check or update game plugin:', error)
-        setupError.value = error === 'GameRunning'
+        const scope: LogMessage['scope'] = plugin === 'brownDustX' ? 'BrownDustX' : 'All'
+        const message = error === 'GameRunning'
             ? t('common.plugin.gameRunning')
-            : t('settingsTab.updates.automaticComponents.updateFailed')
+            : getErrorMessage(t, error)
+        pushLog('error', scope, message)
+        setupError.value = message
     } finally {
         pluginAction.value = null
         isChangingComponents.value = false

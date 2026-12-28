@@ -1371,6 +1371,7 @@
                 "cancelling": "취소 중...",
                 "channels": {
                     "pc": "독립 PC 버전 (10000002)",
+                    "pc2": "독립 PC 버전 (10000003)",
                     "gpg": "Google Play 버전 (10000001)"
                 },
                 "voices": {

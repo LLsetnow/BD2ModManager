@@ -1371,6 +1371,7 @@
                 "cancelling": "Cancelando...",
                 "channels": {
                     "pc": "PC Independente (10000002)",
+                    "pc2": "PC Independente (10000003)",
                     "gpg": "Google Play Games (10000001)"
                 },
                 "voices": {

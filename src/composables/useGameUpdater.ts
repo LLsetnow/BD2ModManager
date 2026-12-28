@@ -4,7 +4,9 @@ import { useGameStore } from '../stores/game'
 import { useLoggingStore } from '../stores/logging'
 import { useSettingsStore } from '../stores/settings'
 
-export type GameChannel = 'pc' | 'gpg'
+import { inferChannelFromPath, type GameChannel } from '../utils/gameChannel'
+
+export type { GameChannel } from '../utils/gameChannel'
 export type GameVoiceOption = 'auto' | 'jp' | 'kr' | 'all'
 
 export interface GameClientStatus {
@@ -190,9 +192,6 @@ function handleEvent(event: GameUpdateEvent) {
 let channelPinnedByUser = false
 let lastObservedGameDir: string | null | undefined
 
-function inferChannelFromPath(gameDirectory: string | null | undefined): GameChannel {
-  return gameDirectory?.toLowerCase().includes('10000001') ? 'gpg' : 'pc'
-}
 
 export function formatGameUpdaterError(
   raw: string,
@@ -249,6 +248,8 @@ export function useGameUpdater() {
   function setChannel(channel: GameChannel) {
     channelPinnedByUser = true
     state.channel = channel
+    state.checkResult = null
+    state.error = null
   }
 
   const isBusy = computed(() => state.stage !== 'idle')
@@ -272,6 +273,7 @@ export function useGameUpdater() {
     syncChannelFromSettings()
     state.stage = 'checking'
     state.error = null
+    state.checkResult = null
     try {
       const result = await invoke<GameUpdateCheckResult>('check_game_update', {
         channel: channelPinnedByUser ? state.channel : null,
@@ -294,6 +296,11 @@ export function useGameUpdater() {
 
   async function runClientUpdate(apply = true) {
     if (isBusy.value) return null
+    syncChannelFromSettings()
+    if (state.checkResult?.client.channel !== state.channel) {
+      await checkForGameUpdate(true)
+      return null
+    }
     state.stage = 'checking'
     state.error = null
     state.lastClientResult = null
@@ -329,6 +336,11 @@ export function useGameUpdater() {
 
   async function runResourcesUpdate() {
     if (isBusy.value) return null
+    syncChannelFromSettings()
+    if (state.checkResult?.client.channel !== state.channel) {
+      await checkForGameUpdate(true)
+      return null
+    }
     state.stage = 'checking'
     state.error = null
     state.lastResourcesResult = null

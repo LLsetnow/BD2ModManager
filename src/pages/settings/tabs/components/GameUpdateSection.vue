@@ -50,6 +50,7 @@ const isBusy = computed(() => updaterBusy.value || cacheBusy.value)
 
 const channelOptions = computed(() => [
   { label: t('settingsTab.updates.gameUpdater.channels.pc'), value: 'pc' },
+  { label: t('settingsTab.updates.gameUpdater.channels.pc2'), value: 'pc2' },
   { label: t('settingsTab.updates.gameUpdater.channels.gpg'), value: 'gpg' },
 ])
 

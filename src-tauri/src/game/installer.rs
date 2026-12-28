@@ -10,7 +10,10 @@ use crate::utils::{files::cleanup_empty_dirs, misc::{compare_versions, get_dll_v
 use log::error;
 
 static BROWNDUSTX_UPDATE: tokio::sync::Mutex<Option<(PathBuf, Instant)>> = tokio::sync::Mutex::const_new(None);
-const BROWNDUSTX_RELEASES_API: &str = "https://api.github.com/repos/LLsetnow/BrownDustPlugin/releases/latest";
+const BROWNDUSTX_RELEASES_API: &str = "https://api.github.com/repos/LLsetnow/BrownDustPlugin/releases?per_page=100";
+const BROWNDUSTX_RELEASES_BASE: &str = "https://github.com/LLsetnow/BrownDustPlugin/releases/download";
+const BROWNDUSTX_MAX_PACKAGE: usize = 8 * 1024 * 1024;
+const BROWNDUSTX_MAX_SIGNATURE: usize = 64 * 1024;
 const BROWNDUSTX_UPDATE_CHECK_INTERVAL: Duration = Duration::from_secs(300);
 
 const BEPINEX_COMMON_FILES: [&str; 2] = [
@@ -604,50 +607,100 @@ fn deploy_browndustx(app_handle: &tauri::AppHandle, game_path: &PathBuf, bytes: 
         .map_err(|e| InstallPluginError::Unknown(e))
 }
 
+#[derive(Debug)]
 pub(crate) struct BrownDustXRelease {
     pub version: String,
     asset_url: String,
+    signature_url: String,
+}
+
+#[derive(serde::Deserialize)]
+struct Release {
+    tag_name: String,
+    draft: bool,
+    prerelease: bool,
+    assets: Vec<ReleaseAsset>,
+}
+
+#[derive(serde::Deserialize)]
+struct ReleaseAsset {
+    name: String,
+    browser_download_url: String,
+}
+
+/// BrownDustX uses a 3- or 4-component numeric version rather than SemVer.
+/// Never coerce an integrated/preview/other plugin tag to a numeric version.
+fn numeric_browndustx_version(version: &str) -> bool {
+    let parts: Vec<_> = version.split('.').collect();
+    (3..=4).contains(&parts.len()) && parts.iter().all(|part| {
+        !part.is_empty() && part.bytes().all(|byte| byte.is_ascii_digit())
+            && part.parse::<u64>().is_ok()
+    })
+}
+
+impl Release {
+    fn signed_browndustx(&self) -> Option<BrownDustXRelease> {
+        if self.draft || self.prerelease { return None; }
+        let version = self.tag_name.strip_prefix('v')?;
+        if !numeric_browndustx_version(version) { return None; }
+        let expected = format!("BrownDustX-{version}.zip");
+        let signature = format!("{expected}.sig");
+        let asset_url = format!("{BROWNDUSTX_RELEASES_BASE}/{}/{expected}", self.tag_name);
+        let signature_url = format!("{BROWNDUSTX_RELEASES_BASE}/{}/{signature}", self.tag_name);
+        if !self.assets.iter().any(|asset| asset.name == expected && asset.browser_download_url == asset_url)
+            || !self.assets.iter().any(|asset| asset.name == signature && asset.browser_download_url == signature_url)
+        {
+            return None;
+        }
+        Some(BrownDustXRelease { version: version.into(), asset_url, signature_url })
+    }
+}
+
+fn select_browndustx_release(releases: &[Release], installed: &str) -> Result<Option<BrownDustXRelease>, String> {
+    if !numeric_browndustx_version(installed) {
+        return Err("Invalid installed BrownDustX version".into());
+    }
+    let latest = releases.iter().filter_map(Release::signed_browndustx)
+        .max_by(|first, second| compare_versions(&first.version, &second.version))
+        .ok_or("No signed stable BrownDustX release found")?;
+    Ok(compare_versions(&latest.version, installed).is_gt().then_some(latest))
 }
 
 pub(crate) async fn check_browndustx_update(game_path: &PathBuf) -> Result<Option<BrownDustXRelease>, String> {
     let Some(installed) = get_dll_version(&game_path.join(BDX_COMMON_FILES[0])) else {
         return Ok(None);
     };
-    #[derive(serde::Deserialize)]
-    struct Release {
-        tag_name: String,
-        assets: Vec<Asset>,
-    }
-    #[derive(serde::Deserialize)]
-    struct Asset {
-        name: String,
-        browser_download_url: String,
-    }
-
     let client = reqwest::Client::builder()
         .timeout(Duration::from_secs(15))
         .user_agent("BD2ModManager")
         .build()
         .map_err(|error| error.to_string())?;
-    let release: Release = client.get(BROWNDUSTX_RELEASES_API).send().await
+    let response = client.get(BROWNDUSTX_RELEASES_API).send().await
         .and_then(reqwest::Response::error_for_status)
-        .map_err(|error| error.to_string())?
-        .json().await.map_err(|error| error.to_string())?;
-    let version = release.tag_name.strip_prefix('v').ok_or("Invalid BrownDustX release tag")?;
-    let version_parts: Vec<_> = version.split('.').collect();
-    if !(3..=4).contains(&version_parts.len()) || version_parts.iter().any(|part| part.parse::<u64>().is_err()) {
-        return Err("Invalid BrownDustX release version".into());
-    }
-    if !compare_versions(version, &installed).is_gt() {
-        return Ok(None);
-    }
-    let expected_asset = format!("BrownDustX-{version}.zip");
-    let asset_url = release.assets.into_iter()
-        .find(|asset| asset.name.eq_ignore_ascii_case(&expected_asset)
-            && asset.browser_download_url == format!("https://github.com/LLsetnow/BrownDustPlugin/releases/download/{}/{expected_asset}", release.tag_name))
-        .map(|asset| asset.browser_download_url)
-        .ok_or_else(|| format!("No BrownDustX ZIP asset found for {}", release.tag_name))?;
-    Ok(Some(BrownDustXRelease { version: version.to_owned(), asset_url }))
+        .map_err(|error| error.to_string())?;
+    let index = super::plugin_releases::read_limited(response, BROWNDUSTX_MAX_PACKAGE).await?;
+    let releases: Vec<Release> = serde_json::from_slice(&index).map_err(|error| error.to_string())?;
+    select_browndustx_release(&releases, &installed)
+}
+
+async fn download_signed_browndustx_release(release: &BrownDustXRelease) -> Result<Vec<u8>, String> {
+    let client = reqwest::Client::builder().timeout(Duration::from_secs(90))
+        .user_agent("BD2ModManager").build().map_err(|error| error.to_string())?;
+    let download = |url: String, limit: usize| {
+        let client = client.clone();
+        async move {
+            let response = client.get(url).send().await
+                .and_then(reqwest::Response::error_for_status).map_err(|error| error.to_string())?;
+            super::plugin_releases::read_limited(response, limit).await
+        }
+    };
+    let (bytes, signature) = tokio::try_join!(
+        download(release.asset_url.clone(), BROWNDUSTX_MAX_PACKAGE),
+        download(release.signature_url.clone(), BROWNDUSTX_MAX_SIGNATURE),
+    )?;
+    super::plugin_releases::verify_signature(&bytes, &signature, include_bytes!("../../data/plugin-signing.pub"))
+        .map_err(|error| format!("BrownDustX signature verification failed: {error}"))?;
+    Ok(bytes)
 }
 
 pub(crate) async fn update_browndustx(
@@ -666,7 +719,7 @@ pub(crate) async fn update_browndustx(
         *last_check = Some((game.clone(), Instant::now()));
     }
     let Some(release) = check_browndustx_update(game).await? else { return Ok(false); };
-    let bytes = download_browndustx_zip(&release.asset_url).await.map_err(|error| error.to_string())?;
+    let bytes = download_signed_browndustx_release(&release).await?;
     let app = app.clone();
     let game = game.clone();
     let config = state.config.clone();
@@ -958,9 +1011,74 @@ pub async fn uninstall_configmanager_plugin(
 
 #[cfg(test)]
 mod tests {
-    use super::is_bdx_archive;
+    use super::{is_bdx_archive, numeric_browndustx_version, select_browndustx_release, Release, ReleaseAsset, BROWNDUSTX_RELEASES_BASE};
     use std::io::{Cursor, Write};
     use zip::{write::SimpleFileOptions, ZipArchive, ZipWriter};
+
+    fn release(tag: &str, signed: bool) -> Release {
+        let archive = format!("BrownDustX-{}.zip", tag.trim_start_matches('v'));
+        let asset = |name: &str| ReleaseAsset {
+            name: name.into(),
+            browser_download_url: format!("{BROWNDUSTX_RELEASES_BASE}/{tag}/{name}"),
+        };
+        let mut assets = vec![asset(&archive)];
+        if signed { assets.push(asset(&format!("{archive}.sig"))); }
+        Release { tag_name: tag.into(), draft: false, prerelease: false, assets }
+    }
+
+    #[test]
+    fn latest_integrated_and_component_releases_do_not_block_signed_bdx_updates() {
+        // Mirrors the public release metadata observed on 2026-12-28. The
+        // newer integrated ZIP has no signature and uses a different layout.
+        let releases = [
+            release("v2.41.13.1-integrated", false),
+            release("skins-v0.2.2", true),
+            release("v2.41.13.1", true),
+            release("dating-v0.5.6", true),
+            release("v2.41.12.1", true),
+        ];
+        let chosen = select_browndustx_release(&releases, "2.41.12.1").unwrap().unwrap();
+        assert_eq!(chosen.version, "2.41.13.1");
+        assert_eq!(chosen.asset_url, format!("{BROWNDUSTX_RELEASES_BASE}/v2.41.13.1/BrownDustX-2.41.13.1.zip"));
+        assert_eq!(chosen.signature_url, format!("{}.sig", chosen.asset_url));
+        assert!(select_browndustx_release(&releases, "2.41.13.1").unwrap().is_none());
+        assert!(select_browndustx_release(&releases, "2.41.14.1").unwrap().is_none());
+    }
+
+    #[test]
+    fn bdx_selection_rejects_invalid_tags_and_missing_or_misdirected_assets() {
+        let mut bad_url = release("v2.41.17.1", true);
+        bad_url.assets[1].browser_download_url = "https://example.invalid/BrownDustX-2.41.17.1.zip.sig".into();
+        let mut bad_zip_url = release("v2.41.16.1", true);
+        bad_zip_url.assets[0].browser_download_url = "https://example.invalid/BrownDustX-2.41.16.1.zip".into();
+        let mut wrong_asset = release("v2.41.18.1", true);
+        wrong_asset.assets[0].name = "BDX.zip".into();
+        let mut draft = release("v2.41.19.1", true);
+        draft.draft = true;
+        let mut prerelease = release("v2.41.20.1", true);
+        prerelease.prerelease = true;
+        let rejected = [
+            release("v2.41.99.1", false),
+            release("v2.41.99.1-integrated", true),
+            release("v2.41.bad.1", true),
+            release("v2.41.+1.1", true),
+            release("v2..1", true),
+            release("v2.41.13.1.2", true),
+            release("v18446744073709551616.41.1", true),
+            release("v2.41", true),
+            draft, prerelease, bad_url, bad_zip_url, wrong_asset,
+        ];
+        assert!(select_browndustx_release(&rejected, "2.41.12.1").is_err());
+        assert!(!numeric_browndustx_version("2.41.13.1-integrated"));
+        assert!(select_browndustx_release(&[release("v2.41.12.1", true)], "unknown").is_err());
+    }
+
+    #[test]
+    fn bdx_selection_uses_numeric_order_and_accepts_three_components() {
+        let releases = [release("v2.41.9.12", true), release("v2.41.10", true)];
+        let chosen = select_browndustx_release(&releases, "2.41.9").unwrap().unwrap();
+        assert_eq!(chosen.version, "2.41.10");
+    }
 
     #[test]
     fn validates_browndustx_release_archive_layout() {

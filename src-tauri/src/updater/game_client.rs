@@ -61,6 +61,7 @@ const RESERVED_WINDOWS_NAMES: [&str; 22] = [
 pub enum GameChannel {
     Pc,
     Gpg,
+    Pc2,
 }
 
 impl GameChannel {
@@ -68,15 +69,9 @@ impl GameChannel {
         match raw.map(str::trim).filter(|s| !s.is_empty()) {
             Some("pc") | Some("10000002") => Ok(Self::Pc),
             Some("gpg") | Some("10000001") => Ok(Self::Gpg),
+            Some("pc2") | Some("10000003") => Ok(Self::Pc2),
             Some(other) => Err(format!("Unsupported channel: {other}")),
-            None => {
-                if let Some(hint) = game_dir_hint {
-                    if hint.to_ascii_lowercase().contains("10000001") {
-                        return Ok(Self::Gpg);
-                    }
-                }
-                Ok(Self::Pc)
-            }
+            None => Ok(channel_from_path_hint(game_dir_hint).unwrap_or(Self::Pc)),
         }
     }
 
@@ -84,6 +79,7 @@ impl GameChannel {
         match self {
             Self::Pc => "pc",
             Self::Gpg => "gpg",
+            Self::Pc2 => "pc2",
         }
     }
 
@@ -91,6 +87,7 @@ impl GameChannel {
         match self {
             Self::Pc => "10000002",
             Self::Gpg => "10000001",
+            Self::Pc2 => "10000003",
         }
     }
 
@@ -98,6 +95,7 @@ impl GameChannel {
         match self {
             Self::Pc => "bd2",
             Self::Gpg => "bd2_gpg",
+            Self::Pc2 => "bd2_pc2",
         }
     }
 }
@@ -115,6 +113,7 @@ pub struct LastFileInfo {
 struct ChannelConfigResponse {
     extends: String,
     environment: String,
+    install_path: String,
     settings: ServiceSettings,
 }
 
@@ -224,11 +223,49 @@ fn is_hex_n(s: &str, len: usize) -> bool {
     s.len() == len && s.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
+fn validate_channel_config(cfg: &ChannelConfigResponse, channel: GameChannel) -> Result<(), String> {
+    let expected_extends = format!("{MANIFEST_BASE}/game.json");
+    let expected_dir = format!("BrownDust2_{}", channel.ssn());
+    if cfg.extends != expected_extends
+        || cfg.settings.service != channel.service()
+        || cfg.environment != "LIVE"
+        || !cfg.install_path.eq_ignore_ascii_case(&expected_dir)
+    {
+        return Err(format!("Unexpected official channel metadata: {}", channel.ssn()));
+    }
+    Ok(())
+}
+
+fn validate_game_manifest(data: &GameManifestResponse, channel: GameChannel) -> Result<(), String> {
+    // The verified PC and PC2 channel configs both extend the GPG base manifest.
+    let service = data.settings.as_ref().map(|s| s.service.as_str()).unwrap_or("");
+    if service != GameChannel::Gpg.service() {
+        return Err(format!("Unexpected common manifest service for channel {}", channel.ssn()));
+    }
+
+    let info = &data.last_file;
+    let ver = &data.last_version;
+    let expected_file = format!("/{ver}.tied.dat");
+    if data.result != 0
+        || data.environment != "LIVE"
+        || data.download_url != MANIFEST_BASE
+        || !is_valid_build(ver)
+        || ver != &info.version
+        || info.file != expected_file
+        || !(0 < info.file_size && info.file_size < SIZE_LIMIT)
+        || !(0 < info.unziped_size && info.unziped_size < SIZE_LIMIT)
+        || !is_hex_n(&info.tied_crc, 8)
+    {
+        return Err(format!("Unexpected official manifest metadata: {ver}"));
+    }
+    Ok(())
+}
+
 pub async fn fetch_manifest(
     client: &Client,
     channel: GameChannel,
 ) -> Result<(LastFileInfo, HashMap<String, String>), String> {
-    if channel == GameChannel::Pc {
+    if channel != GameChannel::Gpg {
         let cfg_url = format!("{CDN_BASE}/{}.json", channel.ssn());
         let resp = client
             .get(&cfg_url)
@@ -248,13 +285,7 @@ pub async fn fetch_manifest(
         }
         let cfg: ChannelConfigResponse = serde_json::from_slice(&bytes)
             .map_err(|e| format!("Invalid channel config JSON: {e}"))?;
-        let expected_extends = format!("{MANIFEST_BASE}/game.json");
-        if cfg.extends != expected_extends
-            || cfg.settings.service != channel.service()
-            || cfg.environment != "LIVE"
-        {
-            return Err(format!("Unexpected official channel metadata: {}", channel.ssn()));
-        }
+        validate_channel_config(&cfg, channel)?;
     }
 
     let game_url = format!("{MANIFEST_BASE}/game.json");
@@ -277,33 +308,8 @@ pub async fn fetch_manifest(
     let data: GameManifestResponse = serde_json::from_slice(&bytes)
         .map_err(|e| format!("Invalid game manifest JSON: {e}"))?;
 
-    if channel == GameChannel::Gpg {
-        let service = data
-            .settings
-            .as_ref()
-            .map(|s| s.service.as_str())
-            .unwrap_or("");
-        if service != channel.service() {
-            return Err(format!("Unexpected GPG channel metadata: {}", channel.ssn()));
-        }
-    }
-
+    validate_game_manifest(&data, channel)?;
     let info = data.last_file;
-    let ver = data.last_version;
-    let expected_file = format!("/{ver}.tied.dat");
-    if data.result != 0
-        || data.environment != "LIVE"
-        || data.download_url != MANIFEST_BASE
-        || !is_valid_build(&ver)
-        || ver != info.version
-        || info.file != expected_file
-        || !(0 < info.file_size && info.file_size < SIZE_LIMIT)
-        || !(0 < info.unziped_size && info.unziped_size < SIZE_LIMIT)
-        || !is_hex_n(&info.tied_crc, 8)
-    {
-        return Err(format!("Unexpected official manifest metadata: {ver}"));
-    }
-
     let history = data
         .patchs
         .into_iter()
@@ -441,11 +447,21 @@ pub fn read_installed(_channel: GameChannel) -> Result<(PathBuf, String), String
     Err("Game client updater is only supported on Windows.".to_string())
 }
 
-fn channel_preference_order(game_dir_hint: Option<&str>) -> [GameChannel; 2] {
-    if game_dir_hint.is_some_and(|hint| hint.to_ascii_lowercase().contains("10000001")) {
-        [GameChannel::Gpg, GameChannel::Pc]
+// Match only a complete installation directory name, not an arbitrary string containing an ID.
+fn channel_from_path_hint(game_dir_hint: Option<&str>) -> Option<GameChannel> {
+    let last_component = game_dir_hint?
+        .trim()
+        .trim_end_matches(['\\', '/'])
+        .rsplit(['\\', '/'])
+        .next()?;
+    if last_component.eq_ignore_ascii_case("BrownDust2_10000001") {
+        Some(GameChannel::Gpg)
+    } else if last_component.eq_ignore_ascii_case("BrownDust2_10000002") {
+        Some(GameChannel::Pc)
+    } else if last_component.eq_ignore_ascii_case("BrownDust2_10000003") {
+        Some(GameChannel::Pc2)
     } else {
-        [GameChannel::Pc, GameChannel::Gpg]
+        None
     }
 }
 
@@ -453,11 +469,13 @@ fn select_channel_from_roots(
     game_dir_hint: Option<&str>,
     pc_root: Option<&str>,
     gpg_root: Option<&str>,
+    pc2_root: Option<&str>,
 ) -> GameChannel {
-    let order = channel_preference_order(game_dir_hint);
+    let order = [GameChannel::Pc, GameChannel::Gpg, GameChannel::Pc2];
     let root_for = |ch: GameChannel| match ch {
         GameChannel::Pc => pc_root,
         GameChannel::Gpg => gpg_root,
+        GameChannel::Pc2 => pc2_root,
     };
 
     if let Some(hint_norm) = game_dir_hint.map(str::trim).filter(|s| !s.is_empty()) {
@@ -467,13 +485,17 @@ fn select_channel_from_roots(
             }
         }
     }
-
+    // If the configured path names a specific official channel, never fall back to
+    // another installation merely because that channel's registry entry/files are broken.
+    // The status check should surface the actual channel's diagnostic error instead.
+    if let Some(ch) = channel_from_path_hint(game_dir_hint) {
+        return ch;
+    }
     for ch in order {
         if root_for(ch).is_some() {
             return ch;
         }
     }
-
     order[0]
 }
 
@@ -489,17 +511,21 @@ pub fn detect_installed_channel(game_dir_hint: Option<&str>) -> GameChannel {
     let gpg_root = read_installed(GameChannel::Gpg)
         .ok()
         .map(|(root, _)| normalize_windows_path(&root));
+    let pc2_root = read_installed(GameChannel::Pc2)
+        .ok()
+        .map(|(root, _)| normalize_windows_path(&root));
 
     select_channel_from_roots(
         normalized_hint.as_deref(),
         pc_root.as_deref(),
         gpg_root.as_deref(),
+        pc2_root.as_deref(),
     )
 }
 
 #[cfg(not(windows))]
 pub fn detect_installed_channel(game_dir_hint: Option<&str>) -> GameChannel {
-    channel_preference_order(game_dir_hint)[0]
+    channel_from_path_hint(game_dir_hint).unwrap_or(GameChannel::Pc)
 }
 
 #[cfg(windows)]
@@ -1633,6 +1659,7 @@ mod tests {
                 Some(r"d:\games\browndust2_10000001"),
                 Some(r"e:\neowiz\browndust2_10000002"),
                 Some(r"d:\games\browndust2_10000001"),
+                None,
             ),
             GameChannel::Gpg
         );
@@ -1642,6 +1669,7 @@ mod tests {
                 Some(r"d:\steam\browndust ii"),
                 None,
                 Some(r"d:\games\browndust2_10000001"),
+                None,
             ),
             GameChannel::Gpg
         );
@@ -1650,8 +1678,98 @@ mod tests {
                 Some(r"d:\games\browndust2_10000001"),
                 None,
                 None,
+                None,
             ),
             GameChannel::Gpg
         );
+    }
+
+    #[test]
+    fn parses_all_official_channels_and_respects_explicit_selection() {
+        for (raw, ssn, service, ch) in [
+            ("pc", "10000002", "bd2", GameChannel::Pc),
+            ("gpg", "10000001", "bd2_gpg", GameChannel::Gpg),
+            ("pc2", "10000003", "bd2_pc2", GameChannel::Pc2),
+        ] {
+            assert_eq!(GameChannel::parse(Some(raw), None).unwrap(), ch);
+            assert_eq!(GameChannel::parse(Some(ssn), None).unwrap(), ch);
+            assert_eq!(ch.as_str(), raw);
+            assert_eq!(ch.ssn(), ssn);
+            assert_eq!(ch.service(), service);
+            let hint = format!("E:/Neowiz/Browndust2/BrownDust2_{ssn}/");
+            assert_eq!(GameChannel::parse(None, Some(&hint)).unwrap(), ch);
+        }
+        let pc2 = Some(r"E:\Neowiz\Browndust2\BrownDust2_10000003");
+        assert_eq!(GameChannel::parse(Some("pc"), pc2).unwrap(), GameChannel::Pc);
+        assert_eq!(GameChannel::parse(Some("gpg"), pc2).unwrap(), GameChannel::Gpg);
+        assert!(GameChannel::parse(Some("10000004"), pc2).is_err());
+        assert_eq!(channel_from_path_hint(Some("E:/10000003-backups/other")), None);
+    }
+
+    #[test]
+    fn pc2_path_never_falls_back_to_old_pc_install_and_is_detected_as_only_install() {
+        let pc = Some(r"e:\neowiz\browndust2_10000002");
+        let gpg = Some(r"d:\games\browndust2_10000001");
+        let pc2 = Some(r"e:\neowiz\browndust2_10000003");
+        assert_eq!(select_channel_from_roots(pc2, pc, gpg, pc2), GameChannel::Pc2);
+        assert_eq!(select_channel_from_roots(pc2, pc, gpg, None), GameChannel::Pc2);
+        assert_eq!(select_channel_from_roots(None, None, None, pc2), GameChannel::Pc2);
+        assert_eq!(select_channel_from_roots(None, pc, gpg, pc2), GameChannel::Pc);
+        assert_eq!(select_channel_from_roots(gpg, pc, None, pc2), GameChannel::Gpg);
+        assert_eq!(select_channel_from_roots(pc, None, gpg, pc2), GameChannel::Pc);
+    }
+
+    #[test]
+    fn pc_and_pc2_validate_exact_official_config_and_reject_cross_channel_metadata() {
+        for (channel, service) in [(GameChannel::Pc, "bd2"), (GameChannel::Pc2, "bd2_pc2")] {
+            let mut cfg = ChannelConfigResponse {
+                extends: format!("{MANIFEST_BASE}/game.json"),
+                environment: "LIVE".into(),
+                install_path: format!("BrownDust2_{}", channel.ssn()),
+                settings: ServiceSettings { service: service.into() },
+            };
+            assert!(validate_channel_config(&cfg, channel).is_ok());
+            let other = if channel == GameChannel::Pc2 { GameChannel::Pc } else { GameChannel::Pc2 };
+            assert!(validate_channel_config(&cfg, other).is_err());
+            let original_path = cfg.install_path.clone();
+            cfg.install_path = format!("BrownDust2_{}", other.ssn());
+            assert!(validate_channel_config(&cfg, channel).is_err());
+            cfg.install_path = original_path;
+            cfg.settings.service = other.service().into();
+            assert!(validate_channel_config(&cfg, channel).is_err());
+            cfg.settings.service = service.into();
+            cfg.environment = "TEST".into();
+            assert!(validate_channel_config(&cfg, channel).is_err());
+            cfg.environment = "LIVE".into();
+            cfg.extends = "https://other.invalid/game.json".into();
+            assert!(validate_channel_config(&cfg, channel).is_err());
+        }
+    }
+
+    #[test]
+    fn all_three_channels_validate_shared_base_manifest() {
+        // Values observed on official shared game.json on 2026-12-28.
+        let mut data = GameManifestResponse {
+            result: 0, environment: "LIVE".into(), download_url: MANIFEST_BASE.into(),
+            last_version: "20261217000".into(),
+            last_file: LastFileInfo {
+                version: "20261217000".into(), file: "/20261217000.tied.dat".into(),
+                file_size: 396486520, unziped_size: 865729236, tied_crc: "2CA2740E".into(),
+            },
+            patchs: vec![], settings: Some(ServiceSettings { service: "bd2_gpg".into() }),
+        };
+        for channel in [GameChannel::Pc, GameChannel::Gpg, GameChannel::Pc2] {
+            assert!(validate_game_manifest(&data, channel).is_ok());
+        }
+        data.download_url = "https://other.invalid".into();
+        for channel in [GameChannel::Pc, GameChannel::Gpg, GameChannel::Pc2] {
+            assert!(validate_game_manifest(&data, channel).is_err());
+        }
+        data.download_url = MANIFEST_BASE.into();
+        data.last_file.file = "/../bad.tied.dat".into();
+        assert!(validate_game_manifest(&data, GameChannel::Pc2).is_err());
+        data.last_file.file = "/20261217000.tied.dat".into();
+        data.settings = Some(ServiceSettings { service: "bd2_pc2".into() });
+        assert!(validate_game_manifest(&data, GameChannel::Pc2).is_err());
     }
 }
