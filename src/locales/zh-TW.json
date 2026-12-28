@@ -1371,6 +1371,7 @@
                 "cancelling": "正在取消...",
                 "channels": {
                     "pc": "獨立 PC 版 (10000002)",
+                    "pc2": "獨立 PC 版 (10000003)",
                     "gpg": "Google Play 版 (10000001)"
                 },
                 "voices": {

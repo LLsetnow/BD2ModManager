@@ -1372,6 +1372,7 @@
                 "cancelling": "Cancelling...",
                 "channels": {
                     "pc": "Standalone PC (10000002)",
+                    "pc2": "Standalone PC (10000003)",
                     "gpg": "Google Play Games (10000001)"
                 },
                 "voices": {
