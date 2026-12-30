@@ -25,13 +25,13 @@ const active = computed(() => {
             'text-text-secondary': !active 
         }" 
         class="
-        w-full px-3 py-2 gap-3 rounded-full 
+        w-full px-3 py-2 gap-3 rounded-lg [@media(max-height:720px)]:py-1
         cursor-pointer capitalize
         transition-colors duration-200 transform active:scale-98
         flex items-center 
         text-sm font-medium text-left disabled:opacity-50 disabled:cursor-not-allowed
         hover:bg-state-hover hover:text-text-primary">
-        <component :is="icon" class="w-[1.75em] h-[1.75em] text-text-primary transition-colors duration-200" :class="{'text-text-on-accent!': active}" />
+        <component :is="icon" class="size-5 shrink-0 text-text-primary transition-colors duration-200" :class="{'text-text-on-accent!': active}" />
         {{ label }}
         
     </component>

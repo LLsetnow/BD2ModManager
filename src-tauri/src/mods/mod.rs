@@ -1,5 +1,6 @@
 pub mod conflict;
 pub mod discover;
+pub mod grouping;
 pub mod install;
 pub mod delete;
 pub mod id_migration;

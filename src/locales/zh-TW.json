@@ -4,6 +4,49 @@
         "versionLabel": "版本",
         "changelog": "更新紀錄",
         "allReleases": "所有版本",
+        "release4315": {
+            "title": "更可靠的 Mod 匯入與外掛安裝",
+            "description": "匯入失敗時保留既有檔案。安裝或解除安裝外掛失敗時，管理員會嘗試還原檔案與安裝紀錄。",
+            "channels": "新增 PC2 通路辨識，改善 PC、PC2 與 GPG 的安裝路徑比對。",
+            "verification": "手動線上安裝與自動更新 BrownDustX 時都會驗證簽章與版本。",
+            "interfaceChanges": "更新造型選擇頁面，統一常用按鈕、對話框與錯誤提示。"
+        },
+        "release4314": {
+            "title": "更新器與造型選擇修正",
+            "description": "停用造型映射時保留已選擇的造型外觀，並改進遊戲用戶端更新檢查與 BD2ModPreview 下載相容性。",
+            "clientCheck": "用戶端更新會自動比對本機實際已安裝的通路，區分安裝目錄遺失與缺少主程式，並顯示中文錯誤指引。",
+            "modPreview": "BD2ModPreview 支援讀取 Windows 系統/PAC 代理與下載備援路徑，同時開放本機 .exe/.zip 選擇與拖曳安裝備案。"
+        },
+        "release4313": {
+            "title": "外掛管理",
+            "description": "在模組載入器的外掛卡片中一併檢查外掛、設定頁面與資料更新。",
+            "skins": "支援 21 組造型對照，保留原有選擇與大廳動畫設定。",
+            "settings": "移除設定中的「實驗性功能」與舊版匯入入口。"
+        },
+        "release4312": {
+            "title": "席比雅・紅蓮",
+            "description": "「劍后」新增「紅蓮」造型，預設保留原本外觀。",
+            "owned": "搭配造型外掛 0.1.4，已擁有的造型由遊戲管理，修正頭像白塊。"
+        },
+        "release4311": {
+            "cacheTitle": "自訂共用快取位置",
+            "cacheDescription": "可在遊戲更新設定中移動共用快取，預設放在遊戲安裝目錄的上一層。跨磁碟移動會驗證副本並保留備份。",
+            "dating": "支援成組管理多部件約會 Mod，智慧啟用會略過不完整的組合。"
+        },
+        "release4310": {
+            "game24112Title": "適配遊戲 2.41.12：新增約會對象與兩套尊享造型映射",
+            "game24112Description": "內建約會互動清單新增 24 號約會對象（艾尼爾 · 暗影兔女郎，061103），內建造形映射補齊 2.41.12 新增的兩套尊享造型（004202 → 004292、068002 → 068092），累計覆蓋 24 個約會入口與 19 組造型映射。",
+            "datingAndSkinsBackfill": "既有設定的約會與造型映射清單會自動回填新增的內建條目，不覆蓋已儲存的開關與選擇。",
+            "pluginCompat": "配套支援約會互動外掛 v0.5.6（舊版約會 Mod 缺少 _v3/_v2 動畫自動回退）、造型外掛 v0.1.3 與 BrownDustX v2.41.12.1。",
+            "devLaunchAndPortable": "最佳化 Windows 啟動腳本與可攜版建置設定，直接呼叫本地 Vite/Tauri CLI 並確保可攜版內嵌前端資源。"
+        },
+        "release439": {
+            "smartEnableTitle": "角色頁新增「智慧全開」",
+            "smartEnableDescription": "在角色頁「隱藏篩選」左側新增「智慧全開」按鈕，自動保留已啟用插槽，並為每個空閒插槽自動啟用 1 個可用模組（多候選插槽預設選用首個，避免衝突）。",
+            "skinMappingLiberta": "內建造型映射補全黎維塔 · 溫泉管理者 → 享樂主義者（003802 → 003892），並自動向既有設定回填新增內建映射。",
+            "skinEnableAll": "造型映射頁面新增清單計數與「全部啟用」按鈕，參考約會互動頁風格，一鍵啟用全部映射。",
+            "multiModFilter": "角色頁額外篩選新增「僅顯示待選多模組角色」，方便快速定位需手動挑選的角色。"
+        },
         "release438": {
             "pluginManagementTitle": "統一的 GitHub 外掛安裝與元件自動更新",
             "pluginManagementDescription": "BrownDustX、約會互動、皮膚替換、BD2ModPreview 與 BD Modder 現已統一支援從 GitHub 安裝、手動檢查更新與一鍵移除，所有元件自動更新開關集中至「設定 → 更新」。",
@@ -125,7 +168,10 @@
         }
     },
     "common": {
+        "pageUnavailable": "此頁面尚未開放。",
         "actions": {
+            "clearInput": "清除輸入",
+            "more": "更多操作",
             "openFolder": "開啟資料夾",
             "gridView": "網格檢視",
             "listView": "清單檢視",
@@ -321,6 +367,9 @@
             "unsyncSuccess": "模組已成功移除"
         },
         "actions": {
+            "minimize": "最小化",
+            "maximize": "最大化",
+            "restore": "還原視窗",
             "github": "GitHub",
             "logs": "日誌"
         }
@@ -369,6 +418,8 @@
         "gameVersion": "遊戲 v{version}"
     },
     "modsTab": {
+        "emptyTitle": "沒有可顯示的模組",
+        "emptyHint": "請新增模組或調整篩選條件。",
         "unmanagedNotice": {
             "message": "存在未受管理的模組",
             "title": "未受管理的模組",
@@ -447,7 +498,8 @@
                 "previewMod": "預覽模組",
                 "previewModShortcut": "雙擊",
                 "migrateModId": "複製並遷移角色 ID…"
-            }
+            },
+            "partBadge": "部件 {index}/{total}"
         },
         "confirmations": {
             "syncMods": {
@@ -752,6 +804,7 @@
                 "hideWomenCharacters": "隱藏女性角色",
                 "onlyCharactersWithMods": "僅顯示有模組的角色",
                 "onlyCharactersWithoutMods": "僅顯示沒有模組的角色",
+                "onlyUnselectedMultiModSlots": "僅顯示待選多模組角色",
                 "onlyCollabCharacters": "僅顯示聯名角色"
             },
             "releasePeriod": {
@@ -768,9 +821,19 @@
             }
         },
         "actions": {
+            "smartEnableAll": "智慧全開",
             "addMod": "新增模組",
             "installFromZip": "從 ZIP 安裝",
             "installFromFolder": "從資料夾安裝"
+        },
+        "notifications": {
+            "smartEnable": {
+                "title": "智慧全開",
+                "errorTitle": "智慧全開失敗",
+                "enabled": "已智慧啟用 {enabled} 個模組。",
+                "enabledWithAutoPicked": "已智慧啟用 {enabled} 個模組（其中 {autoPicked} 個來自多候選插槽，預設選用首個，可依需求手動切換）。",
+                "nothingToEnable": "目前清單所有可用插槽均已啟用。"
+            }
         },
         "tags": {
             "new": "新角色",
@@ -805,7 +868,11 @@
             "compareAll": "比較全部",
             "previewMod": "預覽模組",
             "deleteFromLibrary": "刪除模組庫中的來源檔案",
-            "manageSkins": "管理造型映射"
+            "manageSkins": "管理造型映射",
+            "partsCount": "{count} 個部件",
+            "partialEnabled": "部分啟用",
+            "expandParts": "展開部件",
+            "collapseParts": "收起部件"
         }
     },
     "profilesTab": {
@@ -919,6 +986,18 @@
         }
     },
     "modLoaderTab": {
+        "pageUpdate": {
+            "checking": "正在檢查頁面與資料…",
+            "updated": "已更新，重新進入設定頁後生效。",
+            "current": "已是最新版本。",
+            "unavailable": "暫時無法取得或驗證更新，繼續使用現有版本。",
+            "page": "頁面 · {result}",
+            "mappings": "造型對照表 · {result}",
+            "missing": "找不到線上更新套件，繼續使用目前版本。",
+            "network": "網路請求失敗，請稍後再試。",
+            "unsigned": "更新套件缺少簽章，未安裝。",
+            "invalid": "簽章驗證失敗，未安裝。"
+        },
         "setup": {
             "title": "首次設定 · 2/2",
             "description": "先安裝 BepInEx，再安裝 BrownDustX 和 Configuration Manager。BD2ModPreview 是必裝工具，請在「工具」中下載。約會與造型外掛可按需要安裝。",
@@ -929,6 +1008,7 @@
         "title": "模組載入器",
         "subtitle": "安裝並管理 BepInEx、BrownDustX 和 Configuration Manager。",
         "status": {
+            "unavailable": "讀取狀態失敗",
             "installed": "已安裝",
             "installedButOutdated": "已安裝（版本過舊）",
             "waitingForGameExit": "等待結束遊戲",
@@ -941,11 +1021,13 @@
             "costumeSkins": "造型替換",
             "bundledVersion": "隨附 v{version}",
             "gameDirectory": "遊戲目錄：",
-            "frameworkAndPlugins": "遊戲框架與外掛",
+            "frameworkAndPlugins": "遊戲框架",
+            "pluginManager": "外掛管理",
             "tools": "工具",
             "logs": "日誌"
         },
         "descriptions": {
+            "modder": "編輯 Spine 貼圖與部件。可從 Mod Preview 開啟目前的素材。",
             "modPreview": "預覽模組和瀏覽官方資源所需的工具。",
             "datingInteractions": "管理遊戲中的官方原生約會入口。",
             "costumeSkins": "在遊戲中依照對應設定替換角色服裝外觀。",
@@ -1027,11 +1109,16 @@
                 "enableOtherVersionsWarning": "其他版本可能會與 BrownDustX 產生相容性問題。若遇到問題，請在回報前先切換回推薦版本。",
                 "actions": {
                     "install": "安裝",
-                    "retry": "重試"
+                    "retry": "重試",
+                    "openReleasesPage": "開啟 GitHub Releases"
                 }
             }
         },
         "errors": {
+            "directoryChanged": "遊戲目錄已切換，未儲存先前的修改。",
+            "rollbackIncomplete": "部分檔案無法還原。備份位置和錯誤詳情為 {details}",
+            "versionMismatch": "檔案版本與安裝紀錄或所選版本不符，已取消操作。",
+            "missingManifest": "找不到安裝紀錄，已取消解除安裝。",
             "gamePathNotSet": "尚未設定遊戲路徑。",
             "bepinexNotInstalled": "尚未安裝 BepInEx，請先安裝 BepInEx。",
             "invalidArchive": "無效的壓縮檔。",
@@ -1059,9 +1146,11 @@
         },
         "fileDialog": {
             "archiveFilter": "壓縮檔",
+            "modPreviewFilter": "執行檔或壓縮檔",
             "bepinexTitle": "選擇 BepInEx 壓縮檔",
             "browndustxTitle": "選擇 BrownDustX 壓縮檔",
-            "configManagerTitle": "選擇 Configuration Manager 壓縮檔"
+            "configManagerTitle": "選擇 Configuration Manager 壓縮檔",
+            "modPreviewTitle": "選擇 BD2ModPreview 執行檔或壓縮檔"
         },
         "canRemoveReasons": {
             "VersionMismatch": "在 BD2ModManager 之外安裝",
@@ -1294,59 +1383,77 @@
                 "downloading": "正在下載…",
                 "downloadProgress": "正在下載 {percent}%",
                 "installing": "正在安裝…"
-            }
-        },
-        "experimental": {
-            "label": "實驗性功能",
-            "sections": {
-                "migration": {
-                    "title": "從舊版本匯入",
-                    "profiles": {
-                        "title": "設定檔",
-                        "description": "選擇要從 v3.2.4 或更早版本匯入的設定檔。",
-                        "selectPlaceholder": "選擇要匯入的設定檔"
-                    },
-                    "modAuthors": {
-                        "title": "模組作者",
-                        "description": "從 v3.2.4 或更早版本匯入模組作者。"
-                    },
-                    "actions": {
-                        "importProfiles": "匯入設定檔",
-                        "importModAuthors": "匯入模組作者",
-                        "searchProfiles": "搜尋設定檔"
-                    },
-                    "confirmations": {
-                        "importModAuthors": {
-                            "title": "匯入模組作者？",
-                            "message": "確定要從舊版本匯入模組作者嗎？這將用舊版本的作者名稱覆蓋現有模組的作者名稱。此操作無法復原。",
-                            "actions": {
-                                "importModAuthors": "匯入模組作者",
-                                "cancel": "取消"
-                            }
-                        }
-                    },
-                    "notifications": {
-                        "importProfilesSuccess": {
-                            "title": "設定檔已匯入",
-                            "message": "設定檔已成功從舊版本匯入。"
-                        },
-                        "importModAuthorsSuccess": {
-                            "title": "模組作者已匯入",
-                            "message": "模組作者已成功從舊版本匯入。"
-                        },
-                        "noProfilesToImport": {
-                            "title": "沒有可匯入的設定檔",
-                            "message": "在舊版本中未找到可匯入的設定檔。"
-                        },
-                        "noProfilesSelected": {
-                            "title": "未選擇任何設定檔",
-                            "message": "請至少選擇一個要匯入的設定檔。"
-                        },
-                        "noModAuthorsToImport": {
-                            "title": "沒有可匯入的 Mod 作者",
-                            "message": "在舊版本中找不到可匯入的 Mod 作者。"
-                        }
-                    }
+            },
+            "gameUpdater": {
+                "title": "遊戲用戶端與資源更新",
+                "description": "透過官方完整包自動備份更新用戶端，並將 Unity 遊戲資源預下載與驗證至共用快取。",
+                "updateBadge": "可更新",
+                "gameRunningWarning": "偵測到遊戲或啟動器正在執行，請先關閉後再更新用戶端或預下載資源。",
+                "cancelling": "正在取消...",
+                "channels": {
+                    "pc": "獨立 PC 版 (10000002)",
+                    "pc2": "獨立 PC 版 (10000003)",
+                    "gpg": "Google Play 版 (10000001)"
+                },
+                "voices": {
+                    "auto": "自動（跟隨遊戲設定）",
+                    "jp": "日語配音 (jp)",
+                    "kr": "韓語配音 (kr)",
+                    "all": "全部配音（日語 + 韓語）"
+                },
+                "options": {
+                    "channel": "安裝渠道",
+                    "voice": "配音語言",
+                    "jobs": "下載並行數"
+                },
+                "client": {
+                    "title": "棕色塵埃 2 用戶端",
+                    "notChecked": "點擊檢查更新以核對本機版本與官方補丁。",
+                    "upToDate": "已是最新官方補丁 ({build})",
+                    "updateAvailable": "發現新官方補丁 {build}（約 {size}）",
+                    "downloadingDetail": "正在下載完整包：{downloaded} / {total}（{speed}）",
+                    "verifying": "正在驗證雙層壓縮包與本機官方檔案...",
+                    "applying": "正在備份原檔案並套用用戶端更新...",
+                    "updateAction": "更新用戶端",
+                    "backupLocation": "本次備份位於：{path}"
+                },
+                "resources": {
+                    "title": "遊戲內資源預下載",
+                    "notChecked": "檢查更新後將統計目前目錄缺少的 Unity 資源包。",
+                    "upToDate": "共用快取已就緒（{cached}/{total} 包）",
+                    "missingSummary": "缺少 {missing}/{total} 包（約 {size}）",
+                    "needsGameRefresh": "請先啟動遊戲進入下載確認頁重新整理資源目錄，再關閉遊戲後重新檢查。",
+                    "downloadingDetail": "正在下載 {completed}/{total} 包 · {downloaded} / {totalSize}（{speed}）",
+                    "verifying": "正在驗證共用快取檔案（MD5）...",
+                    "downloadAction": "補齊資源",
+                    "verifyAction": "驗證快取",
+                    "pick": "選擇快取目錄",
+                    "resetPath": "使用預設目錄",
+                    "defaultPath": "預設位置：{path}",
+                    "move": "將共用快取移至以下位置？\n{path}\n遊戲仍透過磁碟根目錄的連接點存取快取。跨磁碟複製會保留備份。完成前請勿啟動遊戲或關閉管理器。",
+                    "moving": "正在設定快取目錄，請勿關閉管理器。",
+                    "backup": "舊快取備份：{path}",
+                    "invalid": "請檢查遊戲安裝路徑與快取目錄，選擇有效的本機資料夾。",
+                    "busy": "請關閉遊戲與啟動器，並等候更新完成。",
+                    "occupied": "目標目錄已有檔案，請選擇其他空目錄。",
+                    "io": "移動失敗，請檢查權限、磁碟空間與目錄連接支援。",
+                    "rollback": "還原失敗，啟動遊戲前請檢查快取與備份。",
+                    "cacheDir": "共用快取：{path}"
+                },
+                "notifications": {
+                    "clientUpdatedTitle": "遊戲用戶端已更新",
+                    "clientUpdatedMessage": "已更新至 v{version}（{build}）。",
+                    "resourcesUpdatedTitle": "遊戲資源驗證通過",
+                    "resourcesUpdatedMessage": "共 {total} 個資源包已全部就緒。"
+                },
+                "errors": {
+                    "missingRegistry": "找不到 {channel}（{ssn}）通路的 BrownDust II 啟動器登錄機碼。請先執行一次官方啟動器，或切換至實際安裝的通路。",
+                    "missingDirectory": "{channel}（{ssn}）通路指向的遊戲安裝目錄不存在：{path}。請執行官方啟動器修復路徑，或切換至實際安裝的通路。",
+                    "incompleteInstallation": "遊戲安裝不完整，在 {path} 缺少 {file}。",
+                    "channelMismatch": "目前選擇的通路與遊戲登錄安裝目錄不符：{path}，請嘗試切換通路。",
+                    "serviceMismatch": "launcher.settings 中的通路設定不符：預期為 {expected}，實際為 {actual}。",
+                    "packageMismatch": "{path} 中的版本套件不符：預期僅為 {expected}。",
+                    "closeGameFirst": "請先關閉遊戲與官方啟動器：{processes}"
                 }
             }
         },
@@ -1400,6 +1507,7 @@
             "CheckFailed": "檢查 Mod Preview 更新失敗。{reason}",
             "ReleaseFileNotFound": "此版本不包含 BD2ModPreview.exe。",
             "InstallationPathNotFound": "找不到 Mod Preview 安裝路徑。",
+            "InvalidExecutable": "所選檔案不是有效的 BD2ModPreview.exe 或未包含該執行檔的壓縮檔。",
             "DownloadFailed": "下載 Mod Preview 失敗。{reason}",
             "SaveFailed": "無法將 Mod Preview 儲存至「{path}」。{reason}"
         },
@@ -1543,46 +1651,5 @@
         "unmanaged": "此模組位於遊戲資料夾中，但未由 BD2MM 管理，無法在此啟用或停用。",
         "noDescription": "未提供描述。",
         "unmanagedButInStaging": "此模組已在遊戲資料夾中，但非由 BD2MM 安裝，啟用後同步也不會變更它。請使用「同步並刪除非託管模組」進行替換。"
-    },
-    "interactionsTab": {
-        "title": "約會互動",
-        "description": "為每位角色個別設定官方原生約會入口。",
-        "management": "約會互動管理",
-        "managementHelp": "停用後恢復遊戲原有清單，並保留所選設定。儲存後重新進入約會介面即可生效。",
-        "managementToggle": "約會互動管理總開關",
-        "native": "官方原生入口",
-        "nativeToggle": "官方原生入口總開關",
-        "nativeHelp": "在遊戲左側清單顯示已啟用的官方約會入口。帳號已有入口的獎勵由遊戲處理。",
-        "configured": "已設定 {count} / {total} 位角色",
-        "plugin": "約會互動外掛 {version}",
-        "characters": "約會角色 · {count} 項",
-        "search": "搜尋角色或服裝",
-        "searchLabel": "搜尋約會角色",
-        "disabledHelp": "管理總開關已停用，下方選擇已保留。",
-        "nativeFor": "{name}的官方原生入口",
-        "configureMods": "設定模組",
-        "configureModsFor": "設定{name}的約會模組",
-        "modsEnabled": "{count} / {total} 已啟用",
-        "empty": "沒有相符的約會角色。",
-        "saveHelp": "入口設定儲存後請重新進入約會介面。模組選擇會自動儲存至目前設定檔，同步後套用至遊戲。",
-        "syncing": "正在同步…",
-        "syncMods": "同步模組",
-        "synced": "模組已同步",
-        "characterMissing": "找不到對應角色資料，請重新整理角色資料後再試。",
-        "modActionFailed": "模組操作失敗",
-        "saved": "已儲存約會互動設定。重新開啟遊戲中的約會介面後生效。"
-    },
-    "skinsTab": {
-        "title": "造型映射",
-        "description": "在遊戲角色小人上方點選 Skin，切換立繪、背景、小人與技能演出。",
-        "toggle": "造型映射總開關",
-        "toggleHelp": "停用後恢復遊戲原有外觀，保留映射和造型選擇。修改後自動儲存並生效。",
-        "plugin": "造型外掛 {version}",
-        "sourceId": "原服裝 ID：{id}",
-        "current": "目前造型",
-        "original": "原版 · {id}",
-        "enable": "啟用 {name}",
-        "autoSaveHelp": "啟停與切換會自動儲存並生效；映射清單會隨應用程式內建設定自動同步。",
-        "autoSaveFailed": "自動儲存失敗：{reason}"
     }
 }

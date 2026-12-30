@@ -23,6 +23,16 @@ pub enum BD2ModType {
     Minigame { id: Option<String> },
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BD2ModGroup {
+    pub id: String,
+    pub name: String,
+    pub part_index: usize,
+    pub part_count: usize,
+    pub part_label: String,
+}
+
 #[derive(Debug, Clone, PartialEq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct BD2Mod {
@@ -35,6 +45,8 @@ pub struct BD2Mod {
     pub enabled: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub author: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mod_group: Option<BD2ModGroup>,
 }
 
 impl Default for BD2Mod {
@@ -48,6 +60,7 @@ impl Default for BD2Mod {
             conflicts_with: Vec::new(),
             enabled: false,
             author: None,
+            mod_group: None,
         }
     }
 }

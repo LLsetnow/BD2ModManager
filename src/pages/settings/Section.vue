@@ -8,11 +8,11 @@ defineProps<{
 </script>
 
 <template>
-    <div class="flex flex-col gap-4">
+    <section class="manager-panel flex flex-col gap-3 pb-4">
         <div class="flex flex-col gap-1">
-            <span class="text-lg font-semibold text-text-primary">
+            <h2 class="text-base font-semibold text-text-primary">
                 {{ title }}
-            </span>
+            </h2>
             <span v-if="description" class="text-xs text-text-secondary">
                 {{ description }}
             </span>
@@ -20,7 +20,7 @@ defineProps<{
         <div class="flex flex-col gap-2">
             <slot></slot>
         </div>
-    </div>
+    </section>
 </template>
 
 <style scoped></style>

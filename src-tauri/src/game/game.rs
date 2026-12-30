@@ -5,7 +5,7 @@ use serde::Serialize;
 use tauri::AppHandle;
 
 use crate::{
-    game::installer::{migrate_old_manifest, read_manifest},
+    game::installer::{Component, read_manifest},
     utils::misc::{compare_versions, get_dll_version},
 };
 
@@ -136,13 +136,7 @@ pub fn get_bepinex_version(app_handle: &AppHandle, game_path: &PathBuf) -> Optio
     let bepinex_dll_path = game_path.join("BepInEx").join("core").join("BepInEx.dll");
     let bepinex_version = get_dll_version(&bepinex_dll_path);
 
-    let _ = migrate_old_manifest(
-        app_handle,
-        game_path.join("BepInEx/.bd2mm_bepinex_manifest.json"),
-        "BepInEx",
-    );
-
-    let manifest = read_manifest(app_handle, "BepInEx").unwrap_or_default();
+    let manifest = read_manifest(app_handle, game_path, Component::Framework).unwrap_or_default();
     let manifest_version = manifest.get("version").and_then(|v| v.as_str());
 
     let can_remove: CanRemove = {
@@ -150,10 +144,7 @@ pub fn get_bepinex_version(app_handle: &AppHandle, game_path: &PathBuf) -> Optio
             (&bepinex_version, manifest_version),
             (Some(installed), Some(recorded)) if installed == recorded
         ) {
-            let bdx_dll = game_path.join("BepInEx/plugins/BrownDustX/lynesth.bd2.browndustx.dll");
-            let cm_dll = game_path.join("BepInEx/plugins/ConfigurationManager/ConfigurationManager.dll");
-
-            if bdx_dll.exists() || cm_dll.exists() {
+            if !super::installer::dependent_plugins(game_path).is_empty() {
                 CanRemove::No("PluginsInstalled".to_string())
             } else {
                 CanRemove::Yes
@@ -200,13 +191,7 @@ pub fn get_browndustx_version(
     let bdx_dll_path = game_path.join("BepInEx/plugins/BrownDustX/lynesth.bd2.browndustx.dll");
     let bdx_version = get_dll_version(&bdx_dll_path);
 
-    let _ = migrate_old_manifest(
-        app_handle,
-        game_path.join("BepInEx/plugins/BrownDustX/.bd2mm_bdx_manifest.json"),
-        "BrownDustX",
-    );
-
-    let manifest = read_manifest(app_handle, "BrownDustX").unwrap_or_default();
+    let manifest = read_manifest(app_handle, game_path, Component::BrownDustX).unwrap_or_default();
     let manifest_version = manifest.get("version").and_then(|v| v.as_str());
 
     let can_remove: CanRemove = if !bdx_dll_path.exists() {
@@ -272,13 +257,7 @@ pub fn get_configmanager_version(
         game_path.join("BepInEx/plugins/ConfigurationManager/ConfigurationManager.dll");
     let cm_version = get_dll_version(&cm_dll_path);
 
-    let _ = migrate_old_manifest(
-        app_handle,
-        game_path.join("BepInEx/plugins/ConfigurationManager/.bd2mm_configmanager_manifest.json"),
-        "ConfigurationManager",
-    );
-
-    let manifest = read_manifest(app_handle, "ConfigurationManager").unwrap_or_default();
+    let manifest = read_manifest(app_handle, game_path, Component::ConfigurationManager).unwrap_or_default();
     let manifest_version = manifest.get("version").and_then(|v| v.as_str());
 
     let can_remove: CanRemove = if !cm_dll_path.exists() {

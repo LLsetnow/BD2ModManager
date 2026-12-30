@@ -1,15 +1,16 @@
 use std::{
     collections::HashMap,
-    fs::{create_dir, read_to_string, File},
+    fs::{create_dir, read_to_string},
     io::Write,
     path::PathBuf,
 };
 
 use chrono::Utc;
-use log::{error, info, warn, debug};
+use log::{debug, error, info, warn};
 use tempfile::NamedTempFile;
 
 use crate::profiles::types::{Profile, ProfileError};
+use crate::utils::archive::check_destination;
 
 use std::fs::read_dir;
 
@@ -43,85 +44,55 @@ impl ProfileManager {
         };
 
         self._create_profile_json(&default_profile)?;
-        self.profiles
-            .insert(default_profile.id.clone(), default_profile);
+        self.profiles.insert(default_profile.id.clone(), default_profile);
         Ok(())
     }
 
-    fn _create_profile_json(&mut self, profile: &Profile) -> Result<(), ProfileError> {
-        let mut path = self.directory.clone();
-        path.push(format!("{}.json", profile.id));
-
-        if path.exists() {
-            error!("Profile JSON already exists: {:?}", path);
-            return Err(ProfileError::ProfileAlreadyExists {
-                profile_name: profile.name.clone(),
+    fn profile_path(&self, id: &str) -> Result<PathBuf, ProfileError> {
+        if id.is_empty() || id.contains(['/', '\\']) {
+            return Err(ProfileError::ProfileNotFound {
+                profile_id: id.into(),
             });
         }
+        let name = format!("{id}.json");
+        check_destination(&self.directory, &name)?;
+        Ok(self.directory.join(name))
+    }
 
-        info!("Creating Profile -> {:?}", path);
-
-        let file = File::create(&path).map_err(|source| {
-            error!("Failed to create profile JSON '{}': {:?}", profile.name, source);
-            ProfileError::CreateFailed {
-                profile_name: profile.name.clone(),
-                source,
-            }
-        })?;
-
-        serde_json::to_writer_pretty(&file, profile).map_err(|source| {
-            error!("Failed to write profile JSON '{}': {:?}", profile.name, source);
-            ProfileError::SerializeFailed {
-                profile_name: profile.name.clone(),
-                source,
-            }
-        })?;
-
-        info!("Profile created successfully -> {:?}", profile);
-
-        Ok(())
+    fn _create_profile_json(&self, profile: &Profile) -> Result<(), ProfileError> {
+        self.write_profile(profile, true)
     }
 
     pub fn save_profile(&self, profile: &Profile) -> Result<(), ProfileError> {
-        let mut path = self.directory.clone();
-        path.push(format!("{}.json", profile.id));
+        self.write_profile(profile, false)
+    }
 
-        info!("Saving Profile -> {:?}", path);
-
-        let mut tmp = NamedTempFile::new_in(path.parent().unwrap()).map_err(|source| {
-            error!(
-                "Failed to create temporary file for profile '{}': {:?}",
-                profile.name, source
-            );
-            ProfileError::SaveFailed {
-                profile_name: profile.name.clone(),
-                source,
-            }
-        })?;
-
-        serde_json::to_writer_pretty(&mut tmp, profile).map_err(|source| {
-            error!("Failed to write profile json {:?}: {}", path, source);
-            ProfileError::SerializeFailed {
-                profile_name: profile.name.clone(),
-                source,
-            }
-        })?;
-
-        tmp.flush().map_err(|source| {
-            error!("Failed to flush profile json {:?}: {}", path, source);
-            ProfileError::SaveFailed {
-                profile_name: profile.name.clone(),
-                source,
-            }
-        })?;
-
-        tmp.persist(&path).map_err(|e| ProfileError::SaveFailed {
+    fn write_profile(&self, profile: &Profile, create: bool) -> Result<(), ProfileError> {
+        let path = self.profile_path(&profile.id)?;
+        let mut tmp = NamedTempFile::new_in(&self.directory)?;
+        serde_json::to_writer_pretty(&mut tmp, profile).map_err(|source| ProfileError::SerializeFailed {
             profile_name: profile.name.clone(),
-            source: e.error,
+            source,
         })?;
-
-        info!("Profile saved successfully -> {:?}", profile);
-
+        tmp.flush()?;
+        tmp.as_file().sync_all()?;
+        let saved = if create {
+            tmp.persist_noclobber(path)
+        } else {
+            tmp.persist(path)
+        };
+        saved.map_err(|e| {
+            if create && e.error.kind() == std::io::ErrorKind::AlreadyExists {
+                ProfileError::ProfileAlreadyExists {
+                    profile_name: profile.name.clone(),
+                }
+            } else {
+                ProfileError::SaveFailed {
+                    profile_name: profile.name.clone(),
+                    source: e.error,
+                }
+            }
+        })?;
         Ok(())
     }
 
@@ -151,12 +122,22 @@ impl ProfileManager {
                 .for_each(|profile_path| {
                     let path = profile_path.path();
 
+                    let Some(stem) = path.file_stem().and_then(|s| s.to_str()) else {
+                        return;
+                    };
+                    if self.profile_path(stem).is_err() || !path.is_file() {
+                        return;
+                    }
                     debug!("Profile found {:?}", path);
 
                     if let Ok(data) = read_to_string(&path) {
                         match serde_json::from_str::<Profile>(&data) {
                             Ok(mut profile) => {
-                                info!("Profile {} ({}) was loaded.", profile.name, profile.id);
+                                if profile.id != stem {
+                                    warn!("Skipping profile with mismatched file name: {:?}", path);
+                                    return;
+                                }
+                                info!("Loaded profile {}", profile.id);
 
                                 profile.enabled_mods = profile
                                     .enabled_mods
@@ -225,8 +206,8 @@ impl ProfileManager {
             profile = Profile::new(name, desc, enabled_mods, created);
         }
 
-        self.save_profile(&profile)?;
-        self.profiles.insert(profile.id.clone(), profile.clone());
+        self._create_profile_json(&profile)?;
+        self.profiles.insert(profile.id.clone(), profile);
         Ok(())
     }
 
@@ -235,9 +216,7 @@ impl ProfileManager {
             return Err(ProfileError::CannotDeleteDefault);
         }
 
-        if (profile_id == self.active_profile_id.clone().unwrap_or_default())
-            && (self.profiles.len() > 1)
-        {
+        if (profile_id == self.active_profile_id.clone().unwrap_or_default()) && (self.profiles.len() > 1) {
             self.set_active_profile(Self::DEFAULT_PROFILE_ID.to_string())?;
         }
 
@@ -248,8 +227,7 @@ impl ProfileManager {
                 profile_id: profile_id.clone(),
             })?;
 
-        let mut path = self.directory.clone();
-        path.push(format!("{}.json", profile.id));
+        let path = self.profile_path(&profile.id)?;
 
         if !path.exists() {
             error!(
@@ -277,14 +255,17 @@ impl ProfileManager {
         name: String,
         description: Option<String>,
     ) -> Result<(), ProfileError> {
-        if let Some(profile) = self.profiles.get_mut(&profile_id) {
-            profile.name = name;
-            profile.description = description.unwrap_or_default();
-        } else {
-            return Err(ProfileError::ProfileNotFound { profile_id });
-        }
-
-        self.save_profile(self.profiles.get(&profile_id).unwrap())?;
+        let mut profile =
+            self.profiles
+                .get(&profile_id)
+                .cloned()
+                .ok_or_else(|| ProfileError::ProfileNotFound {
+                    profile_id: profile_id.clone(),
+                })?;
+        profile.name = name;
+        profile.description = description.unwrap_or_default();
+        self.save_profile(&profile)?;
+        self.profiles.insert(profile_id, profile);
         Ok(())
     }
 
@@ -303,26 +284,29 @@ impl ProfileManager {
             return Err(ProfileError::ProfileNotFound { profile_id });
         }
 
-        self.active_profile_id = Some(profile_id.clone());
-
-        let mut changed_profiles = Vec::new();
+        // Publish the selection only after every changed file has been saved.
+        let mut saved = Vec::new();
+        for original in self.profiles.values() {
+            let active = original.id == profile_id;
+            if original.active == active {
+                continue;
+            }
+            let mut changed = original.clone();
+            changed.active = active;
+            if let Err(error) = self.save_profile(&changed) {
+                for previous in saved {
+                    if let Err(rollback) = self.save_profile(previous) {
+                        error!("Failed to restore profile state: {rollback}");
+                    }
+                }
+                return Err(error);
+            }
+            saved.push(original);
+        }
         for profile in self.profiles.values_mut() {
-            let should_be_active = profile.id == profile_id;
-            if profile.active != should_be_active {
-                profile.active = should_be_active;
-                changed_profiles.push(profile.clone());
-            }
+            profile.active = profile.id == profile_id;
         }
-
-        for profile in changed_profiles {
-            if let Err(e) = self.save_profile(&profile) {
-                error!(
-                    "Failed to save profile '{}' when setting active profile: {}",
-                    profile.name, e
-                );
-            }
-        }
-
+        self.active_profile_id = Some(profile_id);
         Ok(())
     }
 
@@ -359,10 +343,18 @@ impl ProfileManager {
         }
     }
 
-    pub fn clean_missing_mods(&mut self, profile_id: String, staging_dir: &PathBuf) -> Result<usize, ProfileError> {
-        let mut profile = self.profiles.get(&profile_id).cloned().ok_or_else(|| {
-            ProfileError::ProfileNotFound { profile_id: profile_id.clone() }
-        })?;
+    pub fn clean_missing_mods(
+        &mut self,
+        profile_id: String,
+        staging_dir: &PathBuf,
+    ) -> Result<usize, ProfileError> {
+        let mut profile =
+            self.profiles
+                .get(&profile_id)
+                .cloned()
+                .ok_or_else(|| ProfileError::ProfileNotFound {
+                    profile_id: profile_id.clone(),
+                })?;
 
         read_dir(staging_dir)?;
 
@@ -399,5 +391,49 @@ impl ProfileManager {
                 );
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mismatched_profile_is_ignored_and_preserved() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut manager = ProfileManager::new(dir.path().into());
+        let mut fixture = Profile::new("Copy".into(), String::new(), vec![], None);
+        fixture.active = true;
+        let original = serde_json::to_vec(&fixture).unwrap();
+        let path = dir.path().join("backup.json");
+        std::fs::write(&path, &original).unwrap();
+        manager.load_profiles().unwrap();
+        assert_eq!(manager.get_profiles().len(), 1);
+        assert_eq!(manager.active_profile_id.as_deref(), Some("default"));
+        assert_eq!(std::fs::read(path).unwrap(), original);
+    }
+
+    #[test]
+    fn failed_profile_edit_and_switch_leave_memory_unchanged() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut manager = ProfileManager::new(dir.path().into());
+        manager.load_profiles().unwrap();
+        manager
+            .create_profile("New".into(), None, None, None, None)
+            .unwrap();
+        let id = manager
+            .profiles
+            .keys()
+            .find(|id| *id != "default")
+            .unwrap()
+            .clone();
+        let path = manager.profile_path(&id).unwrap();
+        std::fs::remove_file(&path).unwrap();
+        std::fs::create_dir(path).unwrap();
+        assert!(manager.edit_profile(id.clone(), "Changed".into(), None).is_err());
+        assert!(manager.set_active_profile(id.clone()).is_err());
+        assert_eq!(manager.profiles[&id].name, "New");
+        assert_eq!(manager.active_profile_id.as_deref(), Some("default"));
+        assert!(manager.profiles["default"].active);
     }
 }

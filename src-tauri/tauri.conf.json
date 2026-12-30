@@ -1,12 +1,18 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "BD2ModManager",
-  "version": "4.3.8",
+  "version": "4.3.15",
   "identifier": "com.bruhnn.BD2ModManager",
   "build": {
-    "beforeDevCommand": "npm run dev",
+    "beforeDevCommand": {
+      "script": "node ./node_modules/vite/bin/vite.js",
+      "cwd": ".."
+    },
     "devUrl": "http://localhost:1421",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": {
+      "script": "npm run build",
+      "cwd": ".."
+    },
     "frontendDist": "../dist"
   },
   "app": {
@@ -27,7 +33,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https://api.github.com; img-src 'self' asset: http://asset.localhost bd2assets: http://bd2assets.localhost",
+      "csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self' http://bd2page.localhost; style-src 'self' http://bd2page.localhost; connect-src 'self' ipc: http://ipc.localhost https://api.github.com; img-src 'self' asset: http://asset.localhost bd2assets: http://bd2assets.localhost",
       "assetProtocol": {
         "enable": true,
         "scope": [

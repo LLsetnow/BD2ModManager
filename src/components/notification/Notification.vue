@@ -101,7 +101,7 @@ function handleMouseLeave() {
 </script>
 
 <template>
-    <div :class="[
+    <div :role="notification.type === 'error' ? 'alert' : 'status'" :class="[
         'w-fit max-w-[calc(100vw-2rem)] sm:max-w-3xl',
         'rounded-md border border-border-default bg-surface-popover shadow-lg text-sm overflow-hidden'
     ]" @mouseenter="handleMouseEnter" @mouseleave="handleMouseLeave">
@@ -173,7 +173,7 @@ function handleMouseLeave() {
                 </button>
             </div>
 
-            <button v-if="notification.closable !== false" @click="close"
+            <button v-if="notification.closable !== false" :aria-label="$t('common.actions.close')" @click="close"
                 class="text-text-secondary self-center hover:text-text-primary transition-colors shrink-0 cursor-pointer">
                 <X class="w-4 h-4" />
             </button>

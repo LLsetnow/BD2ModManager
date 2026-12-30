@@ -7,6 +7,7 @@ mod state;
 mod ipc;
 mod interactions;
 mod skins;
+mod plugin_pages;
 
 pub mod config;
 pub mod errors;
@@ -50,6 +51,9 @@ pub fn run() {
             .expect("no main window")
             .set_focus();
         }))
+        .register_uri_scheme_protocol("bd2page", |ctx, request| {
+            plugin_pages::asset(ctx.app_handle(), request.uri().path())
+        })
         .register_uri_scheme_protocol("bd2assets", |ctx, request| {
             // standing/065001,065002
             // standing/065001
@@ -138,8 +142,8 @@ pub fn run() {
 
             let app_handle = app.app_handle();
 
-            let mut config = BD2Config::new(app_handle.clone());
-            config.load_config();
+            let mut config = BD2Config::new();
+            config.load_config()?;
             if let Err(error) = config.ensure_default_asset_library() {
                 log::warn!("Failed to create the default asset library directory: {error}");
             }
@@ -159,8 +163,7 @@ pub fn run() {
                         .update_config(PartialAppConfig {
                             staging_directory: Some(staging_dir.to_string_lossy().to_string()),
                             ..Default::default()
-                        })
-                        .expect("Failed to update config with default staging directory");
+                        })?;
 
                     staging_dir
                 }
@@ -260,6 +263,8 @@ pub fn run() {
             game::commands::get_configmanager_version,
             game::commands::get_bundled_game_plugins,
             game::commands::sync_bundled_game_plugins,
+            plugin_pages::plugin_page,
+            plugin_pages::refresh_plugin_page,
             game::commands::check_bundled_plugin_update,
             game::commands::update_bundled_plugin,
             game::commands::check_browndustx_update,
@@ -282,6 +287,7 @@ pub fn run() {
             updater::commands::install_app_update,
             updater::commands::check_for_mod_preview_update,
             updater::commands::download_mod_preview,
+            updater::commands::install_mod_preview_from_file,
             updater::commands::uninstall_mod_preview,
             updater::modder::is_modder_installed,
             updater::modder::get_modder_version,
@@ -290,6 +296,12 @@ pub fn run() {
             updater::modder::uninstall_modder,
             updater::modder::launch_modder,
             updater::commands::update_game_data,
+            updater::commands::shared_cache_location,
+            updater::commands::set_shared_cache_location,
+            updater::commands::check_game_update,
+            updater::commands::run_game_client_update,
+            updater::commands::run_game_resources_update,
+            updater::commands::cancel_game_update,
             // migration
             migrate::commands::get_legacy_profiles,
             migrate::commands::import_legacy_profiles,
@@ -301,6 +313,7 @@ pub fn run() {
             themes::commands::delete_user_theme,
             // utils
             utils::commands::is_folder,
+            utils::commands::open_directory,
             utils::commands::path_exists,
             utils::commands::is_portable,
             utils::commands::get_user_locale,

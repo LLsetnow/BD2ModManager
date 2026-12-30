@@ -30,8 +30,8 @@ const attrs = useAttrs()
 
 const SIZES = {
   sm: 'h-7 px-2.5 text-xs rounded-sm',
-  md: 'h-8 px-3 text-sm rounded-sm',
-  lg: 'h-12 px-4 text-sm rounded-sm',
+  md: 'h-control px-3 text-sm rounded-control',
+  lg: 'h-12 px-4 text-sm rounded-lg',
 }
 
 const showClear = computed(
@@ -53,9 +53,10 @@ const showIconRight = computed(() => props.iconRight && !showClear.value)
         v-model="searchQuery"
         v-bind="attrs"
         :placeholder="placeholder"
+        :aria-label="(attrs['aria-label'] as string) || label || placeholder"
+        :aria-invalid="error || undefined"
         :disabled="disabled"
         :readonly="readonly"
-        :tabindex="readonly ? -1 : undefined"
         :type="props.type ?? 'text'"
         class="w-full transition-colors
                border bg-surface-input text-text-primary
@@ -99,12 +100,11 @@ const showIconRight = computed(() => props.iconRight && !showClear.value)
         leave-from="opacity-100"
         leave-to="opacity-0"
       >
-        <X
-          class="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4
-                 text-text-secondary cursor-pointer
-                 hover:text-text-primary transition-colors"
-          @click="searchQuery = ''"
-        />
+        <button type="button" class="absolute right-1 grid size-6 place-items-center rounded-control
+          text-text-secondary cursor-pointer hover:bg-state-hover hover:text-text-primary"
+          :aria-label="$t('common.actions.clearInput')" @click="searchQuery = ''">
+          <X class="size-4" />
+        </button>
       </TransitionRoot>
     </div>
   </div>

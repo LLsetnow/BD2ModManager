@@ -4,6 +4,49 @@
         "versionLabel": "Versão",
         "changelog": "Alterações",
         "allReleases": "Todas as versões",
+        "release4315": {
+            "title": "Importação de mods e instalação de plugins mais seguras",
+            "description": "Falhas na importação preservam os arquivos existentes. Se a instalação ou remoção de um plugin falhar, o gerenciador tentará restaurar os arquivos e registros de instalação originais.",
+            "channels": "Adicionamos a detecção do PC2 e melhoramos a identificação das pastas de instalação de PC, PC2 e GPG.",
+            "verification": "A assinatura e a versão do BrownDustX agora são verificadas tanto na instalação manual online quanto nas atualizações automáticas.",
+            "interfaceChanges": "Atualizamos a seleção de visuais e padronizamos os botões, as caixas de diálogo e as mensagens de erro."
+        },
+        "release4314": {
+            "title": "Correções do Atualizador e Seleção de Skins",
+            "description": "Preserva suas skins selecionadas ao desativar mapeamentos e melhora a confiabilidade da verificação do cliente e do download do BD2ModPreview.",
+            "clientCheck": "O atualizador do jogo seleciona automaticamente o canal instalado válido, diferencia pasta ausente de executável ausente e exibe instruções localizadas.",
+            "modPreview": "Os downloads do BD2ModPreview agora seguem proxies do Windows/PAC, usam download direto/em fluxo único como fallback e permitem instalação local por .exe/.zip ou arrastar e soltar."
+        },
+        "release4313": {
+            "title": "Gerenciador de plugins",
+            "description": "Verifique atualizações de plugins, páginas de configuração e dados nos cartões do carregador de mods.",
+            "skins": "Suporte a 21 mapeamentos de visuais, preservando escolhas e animações do lobby.",
+            "settings": "Removida a aba experimental e os controles de importação de versões antigas."
+        },
+        "release4312": {
+            "title": "Lótus Carmesim de Sylvia",
+            "description": "A skin Lótus Carmesim está disponível para Sylvia Rainha da Espada. O visual original permanece selecionado por padrão.",
+            "owned": "O plugin de skins 0.1.4 deixa o jogo gerenciar as skins adquiridas para evitar blocos brancos nos retratos."
+        },
+        "release4311": {
+            "cacheTitle": "Escolha o local do cache compartilhado",
+            "cacheDescription": "Mova o cache nas configurações de atualização do jogo. Por padrão, ele fica na pasta superior à do jogo. Ao mudar de unidade, a cópia é verificada e um backup é mantido.",
+            "dating": "Gerencie mods de encontro com várias partes em conjuntos. A ativação inteligente ignora conjuntos incompletos."
+        },
+        "release4310": {
+            "game24112Title": "Suporte ao Jogo 2.41.12: Novo Encontro e Dois Mapeamentos de Skins",
+            "game24112Description": "Adicionada a entrada de encontro #24 (Eleaneer - Shadow Bunny, 061103) e dois novos mapeamentos de skins da versão 2.41.12 (004202 → 004292, 068002 → 068092), cobrindo agora 24 encontros e 19 mapeamentos de skins.",
+            "datingAndSkinsBackfill": "As configurações existentes de encontros e skins recebem automaticamente as novas entradas sem sobrescrever opções salvas.",
+            "pluginCompat": "Compatível com BD2PreviewInteractions v0.5.6 (fallback de animações _v3/_v2), BD2CostumeSkins v0.1.3 e BrownDustX v2.41.12.1.",
+            "devLaunchAndPortable": "Aprimorados o script de inicialização do Windows e a feature portable para garantir o empacotamento do frontend."
+        },
+        "release439": {
+            "smartEnableTitle": "Ativação Inteligente na aba Personagens",
+            "smartEnableDescription": "Adicionado o botão Ativação Inteligente à esquerda de Ocultar Filtros na aba Personagens. Mantém os slots já ativos e ativa automaticamente um mod por slot vazio sem conflitos.",
+            "skinMappingLiberta": "Adicionado o mapeamento integrado de Liberta · Onsen Manager → Hedonist (003802 → 003892) com preenchimento automático em configurações existentes.",
+            "skinEnableAll": "Adicionados contadores e botão Ativar todos na aba Mapeamentos de skins.",
+            "multiModFilter": "Adicionado o filtro extra \"Apenas Personagens com Múltiplos Mods para Escolher\" na aba Personagens."
+        },
         "release438": {
             "pluginManagementTitle": "Instalações unificadas via GitHub e atualizações automáticas",
             "pluginManagementDescription": "BrownDustX, Interações de Encontro, Skins de Traje, BD2ModPreview e BD Modder agora usam o mesmo fluxo de instalação via GitHub, verificação manual e remoção, com atualizações automáticas centralizadas em Configurações → Atualizações.",
@@ -125,7 +168,10 @@
         }
     },
     "common": {
+        "pageUnavailable": "Esta página ainda não está disponível.",
         "actions": {
+            "clearInput": "Limpar campo",
+            "more": "Mais ações",
             "openFolder": "Abrir pasta",
             "gridView": "Visualização em grade",
             "listView": "Visualização em lista",
@@ -321,6 +367,9 @@
             "unsyncSuccess": "Mods Removidos com Sucesso"
         },
         "actions": {
+            "minimize": "Minimizar",
+            "maximize": "Maximizar",
+            "restore": "Restaurar janela",
             "github": "GitHub",
             "logs": "Logs"
         }
@@ -369,6 +418,8 @@
         "gameVersion": "Jogo v{version}"
     },
     "modsTab": {
+        "emptyTitle": "Nenhum mod para exibir",
+        "emptyHint": "Adicione um mod ou ajuste os filtros.",
         "unmanagedNotice": {
             "message": "Você tem mods não gerenciados",
             "title": "Mods não gerenciados",
@@ -447,7 +498,8 @@
                 "previewMod": "Visualizar Mod",
                 "previewModShortcut": "Duplo Clique",
                 "migrateModId": "Copiar e migrar ID do personagem…"
-            }
+            },
+            "partBadge": "Parte {index}/{total}"
         },
         "confirmations": {
             "syncMods": {
@@ -752,6 +804,7 @@
                 "hideWomenCharacters": "Ocultar Personagens Femininos",
                 "onlyCharactersWithMods": "Apenas Personagens com Mods",
                 "onlyCharactersWithoutMods": "Apenas Personagens sem Mods",
+                "onlyUnselectedMultiModSlots": "Apenas Personagens com Múltiplos Mods para Escolher",
                 "onlyCollabCharacters": "Apenas Personagens de Colaboração"
             },
             "releasePeriod": {
@@ -768,9 +821,19 @@
             }
         },
         "actions": {
+            "smartEnableAll": "Ativação Inteligente",
             "addMod": "Adicionar Mod",
             "installFromZip": "Instalar do ZIP",
             "installFromFolder": "Instalar da Pasta"
+        },
+        "notifications": {
+            "smartEnable": {
+                "title": "Ativação Inteligente",
+                "errorTitle": "Falha na Ativação Inteligente",
+                "enabled": "{enabled} mod(s) ativado(s).",
+                "enabledWithAutoPicked": "{enabled} mod(s) ativado(s) (o primeiro mod foi selecionado automaticamente em {autoPicked} slot(s) com múltiplos mods; você pode trocar manualmente).",
+                "nothingToEnable": "Todos os slots elegíveis na lista atual já estão ativados."
+            }
         },
         "tags": {
             "new": "Novo",
@@ -805,7 +868,11 @@
             "compareAll": "Comparar todos",
             "previewMod": "Visualizar Mod",
             "deleteFromLibrary": "Excluir arquivo original da biblioteca de mods",
-            "manageSkins": "Gerenciar mapeamentos de skins"
+            "manageSkins": "Gerenciar mapeamentos de skins",
+            "partsCount": "{count} partes",
+            "partialEnabled": "Parcial",
+            "expandParts": "Mostrar partes",
+            "collapseParts": "Ocultar partes"
         }
     },
     "profilesTab": {
@@ -919,6 +986,18 @@
         }
     },
     "modLoaderTab": {
+        "pageUpdate": {
+            "checking": "Verificando atualizações…",
+            "updated": "Atualizado. Reabra as configurações para aplicar.",
+            "current": "Versão atualizada.",
+            "unavailable": "Falha ao obter ou verificar a atualização. A versão atual será mantida.",
+            "page": "Página · {result}",
+            "mappings": "Mapeamentos · {result}",
+            "missing": "Pacote não encontrado. Versão atual mantida.",
+            "network": "Falha na solicitação. Tente novamente.",
+            "unsigned": "Assinatura ausente. Atualização ignorada.",
+            "invalid": "Assinatura inválida. Atualização ignorada."
+        },
         "setup": {
             "title": "Configuração inicial · 2 de 2",
             "description": "Instale o BepInEx primeiro, depois o BrownDustX e o Configuration Manager. Baixe o BD2ModPreview obrigatório em Ferramentas. Os plugins de encontros e visuais são opcionais.",
@@ -929,6 +1008,7 @@
         "title": "Carregador de mods",
         "subtitle": "Instale e gerencie o BepInEx, o BrownDustX e o Configuration Manager.",
         "status": {
+            "unavailable": "Estado indisponível",
             "installed": "Instalado",
             "installedButOutdated": "Instalado (Desatualizado)",
             "waitingForGameExit": "Aguardando o jogo fechar",
@@ -941,11 +1021,13 @@
             "costumeSkins": "Substituição de visuais",
             "bundledVersion": "Incluído v{version}",
             "gameDirectory": "Diretório do Jogo: ",
-            "frameworkAndPlugins": "Framework e plugins do jogo",
+            "frameworkAndPlugins": "Estrutura do jogo",
+            "pluginManager": "Gerenciar plugins",
             "tools": "Ferramentas",
             "logs": "Logs"
         },
         "descriptions": {
+            "modder": "Edite texturas e peças do Spine. Abra o recurso atual pelo Mod Preview.",
             "modPreview": "Necessário para visualizar mods e explorar os recursos oficiais.",
             "datingInteractions": "Gerencie as entradas oficiais de encontro exibidas no jogo.",
             "costumeSkins": "Substitua a aparência dos trajes no jogo usando os mapeamentos de visuais.",
@@ -1027,11 +1109,16 @@
                 "enableOtherVersionsWarning": "Outras versões podem causar problemas de compatibilidade com o BrownDustX. Se encontrar problemas, volte para a versão recomendada antes de reportar.",
                 "actions": {
                     "install": "Instalar",
-                    "retry": "Tentar Novamente"
+                    "retry": "Tentar Novamente",
+                    "openReleasesPage": "Abrir GitHub Releases"
                 }
             }
         },
         "errors": {
+            "directoryChanged": "A pasta do jogo mudou. As alterações anteriores não foram salvas.",
+            "rollbackIncomplete": "Não foi possível restaurar todos os arquivos. Local do backup e detalhes do erro — {details}",
+            "versionMismatch": "A versão do arquivo difere da versão registrada ou selecionada. Operação cancelada.",
+            "missingManifest": "Registro de instalação ausente. Desinstalação cancelada.",
             "gamePathNotSet": "O caminho do jogo não está definido.",
             "bepinexNotInstalled": "O BepInEx não está instalado. Instale o BepInEx primeiro.",
             "invalidArchive": "Arquivo compactado inválido.",
@@ -1059,9 +1146,11 @@
         },
         "fileDialog": {
             "archiveFilter": "Arquivos Compactados",
+            "modPreviewFilter": "Arquivos Executáveis ou Compactados",
             "bepinexTitle": "Selecionar Arquivo Compactado do BepInEx",
             "browndustxTitle": "Selecionar Arquivo Compactado do BrownDustX",
-            "configManagerTitle": "Selecionar Arquivo Compactado do Configuration Manager"
+            "configManagerTitle": "Selecionar Arquivo Compactado do Configuration Manager",
+            "modPreviewTitle": "Selecionar Executável ou Arquivo do BD2ModPreview"
         },
         "canRemoveReasons": {
             "VersionMismatch": "Instalado fora do BD2ModManager",
@@ -1294,59 +1383,77 @@
                 "downloading": "Baixando…",
                 "downloadProgress": "Baixando {percent}%",
                 "installing": "Instalando…"
-            }
-        },
-        "experimental": {
-            "label": "Experimental",
-            "sections": {
-                "migration": {
-                    "title": "Importar da Versão Legada",
-                    "profiles": {
-                        "title": "Perfis",
-                        "description": "Selecione os perfis que deseja importar da versão v3.2.4 ou anterior.",
-                        "selectPlaceholder": "Selecione um perfil para importar"
-                    },
-                    "modAuthors": {
-                        "title": "Autores de Mods",
-                        "description": "Importe autores de mods da versão v3.2.4 ou anterior."
-                    },
-                    "actions": {
-                        "importProfiles": "Importar Perfis",
-                        "importModAuthors": "Importar Autores de Mods",
-                        "searchProfiles": "Buscar Perfis"
-                    },
-                    "confirmations": {
-                        "importModAuthors": {
-                            "title": "Importar Autores de Mods?",
-                            "message": "Tem certeza que deseja importar os autores de mods da versão legada? Isso irá sobrescrever os nomes dos autores dos seus mods atuais com os da versão legada. Esta ação não pode ser desfeita.",
-                            "actions": {
-                                "importModAuthors": "Importar Autores de Mods",
-                                "cancel": "Cancelar"
-                            }
-                        }
-                    },
-                    "notifications": {
-                        "importProfilesSuccess": {
-                            "title": "Perfis Importados",
-                            "message": "Os perfis foram importados com sucesso da versão legada."
-                        },
-                        "importModAuthorsSuccess": {
-                            "title": "Autores de Mods Importados",
-                            "message": "Os autores de mods foram importados com sucesso da versão legada."
-                        },
-                        "noProfilesToImport": {
-                            "title": "Nenhum Perfil para Importar",
-                            "message": "Nenhum perfil foi encontrado na versão legada para importar."
-                        },
-                        "noProfilesSelected": {
-                            "title": "Nenhum Perfil Selecionado",
-                            "message": "Selecione pelo menos um perfil para importar."
-                        },
-                        "noModAuthorsToImport": {
-                            "title": "Nenhum Autor de Mod para Importar",
-                            "message": "Nenhum autor de mod foi encontrado na versão legada para importar."
-                        }
-                    }
+            },
+            "gameUpdater": {
+                "title": "Cliente do Jogo e Recursos",
+                "description": "Atualize o cliente oficial de PC com backup automático e pré-carregue os pacotes Unity no cache compartilhado.",
+                "updateBadge": "Atualizar",
+                "gameRunningWarning": "Feche o BrownDust II e o inicializador antes de aplicar atualizações do cliente ou baixar recursos.",
+                "cancelling": "Cancelando...",
+                "channels": {
+                    "pc": "PC Independente (10000002)",
+                    "pc2": "PC Independente (10000003)",
+                    "gpg": "Google Play Games (10000001)"
+                },
+                "voices": {
+                    "auto": "Automático (Seguir Jogo)",
+                    "jp": "Japonês (jp)",
+                    "kr": "Coreano (kr)",
+                    "all": "Todas as Vozes (JP + KR)"
+                },
+                "options": {
+                    "channel": "Canal",
+                    "voice": "Pacote de Voz",
+                    "jobs": "Concorrência"
+                },
+                "client": {
+                    "title": "Cliente BrownDust II",
+                    "notChecked": "Clique em Verificar atualizações para inspecionar a versão instalada.",
+                    "upToDate": "Atualizado (compilação {build})",
+                    "updateAvailable": "Compilação oficial {build} disponível ({size})",
+                    "downloadingDetail": "Baixando pacote: {downloaded} / {total} ({speed})",
+                    "verifying": "Verificando arquivos do pacote e arquivos locais do jogo...",
+                    "applying": "Fazendo backup dos arquivos originais e aplicando atualização...",
+                    "updateAction": "Atualizar Cliente",
+                    "backupLocation": "Backup salvo em: {path}"
+                },
+                "resources": {
+                    "title": "Pré-download de Recursos do Jogo",
+                    "notChecked": "Verifique atualizações para inspecionar os pacotes Unity ausentes.",
+                    "upToDate": "Todos os {cached}/{total} pacotes em cache",
+                    "missingSummary": "Faltam {missing}/{total} pacotes ({size})",
+                    "needsGameRefresh": "Abra o jogo até a tela de confirmação de download para atualizar o catálogo, depois feche o jogo e verifique novamente.",
+                    "downloadingDetail": "Baixando {completed}/{total} pacotes · {downloaded} / {totalSize} ({speed})",
+                    "verifying": "Verificando pacotes em cache (MD5)...",
+                    "downloadAction": "Baixar Recursos",
+                    "verifyAction": "Verificar Cache",
+                    "pick": "Escolher pasta do cache",
+                    "resetPath": "Usar pasta padrão",
+                    "defaultPath": "Padrão: {path}",
+                    "move": "Mover o cache compartilhado para este local?\n{path}\nO jogo usará uma junção na raiz da unidade. A transferência entre unidades mantém um backup. Mantenha o gerenciador aberto e o jogo fechado até o fim.",
+                    "moving": "Configurando o cache. Mantenha o gerenciador aberto.",
+                    "backup": "Backup do cache anterior: {path}",
+                    "invalid": "Verifique os caminhos do jogo e do cache. Escolha uma pasta local válida.",
+                    "busy": "Feche o jogo e o inicializador e aguarde o fim das atualizações.",
+                    "occupied": "Destino ocupado. Escolha uma pasta vazia.",
+                    "io": "Falha ao mover. Verifique permissões, espaço e suporte a junções.",
+                    "rollback": "Falha ao restaurar. Confira o cache e o backup antes de iniciar o jogo.",
+                    "cacheDir": "Cache compartilhado: {path}"
+                },
+                "notifications": {
+                    "clientUpdatedTitle": "Cliente do jogo atualizado",
+                    "clientUpdatedMessage": "Atualizado para v{version} ({build}).",
+                    "resourcesUpdatedTitle": "Recursos do jogo verificados",
+                    "resourcesUpdatedMessage": "Todos os {total} pacotes estão prontos no cache compartilhado."
+                },
+                "errors": {
+                    "missingRegistry": "Entrada de registro do inicializador de BrownDust II não encontrada para {channel} ({ssn}). Abra o inicializador oficial uma vez ou alterne para o canal instalado.",
+                    "missingDirectory": "A pasta de instalação de {channel} ({ssn}) não existe: {path}. Abra o inicializador oficial para reparar o caminho ou alterne para o canal instalado.",
+                    "incompleteInstallation": "Instalação incompleta (ausente: {file}) em {path}.",
+                    "channelMismatch": "O canal selecionado não corresponde ao diretório no registro do jogo: {path}. Tente alternar o canal.",
+                    "serviceMismatch": "Incompatibilidade de canal em launcher.settings: esperado {expected}, encontrado {actual}.",
+                    "packageMismatch": "Incompatibilidade de pacote de versão em {path}: esperado apenas {expected}.",
+                    "closeGameFirst": "Feche o jogo e o inicializador oficial primeiro: {processes}"
                 }
             }
         },
@@ -1400,6 +1507,7 @@
             "CheckFailed": "Falha ao verificar atualizações do Mod Preview. {reason}",
             "ReleaseFileNotFound": "A versão não contém BD2ModPreview.exe.",
             "InstallationPathNotFound": "Não foi possível encontrar o caminho de instalação do Mod Preview.",
+            "InvalidExecutable": "O arquivo selecionado não é um executável BD2ModPreview.exe válido nem um arquivo compactado que o contenha.",
             "DownloadFailed": "Falha ao baixar o Mod Preview. {reason}",
             "SaveFailed": "Falha ao salvar o Mod Preview em \"{path}\". {reason}"
         },
@@ -1543,46 +1651,5 @@
         "unmanaged": "Este mod está na pasta do jogo, mas não é gerenciado pelo BD2MM. Não é possível ativá-lo ou desativá-lo por aqui.",
         "noDescription": "Nenhuma descrição fornecida.",
         "unmanagedButInStaging": "Este mod já está na pasta do jogo, mas não foi instalado pelo BD2MM. A sincronização não o altera, mesmo ativado. Use “Sincronizar e remover não gerenciados” para substituí-lo."
-    },
-    "interactionsTab": {
-        "title": "Interações de encontro",
-        "description": "Configure as entradas oficiais de encontro de cada personagem.",
-        "management": "Gerenciar interações de encontro",
-        "managementHelp": "Desativar restaura a lista original do jogo e mantém suas seleções. Reabra a tela de encontros após salvar.",
-        "managementToggle": "Ativar gerenciamento de encontros",
-        "native": "Entradas nativas oficiais",
-        "nativeToggle": "Ativar entradas nativas oficiais",
-        "nativeHelp": "Mostra as entradas oficiais de encontros ativadas na lista lateral do jogo. O jogo gerencia as recompensas das entradas que sua conta possui.",
-        "configured": "{count} / {total} personagens configurados",
-        "plugin": "Plugin de encontros {version}",
-        "characters": "Personagens de encontro · {count} entradas",
-        "search": "Buscar personagens ou trajes",
-        "searchLabel": "Buscar personagens de encontro",
-        "disabledHelp": "O gerenciamento está desativado. Suas seleções abaixo foram mantidas.",
-        "nativeFor": "Entrada nativa oficial de {name}",
-        "configureMods": "Configurar mods",
-        "configureModsFor": "Configurar mods de encontro de {name}",
-        "modsEnabled": "{count} / {total} ativados",
-        "empty": "Nenhum personagem de encontro encontrado.",
-        "saveHelp": "Reabra a tela de encontros após salvar as entradas. As seleções de mods são salvas automaticamente no perfil atual e aplicadas ao jogo após sincronizar.",
-        "syncing": "Sincronizando…",
-        "syncMods": "Sincronizar mods",
-        "synced": "Mods sincronizados",
-        "characterMissing": "Dados do personagem não encontrados. Atualize os dados e tente novamente.",
-        "modActionFailed": "Falha na operação do mod",
-        "saved": "Configurações de encontro salvas. Reabra a tela de encontros no jogo para aplicá-las."
-    },
-    "skinsTab": {
-        "title": "Mapeamentos de skins",
-        "description": "Clique em Skin acima do personagem no jogo para trocar ilustrações, fundos, modelos e cenas de habilidade.",
-        "toggle": "Ativar mapeamentos de skins",
-        "toggleHelp": "Desativar restaura a aparência original e mantém os mapeamentos e seleções de skins. As alterações são salvas e aplicadas automaticamente.",
-        "plugin": "Plugin de skins {version}",
-        "sourceId": "ID do traje original: {id}",
-        "current": "Skin atual",
-        "original": "Original · {id}",
-        "enable": "Ativar {name}",
-        "autoSaveHelp": "Ativar, desativar e trocar skins são salvos automaticamente. A lista de mapeamentos é sincronizada com o catálogo integrado.",
-        "autoSaveFailed": "Falha ao salvar automaticamente: {reason}"
     }
 }

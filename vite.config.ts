@@ -1,14 +1,24 @@
+import { preparePages } from './scripts/plugin-pages.mjs'
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import tailwindcss from "@tailwindcss/vite";
 import vueDevTools from 'vite-plugin-vue-devtools'
-import svgLoader from 'vite-svg-loader'
 // @ts-expect-error process is a nodejs global
 const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
-  plugins: [vue(), tailwindcss(), vueDevTools(), svgLoader()],
+  plugins: [{
+    name: 'plugin-pages',
+    config() { preparePages() },
+    configureServer(server) {
+      const inputs = preparePages()
+      server.watcher.add(inputs)
+      server.watcher.on('change', file => {
+        if (inputs.includes(file)) preparePages()
+      })
+    }
+  }, vue(), tailwindcss(), vueDevTools()],
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //

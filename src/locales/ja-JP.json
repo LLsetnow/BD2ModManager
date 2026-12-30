@@ -4,6 +4,49 @@
         "versionLabel": "バージョン",
         "changelog": "変更履歴",
         "allReleases": "すべてのリリース",
+        "release4315": {
+            "title": "Mod のインポートとプラグイン管理を改善",
+            "description": "インポートに失敗しても既存のファイルは残ります。プラグインのインストールや削除に失敗した場合は、元のファイルとインストール記録の復元を試みます。",
+            "channels": "PC2 の検出に対応し、PC・PC2・GPG のインストール先の判定を改善しました。",
+            "verification": "BrownDustX の手動オンラインインストールと自動更新の両方で、署名とバージョンを確認します。",
+            "interfaceChanges": "スキン選択画面を更新し、ボタンやダイアログ、エラーメッセージの表示を統一しました。"
+        },
+        "release4314": {
+            "title": "アップデーターとスキン選択の修正",
+            "description": "スキンマッピングを無効にしても選択済みスキンを保持し、ゲームクライアント確認と BD2ModPreview ダウンロードの安定性を向上させました。",
+            "clientCheck": "インストール済みの有効チャネルを自動選択し、フォルダ欠落エラーを区別して分かりやすい案内を表示します。",
+            "modPreview": "BD2ModPreview の更新・取得が Windows システム/PAC プロキシやフォールバック経路に対応し、ローカルの .exe / .zip からの選択・ドロップ導入も可能になりました。"
+        },
+        "release4313": {
+            "title": "プラグイン管理",
+            "description": "Mod ローダーのカードからプラグイン本体、設定画面、データの更新をまとめて確認できます。",
+            "skins": "スキン対応を21組に拡張し、選択とロビー演出設定を保持します。",
+            "settings": "設定から実験的機能タブと旧版のインポート項目を削除しました。"
+        },
+        "release4312": {
+            "title": "シルヴィアの紅蓮",
+            "description": "剣后シルヴィアのスキンに紅蓮を追加しました。初期設定では元の外見を維持します。",
+            "owned": "スキンプラグイン 0.1.4 では所持済みスキンをゲーム側で管理し、アイコンの白い四角を解消します。"
+        },
+        "release4311": {
+            "cacheTitle": "共有キャッシュの保存先を変更",
+            "cacheDescription": "ゲーム更新設定で共有キャッシュを移動できます。既定の保存先はゲームフォルダーの親フォルダーです。別ドライブへの移動時はコピーを検証し、バックアップを残します。",
+            "dating": "複数パーツのデート Mod をセットで管理できます。スマート有効化では不完全なセットをスキップします。"
+        },
+        "release4310": {
+            "game24112Title": "ゲーム 2.41.12 対応：新規デート対象とプレステージスキン2種を追加",
+            "game24112Description": "内蔵デート一覧に24番（エレニール・シャドウバニー、061103）を追加し、2.41.12 の新規プレステージスキン2種（004202 → 004292、068002 → 068092）を補完しました（全24デート・全19スキンマッピング対応）。",
+            "datingAndSkinsBackfill": "既存のデート・スキン設定には新しい内蔵項目が自動補完され、保存済みのオン／オフや選択は上書きされません。",
+            "pluginCompat": "デートプラグイン v0.5.6（旧Mod向け _v3/_v2 アニメーション自動フォールバック）、スキンプラグイン v0.1.3、BrownDustX v2.41.12.1 に対応。",
+            "devLaunchAndPortable": "Windows 起動スクリプトとポータブル版ビルド設定を改善し、フロントエンド資産の確実な埋め込みに対応しました。"
+        },
+        "release439": {
+            "smartEnableTitle": "キャラクタータブに「スマート一括有効化」を追加",
+            "smartEnableDescription": "「フィルターを非表示」の左側に「スマート一括有効化」ボタンを追加しました。既に有効なスロットは維持しつつ、空のスロットごとに競合しないよう 1 件の MOD を自動で有効化します。",
+            "skinMappingLiberta": "内蔵スキン割り当てにリベルタ（温泉管理人 → 享楽探究者、003802 → 003892）を追加し、既存設定への自動補完に対応しました。",
+            "skinEnableAll": "スキン割り当てタブに件数表示と「すべて有効化」ボタンを追加しました。",
+            "multiModFilter": "キャラクターの追加フィルターに「複数候補の未選択スロットがあるキャラのみ」を追加しました。"
+        },
         "release438": {
             "pluginManagementTitle": "GitHub からの統合インストールと自動アップデート",
             "pluginManagementDescription": "BrownDustX、デートインタラクション、コスチュームスキン、BD2ModPreview、BD Modder の GitHub インストール・更新確認・削除を統一し、自動更新設定を「設定 → 更新」に集約しました。",
@@ -125,7 +168,10 @@
         }
     },
     "common": {
+        "pageUnavailable": "このページはまだ利用できません。",
         "actions": {
+            "clearInput": "入力をクリア",
+            "more": "その他の操作",
             "openFolder": "フォルダを開く",
             "gridView": "グリッド表示",
             "listView": "リスト表示",
@@ -321,6 +367,9 @@
             "unsyncSuccess": "MODを正常に削除しました"
         },
         "actions": {
+            "minimize": "最小化",
+            "maximize": "最大化",
+            "restore": "元のサイズに戻す",
             "github": "GitHub",
             "logs": "ログ"
         }
@@ -369,6 +418,8 @@
         "gameVersion": "ゲーム v{version}"
     },
     "modsTab": {
+        "emptyTitle": "表示できるMODがありません",
+        "emptyHint": "MODを追加するか、絞り込み条件を変更してください。",
         "unmanagedNotice": {
             "message": "未管理のModがあります",
             "title": "未管理のMod",
@@ -447,7 +498,8 @@
                 "previewMod": "MODをプレビュー",
                 "previewModShortcut": "ダブルクリック",
                 "migrateModId": "コピーしてキャラクター ID を変更…"
-            }
+            },
+            "partBadge": "パート {index}/{total}"
         },
         "confirmations": {
             "syncMods": {
@@ -752,6 +804,7 @@
                 "hideWomenCharacters": "女性キャラクターを非表示",
                 "onlyCharactersWithMods": "MODがあるキャラクターのみ表示",
                 "onlyCharactersWithoutMods": "MODがないキャラクターのみ表示",
+                "onlyUnselectedMultiModSlots": "複数候補の未選択スロットがあるキャラのみ",
                 "onlyCollabCharacters": "コラボキャラクターのみ表示"
             },
             "releasePeriod": {
@@ -768,9 +821,19 @@
             }
         },
         "actions": {
+            "smartEnableAll": "スマート一括有効化",
             "addMod": "MODを追加",
             "installFromZip": "ZIPからインストール",
             "installFromFolder": "フォルダからインストール"
+        },
+        "notifications": {
+            "smartEnable": {
+                "title": "スマート一括有効化",
+                "errorTitle": "スマート一括有効化に失敗しました",
+                "enabled": "{enabled} 件の MOD を有効化しました。",
+                "enabledWithAutoPicked": "{enabled} 件の MOD を有効化しました（うち {autoPicked} 件は複数候補スロットの先頭を自動選択、必要に応じて手動で変更できます）。",
+                "nothingToEnable": "現在の一覧で有効化可能なスロットはすべて有効です。"
+            }
         },
         "tags": {
             "new": "新キャラ",
@@ -805,7 +868,11 @@
             "compareAll": "すべて比較",
             "previewMod": "MODをプレビュー",
             "deleteFromLibrary": "MODライブラリから元ファイルを削除",
-            "manageSkins": "スキン割り当てを管理"
+            "manageSkins": "スキン割り当てを管理",
+            "partsCount": "{count} パート",
+            "partialEnabled": "一部有効",
+            "expandParts": "パートを表示",
+            "collapseParts": "パートを隠す"
         }
     },
     "profilesTab": {
@@ -919,6 +986,18 @@
         }
     },
     "modLoaderTab": {
+        "pageUpdate": {
+            "checking": "更新を確認中…",
+            "updated": "更新しました。設定を開き直すと反映されます。",
+            "current": "最新です。",
+            "unavailable": "更新を取得または検証できません。現在のバージョンを使用します。",
+            "page": "ページ · {result}",
+            "mappings": "スキン対応表 · {result}",
+            "missing": "更新パッケージが見つかりません。現在のバージョンを使用します。",
+            "network": "通信に失敗しました。後でもう一度お試しください。",
+            "unsigned": "署名がないため更新しませんでした。",
+            "invalid": "署名が無効なため更新しませんでした。"
+        },
         "setup": {
             "title": "初回セットアップ · 2/2",
             "description": "BepInEx を先にインストールし、次に BrownDustX と Configuration Manager をインストールしてください。「ツール」で必須の BD2ModPreview をダウンロードしてください。デートとスキンのプラグインは任意です。",
@@ -929,6 +1008,7 @@
         "title": "Modローダー",
         "subtitle": "BepInEx、BrownDustX、Configuration Managerをインストール・管理します。",
         "status": {
+            "unavailable": "状態の取得に失敗",
             "installed": "インストール済み",
             "installedButOutdated": "インストール済み（古いバージョン）",
             "waitingForGameExit": "ゲームの終了待ち",
@@ -941,11 +1021,13 @@
             "costumeSkins": "衣装スキン置換",
             "bundledVersion": "同梱 v{version}",
             "gameDirectory": "ゲームディレクトリ：",
-            "frameworkAndPlugins": "ゲームのフレームワークとプラグイン",
+            "frameworkAndPlugins": "ゲームフレームワーク",
+            "pluginManager": "プラグイン管理",
             "tools": "ツール",
             "logs": "ログ"
         },
         "descriptions": {
+            "modder": "Spine のテクスチャやパーツを編集します。Mod Preview から現在の素材を開けます。",
             "modPreview": "MOD のプレビューと公式リソースの閲覧に必要です。",
             "datingInteractions": "ゲーム内の公式デート項目を管理できます。",
             "costumeSkins": "設定した対応関係に沿ってゲーム内の衣装の外観を置き換えます。",
@@ -1027,11 +1109,16 @@
                 "enableOtherVersionsWarning": "他のバージョンは BrownDustX との互換性に問題が生じる場合があります。問題が発生した場合は、報告前に推奨バージョンに戻してください。",
                 "actions": {
                     "install": "インストール",
-                    "retry": "再試行"
+                    "retry": "再試行",
+                    "openReleasesPage": "GitHub Releases を開く"
                 }
             }
         },
         "errors": {
+            "directoryChanged": "ゲームフォルダーが変更されたため、以前の変更は保存されませんでした。",
+            "rollbackIncomplete": "一部のファイルを復元できませんでした。バックアップ先とエラーの詳細は {details} です。",
+            "versionMismatch": "ファイルのバージョンがインストール記録または選択したバージョンと一致しないため、操作を中止しました。",
+            "missingManifest": "インストール記録が見つからないため、アンインストールを中止しました。",
             "gamePathNotSet": "ゲームパスが設定されていません。",
             "bepinexNotInstalled": "BepInEx がインストールされていません。先に BepInEx をインストールしてください。",
             "invalidArchive": "無効なアーカイブファイルです。",
@@ -1059,9 +1146,11 @@
         },
         "fileDialog": {
             "archiveFilter": "アーカイブファイル",
+            "modPreviewFilter": "実行ファイルまたはアーカイブ",
             "bepinexTitle": "BepInEx アーカイブファイルを選択",
             "browndustxTitle": "BrownDustX アーカイブファイルを選択",
-            "configManagerTitle": "Configuration Manager アーカイブファイルを選択"
+            "configManagerTitle": "Configuration Manager アーカイブファイルを選択",
+            "modPreviewTitle": "BD2ModPreview 実行ファイルまたはアーカイブを選択"
         },
         "canRemoveReasons": {
             "VersionMismatch": "BD2ModManager 以外でインストールされています",
@@ -1294,59 +1383,77 @@
                 "downloading": "ダウンロード中…",
                 "downloadProgress": "ダウンロード中 {percent}%",
                 "installing": "インストール中…"
-            }
-        },
-        "experimental": {
-            "label": "実験的機能",
-            "sections": {
-                "migration": {
-                    "title": "旧バージョンからインポート",
-                    "profiles": {
-                        "title": "プロフィール",
-                        "description": "v3.2.4以前からインポートするプロフィールを選択してください。",
-                        "selectPlaceholder": "インポートするプロフィールを選択"
-                    },
-                    "modAuthors": {
-                        "title": "Mod作者",
-                        "description": "v3.2.4以前のMod作者をインポートします。"
-                    },
-                    "actions": {
-                        "importProfiles": "プロフィールをインポート",
-                        "importModAuthors": "Mod作者をインポート",
-                        "searchProfiles": "プロファイルを検索"
-                    },
-                    "confirmations": {
-                        "importModAuthors": {
-                            "title": "Mod作者をインポートしますか？",
-                            "message": "旧バージョンからMod作者をインポートしますか？既存のModの作者名が旧バージョンのものに上書きされます。この操作は元に戻せません。",
-                            "actions": {
-                                "importModAuthors": "Mod作者をインポート",
-                                "cancel": "キャンセル"
-                            }
-                        }
-                    },
-                    "notifications": {
-                        "importProfilesSuccess": {
-                            "title": "プロフィールをインポートしました",
-                            "message": "旧バージョンからプロフィールのインポートが完了しました。"
-                        },
-                        "importModAuthorsSuccess": {
-                            "title": "Mod作者をインポートしました",
-                            "message": "旧バージョンからMod作者のインポートが完了しました。"
-                        },
-                        "noProfilesToImport": {
-                            "title": "インポートするプロフィールがありません",
-                            "message": "旧バージョンにインポートできるプロフィールが見つかりませんでした。"
-                        },
-                        "noProfilesSelected": {
-                            "title": "プロファイルが選択されていません",
-                            "message": "インポートするプロファイルを1つ以上選択してください。"
-                        },
-                        "noModAuthorsToImport": {
-                            "title": "インポートできる Mod 作者がありません",
-                            "message": "旧バージョンにインポート可能な Mod 作者が見つかりませんでした。"
-                        }
-                    }
+            },
+            "gameUpdater": {
+                "title": "ゲームクライアントとリソース更新",
+                "description": "公式フルパッケージで自動バックアップ付き更新を行い、Unity アセットバンドルを共有キャッシュへ事前ダウンロードします。",
+                "updateBadge": "更新あり",
+                "gameRunningWarning": "クライアント更新やリソースダウンロードの前に、ブラウンダスト2とランチャーを終了してください。",
+                "cancelling": "キャンセル中...",
+                "channels": {
+                    "pc": "スタンドアロン PC 版 (10000002)",
+                    "pc2": "スタンドアロン PC 版 (10000003)",
+                    "gpg": "Google Play 版 (10000001)"
+                },
+                "voices": {
+                    "auto": "自動（ゲーム設定に従う）",
+                    "jp": "日本語ボイス (jp)",
+                    "kr": "韓国語ボイス (kr)",
+                    "all": "全音声（日本語 + 韓国語）"
+                },
+                "options": {
+                    "channel": "チャネル",
+                    "voice": "音声言語",
+                    "jobs": "同時ダウンロード数"
+                },
+                "client": {
+                    "title": "BrownDust II クライアント",
+                    "notChecked": "更新を確認してインストール済みビルドをチェックします。",
+                    "upToDate": "最新です (ビルド {build})",
+                    "updateAvailable": "公式ビルド {build} が利用可能です ({size})",
+                    "downloadingDetail": "パッケージをダウンロード中: {downloaded} / {total} ({speed})",
+                    "verifying": "パッケージアーカイブとローカルファイルを検証中...",
+                    "applying": "元のファイルをバックアップして更新を適用中...",
+                    "updateAction": "クライアントを更新",
+                    "backupLocation": "バックアップ先: {path}"
+                },
+                "resources": {
+                    "title": "ゲーム内リソース事前ダウンロード",
+                    "notChecked": "更新を確認して不足している Unity バンドルを調べます。",
+                    "upToDate": "全 {cached}/{total} バンドルがキャッシュ済みです",
+                    "missingSummary": "不足 {missing}/{total} バンドル ({size})",
+                    "needsGameRefresh": "ゲームを起動してダウンロード確認画面でカタログを更新し、終了後に再確認してください。",
+                    "downloadingDetail": "{completed}/{total} バンドルをダウンロード中 · {downloaded} / {totalSize} ({speed})",
+                    "verifying": "キャッシュ済みバンドルを検証中 (MD5)...",
+                    "downloadAction": "リソースを取得",
+                    "verifyAction": "キャッシュを検証",
+                    "pick": "キャッシュ先を選択",
+                    "resetPath": "既定に戻す",
+                    "defaultPath": "既定の場所：{path}",
+                    "move": "共有キャッシュを移動しますか？\n{path}\nゲームはドライブ直下のジャンクションを使用します。別ドライブへの移動時はバックアップを残します。完了までゲームを起動せず、管理ツールを閉じないでください。",
+                    "moving": "設定中です。管理ツールを閉じないでください。",
+                    "backup": "旧キャッシュのバックアップ：{path}",
+                    "invalid": "ゲームとキャッシュの場所を確認し、有効なローカルフォルダーを選択してください。",
+                    "busy": "ゲームとランチャーを閉じ、更新の完了をお待ちください。",
+                    "occupied": "移動先にファイルがあります。空のフォルダーを選択してください。",
+                    "io": "移動失敗。権限、空き容量、ジャンクションの対応状況をご確認ください。",
+                    "rollback": "復元失敗。起動前にキャッシュとバックアップをご確認ください。",
+                    "cacheDir": "共有キャッシュ: {path}"
+                },
+                "notifications": {
+                    "clientUpdatedTitle": "ゲームクライアントを更新しました",
+                    "clientUpdatedMessage": "v{version} ({build}) に更新しました。",
+                    "resourcesUpdatedTitle": "ゲームリソースを検証しました",
+                    "resourcesUpdatedMessage": "全 {total} バンドルが共有キャッシュに準備されました。"
+                },
+                "errors": {
+                    "missingRegistry": "{channel}（{ssn}）チャネルの BrownDust II ランチャーのレジストリ項目が見つかりません。公式ランチャーを一度起動するか、インストール済みのチャネルに切り替えてください。",
+                    "missingDirectory": "{channel}（{ssn}）チャネルのインストールフォルダが存在しません：{path}。公式ランチャーを起動してパスを修復するか、インストール済みのチャネルに切り替えてください。",
+                    "incompleteInstallation": "インストールが不完全です（{path} に {file} が見つかりません）。",
+                    "channelMismatch": "選択したチャネルがレジストリのインストール先と一致しません：{path}。チャネルを切り替えてみてください。",
+                    "serviceMismatch": "launcher.settings のチャネル設定が一致しません（想定: {expected} / 実際: {actual}）。",
+                    "packageMismatch": "{path} 内のバージョンパッケージが一致しません（想定: {expected} のみ）。",
+                    "closeGameFirst": "先にゲームと公式ランチャーを終了してください：{processes}"
                 }
             }
         },
@@ -1400,6 +1507,7 @@
             "CheckFailed": "Mod Preview の更新確認に失敗しました。{reason}",
             "ReleaseFileNotFound": "リリースに BD2ModPreview.exe がありません。",
             "InstallationPathNotFound": "Mod Preview のインストール先が見つかりません。",
+            "InvalidExecutable": "選択されたファイルは有効な BD2ModPreview.exe またはそれを含むアーカイブではありません。",
             "DownloadFailed": "Mod Preview のダウンロードに失敗しました。{reason}",
             "SaveFailed": "Mod Preview を「{path}」に保存できませんでした。{reason}"
         },
@@ -1543,46 +1651,5 @@
         "unmanaged": "このMODはゲームフォルダ内にありますが、BD2MMでは管理されていません。ここでは有効化や無効化はできません。",
         "noDescription": "説明はありません。",
         "unmanagedButInStaging": "この Mod はゲームフォルダーにありますが、BD2MM でインストールされていないため、有効にして同期しても変更されません。「同期して管理対象外の Mod を削除」で置き換えてください。"
-    },
-    "interactionsTab": {
-        "title": "デート交流",
-        "description": "キャラクターごとに公式デート項目を設定できます。",
-        "management": "デート交流の管理",
-        "managementHelp": "無効にするとゲーム本来の一覧に戻り、選択内容は保持されます。保存後、デート画面を開き直してください。",
-        "managementToggle": "デート交流の管理を有効化",
-        "native": "公式の標準入り口",
-        "nativeToggle": "公式の標準入り口を有効化",
-        "nativeHelp": "有効にした公式のデート項目をゲーム内の左側リストに表示します。アカウントで所有している項目の報酬はゲームが管理します。",
-        "configured": "{count} / {total} 人を設定済み",
-        "plugin": "デート交流プラグイン {version}",
-        "characters": "デートキャラクター · {count} 件",
-        "search": "キャラクター・衣装を検索",
-        "searchLabel": "デートキャラクターを検索",
-        "disabledHelp": "管理は無効です。以下の選択内容は保持されています。",
-        "nativeFor": "{name}の公式の標準入り口",
-        "configureMods": "Mod を設定",
-        "configureModsFor": "{name}のデート Mod を設定",
-        "modsEnabled": "{count} / {total} 有効",
-        "empty": "一致するデートキャラクターがありません。",
-        "saveHelp": "入り口の設定を保存したら、デート画面を開き直してください。Mod の選択は現在のプロファイルに自動保存され、同期後にゲームへ反映されます。",
-        "syncing": "同期中…",
-        "syncMods": "Mod を同期",
-        "synced": "Mod 同期済み",
-        "characterMissing": "キャラクターデータが見つかりません。データを更新して再試行してください。",
-        "modActionFailed": "Mod の操作に失敗しました",
-        "saved": "デート交流の設定を保存しました。ゲームのデート画面を開き直すと反映されます。"
-    },
-    "skinsTab": {
-        "title": "スキン割り当て",
-        "description": "ゲーム内のキャラクター上部の Skin を押すと、立ち絵・背景・キャラクターモデル・スキル演出を切り替えられます。",
-        "toggle": "スキン割り当てを有効化",
-        "toggleHelp": "無効にすると本来の外見に戻り、割り当てとスキン選択は保持されます。変更は自動で保存・反映されます。",
-        "plugin": "スキンプラグイン {version}",
-        "sourceId": "元の衣装 ID：{id}",
-        "current": "現在のスキン",
-        "original": "オリジナル · {id}",
-        "enable": "{name}を有効化",
-        "autoSaveHelp": "有効・無効の切り替えとスキン選択は自動保存されます。割り当て一覧はアプリ内蔵データと自動同期されます。",
-        "autoSaveFailed": "自動保存に失敗しました：{reason}"
     }
 }

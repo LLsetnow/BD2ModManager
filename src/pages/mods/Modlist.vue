@@ -13,7 +13,7 @@ import {
 } from '@tanstack/vue-table'
 import Checkbox from '../../components/common/Checkbox.vue'
 import { usePreferencesStore } from '../../stores/preferences'
-import { AlertTriangle, ArrowDownWideNarrow, ArrowUpNarrowWide, TriangleAlert } from '@lucide/vue'
+import { FolderOpen, AlertTriangle, ArrowDownWideNarrow, ArrowUpNarrowWide, TriangleAlert } from '@lucide/vue'
 import type { ContextMenuItem } from '../../components/common/ContextMenu.vue'
 import ContextMenu from '../../components/common/ContextMenu.vue'
 import { useI18n } from 'vue-i18n'
@@ -102,6 +102,10 @@ const columns = [
                         disabled: props.isSyncing
                     }),
                 h('span', { class: 'truncate flex-1' }, preferencesStore.modNameDisplay === "short" ? mod.displayName : mod.name),
+                mod.modGroup ? h('span', {
+                    class: 'shrink-0 text-[11px] font-mono px-1.5 py-0.5 rounded bg-surface-card text-text-secondary border border-border-default',
+                    title: `${mod.modGroup.name} (${mod.modGroup.partIndex + 1}/${mod.modGroup.partCount})`
+                }, t('modsTab.modlist.partBadge', { index: mod.modGroup.partIndex + 1, total: mod.modGroup.partCount })) : null,
                 mod.conflictingMods && mod.conflictingMods.length > 0 ? h('button', {
                     onClick: (e: Event) => {
                         emit('show-mod-conflicts', mod)
@@ -243,7 +247,7 @@ function handleRowClick(e: MouseEvent, rowIndex: number) {
     const row = rows.value[rowIndex]
     const isSelected = row.getIsSelected()
 
-    if (e.shiftKey && anchorRowIndex.value !== null) {
+    if (e.shiftKey && anchorRowIndex.value !== null && rows.value[anchorRowIndex.value]) {
         const start = Math.min(anchorRowIndex.value, rowIndex)
         const end = Math.max(anchorRowIndex.value, rowIndex)
 
@@ -354,6 +358,7 @@ const selectedMods = computed(() => {
 })
 
 const parentRef = ref<HTMLElement | null>(null)
+const headerHeight = 44
 
 const rowVirtualizerOptions = computed(() => ({
     count: rows.value.length,
@@ -389,6 +394,15 @@ onActivated(() => {
 })
 
 const { t } = useI18n()
+
+const canPreviewSelection = computed(() => {
+    if (selectedMods.value.length === 1) return true
+    if (selectedMods.value.length > 1) {
+        const groupId = selectedMods.value[0]?.modGroup?.id
+        return Boolean(groupId && selectedMods.value.every(mod => mod.modGroup?.id === groupId))
+    }
+    return false
+})
 
 const contextMenuItems = computed<ContextMenuItem[]>(() => {
     const hasSelection = selectedMods.value.length > 0
@@ -464,7 +478,7 @@ const contextMenuItems = computed<ContextMenuItem[]>(() => {
         {
             type: 'divider' as const,
             key: 'd4',
-            show: isSingleSelection
+            show: isSingleSelection || canPreviewSelection.value
         } as ContextMenuItem,
         {
             label: t('modsTab.modlist.contextMenu.openModFolder'),
@@ -475,7 +489,7 @@ const contextMenuItems = computed<ContextMenuItem[]>(() => {
             label: t('modsTab.modlist.contextMenu.previewMod'),
             key: 'preview',
             shortcut: 'P',
-            show: isSingleSelection
+            show: canPreviewSelection.value
         } as ContextMenuItem,
     ].filter(item => item.show !== false)
 })
@@ -543,7 +557,7 @@ function handleSelect(key: string) {
             emit('delete-mods', selectedMods.value)
         },
         'preview': () => {
-            emit('preview-mod', selectedMods.value[0])
+            emit('preview-mod', selectedMods.value)
         },
         'open-folder': () => {
             emit('open-mod-folder', selectedMods.value[0])
@@ -579,7 +593,7 @@ function handleKeyDown(event: KeyboardEvent) {
         else emit('disable-mods', mods)
     } else if (key === 'delete') {
         handleSelect('delete')
-    } else if (selectedMods.value.length === 1) {
+    } else if (canPreviewSelection.value) {
         handleSelect('preview')
     }
 }
@@ -677,14 +691,14 @@ function handleHeaderMouseDown(e: MouseEvent, headerId: string) {
     <!-- the header can be surface-app or surface-card -->
     <div class="flex h-full">
         <div ref="parentRef"
-            class="flex-1 overflow-auto border border-border-subtle rounded relative focus:outline-none bg-surface-panel"
-            tabindex="0" @keydown="handleKeyDown">
-            <div :style="{ height: `${totalSize + 46.39}px` }" class="relative">
+            class="flex-1 overflow-auto border border-border-default rounded-panel relative focus:outline-none bg-surface-panel"
+            tabindex="0" @keydown="handleKeyDown" role="region" :aria-label="$t('modsTab.title')">
+            <div :style="{ height: `${totalSize + headerHeight}px` }" class="relative">
                 <div class="w-full h-full ">
-                    <div class="sticky top-0 z-1 bg-surface-app grid border-b border-border-default"
-                        :style="{ gridTemplateColumns }">
+                    <div class="sticky top-0 z-1 bg-surface-card grid border-b border-border-default"
+                        :style="{ gridTemplateColumns, height: headerHeight + 'px' }">
                         <div v-for="header in table.getFlatHeaders()" :key="header.id" :data-header-id="header.id"
-                            class="p-3 px-2 flex items-center gap-2 transition-colors cursor-default font-semibold select-none relative bg-surface-app hover:bg-state-hover has-[.filter-button:hover]:bg-transparent"
+                            class="py-2 px-3 flex items-center gap-2 transition-colors cursor-default font-semibold select-none relative text-text-secondary text-xs hover:bg-state-hover has-[.filter-button:hover]:bg-transparent"
                             :class="{
                                 'opacity-50 cursor-move': draggedColumnId === header.id,
                                 'border-l-2 border-accent': dragOverColumnId === header.id
@@ -736,9 +750,14 @@ function handleHeaderMouseDown(e: MouseEvent, headerId: string) {
                         </div>
                     </div>
 
+                    <div v-if="!rows.length" role="status" class="empty-state sticky left-0 py-12">
+                        <FolderOpen class="size-7 mb-1" aria-hidden="true" />
+                        <p class="font-medium text-text-primary">{{ t('modsTab.emptyTitle') }}</p>
+                        <p class="text-xs">{{ t('modsTab.emptyHint') }}</p>
+                    </div>
                     <div v-for="virtualRow in virtualRows" :key="virtualRow.index" :style="{
                         height: `${virtualRow.size}px`,
-                        transform: `translateY(${virtualRow.start + 46.39}px)`,
+                        transform: `translateY(${virtualRow.start + headerHeight}px)`,
                         gridTemplateColumns
                     }" class="absolute top-0 left-0 min-w-full grid items-center hover:bg-state-hover border-b border-border-default"
                         @contextmenu="handleContextMenu($event, virtualRow.index)"
@@ -746,7 +765,7 @@ function handleHeaderMouseDown(e: MouseEvent, headerId: string) {
                         @dblclick="handleRowDoubleClick($event, virtualRow.index)"
                         :class="{ 'bg-state-selected!': rows[virtualRow.index].getIsSelected() }">
                         <div v-for="cell in rows[virtualRow.index].getVisibleCells()" :key="cell.id"
-                            class="p-3 px-2 overflow-hidden">
+                            class="py-3 px-3 overflow-hidden">
                             <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
                         </div>
                     </div>

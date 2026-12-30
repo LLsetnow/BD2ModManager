@@ -1,8 +1,5 @@
-use log::info;
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
-use tauri::AppHandle;
-use tauri_plugin_store::StoreExt;
 
 use crate::utils::path::{get_config_file_path, get_default_asset_library_dir};
 
@@ -264,56 +261,52 @@ impl Default for PartialAppConfig {
 
 #[derive(Clone)]
 pub struct BD2Config {
-    app: AppHandle,
+    path: PathBuf,
     config: AppConfig,
 }
 
 impl BD2Config {
-    pub fn new(app: AppHandle) -> Self {
-        Self {
-            app,
-            config: AppConfig::default(),
+    pub fn new() -> Self {
+        Self { path: get_config_file_path(), config: AppConfig::default() }
+    }
+
+    // Keep the existing Tauri store envelope and unrelated fields. Only a missing
+    // file is a fresh installation. Do not overwrite an unreadable config.
+    fn document(&self) -> std::io::Result<serde_json::Map<String, serde_json::Value>> {
+        match std::fs::read(&self.path) {
+            Ok(bytes) => Ok(serde_json::from_slice(&bytes)?),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(serde_json::Map::new()),
+            Err(e) => Err(e),
         }
     }
 
-    pub fn load_config(&mut self) {
-        let config_path = get_config_file_path();
-
-        info!("loading config from {:?}", config_path);
-
-        if let Ok(store) = self.app.store(config_path) {
-            if let Some(config_value) = store.get("config") {
-                if let Ok(config) = serde_json::from_value(config_value) {
-                    self.config = config;
-                    return;
-                }
-            }
-        }
-
-        self.config = AppConfig::default();
+    pub fn load_config(&mut self) -> std::io::Result<()> {
+        self.config = self.document()?.remove("config")
+            .map(serde_json::from_value).transpose()?.unwrap_or_default();
+        Ok(())
     }
 
     pub fn get_config(&self) -> &AppConfig {
         &self.config
     }
 
-    pub fn save_config(&self) -> Result<(), Box<dyn std::error::Error>> {
-        let config_path = get_config_file_path();
-        println!("saving config {:?}", config_path);
-        let store = self.app.store(config_path)?;
-
-        store.set("config", serde_json::to_value(&self.config)?);
-        store.save()?;
-
-        Ok(())
-    }
-
-    pub fn update_config(
-        &mut self,
-        new_config: PartialAppConfig,
-    ) -> Result<(), Box<dyn std::error::Error>> {
-        self.config.merge_from(new_config);
-        self.save_config()?;
+    pub fn update_config(&mut self, patch: PartialAppConfig) -> std::io::Result<()> {
+        let mut next = self.config.clone();
+        next.merge_from(patch);
+        let mut document = self.document()?;
+        let mut fields = match document.remove("config") {
+            Some(value) => {
+                serde_json::from_value::<AppConfig>(value.clone())?;
+                serde_json::from_value::<serde_json::Map<String, serde_json::Value>>(value)?
+            }
+            None => serde_json::Map::new(),
+        };
+        if let serde_json::Value::Object(known) = serde_json::to_value(&next)? {
+            fields.extend(known);
+        }
+        document.insert("config".into(), serde_json::Value::Object(fields));
+        crate::utils::files::write_json_atomic(&self.path, &document)?;
+        self.config = next;
         Ok(())
     }
 }
@@ -336,6 +329,27 @@ impl DerefMut for BD2Config {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn config_round_trip_preserves_unrelated_values_and_rejects_invalid_store() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("config.json");
+        std::fs::write(&path, br#"{"config":{"language":"en_US","future":5},"other":"keep"}"#).unwrap();
+        let mut config = BD2Config { path: path.clone(), config: AppConfig::default() };
+        config.load_config().unwrap();
+        assert_eq!(config.language, "en_US");
+        let change = || PartialAppConfig { language: Some("zh_CN".into()), ..Default::default() };
+        config.update_config(change()).unwrap();
+        let saved = config.document().unwrap();
+        assert_eq!(saved["config"]["future"], 5);
+        assert_eq!(saved["config"]["language"], "zh_CN");
+        assert_eq!(saved["other"], "keep");
+        std::fs::write(&path, b"{").unwrap();
+        assert!(config.load_config().is_err());
+        assert!(config.update_config(PartialAppConfig { language: Some("ja_JP".into()), ..Default::default() }).is_err());
+        assert_eq!(config.language, "zh_CN");
+        assert_eq!(std::fs::read(&path).unwrap(), b"{");
+    }
 
     #[test]
     fn unset_asset_library_resolves_next_to_the_executable() {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Grid3X3, List, RefreshCcw, FolderPlus, PanelLeftClose, PanelLeftOpen, X } from '@lucide/vue';
+import { Grid3X3, List, RefreshCcw, FolderPlus, PanelLeftClose, PanelLeftOpen, Sparkles, X } from '@lucide/vue';
 
 import { computed, defineComponent, h, nextTick, onActivated, onDeactivated, onMounted, reactive, ref, watch } from 'vue';
 import { useLocalStorage } from '@vueuse/core';
@@ -7,7 +7,9 @@ import { useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 
 import { Character, useCharactersStore } from '../../stores/characters';
-import { useModsStore } from '../../stores/mods';
+import { type BD2Mod, useModsStore } from '../../stores/mods';
+import { useNotificationStore } from '../../stores/notification';
+import { getErrorMessage } from '../../utils/errors';
 
 import { useHeader } from '../../composables/useHeader';
 import { getCharName, useLang } from '../../utils/formatCharName.ts';
@@ -21,9 +23,9 @@ import CharacterModal from './modals/CharacterModal.vue';
 import Select from '../../components/common/Select.vue';
 import Checkbox from '../../components/common/Checkbox.vue';
 import Popover from '../../components/common/Popover.vue';
-import { Language } from '../../stores/settings.ts';
 import { useModActions } from '../../composables/useModActions.ts';
 import { useModInstall } from '../../composables/useModInstall.ts';
+import { groupDatingChoices, isModEnableable, smartDatingChoices } from '../../utils/modGrouping';
 
 const { t } = useI18n()
 const lang = useLang()
@@ -31,9 +33,12 @@ const route = useRoute()
 
 const charactersStore = useCharactersStore()
 const modsStore = useModsStore()
+const notificationStore = useNotificationStore()
 const {
+    enableMods,
     toggleMods
 } = useModActions()
+const smartEnableBusy = ref(false)
 const {
     installFromFolder,
     installFromZip
@@ -56,7 +61,8 @@ const defaultFilters = {
     hideWomenCharacters: false,
     releasePeriod: 'all',
     onlyCharactersWithMods: false,
-    onlyCharactersWithoutMods: false
+    onlyCharactersWithoutMods: false,
+    onlyUnselectedMultiModSlots: false
 }
 
 // sort order and filters are remembered between sessions, the search text is not
@@ -144,7 +150,7 @@ const activeFilters = computed(() => {
         }
     }
 
-    for (const key of ['hideMenCharacters', 'hideWomenCharacters', 'onlyCharactersWithMods', 'onlyCharactersWithoutMods', 'onlyCollabCharacters'] as const) {
+    for (const key of ['hideMenCharacters', 'hideWomenCharacters', 'onlyCharactersWithMods', 'onlyCharactersWithoutMods', 'onlyUnselectedMultiModSlots', 'onlyCollabCharacters'] as const) {
         if (userFilters[key]) {
             active.push({ key, label: t('charactersTab.filters.extraFilters.' + key) })
         }
@@ -249,20 +255,122 @@ function getInstalledModsCount(id: string | readonly string[]) {
     return ids.reduce((sum, i) => sum + (modIndex.value.get(i)?.mods.length ?? 0), 0);
 }
 
+function getCharacterSlotMods(id: string | readonly string[]) {
+    const uniqueMods = new Map<string, BD2Mod>();
+    for (const mod of getInstalledMods(id)) {
+        if (!uniqueMods.has(mod.name)) {
+            uniqueMods.set(mod.name, mod);
+        }
+    }
+    const slots = {
+        Standing: [] as BD2Mod[],
+        Cutscene: [] as BD2Mod[],
+        Dating: [] as BD2Mod[]
+    };
+    for (const mod of uniqueMods.values()) {
+        const slot = mod.modType?.type === 'NPC' ? 'Standing' : mod.modType?.type;
+        if (slot === 'Standing' || slot === 'Cutscene' || slot === 'Dating') {
+            slots[slot].push(mod);
+        }
+    }
+    return slots;
+}
+
+function getDatingSlotChoices(mods: readonly BD2Mod[]): BD2Mod[][] {
+    return groupDatingChoices(mods).sort((a, b) => {
+        const labelA = a[0]?.modGroup?.name || a[0]?.displayName || a[0]?.name || '';
+        const labelB = b[0]?.modGroup?.name || b[0]?.displayName || b[0]?.name || '';
+        return labelA.localeCompare(labelB);
+    });
+}
+
+function hasUnselectedMultiModSlot(id: string | readonly string[]) {
+    const slots = getCharacterSlotMods(id);
+    const hasAmbiguousStandardSlot = (['Standing', 'Cutscene'] as const).some(slot => {
+        const mods = slots[slot];
+        if (mods.some(mod => mod.enabled)) return false;
+        return mods.filter(mod => !mod.enabled && isModEnableable(mod)).length > 1;
+    });
+    if (hasAmbiguousStandardSlot) return true;
+
+    const datingMods = slots.Dating;
+    if (datingMods.some(mod => mod.enabled)) return false;
+    return smartDatingChoices(getDatingSlotChoices(datingMods), new Map()).length > 1;
+}
+
+async function smartEnableAll() {
+    if (smartEnableBusy.value || modsStore.isSyncing) return;
+    smartEnableBusy.value = true;
+    try {
+        const toEnable = new Map<string, BD2Mod>();
+        let autoPickedMultiSlots = 0;
+
+        for (const char of filteredCharacters.value) {
+            const slots = getCharacterSlotMods(char.id);
+            for (const slot of ['Standing', 'Cutscene'] as const) {
+                const mods = slots[slot];
+                if (mods.some(mod => mod.enabled || toEnable.has(mod.name))) continue;
+                const eligible = mods
+                    .filter(mod => !mod.enabled && isModEnableable(mod))
+                    .sort((a, b) => (a.displayName || a.name).localeCompare(b.displayName || b.name));
+                if (eligible.length === 1) {
+                    toEnable.set(eligible[0].name, eligible[0]);
+                } else if (eligible.length > 1) {
+                    toEnable.set(eligible[0].name, eligible[0]);
+                    autoPickedMultiSlots++;
+                }
+            }
+
+            const choices = smartDatingChoices(getDatingSlotChoices(slots.Dating), toEnable);
+            if (!choices.length) continue;
+            for (const mod of choices[0]) {
+                if (!mod.enabled) toEnable.set(mod.name, mod);
+            }
+            if (choices.length > 1) autoPickedMultiSlots++;
+        }
+
+        const modsToEnable = Array.from(toEnable.values());
+        if (modsToEnable.length > 0) {
+            await enableMods(modsToEnable);
+            notificationStore.add({
+                type: 'success',
+                closable: true,
+                title: t('charactersTab.notifications.smartEnable.title'),
+                message: autoPickedMultiSlots > 0
+                    ? t('charactersTab.notifications.smartEnable.enabledWithAutoPicked', { enabled: modsToEnable.length, autoPicked: autoPickedMultiSlots })
+                    : t('charactersTab.notifications.smartEnable.enabled', { enabled: modsToEnable.length }),
+                duration: 5000
+            });
+        } else {
+            notificationStore.add({
+                type: 'info',
+                closable: true,
+                title: t('charactersTab.notifications.smartEnable.title'),
+                message: t('charactersTab.notifications.smartEnable.nothingToEnable'),
+                duration: 4000
+            });
+        }
+    } catch (error) {
+        notificationStore.add({
+            type: 'error',
+            closable: true,
+            title: t('charactersTab.notifications.smartEnable.errorTitle'),
+            message: getErrorMessage(t, error),
+            duration: 5000
+        });
+    } finally {
+        smartEnableBusy.value = false;
+    }
+}
+
 const filteredCharacters = computed(() => {
     const search = userFilters.searchQuery.toLowerCase();
 
     return charactersStore.characters.filter((char) => {
-    if (search) {
-        const matchesSearch = Object.keys(char.character_name).some((locale) => {
-            const l = locale as Language;
-            return (
-                char.character_name[l].toLowerCase().includes(search) ||
-                char.costume_name[l].toLowerCase().includes(search)
-            );
-        });
-        if (!matchesSearch) return false;
-    }
+        if (search) {
+            const names = [...Object.values(char.character_name), ...Object.values(char.costume_name)]
+            if (!names.some(name => name.toLowerCase().includes(search))) return false
+        }
 
         const cutsceneEnabled = hasCutsceneInstalled(char.id);
         const standingEnabled = hasStandingInstalled(char.id);
@@ -286,6 +394,7 @@ const filteredCharacters = computed(() => {
 
         if (userFilters.onlyCharactersWithMods && getInstalledModsCount(char.id) === 0) return false;
         if (userFilters.onlyCharactersWithoutMods && getInstalledModsCount(char.id) > 0) return false;
+        if (userFilters.onlyUnselectedMultiModSlots && !hasUnselectedMultiModSlot(char.id)) return false;
 
         switch (userFilters.releasePeriod) {
             case 'lastWeek':
@@ -418,6 +527,13 @@ useHeader({
         })
     ),
     buttons: [
+        { render: () => h(Button, {
+            variant: 'text',
+            label: t('charactersTab.actions.smartEnableAll'),
+            icon: Sparkles,
+            disabled: smartEnableBusy.value || modsStore.isSyncing,
+            onClick: smartEnableAll
+        }) },
         { render: () => h(Button, {
             variant: 'text',
             label: t(filtersHidden.value ? 'charactersTab.filters.show' : 'charactersTab.filters.hide'),
@@ -565,6 +681,8 @@ watch(() => route.query.characterId, (newCharacterId) => {
                             :label="t('charactersTab.filters.extraFilters.onlyCharactersWithMods')" />
                         <Checkbox v-model="userFilters.onlyCharactersWithoutMods"
                             :label="t('charactersTab.filters.extraFilters.onlyCharactersWithoutMods')" />
+                        <Checkbox v-model="userFilters.onlyUnselectedMultiModSlots"
+                            :label="t('charactersTab.filters.extraFilters.onlyUnselectedMultiModSlots')" />
                         <Checkbox v-model="userFilters.onlyCollabCharacters"
                             :label="t('charactersTab.filters.extraFilters.onlyCollabCharacters')" />
                     </div>

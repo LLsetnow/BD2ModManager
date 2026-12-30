@@ -52,7 +52,16 @@ fn plugin_dir(state: &AppState) -> Result<PathBuf, String> {
     let config = state.config.lock().map_err(|e| e.to_string())?;
     let game = get_game_dir(&config).ok_or("请先在设置中选择游戏目录")?;
     if !game.join("BrownDust II.exe").exists() { return Err("游戏目录无效".into()); }
-    Ok(plugin_dir_for_game(&game))
+    checked_plugin_dir(&game)
+}
+
+fn checked_plugin_dir(game: &Path) -> Result<PathBuf, String> {
+    let dir = plugin_dir_for_game(game);
+    for name in [PLUGIN_DLL, "settings.json"] {
+        crate::utils::archive::check_destination(game, &format!("BepInEx/plugins/BD2PreviewInteractions/{name}"))
+            .map_err(|e| e.to_string())?;
+    }
+    Ok(dir)
 }
 
 fn plugin_dir_for_game(game: &Path) -> PathBuf {
@@ -193,10 +202,7 @@ fn validate(settings: &InteractionSettings) -> Result<(), String> {
 }
 
 fn write_json(path: &Path, value: &impl Serialize) -> Result<(), String> {
-    fs::create_dir_all(path.parent().ok_or("无效配置路径")?).map_err(|e| e.to_string())?;
-    let temporary = path.with_extension("json.tmp");
-    fs::write(&temporary, serde_json::to_vec_pretty(value).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
-    fs::rename(&temporary, path).map_err(|e| e.to_string())
+    crate::utils::files::write_json_atomic(path, value).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -204,19 +210,32 @@ pub async fn get_local_interactions(app: tauri::AppHandle, state: tauri::State<'
     let assets_directory = asset_library_root(&state)?;
     let characters = crate::updater::game_data::load_characters(&app, &assets_directory).map_err(|e| e.to_string())?;
     let entries = catalog(&characters);
+    let _operation = bundled_plugins::lock_installation()?;
     let mut settings = read_settings_for_dir(&app, plugin_dir(&state).ok().as_deref(), &assets_directory, &entries)?;
     settings.assets_directory = assets_directory.to_string_lossy().into_owned();
     Ok(InteractionStatus { settings, plugin: bundled_plugin_status(&app, &state),
         settings_path: plugin_dir(&state).map(|p| p.join("settings.json").to_string_lossy().into_owned()).unwrap_or_default() })
 }
 
+fn check_save_target(target: &Path, expected: Option<&Path>) -> Result<(), String> {
+    if expected.is_some_and(|path| path != target) {
+        return Err("GameDirectoryChanged".into());
+    }
+    Ok(())
+}
+
 #[tauri::command]
-pub fn save_local_interactions(app: tauri::AppHandle, state: tauri::State<AppState>, mut settings: InteractionSettings) -> Result<(), String> {
+pub fn save_local_interactions(
+    app: tauri::AppHandle, state: tauri::State<AppState>, mut settings: InteractionSettings,
+    expected_settings_path: Option<PathBuf>,
+) -> Result<(), String> {
+    let _operation = bundled_plugins::lock_installation()?;
     settings.assets_directory = asset_library_root(&state)?.to_string_lossy().into_owned();
     settings.native_entries_enabled = true;
     validate(&settings)?;
     for scene in &mut settings.scenes { scene.use_mods = true; }
     let target = plugin_dir(&state)?.join("settings.json");
+    check_save_target(&target, expected_settings_path.as_deref())?;
     write_json(&target, &settings)?;
     write_json(&manager_path(&app)?, &settings)
 }
@@ -275,6 +294,15 @@ pub(crate) fn deploy_bundled_plugin(
 mod tests {
     use super::{catalog as build_catalog, defaults as build_defaults, normalize as normalize_with_catalog, *};
 
+    #[test]
+    fn queued_dating_save_must_match_the_loaded_game() {
+        let loaded = plugin_dir_for_game(Path::new("pc")).join("settings.json");
+        let current = plugin_dir_for_game(Path::new("pc2")).join("settings.json");
+        assert!(check_save_target(&current, Some(&loaded)).is_err());
+        assert!(check_save_target(&current, Some(&current)).is_ok());
+        assert!(check_save_target(&current, None).is_ok()); // older pages
+    }
+
     fn catalog() -> Vec<SceneEntry> {
         build_catalog(&serde_json::from_str(include_str!("../data/characters.json")).unwrap())
     }
@@ -303,14 +331,17 @@ mod tests {
     #[test]
     fn catalog_covers_all_dating_scenes_with_independent_modes() {
         let entries = catalog();
-        assert_eq!(entries.len(), 23);
+        assert_eq!(entries.len(), 24);
         let settings = defaults();
-        assert_eq!(settings.scenes.len(), 23);
+        assert_eq!(settings.scenes.len(), 24);
         assert!(settings.scenes.iter().all(|s| s.native_enabled && !s.enabled));
         assert_eq!(entries.iter().find(|s| s.scene_id == "illust_dating18").unwrap().costume_id, 396);
         let dating23 = entries.iter().find(|s| s.scene_id == "illust_dating23").unwrap();
         assert_eq!(dating23.costume_id, 67592);
         assert_eq!(dating23.avatar_address, "IllustInventory_1/illust_inven_char067592_233.png");
+        let dating24 = entries.iter().find(|s| s.scene_id == "illust_dating24").unwrap();
+        assert_eq!(dating24.costume_id, 61103);
+        assert_eq!(dating24.avatar_address, "IllustInventory_1/illust_inven_char061103_187.png");
     }
     #[test]
     fn legacy_native_and_p_profiles_keep_their_behavior() {
@@ -319,11 +350,11 @@ mod tests {
         old.scenes.retain(|s| matches!(scene_number(&s.scene_id), Some(7|9|12|18|19|21)));
         for s in &mut old.scenes { s.enabled = true; }
         let native = normalize(old.clone(), true).unwrap();
-        assert_eq!(native.scenes.len(), 23);
+        assert_eq!(native.scenes.len(), 24);
         assert!(native.scenes.iter().all(|s| s.native_enabled && !s.enabled));
         let p = normalize(old, false).unwrap();
         assert_eq!(p.scenes.iter().filter(|s| s.enabled).count(), 6);
-        assert_eq!(p.scenes.iter().filter(|s| s.native_enabled).count(), 17);
+        assert_eq!(p.scenes.iter().filter(|s| s.native_enabled).count(), 18);
     }
     #[test]
     fn independent_toggles_and_global_switches_round_trip() {

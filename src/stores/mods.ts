@@ -22,6 +22,14 @@ export type BD2ModType =
     | { type: 'Dating'; id: string; real_id: string }
     | { type: 'Minigame' };
 
+export interface BD2ModGroup {
+    id: string,
+    name: string,
+    partIndex: number,
+    partCount: number,
+    partLabel: string,
+}
+
 export interface BD2Mod {
     path: string,
     name: string,
@@ -31,6 +39,7 @@ export interface BD2Mod {
     conflictsWith: readonly string[],
     enabled: boolean,
     author?: string,
+    modGroup?: BD2ModGroup,
 }
 
 export interface BD2ModExtended extends BD2Mod {
@@ -158,6 +167,12 @@ export const useModsStore = defineStore('mods', () => {
         }
     }
 
+    async function refreshCachedMods(): Promise<BD2Mod[]> {
+        const mods = await invoke<BD2Mod[]>("get_mods")
+        setMods(mods)
+        return mods
+    }
+
     async function discoverMods(): Promise<BD2Mod[]> {
         const mods = await invoke<BD2Mod[]>("discover_mods")
         setMods(mods)
@@ -220,14 +235,14 @@ export const useModsStore = defineStore('mods', () => {
 
     async function installModFromZip(path: string): Promise<BD2Mod> {
         const mod = await invoke<BD2Mod>("install_mod_from_zip", { path })
-        updateMods([mod])
-        return mod
+        await refreshCachedMods()
+        return getModByName(mod.name) ?? mod
     }
 
     async function installModFromFolder(path: string): Promise<BD2Mod> {
         const mod = await invoke<BD2Mod>("install_mod_from_folder", { path })
-        updateMods([mod])
-        return mod
+        await refreshCachedMods()
+        return getModByName(mod.name) ?? mod
     }
 
     async function deleteMods(modNames: string[], onProgress?: (progress: DeleteModsProgress) => void): Promise<DeleteModsResult> {
@@ -247,15 +262,12 @@ export const useModsStore = defineStore('mods', () => {
     async function renameMod(modName: string, newName: string): Promise<BD2Mod> {
         const mod = await invoke<BD2Mod>("rename_mod", { modName, newName })
         if (mod) {
-            // add the new mod
-            updateMods([mod])
-            // remove the old mod
-            modsCache.value.delete(modName)
+            await refreshCachedMods()
         }
         await useProfilesStore().loadProfiles()
         debouncedSync()
         checkIsSyncNeeded()
-        return mod
+        return getModByName(mod?.name ?? newName) ?? mod
     }
 
     async function migrateModId(modName: string, targetId: string): Promise<BD2Mod> {
@@ -342,7 +354,7 @@ export const useModsStore = defineStore('mods', () => {
     async function setModAuthor(modNames: string | string[], author: string | null): Promise<BD2Mod[]> {
         const names = Array.isArray(modNames) ? modNames : [modNames]
         const mods = await invoke<BD2Mod[]>("set_mod_author", { modNames: names, author })
-        updateMods(mods)
+        await refreshCachedMods()
         return mods
     }
 

@@ -171,7 +171,8 @@ pub async fn preview_mods(
 
     let result = tauri::async_runtime::spawn_blocking(move || -> Result<(), AppError> {
         let mod_manager = mod_manager_handle.lock().unwrap();
-        let mods = mod_names.iter().map(|mod_name| {
+        let expanded_names = crate::mods::grouping::expand_mod_names_with_groups(&mod_manager.cached_mods, &mod_names);
+        let mods = expanded_names.iter().map(|mod_name| {
             mod_manager.get_mod_by_name(mod_name).ok_or_else(|| PreviewError::ModNotFound {
                 mod_name: mod_name.clone(),
             })

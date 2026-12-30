@@ -22,6 +22,69 @@ interface ReleaseEntry {
 
 const versions: ReleaseEntry[] = [
     {
+        version: '4.3.15',
+        highlights: [
+            { title: 'whatsNew.release4315.title', description: 'whatsNew.release4315.description' }
+        ],
+        changelog: [
+            'whatsNew.release4315.channels',
+            'whatsNew.release4315.verification',
+            'whatsNew.release4315.interfaceChanges'
+        ]
+    },
+    {
+        version: '4.3.14',
+        highlights: [
+            { title: 'whatsNew.release4314.title', description: 'whatsNew.release4314.description' }
+        ],
+        changelog: ['whatsNew.release4314.clientCheck', 'whatsNew.release4314.modPreview']
+    },
+    {
+        version: '4.3.13',
+        highlights: [
+            { title: 'whatsNew.release4313.title', description: 'whatsNew.release4313.description' }
+        ],
+        changelog: ['whatsNew.release4313.skins', 'whatsNew.release4313.settings']
+    },
+    {
+        version: '4.3.12',
+        highlights: [
+            { title: 'whatsNew.release4312.title', description: 'whatsNew.release4312.description' }
+        ],
+        changelog: ['whatsNew.release4312.owned']
+    },
+    {
+        version: '4.3.11',
+        highlights: [
+            { title: 'whatsNew.release4311.cacheTitle', description: 'whatsNew.release4311.cacheDescription' }
+        ],
+        changelog: [
+            'whatsNew.release4311.dating'
+        ]
+    },
+    {
+        version: '4.3.10',
+        highlights: [
+            { title: 'whatsNew.release4310.game24112Title', description: 'whatsNew.release4310.game24112Description' }
+        ],
+        changelog: [
+            'whatsNew.release4310.datingAndSkinsBackfill',
+            'whatsNew.release4310.pluginCompat',
+            'whatsNew.release4310.devLaunchAndPortable'
+        ]
+    },
+    {
+        version: '4.3.9',
+        highlights: [
+            { title: 'whatsNew.release439.smartEnableTitle', description: 'whatsNew.release439.smartEnableDescription' }
+        ],
+        changelog: [
+            'whatsNew.release439.skinMappingLiberta',
+            'whatsNew.release439.skinEnableAll',
+            'whatsNew.release439.multiModFilter'
+        ]
+    },
+    {
         version: '4.3.8',
         highlights: [
             { title: 'whatsNew.release438.pluginManagementTitle', description: 'whatsNew.release438.pluginManagementDescription' }

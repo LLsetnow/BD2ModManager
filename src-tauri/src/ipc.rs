@@ -136,7 +136,19 @@ async fn serve(app: tauri::AppHandle, mut pipe: NamedPipeServer) -> Result<(), S
             }
         }
     } else if request["command"] == "setModEnabled" {
-        let name = request["modName"].as_str().ok_or("Missing mod name")?;
+        let requested_names: Vec<String> = if let Some(array) = request["modNames"].as_array() {
+            let names: Vec<String> = array
+                .iter()
+                .filter_map(|v| v.as_str().map(str::to_string))
+                .collect();
+            if names.is_empty() {
+                return Err("Missing mod names".into());
+            }
+            names
+        } else {
+            let name = request["modName"].as_str().ok_or("Missing mod name")?;
+            vec![name.to_string()]
+        };
         let enabled = request["enabled"]
             .as_bool()
             .ok_or("Missing enabled state")?;
@@ -146,20 +158,29 @@ async fn serve(app: tauri::AppHandle, mut pipe: NamedPipeServer) -> Result<(), S
                 .mod_manager
                 .try_lock()
                 .map_err(|_| "ModManager is busy")?;
-            let entry = manager.get_mod_by_name(name).ok_or("Mod was not found")?;
-            if !entry.errors.is_empty() {
-                return Err("This mod has errors and cannot be changed".into());
+            let names = crate::mods::grouping::expand_mod_names_with_groups(
+                &manager.cached_mods,
+                &requested_names,
+            );
+            for name in &names {
+                let entry = manager.get_mod_by_name(name).ok_or("Mod was not found")?;
+                if entry.errors.iter().any(|e| {
+                    !matches!(e, crate::mods::types::BD2ModError::UnmanagedButInStaging)
+                }) {
+                    return Err("This mod has errors and cannot be changed".into());
+                }
             }
             let changed = if enabled {
-                manager.enable_mods(vec![name.to_string()])
+                manager.enable_mods(names)
             } else {
-                manager.disable_mods(vec![name.to_string()])
+                manager.disable_mods(names)
             };
             let mods = manager.get_mods();
+            let asset_library_directory = state.config.lock().unwrap().asset_library_path();
             drop(manager);
             app.emit_to("main", "preview-mods-changed", changed)
                 .map_err(|e| e.to_string())?;
-            Ok(json!({ "mods": mods }))
+            Ok(json!({ "mods": mods, "assetLibraryDirectory": asset_library_directory }))
         })();
         let response = match result {
             Ok(response) => {

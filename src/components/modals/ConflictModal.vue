@@ -99,12 +99,17 @@ function createConflictGroups(): ConflictGroup[] {
         const first = members[0]
         const type = first.modType.type
         const label = getGroupLabel(first)
+        const datingPart = first.modType.type === 'Dating' ? first.modType.real_id : null
+        const baseTypeLabel = t(`common.modTypes.${type.toLowerCase()}`)
+        const typeLabel = datingPart && first.modType.type === 'Dating' && datingPart !== first.modType.id
+            ? `${baseTypeLabel} (${datingPart})`
+            : baseTypeLabel
 
         groups.push({
-            key: `${type}::${label}`,
+            key: datingPart ? `${type}::${datingPart}::${label}` : `${type}::${label}`,
             label,
             type,
-            typeLabel: t(`common.modTypes.${type.toLowerCase()}`),
+            typeLabel,
             headUrl: getAssetUrl(first, 'heads'),
             imageUrl: getAssetUrl(first, 'standing'),
             mods: members,

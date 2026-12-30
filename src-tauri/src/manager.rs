@@ -52,17 +52,24 @@ impl BD2ModManager {
             self.cached_mods.insert(_mod.name.clone(), _mod);
         }
 
-        // detect if mods edits the same files (mod type + mod id)
-        mods::conflict::detect_conflicts(&mut self.cached_mods);
+        // detect if mods edits the same files (mod type + mod id) and pair multipart dating sets
+        self.refresh_relations();
 
         // apply stored metadata (author, etc.)
         self.metadata_store.apply_to_mods(&mut self.cached_mods);
+        // Re-run grouping after metadata is applied so author compatibility is accurate.
+        mods::grouping::assign_mod_groups(&mut self.cached_mods);
 
         // set mods enabled states with the active proifle
         self.sync_mods_with_profiles();
 
         self.discovery_failed = false;
         Ok(self.get_mods())
+    }
+
+    fn refresh_relations(&mut self) {
+        mods::conflict::detect_conflicts(&mut self.cached_mods);
+        mods::grouping::assign_mod_groups(&mut self.cached_mods);
     }
 
     fn sync_mods_with_profiles(&mut self) {
@@ -213,11 +220,11 @@ impl BD2ModManager {
         if is_mod {
             let mut new_mod = mods::discover::create_mod(staging_dir, &mod_path, error);
             let mod_name = new_mod.name.clone();
-            self.cached_mods.insert(mod_name.clone(), new_mod.clone());
-            mods::conflict::detect_conflicts(&mut self.cached_mods);
             self.metadata_store.apply_to_mod(&mut new_mod);
+            self.cached_mods.insert(mod_name.clone(), new_mod);
+            self.refresh_relations();
             self.sync_mods_with_profiles();
-            Ok(new_mod)
+            Ok(self.cached_mods.get(&mod_name).cloned().unwrap_or_default())
         } else {
             Err(ModInstallError::NotAMod {
                 path: mod_path.to_string_lossy().to_string(),
@@ -279,6 +286,7 @@ impl BD2ModManager {
         if let Err(e) = self.metadata_store.remove_mod(&mod_.name) {
             warn!("Failed to remove metadata for deleted mod {}: {:?}", mod_.name, e);
         }
+        self.refresh_relations();
         Ok(())
     }
 
@@ -295,15 +303,18 @@ impl BD2ModManager {
 
         self.cached_mods.remove(&mod_name);
 
-        self.cached_mods.insert(updated_mod.name.clone(), updated_mod.clone());
+        let updated_name = updated_mod.name.clone();
+        self.cached_mods.insert(updated_name.clone(), updated_mod);
 
-        self.profile_manager.rename_mod_in_profiles(&mod_name, &updated_mod.name);
+        self.profile_manager.rename_mod_in_profiles(&mod_name, &updated_name);
 
-        if let Err(error) = self.metadata_store.rename_mod(&mod_name, &updated_mod.name) {
-            warn!("Failed to rename metadata for mod {}: {:?}", updated_mod.name, error);
+        if let Err(error) = self.metadata_store.rename_mod(&mod_name, &updated_name) {
+            warn!("Failed to rename metadata for mod {}: {:?}", updated_name, error);
         }
 
-        Ok(updated_mod)
+        self.refresh_relations();
+
+        Ok(self.cached_mods.get(&updated_name).cloned().unwrap_or_default())
     }
 
     // metadata
@@ -315,13 +326,18 @@ impl BD2ModManager {
         // if it fails to set the author in the metadata store, we return an error and do not update the cached mods
         self.metadata_store.set_authors(&mod_names, author.clone())?;
 
-        let mut mods_updated: Vec<BD2Mod> = Vec::new();
         for mod_name in &mod_names {
             if let Some(mod_info) = self.cached_mods.get_mut(mod_name) {
                 mod_info.author = author.clone();
-                mods_updated.push(mod_info.clone());
             }
         }
+
+        mods::grouping::assign_mod_groups(&mut self.cached_mods);
+
+        let mods_updated = mod_names
+            .iter()
+            .filter_map(|name| self.cached_mods.get(name).cloned())
+            .collect();
 
         Ok(mods_updated)
     }

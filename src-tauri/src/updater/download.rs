@@ -834,13 +834,17 @@ async fn install_tool_release_inner(
                 reason: "No download URL is available".into(),
             });
         }
-        let client = reqwest::Client::builder()
-            .connect_timeout(CONNECT_TIMEOUT)
-            .read_timeout(READ_TIMEOUT)
-            .build()
-            .map_err(|error| ModPreviewUpdateError::DownloadFailed {
-                reason: format_error_chain(&error),
-            })?;
+        let client = super::http::build_github_client(
+            download_urls[0],
+            CONNECT_TIMEOUT,
+            Some(READ_TIMEOUT),
+            None,
+            None,
+        )
+        .await
+        .map_err(|error| ModPreviewUpdateError::DownloadFailed {
+            reason: format_error_chain(&error),
+        })?;
 
         let reporter = ProgressReporter::new(Arc::clone(&on_event));
         match probe_download(&client, download_urls, config.retry_delay).await? {
@@ -848,7 +852,7 @@ async fn install_tool_release_inner(
                 final_url,
                 total_size,
             } => {
-                download_chunked_resumable(
+                match download_chunked_resumable(
                     &client,
                     final_url,
                     download_urls,
@@ -859,7 +863,28 @@ async fn install_tool_release_inner(
                     &reporter,
                     &config,
                 )
-                .await?;
+                .await
+                {
+                    Ok(()) => {}
+                    Err(chunked_error @ ModPreviewUpdateError::DownloadFailed { .. }) => {
+                        log::warn!(
+                            "Concurrent chunked download failed ({chunked_error}); falling back to single-stream download"
+                        );
+                        let _ = tokio::fs::remove_file(&meta_path).await;
+                        let _ = tokio::fs::remove_file(&download_path).await;
+                        download_single_stream(
+                            &client,
+                            download_urls,
+                            None,
+                            &download_path,
+                            expected_hash,
+                            &reporter,
+                            config.retry_delay,
+                        )
+                        .await?;
+                    }
+                    Err(other) => return Err(other),
+                }
             }
             ProbeResult::SingleStream(response) => {
                 let _ = tokio::fs::remove_file(&meta_path).await;
@@ -1096,6 +1121,36 @@ mod tests {
         .unwrap();
 
         assert_eq!(std::fs::read(&dest).unwrap(), payload);
+    }
+
+    #[tokio::test]
+    async fn falls_back_to_single_stream_when_chunked_range_fails() {
+        let payload: Vec<u8> = (0..(96 * 1024)).map(|i| ((i * 17) % 256) as u8).collect();
+        let digest = sha256_digest(&payload);
+        // Fail every non-probe chunked range request so chunked download exhausts retries,
+        // while full GET (single-stream fallback) still returns 200 OK.
+        let (url, _seen) = spawn_mock_server(payload.clone(), true, 100).await;
+
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("BD2ModPreview.exe");
+        let config = DownloadConfig {
+            chunk_size: 32 * 1024,
+            concurrency: 2,
+            retry_delay: Duration::from_millis(5),
+        };
+
+        install_tool_release_inner(
+            dest.clone(),
+            &[url.as_str()],
+            Some(&digest),
+            Arc::new(|_| {}),
+            config,
+        )
+        .await
+        .unwrap();
+
+        assert_eq!(std::fs::read(&dest).unwrap(), payload);
+        assert!(!meta_path_for(&dest.with_extension("exe.download")).exists());
     }
 
     #[test]

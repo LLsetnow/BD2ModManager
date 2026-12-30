@@ -3,7 +3,7 @@ import { defineStore } from "pinia";
 import { invoke } from "@tauri-apps/api/core"
 import { useLoggingStore } from "./logging";
 
-export type Language = "en" | "cn" | "jp" | "tw" | "kr"
+export type Language = "en_US" | "zh_CN" | "ja_JP" | "zh_TW" | "ko_KR" | "pt_BR"
 
 export type DebugPluginKey = "modPreview" | "modder"
 
@@ -32,7 +32,7 @@ interface Settings {
     autoUpdateDating: boolean,
     autoUpdateSkins: boolean,
     autoUpdateModder: boolean,
-    autoUpdateGameData: boolean,
+    autoDownloadGameData: boolean,
     skipUpdateVersion?: string | null,
     autoSyncMods: boolean,
     autoSyncModsDelay: number,
@@ -44,8 +44,11 @@ export const useSettingsStore = defineStore("settings", () => {
     const settings = ref<Settings>({} as Settings)
     const loggingStore = useLoggingStore()
 
+    let loadRequest = 0
     async function loadSettings() {
-        settings.value = await invoke<Settings>("get_settings");
+        const request = ++loadRequest
+        const current = await invoke<Settings>("get_settings")
+        if (request === loadRequest) settings.value = current
     }
 
     async function getSettings(): Promise<Settings> {

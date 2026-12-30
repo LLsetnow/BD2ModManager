@@ -1,7 +1,9 @@
 @echo off
 setlocal
 title BD2ModManager
-cd /d "%~dp0"
+cd /d "%~dp0" || exit /b 1
+echo BD2ModManager launcher: direct-node-v2
+echo Project directory: %CD%
 
 fltmc >nul 2>&1
 if errorlevel 1 (
@@ -29,16 +31,14 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
+set "PATH=%PATH:E:\Program Files\Git\usr\bin;=%"
+set "PATH=%PATH:;E:\Program Files\Git\usr\bin=%"
+set "PATH=%PATH:C:\Program Files\Git\usr\bin;=%"
+set "PATH=%PATH:;C:\Program Files\Git\usr\bin=%"
 
 if exist "E:\Program Files\nodejs\node.exe" set "PATH=E:\Program Files\nodejs;%PATH%"
 if exist "%USERPROFILE%\.cargo\bin\cargo.exe" set "PATH=%USERPROFILE%\.cargo\bin;%PATH%"
 
-if not exist "node_modules\.bin\tauri.cmd" (
-    echo ERROR: Frontend dependencies are missing.
-    echo Install the dependencies from this project's lockfile first.
-    pause
-    exit /b 1
-)
 where node >nul 2>&1
 if errorlevel 1 (
     echo ERROR: Node.js was not found in PATH.
@@ -58,6 +58,44 @@ if errorlevel 1 (
     exit /b 1
 )
 
+if not exist "node_modules\@tauri-apps\cli\tauri.js" goto INSTALL_FRONTEND_DEPENDENCIES
+if not exist "node_modules\vite\bin\vite.js" goto INSTALL_FRONTEND_DEPENDENCIES
+goto FRONTEND_DEPENDENCIES_READY
+
+:INSTALL_FRONTEND_DEPENDENCIES
+where corepack >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Corepack was not found in PATH, so pnpm dependencies cannot be installed.
+    echo Install Corepack or run "pnpm install --frozen-lockfile" from this project folder.
+    pause
+    exit /b 1
+)
+echo Frontend dependencies are missing or incomplete. Installing from pnpm-lock.yaml...
+call corepack pnpm install --frozen-lockfile
+if errorlevel 1 (
+    echo ERROR: Frontend dependency installation failed.
+    pause
+    exit /b 1
+)
+if not exist "node_modules\@tauri-apps\cli\tauri.js" (
+    echo ERROR: Tauri CLI is still missing after dependency installation.
+    pause
+    exit /b 1
+)
+if not exist "node_modules\vite\bin\vite.js" (
+    echo ERROR: The Vite package is incomplete after dependency installation.
+    pause
+    exit /b 1
+)
+
+:FRONTEND_DEPENDENCIES_READY
+node "node_modules\vite\bin\vite.js" --version
+if errorlevel 1 (
+    echo ERROR: The local Vite package could not run. Check the error above.
+    pause
+    exit /b 1
+)
+
 set "CARGO_CONFIG=src-tauri\.cargo\config.toml"
 set "CREATED_CARGO_CONFIG="
 if not exist "%CARGO_CONFIG%" (
@@ -72,7 +110,7 @@ if not exist "%CARGO_CONFIG%" (
 )
 
 echo Starting BD2ModManager in Tauri development mode...
-call "node_modules\.bin\tauri.cmd" dev
+node "node_modules\@tauri-apps\cli\tauri.js" dev
 set "EXIT_CODE=%ERRORLEVEL%"
 if defined CREATED_CARGO_CONFIG (
     del /q "%CARGO_CONFIG%" >nul 2>&1

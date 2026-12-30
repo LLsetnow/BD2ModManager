@@ -1,6 +1,6 @@
 [package]
 name = "BD2ModManager"
-version = "4.3.8"
+version = "4.3.15"
 description = "Brown Dust 2 Mod Manager"
 authors = ["LLsetnow"]
 edition = "2021"
@@ -8,7 +8,8 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [features]
-portable = []
+# Embed the built frontend even when Cargo is invoked without the Tauri CLI.
+portable = ["tauri/custom-protocol"]
 
 [lib]
 # The `_lib` suffix may seem redundant but it is necessary
@@ -24,7 +25,7 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = ["protocol-asset"] }
 tauri-plugin-opener = "2"
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = "1.0.157"
 walkdir = "2.5.0"
 log = "0.4.27"
 tauri-plugin-log = { version = "2", features = ["colored"] }
@@ -37,8 +38,10 @@ winreg = "0.55.0"
 tauri-plugin-dialog = "2"
 pelite = "0.10.0"
 zip = "9"
+crc32fast = "1"
+md-5 = "0.10"
 sha2 = "0.10.9"
-windows-sys = { version = "0.61.0", features = ["Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem"] }
+windows-sys = { version = "0.61.0", features = ["Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_Networking_WinHttp"] }
 tauri-plugin-shell = "2"
 anyhow = "1.0.99"
 reqwest = {version="0.12.23", features= ["json", "stream", "blocking"] }
@@ -50,7 +53,7 @@ base64 = "0.22"
 minisign-verify = "0.3"
 tauri-plugin-os = "2"
 unrar = "0.5.8"
-sevenz-rust2 = "0.20.2"
+sevenz-rust2 = "0.21.1"
 tauri-plugin-process = "2"
 thiserror = "2.0.18"
 dirs = "6.0.0"

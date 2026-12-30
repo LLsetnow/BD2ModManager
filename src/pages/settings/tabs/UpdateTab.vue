@@ -20,6 +20,7 @@ import Section from '../Section.vue'
 import Checkbox from '../../../components/common/Checkbox.vue'
 import ToggleSwitch from '../../../components/common/ToggleSwitch.vue'
 import Button from '../../../components/common/Button.vue'
+import GameUpdateSection from './components/GameUpdateSection.vue'
 
 
 const notificationStore = useNotificationStore()
@@ -154,6 +155,8 @@ async function onCheckForAppUpdates(value: boolean) {
           </div>
         </div>
       </Section>
+
+      <GameUpdateSection />
 
       <Section
         :title="$t('settingsTab.updates.automaticComponents.title')"

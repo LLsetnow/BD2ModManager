@@ -14,7 +14,7 @@ use tauri_plugin_updater::Update;
 mod portable {
     use log::info;
     use semver::Version;
-    use serde::{Deserialize, Serialize};
+    use serde::Deserialize;
     use tauri::AppHandle;
 
     use crate::updater::commands::get_app_version;
@@ -27,12 +27,6 @@ mod portable {
         html_url: String,
         changelog: Option<Vec<String>>,
         body: Option<String>,
-    }
-
-    #[derive(Debug, Deserialize, Clone, Serialize)]
-    struct UpdateInfo {
-        version: String,
-        download_url: String,
     }
 
     pub(super) async fn fetch_app_latest_version(
@@ -55,6 +49,7 @@ mod portable {
             .header("X-Manager-Channel", channel)
             .send()
             .await
+            .and_then(reqwest::Response::error_for_status)
             .map_err(|e| format!("Request failed: {e}"))?
             .json()
             .await
@@ -201,12 +196,29 @@ pub async fn download_mod_preview(
     let dest_path = mod_preview_launch_path(&app_handle)
         .ok_or(ModPreviewUpdateError::InstallationPathNotFound)?;
     let mut urls = Vec::with_capacity(2);
+    urls.push(update.download_url.as_str());
     if let Some(api_url) = update.api_url.as_deref() {
         urls.push(api_url);
     }
-    urls.push(update.download_url.as_str());
     install_tool_release(dest_path, &urls, update.digest.as_deref(), on_event).await?;
     Ok(true)
+}
+
+#[tauri::command]
+pub async fn install_mod_preview_from_file(
+    app_handle: AppHandle,
+    state: tauri::State<'_, crate::AppState>,
+    path: std::path::PathBuf,
+) -> Result<String, ModPreviewUpdateError> {
+    let _download = MOD_PREVIEW_DOWNLOAD.lock().await;
+    if state.config.lock().is_ok_and(|config| config.debug_mode.mod_preview_dev_mode()) {
+        return Err(ModPreviewUpdateError::CheckFailed { reason: "ToolDeveloperMode".into() });
+    }
+    tokio::task::spawn_blocking(move || {
+        updater::mod_preview::install_from_local_file(&app_handle, &path)
+    })
+    .await
+    .map_err(|error| ModPreviewUpdateError::CheckFailed { reason: error.to_string() })?
 }
 
 #[tauri::command]
@@ -481,4 +493,171 @@ pub async fn install_app_update(
     }
 
     app_handle.restart();
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GameUpdateCheckResult {
+    pub client: updater::game_client::GameClientStatus,
+    pub resources: Option<updater::game_resources::GameResourcesStatus>,
+    pub resources_error: Option<String>,
+}
+
+static GAME_UPDATE_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+static GAME_UPDATE_CANCEL: std::sync::OnceLock<std::sync::Arc<std::sync::atomic::AtomicBool>> =
+    std::sync::OnceLock::new();
+
+fn game_update_cancel_flag() -> std::sync::Arc<std::sync::atomic::AtomicBool> {
+    GAME_UPDATE_CANCEL
+        .get_or_init(|| std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false)))
+        .clone()
+}
+
+fn game_dir_hint(state: &tauri::State<'_, crate::AppState>) -> Option<String> {
+    state
+        .config
+        .lock()
+        .ok()
+        .and_then(|c| c.game_directory.clone())
+}
+
+#[tauri::command]
+pub async fn check_game_update(
+    state: tauri::State<'_, crate::AppState>,
+    channel: Option<String>,
+    include_resources: Option<bool>,
+    resource_version: Option<String>,
+    voice: Option<String>,
+) -> Result<GameUpdateCheckResult, String> {
+    let hint = game_dir_hint(&state);
+    let parsed_channel = match channel
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty() && !s.eq_ignore_ascii_case("auto"))
+    {
+        Some(raw) => updater::game_client::GameChannel::parse(Some(raw), hint.as_deref())?,
+        None => updater::game_client::detect_installed_channel(hint.as_deref()),
+    };
+    let client = updater::game_client::check_client_status(parsed_channel).await?;
+
+    let (resources, resources_error) = if include_resources.unwrap_or(true) {
+        match updater::game_resources::check_resources_status(
+            parsed_channel,
+            resource_version.as_deref(),
+            voice.as_deref(),
+        )
+        .await
+        {
+            Ok(res) => (Some(res), None),
+            Err(err) => (None, Some(err)),
+        }
+    } else {
+        (None, None)
+    };
+
+    Ok(GameUpdateCheckResult {
+        client,
+        resources,
+        resources_error,
+    })
+}
+
+#[tauri::command]
+pub async fn run_game_client_update(
+    app_handle: AppHandle,
+    state: tauri::State<'_, crate::AppState>,
+    channel: Option<String>,
+    apply: Option<bool>,
+    on_event: Channel<updater::game_client::GameUpdateEvent>,
+) -> Result<updater::game_client::GameClientUpdateResult, String> {
+    let _guard = GAME_UPDATE_LOCK
+        .try_lock()
+        .map_err(|_| "Another game update operation is already running.".to_string())?;
+    let cancel = game_update_cancel_flag();
+    cancel.store(false, std::sync::atomic::Ordering::Relaxed);
+
+    let hint = game_dir_hint(&state);
+    let parsed_channel =
+        updater::game_client::GameChannel::parse(channel.as_deref(), hint.as_deref())?;
+    let cache_dir = tauri::Manager::path(&app_handle)
+        .app_data_dir()
+        .map_err(|e| format!("Failed to resolve app data dir: {e}"))?
+        .join("game-updater")
+        .join("packages");
+
+    updater::game_client::run_client_update(
+        parsed_channel,
+        cache_dir,
+        apply.unwrap_or(true),
+        cancel,
+        move |event| {
+            let _ = on_event.send(event);
+        },
+    )
+    .await
+}
+
+#[tauri::command]
+pub async fn run_game_resources_update(
+    state: tauri::State<'_, crate::AppState>,
+    channel: Option<String>,
+    resource_version: Option<String>,
+    voice: Option<String>,
+    jobs: Option<usize>,
+    on_event: Channel<updater::game_client::GameUpdateEvent>,
+) -> Result<updater::game_resources::GameResourcesUpdateResult, String> {
+    let _guard = GAME_UPDATE_LOCK
+        .try_lock()
+        .map_err(|_| "Another game update operation is already running.".to_string())?;
+    let cancel = game_update_cancel_flag();
+    cancel.store(false, std::sync::atomic::Ordering::Relaxed);
+
+    let hint = game_dir_hint(&state);
+    let parsed_channel =
+        updater::game_client::GameChannel::parse(channel.as_deref(), hint.as_deref())?;
+
+    updater::game_resources::run_resources_update(
+        parsed_channel,
+        resource_version.as_deref(),
+        voice.as_deref(),
+        jobs.unwrap_or(12),
+        cancel,
+        move |event| {
+            let _ = on_event.send(event);
+        },
+    )
+    .await
+}
+
+#[tauri::command]
+pub fn cancel_game_update() -> Result<(), String> {
+    game_update_cancel_flag().store(true, std::sync::atomic::Ordering::Relaxed);
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn shared_cache_location(
+    channel: String,
+) -> Result<(std::path::PathBuf, std::path::PathBuf, bool), String> {
+    let channel =
+        updater::game_client::GameChannel::parse(Some(&channel), None).map_err(|_| "invalid")?;
+    let (root, _) = updater::game_client::read_installed(channel).map_err(|_| "invalid")?;
+    let (path, default) = updater::shared_cache::location(&root)?;
+    Ok((path, default, updater::shared_cache::configured(&root)?))
+}
+
+#[tauri::command]
+pub async fn set_shared_cache_location(
+    channel: String,
+    parent: Option<std::path::PathBuf>,
+) -> Result<Option<std::path::PathBuf>, String> {
+    let channel =
+        updater::game_client::GameChannel::parse(Some(&channel), None).map_err(|_| "invalid")?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let _guard = GAME_UPDATE_LOCK.try_lock().map_err(|_| "busy")?;
+        let (root, _) = updater::game_client::read_installed(channel).map_err(|_| "invalid")?;
+        updater::shared_cache::change(&root, parent)
+    })
+    .await
+    .map_err(|_| "io")?
 }

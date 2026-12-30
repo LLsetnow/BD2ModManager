@@ -127,7 +127,7 @@ const { floatingStyles, isPositioned } = useFloating(
 
 const SIZES = {
     sm: "h-7 px-2.5 text-xs rounded-sm",
-    md: "h-8 px-3 text-sm rounded-sm",
+    md: "h-control px-3 text-sm rounded-control",
     lg: "h-12 px-4 text-sm rounded-lg"
 }
 

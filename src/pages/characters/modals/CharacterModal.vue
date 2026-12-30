@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { X, Calendar, Eye, Tag, Columns3, Trash2, Shirt } from '@lucide/vue';
+import { X, Calendar, Eye, Tag, Columns3, Trash2, Shirt, ChevronDown, ChevronRight } from '@lucide/vue';
 import { useRouter } from 'vue-router';
 
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Tab, TabGroup, TabList, TabPanels, TabPanel } from '@headlessui/vue';
 
@@ -15,6 +15,7 @@ import { useLoggingStore } from '../../../stores/logging';
 
 import { getErrorMessage } from '../../../utils/errors';
 import { getCharName, useLang } from '../../../utils/formatCharName.ts';
+import { groupModsForDisplay, isModEnableable, type ModDisplayItem } from '../../../utils/modGrouping';
 import { useModDelete } from '../../../composables/useModDelete.ts';
 
 import Modal from '../../../components/common/Modal.vue';
@@ -33,7 +34,7 @@ const show = defineModel('show', {
 
 const props = defineProps<{
     selectedCostume: Character | null;
-    toggleMod: (mod: BD2Mod) => void;
+    toggleMod: (mod: BD2Mod | BD2Mod[]) => void;
     initialTab?: 'Standing' | 'Cutscene' | 'Dating';
     busy?: boolean;
 }>();
@@ -41,6 +42,10 @@ const props = defineProps<{
 const modsStore = useModsStore();
 const { deleteMods } = useModDelete();
 const isOpeningPreview = ref(false);
+const expandedGroups = ref<Record<string, boolean>>({});
+watch(() => props.selectedCostume?.id, () => {
+    expandedGroups.value = {};
+});
 const router = useRouter();
 function manageSkins() {
     const source = props.selectedCostume?.costume_id;
@@ -87,6 +92,26 @@ const modsByType = computed(() => {
     });
     return grouped;
 });
+
+const groupedDisplayByType = computed(() => ({
+    Standing: groupModsForDisplay(modsByType.value.Standing),
+    Cutscene: groupModsForDisplay(modsByType.value.Cutscene),
+    Dating: groupModsForDisplay(modsByType.value.Dating),
+}));
+
+function toggleGroup(entry: Extract<ModDisplayItem<BD2Mod>, { kind: 'group' }>) {
+    if (entry.allEnabled) {
+        const toDisable = entry.mods.filter(m => m.enabled);
+        if (toDisable.length) props.toggleMod(toDisable);
+    } else {
+        const toEnable = entry.enableableMods.filter(m => !m.enabled);
+        if (toEnable.length) props.toggleMod(toEnable);
+    }
+}
+
+function toggleGroupExpanded(groupId: string) {
+    expandedGroups.value[groupId] = !expandedGroups.value[groupId];
+}
 
 const enabledModsCount = computed(() =>
     installedMods.value.filter(mod => mod.enabled).length
@@ -217,17 +242,19 @@ const charName = computed(() => {
                                     <p class="text-xs text-text-secondary">{{ $t('charactersTab.characterModal.noModsFound.description') }}</p>
                                 </div>
                                 <template v-else>
-                                        <div v-for="mod in mods" :key="mod.name"
+                                    <template v-for="entry in groupedDisplayByType[type]" :key="entry.key">
+                                        <div v-if="entry.kind === 'single'"
                                             class="flex items-center gap-3 px-4 py-3 border-b border-border-default hover:bg-state-hover transition-colors">
-                                            <Checkbox :model-value="mod.enabled" @update:model-value="toggleMod(mod)" :disabled="modsStore.isSyncing || busy" class="shrink-0" />
-                                            <button @click="openPreviewMod(mod)" :disabled="isOpeningPreview"
+                                            <Checkbox :model-value="entry.mod.enabled" @update:model-value="toggleMod(entry.mod)"
+                                                :disabled="modsStore.isSyncing || busy || (!entry.mod.enabled && !isModEnableable(entry.mod))" class="shrink-0" />
+                                            <button @click="openPreviewMod(entry.mod)" :disabled="isOpeningPreview"
                                                 class="w-5 h-5 flex items-center justify-center shrink-0 cursor-pointer text-text-secondary hover:text-text-primary transition-colors disabled:opacity-50"
                                                 :aria-label="$t('charactersTab.characterModal.previewMod')">
                                                 <Eye class="w-5 h-5 shrink-0" />
                                             </button>
                                             <div class="flex-1 min-w-0">
-                                                <p class="text-sm truncate" :class="mod.enabled ? 'text-text-primary' : 'text-text-secondary'">{{ mod.name }}</p>
-                                                <p v-if="mod.author" class="text-xs text-text-secondary mt-0.5">{{ mod.author }}</p>
+                                                <p class="text-sm truncate" :class="entry.mod.enabled ? 'text-text-primary' : 'text-text-secondary'">{{ entry.mod.name }}</p>
+                                                <p v-if="entry.mod.author" class="text-xs text-text-secondary mt-0.5">{{ entry.mod.author }}</p>
                                             </div>
                                             <Button
                                                 variant="text"
@@ -238,9 +265,85 @@ const charName = computed(() => {
                                                 :disabled="modsStore.isSyncing || busy"
                                                 :aria-label="$t('charactersTab.characterModal.deleteFromLibrary')"
                                                 :title="$t('charactersTab.characterModal.deleteFromLibrary')"
-                                                @click.stop.prevent="deleteMods(mod)"
+                                                @click.stop.prevent="deleteMods(entry.mod)"
                                             />
                                         </div>
+                                        <div v-else class="border-b border-border-default">
+                                            <div class="flex items-center gap-3 px-4 py-3 hover:bg-state-hover transition-colors">
+                                                <Checkbox :model-value="entry.allEnabled" :indeterminate="entry.someEnabled && !entry.allEnabled"
+                                                    @update:model-value="toggleGroup(entry)"
+                                                    :disabled="modsStore.isSyncing || busy || (!entry.allEnabled && entry.enableableMods.length === 0)"
+                                                    class="shrink-0" />
+                                                <button @click="openPreviewMod(entry.mods)" :disabled="isOpeningPreview"
+                                                    class="w-5 h-5 flex items-center justify-center shrink-0 cursor-pointer text-text-secondary hover:text-text-primary transition-colors disabled:opacity-50"
+                                                    :aria-label="$t('charactersTab.characterModal.previewMod')">
+                                                    <Eye class="w-5 h-5 shrink-0" />
+                                                </button>
+                                                <div class="flex-1 min-w-0">
+                                                    <div class="flex items-center gap-2 min-w-0">
+                                                        <p class="text-sm font-medium truncate" :class="entry.someEnabled ? 'text-text-primary' : 'text-text-secondary'">{{ entry.name }}</p>
+                                                        <span class="shrink-0 px-1.5 py-0.5 rounded text-[11px] font-medium bg-surface-panel text-text-secondary border border-border-default">
+                                                            {{ $t('charactersTab.characterModal.partsCount', { count: entry.mods.length }) }}
+                                                        </span>
+                                                        <span v-if="entry.someEnabled && !entry.allEnabled"
+                                                            class="shrink-0 px-1.5 py-0.5 rounded text-[11px] font-medium bg-warning-bg text-warning">
+                                                            {{ $t('charactersTab.characterModal.partialEnabled') }}
+                                                        </span>
+                                                    </div>
+                                                    <p v-if="entry.author" class="text-xs text-text-secondary mt-0.5">{{ entry.author }}</p>
+                                                </div>
+                                                <button type="button"
+                                                    class="w-7 h-7 flex items-center justify-center shrink-0 rounded-sm cursor-pointer text-text-secondary hover:text-text-primary hover:bg-state-hover transition-colors"
+                                                    :aria-expanded="Boolean(expandedGroups[entry.id])"
+                                                    :aria-label="expandedGroups[entry.id] ? $t('charactersTab.characterModal.collapseParts') : $t('charactersTab.characterModal.expandParts')"
+                                                    :title="expandedGroups[entry.id] ? $t('charactersTab.characterModal.collapseParts') : $t('charactersTab.characterModal.expandParts')"
+                                                    @click="toggleGroupExpanded(entry.id)">
+                                                    <ChevronDown v-if="expandedGroups[entry.id]" class="w-4 h-4" />
+                                                    <ChevronRight v-else class="w-4 h-4" />
+                                                </button>
+                                                <Button
+                                                    variant="text"
+                                                    size="sm"
+                                                    :icon="Trash2"
+                                                    icon-class="text-error"
+                                                    class="shrink-0"
+                                                    :disabled="modsStore.isSyncing || busy"
+                                                    :aria-label="$t('charactersTab.characterModal.deleteFromLibrary')"
+                                                    :title="$t('charactersTab.characterModal.deleteFromLibrary')"
+                                                    @click.stop.prevent="deleteMods(entry.mods)"
+                                                />
+                                            </div>
+                                            <div v-if="expandedGroups[entry.id]" class="bg-surface-panel/40 border-t border-border-default">
+                                                <div v-for="part in entry.mods" :key="part.name"
+                                                    class="flex items-center gap-3 pl-9 pr-4 py-2 border-b last:border-b-0 border-border-default/60 hover:bg-state-hover transition-colors">
+                                                    <Checkbox :model-value="part.enabled" @update:model-value="toggleMod(part)"
+                                                        :disabled="modsStore.isSyncing || busy || (!part.enabled && !isModEnableable(part))" class="shrink-0" />
+                                                    <button @click="openPreviewMod(part)" :disabled="isOpeningPreview"
+                                                        class="w-5 h-5 flex items-center justify-center shrink-0 cursor-pointer text-text-secondary hover:text-text-primary transition-colors disabled:opacity-50"
+                                                        :aria-label="$t('charactersTab.characterModal.previewMod')">
+                                                        <Eye class="w-4 h-4 shrink-0" />
+                                                    </button>
+                                                    <div class="flex-1 min-w-0 flex items-center gap-2">
+                                                        <span v-if="part.modGroup" class="shrink-0 text-[11px] font-mono px-1.5 py-0.5 rounded bg-surface-card text-text-secondary border border-border-default">
+                                                            {{ part.modGroup.partIndex + 1 }}/{{ part.modGroup.partCount }}
+                                                        </span>
+                                                        <p class="text-xs truncate" :class="part.enabled ? 'text-text-primary' : 'text-text-secondary'">{{ part.name }}</p>
+                                                    </div>
+                                                    <Button
+                                                        variant="text"
+                                                        size="sm"
+                                                        :icon="Trash2"
+                                                        icon-class="text-error"
+                                                        class="shrink-0"
+                                                        :disabled="modsStore.isSyncing || busy"
+                                                        :aria-label="$t('charactersTab.characterModal.deleteFromLibrary')"
+                                                        :title="$t('charactersTab.characterModal.deleteFromLibrary')"
+                                                        @click.stop.prevent="deleteMods(part)"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
                                 </template>
                             </div>
                         </TabPanel>

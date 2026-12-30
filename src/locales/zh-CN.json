@@ -4,6 +4,49 @@
         "versionLabel": "版本",
         "changelog": "更新日志",
         "allReleases": "所有版本",
+        "release4315": {
+            "title": "Mod 导入与插件安装更可靠",
+            "description": "导入失败时保留已有文件。插件安装或卸载失败时，管理器会尝试恢复原文件和安装记录。",
+            "channels": "新增 PC2 渠道识别，改进 PC、PC2 和 GPG 的安装路径匹配。",
+            "verification": "手动在线安装和自动更新 BrownDustX 时都会校验签名和版本。",
+            "interfaceChanges": "更新皮肤外观选择页，统一常用按钮、弹窗和错误提示。"
+        },
+        "release4314": {
+            "title": "更新器与皮肤选择修复",
+            "description": "停用皮肤映射时保留已选择的皮肤外观，并改进游戏客户端更新校验与 BD2ModPreview 下载兼容性。",
+            "clientCheck": "客户端更新会自动匹配本地实际已安装的渠道，区分安装目录缺失与缺少主程序，并显示中文错误指引。",
+            "modPreview": "BD2ModPreview 支持读取 Windows 系统/PAC 代理并增加下载回退链路，同时开放本地 .exe/.zip 选择及拖拽安装兜底。"
+        },
+        "release4313": {
+            "title": "插件管理",
+            "description": "在模组加载器的插件卡片中统一检查插件程序、设置页面和数据更新。",
+            "skins": "皮肤映射支持 21 组服装，保留已有选择和大厅动画开关。",
+            "settings": "移除设置中的「实验性功能」和旧版导入入口。"
+        },
+        "release4312": {
+            "title": "席比雅·红莲",
+            "description": "在「剑后」的皮肤映射中新增「红莲」，默认保留原版外观。",
+            "owned": "搭配皮肤插件 0.1.4，已拥有的皮肤由游戏管理，修复头像白块。"
+        },
+        "release4311": {
+            "cacheTitle": "自定义共享缓存位置",
+            "cacheDescription": "可在游戏更新设置中迁移共享缓存，默认放在游戏安装目录的上一级。跨盘迁移会校验副本并保留备份。",
+            "dating": "支持将多部件约会 Mod 配套管理，智能启用会跳过不完整的组合。"
+        },
+        "release4310": {
+            "game24112Title": "适配游戏 2.41.12：新增约会对象与两套尊享皮肤映射",
+            "game24112Description": "内置约会互动清单新增 24 号约会对象（艾尼尔 · 暗影兔女郎，061103），内置皮肤映射补全 2.41.12 新增的两套尊享皮肤（004202 → 004292、068002 → 068092），累计覆盖 24 个约会入口与 19 组皮肤映射。",
+            "datingAndSkinsBackfill": "已有配置的约会与皮肤映射列表会自动回填新增内置条目，不覆盖已保存的开关与选择。",
+            "pluginCompat": "配套支持约会互动插件 v0.5.6（旧版约会 Mod 缺少 _v3/_v2 动画自动回退）、皮肤插件 v0.1.3 与 BrownDustX v2.41.12.1。",
+            "devLaunchAndPortable": "优化 Windows 启动脚本与便携版构建配置，直接调用本地 Vite/Tauri CLI 并确保便携版内置前端资源。"
+        },
+        "release439": {
+            "smartEnableTitle": "角色页新增「智能全开」",
+            "smartEnableDescription": "在角色页「隐藏筛选」左侧新增「智能全开」按钮，自动保留已启用插槽，为每个空闲插槽自动开启 1 个可用模组（多候选插槽默认选用首个，避免冲突）。",
+            "skinMappingLiberta": "内置皮肤映射补全黎维塔 · 温泉管理员 → 享乐主义者（003802 → 003892），并自动向已有配置回填新增内置映射。",
+            "skinEnableAll": "皮肤映射页面新增列表计数与「全部开启」按钮，参考约会互动页风格，一键开启全部映射。",
+            "multiModFilter": "角色页额外筛选新增「仅显示待选多模组角色」，方便快速定位需要手动挑选的角色。"
+        },
         "release438": {
             "pluginManagementTitle": "统一的 GitHub 插件安装与组件自动更新",
             "pluginManagementDescription": "BrownDustX、约会互动、皮肤替换、BD2ModPreview 和 BD Modder 现已统一支持从 GitHub 安装、手动检查更新与一键移除，所有组件自动更新开关集中到「设置 → 更新」。",
@@ -125,7 +168,10 @@
         }
     },
     "common": {
+        "pageUnavailable": "此页面暂未开放。",
         "actions": {
+            "clearInput": "清空输入",
+            "more": "更多操作",
             "openFolder": "打开文件夹",
             "gridView": "网格视图",
             "listView": "列表视图",
@@ -321,6 +367,9 @@
             "unsyncSuccess": "模组已成功移除"
         },
         "actions": {
+            "minimize": "最小化",
+            "maximize": "最大化",
+            "restore": "还原窗口",
             "github": "GitHub",
             "logs": "日志"
         }
@@ -369,6 +418,8 @@
         "gameVersion": "游戏 v{version}"
     },
     "modsTab": {
+        "emptyTitle": "没有可显示的模组",
+        "emptyHint": "请添加模组，或调整筛选条件。",
         "unmanagedNotice": {
             "message": "存在未托管的模组",
             "title": "未托管的模组",
@@ -447,7 +498,8 @@
                 "openModFolder": "打开模组文件夹",
                 "previewMod": "预览模组",
                 "previewModShortcut": "双击"
-            }
+            },
+            "partBadge": "部件 {index}/{total}"
         },
         "confirmations": {
             "syncMods": {
@@ -752,6 +804,7 @@
                 "hideWomenCharacters": "隐藏女性角色",
                 "onlyCharactersWithMods": "仅显示有模组的角色",
                 "onlyCharactersWithoutMods": "仅显示无模组的角色",
+                "onlyUnselectedMultiModSlots": "仅显示待选多模组角色",
                 "onlyCollabCharacters": "仅显示联动角色"
             },
             "releasePeriod": {
@@ -768,9 +821,19 @@
             }
         },
         "actions": {
+            "smartEnableAll": "智能全开",
             "addMod": "添加模组",
             "installFromZip": "从 ZIP 安装",
             "installFromFolder": "从文件夹安装"
+        },
+        "notifications": {
+            "smartEnable": {
+                "title": "智能全开",
+                "errorTitle": "智能全开失败",
+                "enabled": "已智能开启 {enabled} 个模组。",
+                "enabledWithAutoPicked": "已智能开启 {enabled} 个模组（其中 {autoPicked} 个来自多候选插槽，默认选用首个，可按需手动切换）。",
+                "nothingToEnable": "当前列表所有可用插槽均已开启。"
+            }
         },
         "tags": {
             "new": "新",
@@ -805,7 +868,11 @@
             "compareAll": "比较全部",
             "previewMod": "预览模组",
             "deleteFromLibrary": "删除库中的源文件",
-            "manageSkins": "管理皮肤映射"
+            "manageSkins": "管理皮肤映射",
+            "partsCount": "{count} 个部件",
+            "partialEnabled": "部分启用",
+            "expandParts": "展开部件",
+            "collapseParts": "收起部件"
         }
     },
     "profilesTab": {
@@ -919,6 +986,18 @@
         }
     },
     "modLoaderTab": {
+        "pageUpdate": {
+            "checking": "正在检查页面与数据…",
+            "updated": "已更新，重新进入设置页后生效。",
+            "current": "已是最新版本。",
+            "unavailable": "暂时无法获取或验证更新，继续使用现有版本。",
+            "page": "页面 · {result}",
+            "mappings": "皮肤映射表 · {result}",
+            "missing": "未找到线上更新包，继续使用当前版本。",
+            "network": "网络请求失败，请稍后重试。",
+            "unsigned": "更新包缺少签名，未安装。",
+            "invalid": "签名验证失败，未安装。"
+        },
         "setup": {
             "title": "首次设置 · 2/2",
             "description": "先安装 BepInEx，再安装 BrownDustX 和 Configuration Manager。BD2ModPreview 为必装工具，请在「工具」中下载。约会和皮肤插件可按需安装。",
@@ -929,6 +1008,7 @@
         "title": "模组加载器",
         "subtitle": "安装并管理 BepInEx、BrownDustX 和 Configuration Manager。",
         "status": {
+            "unavailable": "读取状态失败",
             "installed": "已安装",
             "installedButOutdated": "已安装（版本过旧）",
             "waitingForGameExit": "等待退出游戏",
@@ -941,7 +1021,8 @@
             "costumeSkins": "皮肤替换",
             "bundledVersion": "随附 v{version}",
             "gameDirectory": "游戏目录：",
-            "frameworkAndPlugins": "游戏框架与插件",
+            "frameworkAndPlugins": "游戏框架",
+            "pluginManager": "插件管理",
             "tools": "工具",
             "logs": "日志"
         },
@@ -1028,11 +1109,16 @@
                 "enableOtherVersionsWarning": "其他版本可能与 BrownDustX 产生兼容性问题。如遇到问题，请在反馈前切换回推荐版本。",
                 "actions": {
                     "install": "安装",
-                    "retry": "重试"
+                    "retry": "重试",
+                    "openReleasesPage": "打开 GitHub Releases"
                 }
             }
         },
         "errors": {
+            "directoryChanged": "游戏目录已切换，未保存之前的修改。",
+            "rollbackIncomplete": "部分文件未能还原。备份位置和错误详情为 {details}",
+            "versionMismatch": "文件版本与安装记录或所选版本不符，操作已取消。",
+            "missingManifest": "找不到安装记录，已取消卸载。",
             "gamePathNotSet": "尚未设置游戏路径。",
             "bepinexNotInstalled": "尚未安装 BepInEx，请先安装 BepInEx。",
             "invalidArchive": "无效的压缩包文件。",
@@ -1060,9 +1146,11 @@
         },
         "fileDialog": {
             "archiveFilter": "压缩包文件",
+            "modPreviewFilter": "可执行文件或压缩包",
             "bepinexTitle": "选择 BepInEx 压缩包文件",
             "browndustxTitle": "选择 BrownDustX 压缩包文件",
-            "configManagerTitle": "选择 Configuration Manager 压缩包文件"
+            "configManagerTitle": "选择 Configuration Manager 压缩包文件",
+            "modPreviewTitle": "选择 BD2ModPreview 可执行文件或压缩包"
         },
         "canRemoveReasons": {
             "VersionMismatch": "在 BD2ModManager 之外安装",
@@ -1295,59 +1383,77 @@
                 "downloading": "正在下载…",
                 "downloadProgress": "正在下载 {percent}%",
                 "installing": "正在安装…"
-            }
-        },
-        "experimental": {
-            "label": "实验性功能",
-            "sections": {
-                "migration": {
-                    "title": "从旧版本导入",
-                    "profiles": {
-                        "title": "配置文件",
-                        "description": "选择要从 v3.2.4 或更早版本导入的配置文件。",
-                        "selectPlaceholder": "选择要导入的配置文件"
-                    },
-                    "modAuthors": {
-                        "title": "模组作者",
-                        "description": "从 v3.2.4 或更早版本导入模组作者。"
-                    },
-                    "actions": {
-                        "importProfiles": "导入配置文件",
-                        "importModAuthors": "导入模组作者",
-                        "searchProfiles": "搜索配置文件"
-                    },
-                    "confirmations": {
-                        "importModAuthors": {
-                            "title": "导入模组作者？",
-                            "message": "确定要从旧版本导入模组作者吗？这将用旧版本的作者名称覆盖现有模组的作者名称。此操作无法撤销。",
-                            "actions": {
-                                "importModAuthors": "导入模组作者",
-                                "cancel": "取消"
-                            }
-                        }
-                    },
-                    "notifications": {
-                        "importProfilesSuccess": {
-                            "title": "配置文件已导入",
-                            "message": "配置文件已成功从旧版本导入。"
-                        },
-                        "importModAuthorsSuccess": {
-                            "title": "模组作者已导入",
-                            "message": "模组作者已成功从旧版本导入。"
-                        },
-                        "noProfilesToImport": {
-                            "title": "没有可导入的配置文件",
-                            "message": "在旧版本中未找到可导入的配置文件。"
-                        },
-                        "noProfilesSelected": {
-                            "title": "未选择配置文件",
-                            "message": "请至少选择一个要导入的配置文件。"
-                        },
-                        "noModAuthorsToImport": {
-                            "title": "没有可导入的 Mod 作者",
-                            "message": "在旧版本中未找到可导入的 Mod 作者。"
-                        }
-                    }
+            },
+            "gameUpdater": {
+                "title": "游戏客户端与资源更新",
+                "description": "通过官方完整包自动备份更新客户端，并将 Unity 游戏资源预下载并校验至共享缓存。",
+                "updateBadge": "可更新",
+                "gameRunningWarning": "检测到游戏或启动器正在运行，请先关闭后再更新客户端或预下载资源。",
+                "cancelling": "正在取消...",
+                "channels": {
+                    "pc": "独立 PC 版 (10000002)",
+                    "pc2": "独立 PC 版 (10000003)",
+                    "gpg": "Google Play 版 (10000001)"
+                },
+                "voices": {
+                    "auto": "自动（跟随游戏设置）",
+                    "jp": "日语配音 (jp)",
+                    "kr": "韩语配音 (kr)",
+                    "all": "全部配音（日语 + 韩语）"
+                },
+                "options": {
+                    "channel": "安装渠道",
+                    "voice": "配音语言",
+                    "jobs": "下载并发数"
+                },
+                "client": {
+                    "title": "棕色尘埃 2 客户端",
+                    "notChecked": "点击检查更新以核对本机版本与官方补丁。",
+                    "upToDate": "已是最新官方补丁 ({build})",
+                    "updateAvailable": "发现新官方补丁 {build}（约 {size}）",
+                    "downloadingDetail": "正在下载完整包：{downloaded} / {total}（{speed}）",
+                    "verifying": "正在校验两层压缩包与本地官方文件...",
+                    "applying": "正在备份原文件并应用客户端更新...",
+                    "updateAction": "更新客户端",
+                    "backupLocation": "本次备份位于：{path}"
+                },
+                "resources": {
+                    "title": "游戏内资源预下载",
+                    "notChecked": "检查更新后将统计当前目录缺失的 Unity 资源包。",
+                    "upToDate": "共享缓存已就绪（{cached}/{total} 包）",
+                    "missingSummary": "缺少 {missing}/{total} 包（约 {size}）",
+                    "needsGameRefresh": "请先启动游戏进入下载确认页刷新资源目录，再关闭游戏后重新检查。",
+                    "downloadingDetail": "正在下载 {completed}/{total} 包 · {downloaded} / {totalSize}（{speed}）",
+                    "verifying": "正在校验共享缓存文件（MD5）...",
+                    "downloadAction": "补齐资源",
+                    "verifyAction": "校验缓存",
+                    "pick": "选择缓存目录",
+                    "resetPath": "使用默认目录",
+                    "defaultPath": "默认位置：{path}",
+                    "move": "将共享缓存迁移到以下位置？\n{path}\n游戏仍通过盘符根目录的联接访问缓存。跨盘复制会保留备份。完成前请勿启动游戏或关闭管理器。",
+                    "moving": "正在设置缓存目录，请勿关闭管理器。",
+                    "backup": "旧缓存备份：{path}",
+                    "invalid": "请检查游戏安装路径和缓存目录，选择本地磁盘上的有效文件夹。",
+                    "busy": "请关闭游戏和启动器，并等待更新结束。",
+                    "occupied": "目标目录有文件，请选择其他空目录。",
+                    "io": "迁移失败，请检查权限、磁盘空间和目录联接支持。",
+                    "rollback": "恢复原路径失败，请先检查缓存和备份，再启动游戏。",
+                    "cacheDir": "共享缓存：{path}"
+                },
+                "notifications": {
+                    "clientUpdatedTitle": "游戏客户端已更新",
+                    "clientUpdatedMessage": "已更新至 v{version}（{build}）。",
+                    "resourcesUpdatedTitle": "游戏资源校验通过",
+                    "resourcesUpdatedMessage": "共 {total} 个资源包已全部就绪。"
+                },
+                "errors": {
+                    "missingRegistry": "未找到 {channel}（{ssn}）渠道的 BrownDust II 启动器注册表项。请先运行一次官方启动器，或切换到你实际安装的渠道。",
+                    "missingDirectory": "{channel}（{ssn}）渠道指向的游戏安装目录不存在：{path}。请运行官方启动器修复路径，或切换到你实际安装的渠道。",
+                    "incompleteInstallation": "游戏安装不完整，在 {path} 缺少 {file}。",
+                    "channelMismatch": "当前所选渠道与游戏注册表安装目录不匹配：{path}，请尝试切换渠道。",
+                    "serviceMismatch": "launcher.settings 中的渠道配置不匹配：期望 {expected}，实际为 {actual}。",
+                    "packageMismatch": "{path} 中的版本包不匹配：期望仅为 {expected}。",
+                    "closeGameFirst": "请先关闭游戏和官方启动器：{processes}"
                 }
             }
         },
@@ -1401,6 +1507,7 @@
             "CheckFailed": "检查 Mod Preview 更新失败。{reason}",
             "ReleaseFileNotFound": "此版本不包含 BD2ModPreview.exe。",
             "InstallationPathNotFound": "找不到 Mod Preview 安装路径。",
+            "InvalidExecutable": "所选文件不是有效的 BD2ModPreview.exe 或不包含它的压缩包。",
             "DownloadFailed": "下载 Mod Preview 失败。{reason}",
             "SaveFailed": "无法将 Mod Preview 保存到“{path}”。{reason}"
         },
@@ -1544,46 +1651,5 @@
         "unmanaged": "此模组位于游戏文件夹中，但未由 BD2MM 管理，无法在此启用或禁用。",
         "noDescription": "暂无描述。",
         "unmanagedButInStaging": "此模组已在游戏文件夹中，但未由 BD2MM 安装，启用后同步也不会修改它。请使用“同步并删除未托管模组”进行替换。"
-    },
-    "interactionsTab": {
-        "title": "约会互动",
-        "description": "为每位角色单独设置官方原生约会入口。",
-        "management": "约会互动管理",
-        "managementHelp": "关闭后恢复游戏原有列表，并保留你的选择。保存后重新进入约会界面即可生效。",
-        "managementToggle": "约会互动管理总开关",
-        "native": "官方原生入口",
-        "nativeToggle": "官方原生入口总开关",
-        "nativeHelp": "在游戏左侧列表显示已启用的官方约会入口。账号已有入口的奖励由游戏处理。",
-        "configured": "已配置 {count} / {total} 位角色",
-        "plugin": "约会互动插件 {version}",
-        "characters": "约会角色 · {count} 项",
-        "search": "搜索角色或服装",
-        "searchLabel": "搜索约会角色",
-        "disabledHelp": "管理总开关已关闭，下方选择已保留。",
-        "nativeFor": "{name}的官方原生入口",
-        "configureMods": "配置模组",
-        "configureModsFor": "配置{name}的约会模组",
-        "modsEnabled": "{count} / {total} 已启用",
-        "empty": "没有匹配的约会角色。",
-        "saveHelp": "入口设置保存后重新进入约会界面。模组选择自动保存到当前配置，同步后应用到游戏。",
-        "syncing": "正在同步…",
-        "syncMods": "同步模组",
-        "synced": "模组已同步",
-        "characterMissing": "未找到对应角色数据，请刷新角色数据后重试。",
-        "modActionFailed": "模组操作失败",
-        "saved": "已保存约会互动设置。重新打开游戏中的约会界面后生效。"
-    },
-    "skinsTab": {
-        "title": "皮肤映射",
-        "description": "在游戏角色小人上方点击 Skin，切换立绘、背景、小人及技能演出。",
-        "toggle": "皮肤映射总开关",
-        "toggleHelp": "关闭后恢复游戏原有外观，保留映射和皮肤选择。修改后自动保存并生效。",
-        "plugin": "皮肤插件 {version}",
-        "sourceId": "原服装 ID：{id}",
-        "current": "当前皮肤",
-        "original": "原版 · {id}",
-        "enable": "启用 {name}",
-        "autoSaveHelp": "启停和切换会自动保存并生效；映射清单随应用内置配置自动同步。",
-        "autoSaveFailed": "自动保存失败：{reason}"
     }
 }
