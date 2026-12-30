@@ -14,7 +14,7 @@ use tauri_plugin_updater::Update;
 mod portable {
     use log::info;
     use semver::Version;
-    use serde::{Deserialize, Serialize};
+    use serde::Deserialize;
     use tauri::AppHandle;
 
     use crate::updater::commands::get_app_version;
@@ -27,12 +27,6 @@ mod portable {
         html_url: String,
         changelog: Option<Vec<String>>,
         body: Option<String>,
-    }
-
-    #[derive(Debug, Deserialize, Clone, Serialize)]
-    struct UpdateInfo {
-        version: String,
-        download_url: String,
     }
 
     pub(super) async fn fetch_app_latest_version(
@@ -55,6 +49,7 @@ mod portable {
             .header("X-Manager-Channel", channel)
             .send()
             .await
+            .and_then(reqwest::Response::error_for_status)
             .map_err(|e| format!("Request failed: {e}"))?
             .json()
             .await

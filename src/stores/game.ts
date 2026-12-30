@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { readonly, ref, watch } from "vue";
+import { onScopeDispose, readonly, ref, watch } from "vue";
 import { useSettingsStore } from "./settings";
 import { invoke } from "@tauri-apps/api/core";
 import { useLoggingStore } from "./logging";
@@ -41,6 +41,7 @@ export const useGameStore = defineStore("game", () => {
     const modPreviewVersion = ref<string | null>(null)
     const modPreviewInstalled = ref(false)
     let pluginStatusRequest = 0
+    let versionRequest = 0
     let retryPluginSync: ReturnType<typeof setTimeout> | undefined
     let periodicPluginSync: ReturnType<typeof setInterval> | undefined
     let syncRequest = 0
@@ -89,6 +90,7 @@ export const useGameStore = defineStore("game", () => {
     async function launchGame() {}
 
     async function refresh() {
+        const request = ++versionRequest
         const gameDirectory = settingsStore.settings.gameDirectory
         if (!gameDirectory) {
             gameVersion.value = null
@@ -98,24 +100,30 @@ export const useGameStore = defineStore("game", () => {
             return
         }
 
-        const [game, bepinex, bdx, configManager] = await Promise.all([
-            invoke<string | null>('get_game_version'),
-            invoke<VersionInfo | null>('get_bepinex_version'),
-            invoke<VersionInfo | null>('get_browndustx_version'),
-            invoke<VersionInfo | null>('get_configmanager_version'),
+        const commands = ['get_game_version', 'get_bepinex_version', 'get_browndustx_version', 'get_configmanager_version']
+        const results = await Promise.allSettled([
+            invoke<string | null>(commands[0]),
+            invoke<VersionInfo | null>(commands[1]),
+            invoke<VersionInfo | null>(commands[2]),
+            invoke<VersionInfo | null>(commands[3]),
         ])
-        if (settingsStore.settings.gameDirectory !== gameDirectory) return
-
-        loggingStore.logDebug("Game:", game)
-        loggingStore.logDebug("BepInEx:", JSON.stringify(bepinex))
-        loggingStore.logDebug("BrowndustX:", JSON.stringify(bdx))
-        loggingStore.logDebug("Configuration Manager:", JSON.stringify(configManager))
-
-        gameVersion.value = game
-        bepinexVersion.value = bepinex
-        browndustxVersion.value = bdx
-        configurationManagerVersion.value = configManager
+        if (request !== versionRequest || settingsStore.settings.gameDirectory !== gameDirectory) return
+        results.forEach((result, index) => {
+            if (result.status === 'rejected') loggingStore.logError(commands[index], result.reason)
+        })
+        gameVersion.value = results[0].status === 'fulfilled' ? results[0].value : null
+        bepinexVersion.value = results[1].status === 'fulfilled' ? results[1].value : null
+        browndustxVersion.value = results[2].status === 'fulfilled' ? results[2].value : null
+        configurationManagerVersion.value = results[3].status === 'fulfilled' ? results[3].value : null
     }
+
+    onScopeDispose(() => {
+        ++versionRequest
+        ++pluginStatusRequest
+        ++syncRequest
+        clearInterval(periodicPluginSync)
+        clearTimeout(retryPluginSync)
+    })
 
     watch(
         () => settingsStore.settings.gameDirectory,

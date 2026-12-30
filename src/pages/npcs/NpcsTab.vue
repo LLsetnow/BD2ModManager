@@ -1,5 +1,3 @@
 <template>
-    <div class="text-white">
-        NPCS page
-    </div>
+    <div class="empty-state" role="status">{{ $t('common.pageUnavailable') }}</div>
 </template>

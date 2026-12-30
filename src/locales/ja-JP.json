@@ -161,7 +161,10 @@
         }
     },
     "common": {
+        "pageUnavailable": "このページはまだ利用できません。",
         "actions": {
+            "clearInput": "入力をクリア",
+            "more": "その他の操作",
             "openFolder": "フォルダを開く",
             "gridView": "グリッド表示",
             "listView": "リスト表示",
@@ -357,6 +360,9 @@
             "unsyncSuccess": "MODを正常に削除しました"
         },
         "actions": {
+            "minimize": "最小化",
+            "maximize": "最大化",
+            "restore": "元のサイズに戻す",
             "github": "GitHub",
             "logs": "ログ"
         }
@@ -405,6 +411,8 @@
         "gameVersion": "ゲーム v{version}"
     },
     "modsTab": {
+        "emptyTitle": "表示できるMODがありません",
+        "emptyHint": "MODを追加するか、絞り込み条件を変更してください。",
         "unmanagedNotice": {
             "message": "未管理のModがあります",
             "title": "未管理のMod",
@@ -993,6 +1001,7 @@
         "title": "Modローダー",
         "subtitle": "BepInEx、BrownDustX、Configuration Managerをインストール・管理します。",
         "status": {
+            "unavailable": "状態の取得に失敗",
             "installed": "インストール済み",
             "installedButOutdated": "インストール済み（古いバージョン）",
             "waitingForGameExit": "ゲームの終了待ち",
@@ -1011,6 +1020,7 @@
             "logs": "ログ"
         },
         "descriptions": {
+            "modder": "Spine のテクスチャやパーツを編集します。Mod Preview から現在の素材を開けます。",
             "modPreview": "MOD のプレビューと公式リソースの閲覧に必要です。",
             "datingInteractions": "ゲーム内の公式デート項目を管理できます。",
             "costumeSkins": "設定した対応関係に沿ってゲーム内の衣装の外観を置き換えます。",
@@ -1098,6 +1108,10 @@
             }
         },
         "errors": {
+            "directoryChanged": "ゲームフォルダーが変更されたため、以前の変更は保存されませんでした。",
+            "rollbackIncomplete": "一部のファイルを復元できませんでした。バックアップ先とエラーの詳細は {details} です。",
+            "versionMismatch": "ファイルのバージョンがインストール記録または選択したバージョンと一致しないため、操作を中止しました。",
+            "missingManifest": "インストール記録が見つからないため、アンインストールを中止しました。",
             "gamePathNotSet": "ゲームパスが設定されていません。",
             "bepinexNotInstalled": "BepInEx がインストールされていません。先に BepInEx をインストールしてください。",
             "invalidArchive": "無効なアーカイブファイルです。",

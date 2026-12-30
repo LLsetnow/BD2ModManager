@@ -161,7 +161,10 @@
         }
     },
     "common": {
+        "pageUnavailable": "此頁面尚未開放。",
         "actions": {
+            "clearInput": "清除輸入",
+            "more": "更多操作",
             "openFolder": "開啟資料夾",
             "gridView": "網格檢視",
             "listView": "清單檢視",
@@ -357,6 +360,9 @@
             "unsyncSuccess": "模組已成功移除"
         },
         "actions": {
+            "minimize": "最小化",
+            "maximize": "最大化",
+            "restore": "還原視窗",
             "github": "GitHub",
             "logs": "日誌"
         }
@@ -405,6 +411,8 @@
         "gameVersion": "遊戲 v{version}"
     },
     "modsTab": {
+        "emptyTitle": "沒有可顯示的模組",
+        "emptyHint": "請新增模組或調整篩選條件。",
         "unmanagedNotice": {
             "message": "存在未受管理的模組",
             "title": "未受管理的模組",
@@ -993,6 +1001,7 @@
         "title": "模組載入器",
         "subtitle": "安裝並管理 BepInEx、BrownDustX 和 Configuration Manager。",
         "status": {
+            "unavailable": "讀取狀態失敗",
             "installed": "已安裝",
             "installedButOutdated": "已安裝（版本過舊）",
             "waitingForGameExit": "等待結束遊戲",
@@ -1011,6 +1020,7 @@
             "logs": "日誌"
         },
         "descriptions": {
+            "modder": "編輯 Spine 貼圖與部件。可從 Mod Preview 開啟目前的素材。",
             "modPreview": "預覽模組和瀏覽官方資源所需的工具。",
             "datingInteractions": "管理遊戲中的官方原生約會入口。",
             "costumeSkins": "在遊戲中依照對應設定替換角色服裝外觀。",
@@ -1098,6 +1108,10 @@
             }
         },
         "errors": {
+            "directoryChanged": "遊戲目錄已切換，未儲存先前的修改。",
+            "rollbackIncomplete": "部分檔案無法還原。備份位置和錯誤詳情為 {details}",
+            "versionMismatch": "檔案版本與安裝紀錄或所選版本不符，已取消操作。",
+            "missingManifest": "找不到安裝紀錄，已取消解除安裝。",
             "gamePathNotSet": "尚未設定遊戲路徑。",
             "bepinexNotInstalled": "尚未安裝 BepInEx，請先安裝 BepInEx。",
             "invalidArchive": "無效的壓縮檔。",

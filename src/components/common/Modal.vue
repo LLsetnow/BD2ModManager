@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { TransitionRoot, TransitionChild, Dialog, DialogPanel } from '@headlessui/vue'
+import { TransitionRoot, TransitionChild, Dialog, DialogPanel, DialogTitle } from '@headlessui/vue'
 import { XIcon } from '@lucide/vue';
-import { computed } from 'vue';
+import { computed, nextTick, watch } from 'vue';
 
 defineOptions({ inheritAttrs: false });
 
@@ -35,11 +35,25 @@ const sizeClass = computed(() => ({
   'xl-lg': 'max-w-[1200px] h-240'
 }[props.size]));
 
+let opener: HTMLElement | null = null
+watch(show, visible => {
+  if (visible) opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+}, { flush: 'sync' })
+
+async function restoreFocus() {
+  await nextTick()
+  if (!show.value && opener?.isConnected && !opener.closest('[inert]') &&
+      (document.activeElement === document.body || document.activeElement === null)) {
+    opener.focus({ preventScroll: true })
+  }
+  opener = null
+}
+
 defineEmits(["close"])
 </script>
 
 <template>
-  <TransitionRoot :show="show" as="template" enter="duration-300 ease-out" enter-from="opacity-0" enter-to="opacity-100"
+  <TransitionRoot :show="show" @after-leave="restoreFocus" as="template" enter="duration-300 ease-out" enter-from="opacity-0" enter-to="opacity-100"
     leave="duration-200 ease-in" leave-from="opacity-100" leave-to="opacity-0">
     <Dialog as="div" class="relative z-10" @close="props.closeOnEscape ? $emit('close') : null"
       :close-on-escape="closeOnEscape">
@@ -59,9 +73,11 @@ defineEmits(["close"])
           ]">
             <div v-if="!$slots.header" class="flex flex-col p-4 gap-2 border-b border-border-default shrink-0">
               <div class="flex min-w-0 items-start justify-between gap-4" data-tauri-drag-region>
-                <h2 v-if="title && !$slots.header" class="min-w-0 text-lg font-bold text-text-primary wrap-anywhere" data-tauri-drag-region>{{ title }}</h2>
-                <XIcon v-if="show" @click="$emit('close')"
-                  class="text-text-primary size-5 shrink-0 hover:text-accent! cursor-pointer" />
+                <DialogTitle as="h2" v-if="title && !$slots.header" class="min-w-0 text-lg font-bold text-text-primary wrap-anywhere" data-tauri-drag-region>{{ title }}</DialogTitle>
+                <button v-if="show" type="button" :aria-label="$t('common.actions.close')" @click="$emit('close')"
+                  class="grid size-7 shrink-0 place-items-center rounded-control cursor-pointer text-text-secondary hover:bg-state-hover hover:text-text-primary">
+                  <XIcon class="size-5" />
+                </button>
               </div>
               <p v-if="subtitle && !$slots.header" class="min-w-0 text-sm text-text-secondary wrap-anywhere">{{ subtitle }}</p>
             </div>

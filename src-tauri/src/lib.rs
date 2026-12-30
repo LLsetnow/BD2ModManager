@@ -142,8 +142,8 @@ pub fn run() {
 
             let app_handle = app.app_handle();
 
-            let mut config = BD2Config::new(app_handle.clone());
-            config.load_config();
+            let mut config = BD2Config::new();
+            config.load_config()?;
             if let Err(error) = config.ensure_default_asset_library() {
                 log::warn!("Failed to create the default asset library directory: {error}");
             }
@@ -163,8 +163,7 @@ pub fn run() {
                         .update_config(PartialAppConfig {
                             staging_directory: Some(staging_dir.to_string_lossy().to_string()),
                             ..Default::default()
-                        })
-                        .expect("Failed to update config with default staging directory");
+                        })?;
 
                     staging_dir
                 }
@@ -314,6 +313,7 @@ pub fn run() {
             themes::commands::delete_user_theme,
             // utils
             utils::commands::is_folder,
+            utils::commands::open_directory,
             utils::commands::path_exists,
             utils::commands::is_portable,
             utils::commands::get_user_locale,

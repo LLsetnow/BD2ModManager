@@ -108,10 +108,11 @@ function onProfileSelected(profile_id: string) {
 
 <template>
     <div
-        class="flex flex-col min-h-0 h-full gap-0 overflow-y-auto min-w-70 max-w-70 border-r border-border-subtle bg-surface-panel">
+        class="flex flex-col min-h-0 h-full gap-0 overflow-hidden w-60 min-[1152px]:w-70 shrink-0 border-r border-border-subtle bg-surface-panel">
 
+        <div class="flex-1 min-h-0 overflow-y-auto">
         <!-- header -->
-        <div class="h-32 flex items-center flex-col justify-center gap-1 relative shrink-0 group-hover">
+        <div class="h-32 [@media(max-height:820px)]:h-16 [@media(max-height:630px)]:h-12 flex items-center flex-col justify-center gap-1 relative shrink-0 group-hover">
             <span class="font-cinzel font-bold text-xl z-2">BROWNDUST II</span>
             <span v-if="gameStore.gameVersion" class="text-xs font-semibold flex gap-2 items-center justify-center z-2">
                 {{ $t('sidebar.gameVersion', { version: gameStore.gameVersion }) }}
@@ -125,7 +126,7 @@ function onProfileSelected(profile_id: string) {
                 </button>
             </span>
             <img :src="headerImage"
-                class="absolute top-0 inset-x-0 w-full h-48 object-cover opacity-60 group-hover:opacity-100 mask-[linear-gradient(to_bottom,black_0%,rgba(0,0,0,.6)_45%,rgba(0,0,0,.2)_75%,transparent_100%)] pointer-events-none select-none" />
+                class="absolute top-0 inset-x-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 mask-[linear-gradient(to_bottom,black_0%,rgba(0,0,0,.6)_45%,rgba(0,0,0,.2)_75%,transparent_100%)] pointer-events-none select-none" />
         </div>
 
         <!-- navigation -->
@@ -154,14 +155,13 @@ function onProfileSelected(profile_id: string) {
                 <Select :model-value="profilesStore.activeProfileId"
                     :options="profilesStore.sortedProfiles.map(p => ({ label: p.name, value: p.id }))"
                     :placeholder="$t('sidebar.sections.currentProfilePlaceholder')"
-                    @update:model-value="onProfileSelected" size="lg" />
+                    @update:model-value="onProfileSelected" />
             </NavigationSection>
         </div>
 
-        <span class="flex-1" />
+        </div>
 
-        <!-- <span class="border border-border-subtle h-px w-full"></span> -->
-        <div class="mx-2 flex">
+        <div class="mx-2 flex shrink-0 border-t border-border-default">
             <button class="bg-transparent text-sm text-text-secondary cursor-pointer flex w-full items-center justify-between gap-1 px-2 py-2 rounded-md hover:bg-state-hover transition-all duration-150 ease-in-out"
             @click="globalModals.whatsNew.showModal()">
                 {{ $t("whatsNew.title") }}
@@ -169,16 +169,16 @@ function onProfileSelected(profile_id: string) {
             </button>
         </div>
          
-        <div class="m-2 flex flex-col gap-1.5">
+        <div class="mx-2 mb-2 flex shrink-0 flex-col gap-1.5">
             <div class="grid grid-cols-2 gap-1.5">
                 <Button :variant="modsStore.isSyncNeeded ? 'primary' : 'default'" :disabled="modsStore.isSyncing"
                     :icon="FolderSync" :label="$t('modsTab.actions.syncMods')"
-                    class="w-full min-w-0 justify-center"
+                    class="w-full min-w-0 justify-center px-1!" label-class="whitespace-normal! leading-[15px] text-[13px]"
                     :class="{ 'animate-pulse-2 hover:animate-none transition-colors': modsStore.isSyncNeeded }"
                     @click="syncMods()" />
                 <Button variant="default" :disabled="modsStore.isSyncing"
                     :icon="FolderMinus" :label="$t('modsTab.actions.unsyncMods')"
-                    class="w-full min-w-0 justify-center"
+                    class="w-full min-w-0 justify-center px-1!" label-class="whitespace-normal! leading-[15px] text-[13px]"
                     @click="unsyncMods()" />
             </div>
             <MultiButton :label="$t('sidebar.actions.launchGame')" :icon="Play" variant="primary" size="lg"

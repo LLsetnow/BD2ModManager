@@ -198,20 +198,21 @@ useHeader({
             <div
               v-for="profile in profilesStore.sortedProfiles"
               :key="profile.id"
-              class="p-3 cursor-pointer flex items-center justify-between gap-2 hover:bg-state-hover transition-colors duration-150 border-b border-border-default"
+              class="p-3 cursor-pointer flex items-center justify-between gap-2 hover:bg-state-hover transition-colors duration-150 border-b border-border-subtle"
               :class="profileSelectedId && profileSelectedId === profile.id
                 ? 'bg-state-selected!'
-                : 'bg-bg-surface'"
+                : 'bg-surface-panel'"
               @click="profileSelectedId = profile.id"
             >
-              <div class="flex flex-col min-w-0 overflow-hidden">
-                <span class="font-medium">{{ profile.name }}</span>
-                <span class="text-sm text-text-secondary mt-1 truncate">
+              <button type="button" class="flex flex-col flex-1 min-w-0 text-left cursor-pointer"
+                :aria-pressed="profileSelectedId === profile.id" @click.stop="profileSelectedId = profile.id">
+                <span class="font-medium truncate max-w-full">{{ profile.name }}</span>
+                <span class="text-xs text-text-secondary mt-1 truncate max-w-full">
                   {{ profile.description === 'd3f4ult'
                     ? $t('profilesTab.defaultProfile')
                     : profile.description || $t('profilesTab.emptyDescription') }}
                 </span>
-              </div>
+              </button>
 
               <div>
                 <span
@@ -220,13 +221,13 @@ useHeader({
                 >
                   {{ $t('profilesTab.activeProfile') }}
                 </span>
-                <span
+                <button type="button"
                   v-else
-                  class="font-medium whitespace-nowrap hover:text-accent-hover transition-colors duration-150 cursor-pointer"
+                  class="text-xs font-medium whitespace-nowrap hover:text-accent-hover transition-colors duration-150 cursor-pointer"
                   @click.stop="onProfileSwitch(profile.id)"
                 >
                   {{ $t('profilesTab.actions.setAsCurrent') }}
-                </span>
+                </button>
               </div>
             </div>
           </div>

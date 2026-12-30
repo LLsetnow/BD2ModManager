@@ -1,4 +1,3 @@
-use log::debug;
 use std::path::Path;
 
 use crate::{AppState, config::{AppConfig, PartialAppConfig, is_valid_plugin_repo}};
@@ -25,8 +24,11 @@ pub fn set_settings(app: tauri::AppHandle, state: tauri::State<AppState>, value:
         }
     }
     let update_asset_library_directory = value.asset_library_directory.is_some();
+    // Match the installer's lock order when switching the active game.
+    let _installation = value.game_directory.is_some()
+        .then(crate::game::bundled_plugins::lock_installation)
+        .transpose()?;
     let mut config = state.config.lock().map_err(|_| "Lock poisoned")?;
-    debug!("Updating config with: {:?}", value);
     config.update_config(value).map_err(|e| e.to_string())
         .map(|()| {
             let root = config.asset_library_path();

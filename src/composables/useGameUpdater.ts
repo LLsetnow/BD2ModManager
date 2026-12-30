@@ -189,6 +189,7 @@ function handleEvent(event: GameUpdateEvent) {
   }
 }
 
+let selectionRevision = 0
 let channelPinnedByUser = false
 let lastObservedGameDir: string | null | undefined
 
@@ -238,6 +239,7 @@ export function useGameUpdater() {
     }
     if (lastObservedGameDir !== currentDir) {
       lastObservedGameDir = currentDir
+      ++selectionRevision
       channelPinnedByUser = false
       state.channel = inferChannelFromPath(currentDir)
       state.checkResult = null
@@ -246,6 +248,7 @@ export function useGameUpdater() {
   }
 
   function setChannel(channel: GameChannel) {
+    ++selectionRevision
     channelPinnedByUser = true
     state.channel = channel
     state.checkResult = null
@@ -271,6 +274,12 @@ export function useGameUpdater() {
   async function checkForGameUpdate(includeResources = true) {
     if (isBusy.value) return null
     syncChannelFromSettings()
+    const revision = selectionRevision
+    const voice = state.voice
+    const stillCurrent = () => {
+      syncChannelFromSettings()
+      return revision === selectionRevision && state.voice === voice
+    }
     state.stage = 'checking'
     state.error = null
     state.checkResult = null
@@ -280,10 +289,12 @@ export function useGameUpdater() {
         includeResources,
         voice: state.voice === 'auto' ? null : state.voice,
       })
+      if (!stillCurrent()) return null
       state.channel = result.client.channel
       state.checkResult = result
       return result
     } catch (error) {
+      if (!stillCurrent()) return null
       const msg = error instanceof Error ? error.message : String(error)
       state.error = msg
       loggingStore.logError('Failed to check game update:', error)

@@ -2,7 +2,8 @@ import { computed, readonly, shallowRef } from "vue";
 import { defineStore } from "pinia";
 import { timeOperation } from "../utils/timeOp";
 import { invoke } from "@tauri-apps/api/core";
-import { Language } from "./settings";
+
+export type NameLocale = "en" | "cn" | "tw" | "jp" | "kr"
 
 export interface Character {
     id: string | readonly string[];
@@ -21,8 +22,8 @@ export interface Character {
     // new keys
     costume_id: string,
     character_id: Int16Array,
-    character_name: { [Lang in Language]: string }
-    costume_name: { [Lang in Language]: string }
+    character_name: Record<NameLocale, string>
+    costume_name: Record<NameLocale, string>
     skin_type: "normal" | "special" | "prestige"
     grade: number
     element: "dark" | "light" | "water" | "fire" | "wind"

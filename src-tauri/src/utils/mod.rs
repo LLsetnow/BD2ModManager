@@ -1,3 +1,4 @@
+pub(crate) mod archive;
 pub mod data;
 pub mod dev_launch;
 pub mod files;

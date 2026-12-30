@@ -4,7 +4,7 @@ import { computed, reactive, watch } from 'vue'
 import { TabPanel } from '@headlessui/vue'
 import { useI18n } from 'vue-i18n'
 import { open } from '@tauri-apps/plugin-dialog'
-import { openPath } from '@tauri-apps/plugin-opener'
+import { openDirectory } from '../../../utils/openDirectory'
 
 import { DebugModeConfig, DebugPluginKey, useSettingsStore } from '../../../stores/settings'
 import { useGameStore } from '../../../stores/game'
@@ -193,7 +193,7 @@ async function handleClearRepo(plugin: PluginMeta) {
 async function handleOpenFolder(path: string | null | undefined) {
     if (!path || path.trim() === '') return
     try {
-        await openPath(path)
+        await openDirectory(path)
     } catch (error) {
         logError('Failed to open repository folder:', error)
     }

@@ -23,7 +23,6 @@ import CharacterModal from './modals/CharacterModal.vue';
 import Select from '../../components/common/Select.vue';
 import Checkbox from '../../components/common/Checkbox.vue';
 import Popover from '../../components/common/Popover.vue';
-import { Language } from '../../stores/settings.ts';
 import { useModActions } from '../../composables/useModActions.ts';
 import { useModInstall } from '../../composables/useModInstall.ts';
 import { groupDatingChoices, isModEnableable, smartDatingChoices } from '../../utils/modGrouping';
@@ -368,16 +367,10 @@ const filteredCharacters = computed(() => {
     const search = userFilters.searchQuery.toLowerCase();
 
     return charactersStore.characters.filter((char) => {
-    if (search) {
-        const matchesSearch = Object.keys(char.character_name).some((locale) => {
-            const l = locale as Language;
-            return (
-                char.character_name[l].toLowerCase().includes(search) ||
-                char.costume_name[l].toLowerCase().includes(search)
-            );
-        });
-        if (!matchesSearch) return false;
-    }
+        if (search) {
+            const names = [...Object.values(char.character_name), ...Object.values(char.costume_name)]
+            if (!names.some(name => name.toLowerCase().includes(search))) return false
+        }
 
         const cutsceneEnabled = hasCutsceneInstalled(char.id);
         const standingEnabled = hasStandingInstalled(char.id);

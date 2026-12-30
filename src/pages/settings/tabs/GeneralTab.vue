@@ -7,7 +7,7 @@ import { computed, nextTick, ref, Teleport, useTemplateRef, watch } from 'vue'
 import { TabPanel } from '@headlessui/vue'
 import { useI18n } from 'vue-i18n'
 
-import { openPath } from '@tauri-apps/plugin-opener'
+import { openDirectory } from '../../../utils/openDirectory'
 import { appDataDir, join } from '@tauri-apps/api/path'
 import { open } from '@tauri-apps/plugin-dialog'
 
@@ -232,7 +232,7 @@ async function handleOpenFolder(path: string | undefined | null) {
     }
 
     try {
-        await openPath(path)
+        await openDirectory(path)
     } catch (error) {
         logError('Failed to open folder:', error)
     }
@@ -368,7 +368,7 @@ async function onThemeDelete(themeName: string) {
         <ThemeEditorModal ref="themeEditorModal" @save="onThemeSave" />
     </Teleport>
     <TabPanel>
-        <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-4">
             <Section :title="$t('settingsTab.general.sections.application.title')">
                 <div class="flex flex-col gap-4">
                     <div class="grid grid-cols-3 items-center gap-4">

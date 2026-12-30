@@ -161,7 +161,10 @@
         }
     },
     "common": {
+        "pageUnavailable": "This page is not available yet.",
         "actions": {
+            "clearInput": "Clear input",
+            "more": "More actions",
             "openFolder": "Open folder",
             "gridView": "Grid view",
             "listView": "List view",
@@ -357,6 +360,9 @@
             "unsyncSuccess": "Mods Removed Successfully"
         },
         "actions": {
+            "minimize": "Minimize",
+            "maximize": "Maximize",
+            "restore": "Restore window",
             "logs": "Logs",
             "github": "GitHub"
         }
@@ -405,6 +411,8 @@
         "gameVersion": "Game v{version}"
     },
     "modsTab": {
+        "emptyTitle": "No mods to display",
+        "emptyHint": "Add a mod or adjust your filters.",
         "unmanagedNotice": {
             "message": "You have unmanaged mods",
             "title": "Unmanaged mods",
@@ -993,6 +1001,7 @@
         "title": "Mod Loader",
         "subtitle": "Install and manage BepInEx, BrownDustX and the Configuration Manager.",
         "status": {
+            "unavailable": "Status unavailable",
             "installed": "Installed",
             "installedButOutdated": "Installed (Outdated)",
             "waitingForGameExit": "Waiting for the game to close",
@@ -1099,6 +1108,10 @@
             }
         },
         "errors": {
+            "directoryChanged": "Game folder changed. Previous edits were not saved.",
+            "rollbackIncomplete": "Could not restore all files. Backup location and error details — {details}",
+            "versionMismatch": "The file version differs from the installed or selected version. Operation canceled.",
+            "missingManifest": "Installation record missing. Uninstall canceled.",
             "gamePathNotSet": "Game path is not set.",
             "bepinexNotInstalled": "BepInEx is not installed. Please install BepInEx first.",
             "invalidArchive": "Invalid archive file.",
@@ -1482,6 +1495,26 @@
         }
     },
     "errors": {
+        "syncFailed": "Mod sync failed",
+        "unsyncFailed": "Could not unsync mods",
+        "modAlreadyExists": "A mod with this name already exists.",
+        "multipleModsFound": "Multiple mods found. Select one mod at a time.",
+        "modPreviewContainsErrors": "Fix the errors in this mod before previewing it.",
+        "gameDirectoryNotSet": "Select a game directory in Settings.",
+        "stagingDirectoryNotSet": "Select a staging directory in Settings.",
+        "syncMethodInvalid": "Unsupported sync method {method}",
+        "symlinkAdminRequired": "Administrator privileges are required to create symbolic links.",
+        "modPathNotFound": "Mod path {path} was not found.",
+        "copyFailed": "Could not copy mod files. {error}",
+        "symlinkFailed": "Could not create a symbolic link. {error}",
+        "hardlinkFailed": "Could not create a hard link. {error}",
+        "directoryCreationFailed": "Could not create the directory. {error}",
+        "removalFailed": "Could not remove the file or directory. {error}",
+        "unknownError": "An unexpected error occurred. {error}",
+        "modInstallFailed": { "title": "Mod installation failed" },
+        "invalidMod": "Select a valid BrownDustX mod file or folder.",
+        "invalidFormat": "Select a supported mod file or folder.",
+        "unsupportedFormat": "Select a supported file or folder.",
         "ModPreviewUpdateError": {
             "InstallFailed": "Could not install the downloaded update. Close BD2ModPreview if it is open, then retry. {reason}",
             "CheckFailed": "Failed to check for Mod Preview updates. {reason}",

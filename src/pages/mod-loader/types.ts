@@ -1,4 +1,5 @@
 export enum Status {
+    Unavailable = "Unavailable",
     Installed = "Installed",
     NotInstalled = "NotInstalled",
     InstalledButOutdated = "InstalledButOutdated",

@@ -3,7 +3,8 @@ import { Minus, Square, SquareStop, X, Check, AlertTriangle, RotateCw, ScrollTex
 import GithubIcon from './icons/GithubIcon.vue';
 import ActiveDownloads from './ActiveDownloads.vue';
 
-import { computed, ref, watch } from 'vue';
+import { listenerScope } from '../utils/listenerScope'
+import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { refThrottled } from '@vueuse/core';
 import { useI18n } from 'vue-i18n';
 
@@ -44,7 +45,22 @@ const showSyncBar = ref(false)
 
 function closeWindow() { appWindow.close() }
 function minimizeWindow() { appWindow.minimize() }
-function toggleMaximizeWindow() { isMaximized.value ? appWindow.unmaximize() : appWindow.maximize() }
+const windowEvents = listenerScope()
+async function readWindowState() {
+    isMaximized.value = await appWindow.isMaximized()
+}
+onMounted(() => {
+    void windowEvents.start(() => appWindow.onResized(readWindowState))
+        .then(readWindowState)
+        .catch(error => loggingStore.logError('Window state unavailable', error))
+})
+onBeforeUnmount(windowEvents.stop)
+
+async function toggleMaximizeWindow() {
+    if (await appWindow.isMaximized()) await appWindow.unmaximize()
+    else await appWindow.maximize()
+    await readWindowState()
+}
 
 async function handleAppUpdateClick() {
     if (appUpdate.value?.status === UpdateStatus.CheckingForUpdates) return
@@ -109,7 +125,7 @@ watch(() => syncStateStore.status, () => {
                 <Heart class="w-3.5 h-3.5 shrink-0 mr-1 text-accent" />
                 <span class="shrink-0">v{{ appVersion }}</span>
                 <button type="button" class="inline-flex items-center gap-1 text-text-secondary hover:text-accent transition-colors"
-                    aria-label="Author on GitHub: LLsetnow" @click="handleOpenGithubUser">
+                    aria-label="LLsetnow · GitHub" @click="handleOpenGithubUser">
                     <GithubIcon class="w-3.5 h-3.5 shrink-0" />
                     <span>@LLsetnow</span>
                 </button>
@@ -164,7 +180,7 @@ watch(() => syncStateStore.status, () => {
 
                 <button
                     v-if="syncStateStore.status === SyncStatus.COMPLETED || syncStateStore.status === SyncStatus.COMPLETED_WITH_ERRORS || syncStateStore.status === SyncStatus.FAILED"
-                    @click.stop="showSyncBar = false"
+                    :aria-label="$t('common.actions.close')" @click.stop="showSyncBar = false"
                     class="text-text-primary hover:text-accent relative z-20 transition-all flex items-center justify-center shrink-0">
                     <X class="w-[1.25em] h-[1.25em] cursor-pointer" />
                 </button>
@@ -211,7 +227,7 @@ watch(() => syncStateStore.status, () => {
                 <ActiveDownloads />
                 <button
                     class="flex items-center gap-1 md:gap-2 cursor-pointer hover:bg-accent-hover hover:text-text-on-accent rounded-sm px-2.5 py-1 transition-colors duration-200"
-                    @click="handleLogsClick">
+                    :aria-label="$t('titlebar.actions.logs')" @click="handleLogsClick">
                     <ScrollText class="w-[1.25em] h-[1.25em]" />
                     <span class="hidden min-[1152px]:inline font-semibold text-sm">
                         {{ $t('titlebar.actions.logs') }}
@@ -219,7 +235,7 @@ watch(() => syncStateStore.status, () => {
                 </button>
                 <button
                     class="flex items-center gap-1 md:gap-2 cursor-pointer hover:bg-accent-hover hover:text-text-on-accent rounded-sm px-2.5 py-1 transition-colors duration-200"
-                    @click="handleGithubClick">
+                    :aria-label="$t('titlebar.actions.github')" @click="handleGithubClick">
                     <GithubIcon class="w-[1.25em] h-[1.25em]" />
                     <span class="hidden min-[1152px]:inline font-semibold text-sm">
                         {{ $t('titlebar.actions.github') }}
@@ -228,14 +244,14 @@ watch(() => syncStateStore.status, () => {
             </div>
 
             <div class="flex shrink-0 ml-1 md:ml-1">
-                <button @click="minimizeWindow" class="flex items-center justify-center px-3 md:px-4 hover:bg-state-hover transition-colors">
+                <button :aria-label="$t('titlebar.actions.minimize')" @click="minimizeWindow" class="flex items-center justify-center px-3 md:px-4 hover:bg-state-hover transition-colors">
                     <Minus class="w-[1.25em] h-[1.25em] font-bold" />
                 </button>
-                <button @click="toggleMaximizeWindow" class="flex items-center justify-center px-3 md:px-4 hover:bg-state-hover transition-colors">
+                <button :aria-label="isMaximized ? $t('titlebar.actions.restore') : $t('titlebar.actions.maximize')" @click="toggleMaximizeWindow" class="flex items-center justify-center px-3 md:px-4 hover:bg-state-hover transition-colors">
                     <SquareStop v-if="isMaximized" class="w-[1.25em] h-[1.25em]" />
                     <Square v-else class="w-[1.25em] h-[1.25em]" />
                 </button>
-                <button @click="closeWindow" class="flex items-center justify-center px-3 md:px-4 hover:bg-error transition-colors group">
+                <button :aria-label="$t('common.actions.close')" @click="closeWindow" class="flex items-center justify-center px-3 md:px-4 hover:bg-error transition-colors group">
                     <X class="w-[1.5em] h-[1.5em] group-hover:text-text-on-accent" />
                 </button>
             </div>

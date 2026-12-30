@@ -167,13 +167,13 @@ pub(crate) fn available(app: &AppHandle, plugin: Plugin) -> Option<Package> {
 
 async fn download(client: &reqwest::Client, url: &str, limit: usize) -> Result<Vec<u8>, String> {
     let response = client.get(url).send().await.and_then(reqwest::Response::error_for_status)
-        .map_err(|error| error.to_string())?;
+        .map_err(|error| error.without_url().to_string())?;
     read_limited(response, limit).await
 }
 
 pub(crate) async fn read_limited(mut response: reqwest::Response, limit: usize) -> Result<Vec<u8>, String> {
     let mut bytes = Vec::new();
-    while let Some(chunk) = response.chunk().await.map_err(|error| error.to_string())? {
+    while let Some(chunk) = response.chunk().await.map_err(|error| error.without_url().to_string())? {
         if bytes.len() + chunk.len() > limit { return Err("Plugin download is too large".into()); }
         bytes.extend_from_slice(&chunk);
     }

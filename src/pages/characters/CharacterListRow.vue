@@ -36,9 +36,9 @@ const charName = computed(() => {
         {{ item.data }}
     </div>
 
-    <div v-else-if="item.type === 'costume'"
+    <button type="button" v-else-if="item.type === 'costume'"
         @click="emit('openModDetails', item.data)"
-        class="flex bg-surface-card rounded-lg overflow-hidden cursor-pointer hover:bg-state-hover transition-colors mx-2 mb-2">
+        class="text-left w-[calc(100%-1rem)] flex bg-surface-card rounded-lg overflow-hidden cursor-pointer hover:bg-state-hover transition-colors mx-2 mb-2">
 
         <div class="shrink-0">
             <Image
@@ -111,5 +111,5 @@ const charName = computed(() => {
                 </div>
             </div>
         </div>
-    </div>
+    </button>
 </template>
