@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { Tab, TabGroup, TabList, TabPanels } from '@headlessui/vue';
 import { CircleArrowUp, Monitor, Settings, SlidersHorizontal } from '@lucide/vue';
-import { computed, onMounted, ref, watch } from 'vue';
+import { useEventListener } from '@vueuse/core'
+import { useHeader } from '../../composables/useHeader'
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import GeneralTab from './tabs/GeneralTab.vue';
@@ -13,6 +15,7 @@ import { useDev } from '../../composables/useDev.ts';
 
 const { t } = useI18n()
 const route = useRoute()
+useHeader({ title: computed(() => t('sidebar.tabs.settings')) })
 
 const tabOrder = ['general', 'interface', 'updates', 'advanced'] as const
 const selectedIndex = ref(0)
@@ -51,37 +54,29 @@ const {
 
 let pKey = ref('')
 
-onMounted(() => {
-    const keys = [
-        'i', 'a', 'm', 'b', 'r', 'u', 'h', 'n', 'n'
-    ]
-    
-    document.addEventListener('keydown', (event) => {
-        if (event.key === keys[pKey.value.length]) {
-            pKey.value += event.key
-            if (pKey.value === keys.join('')) {
-                setDevMode(!isDev.value)
-                pKey.value = ''
-            }
-        } else {
-            pKey.value = ''
-        }
-    })
+const sequence = 'iambruhnn'
+useEventListener(document, 'keydown', event => {
+    if (event.target instanceof HTMLElement && event.target.closest('input, textarea, [contenteditable]')) return
+    pKey.value = event.key === sequence[pKey.value.length] ? pKey.value + event.key : ''
+    if (pKey.value === sequence) {
+        setDevMode(!isDev.value)
+        pKey.value = ''
+    }
 })
 </script>
 
 <template>
     <div class="text-text-primary h-full overflow-y-auto flex flex-col w-full">
         <TabGroup :selectedIndex="selectedIndex" @change="selectedIndex = $event">
-            <div class="relative flex flex-col p-2">
-                <TabList class="flex gap-1 transition-all">
+            <div class="relative flex flex-col px-4 py-2">
+                <TabList class="flex flex-wrap gap-1 border-b border-border-default pb-2">
                     <Tab v-for="tab in tabs" as="template" :key="tab.value" v-slot="{ selected }">
                         <button class="
                         px-4 py-2
-                        text-center 
-                        rounded 
+                        text-center
+                        rounded-control
                         transition-colors
-                        text-md
+                        text-sm
                         cursor-pointer
                         ring-0 ring-transparent
                         hover:bg-state-hover

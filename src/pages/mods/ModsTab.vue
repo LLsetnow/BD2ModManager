@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { listenerScope } from '../../utils/listenerScope'
 import { Folder, FolderMinus, FolderPlus, FolderSync, Info, RefreshCcw, X } from "@lucide/vue";
 
 import { computed, defineComponent, h, onActivated, onDeactivated, reactive, ref, useTemplateRef, watch } from "vue";
@@ -7,7 +8,7 @@ import { useI18n } from "vue-i18n";
 
 import { listen } from "@tauri-apps/api/event";
 import { join } from "@tauri-apps/api/path";
-import { openPath } from "@tauri-apps/plugin-opener";
+import { openDirectory } from '../../utils/openDirectory'
 import { invoke } from "@tauri-apps/api/core";
 
 import { useModsStore, BD2Mod } from "../../stores/mods";
@@ -37,7 +38,7 @@ import { globalModals } from "../../composables/useGlobalModals.ts";
 import { getErrorMessage } from "../../utils/errors";
 import { expandModsWithGroup, isModEnableable } from "../../utils/modGrouping";
 
-let unlistenFns: Array<() => void> = []
+const drops = listenerScope()
 
 const updateAuthorModal = useTemplateRef("updateAuthorModal")
 const renameModModal = useTemplateRef("renameModModal")
@@ -289,7 +290,7 @@ async function handleOpenModFolder(mod: BD2Mod) {
     return
   }
 
-  await openPath(mod.path)
+  await openDirectory(mod.path)
 }
 
 async function handleOpenStagingModsFolder() {
@@ -324,7 +325,7 @@ async function handleOpenStagingModsFolder() {
     })
   }
 
-  await openPath(stagingDir);
+  await openDirectory(stagingDir);
 }
 
 async function openGameFolder() {
@@ -377,7 +378,7 @@ async function openGameFolder() {
     return
   }
 
-  await openPath(gameDirectory)
+  await openDirectory(gameDirectory)
 }
 
 async function openGameModsFolder() {
@@ -432,38 +433,22 @@ async function openGameModsFolder() {
     return
   }
 
-  await openPath(gameModsDirectory)
+  await openDirectory(gameModsDirectory)
 }
 
-async function setupEventListeners() {
-  // remove existing listeners if any
-  unlistenFns.forEach((unlisten) => unlisten())
-  unlistenFns = []
-
-  console.log("Setting up event listeners for ModsTab");
-
-  const unlistenDragDrop = await listen("tauri://drag-drop", async (event: any) => {
-    const paths = event.payload?.paths as string[]
-
-    for (const path of paths) {
+onActivated(() => {
+  isActive.value = true
+  void drops.start(active => listen<{ paths: string[] }>('tauri://drag-drop', async event => {
+    for (const path of event.payload.paths) {
+      if (!active()) return
       await installMod(path)
     }
-  })
-
-  unlistenFns = [unlistenDragDrop]
-}
-
-onActivated(async () => {
-  isActive.value = true
-  loggingStore.logDebug("Mounting ModsTab, setting up event listeners");
-  await setupEventListeners()
+  })).catch(error => loggingStore.logError('Drag/drop registration failed', error))
 })
 
 onDeactivated(() => {
   isActive.value = false
-  loggingStore.logDebug("Unmounting ModsTab, removing event listeners");
-  unlistenFns.forEach((unlisten) => unlisten())
-  unlistenFns = []
+  drops.stop()
 })
 
 watchDebounced(
@@ -516,7 +501,7 @@ const AddModMenu = defineComponent({
           h(Button, {
             label: t('modsTab.actions.addMod'),
             icon: FolderPlus,
-            variant: 'text',
+            variant: 'primary',
             onClick: toggle
           }),
         default: ({ close }: any) =>
@@ -533,7 +518,7 @@ const AddModMenu = defineComponent({
 })
 
 useHeader({
-  title: t('modsTab.title'),
+  title: computed(() => t('modsTab.title')),
   subtitle: computed(() =>
     t('modsTab.subtitle', {
       enabledModsCount: enabledModsCount.value,
@@ -543,7 +528,7 @@ useHeader({
   buttons: [
     {
       icon: RefreshCcw,
-      label: t('common.actions.refreshMods'),
+      label: computed(() => t('common.actions.refreshMods')),
       action: async () => {
         await handleRefreshMods()
       }

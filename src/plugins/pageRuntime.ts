@@ -91,7 +91,7 @@ export function pluginRoute(entry: Entry) {
                     return entry.component()
                 }
             })
-            return () => vue.h(page)
+            return () => vue.h(page, { class: 'plugin-page' })
         }
     })
 }

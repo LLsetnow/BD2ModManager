@@ -68,8 +68,8 @@ useSaveScroll(rowVirtualizer)
 </script>
 
 <template>
-    <div v-if="items.length === 0" class="text-center py-12 text-text-secondary">
-        <p class="text-lg">{{ $t('charactersTab.charactersNotFound') }}</p>
+    <div v-if="items.length === 0" role="status" class="empty-state h-full border border-border-default rounded-panel bg-surface-panel">
+        <p class="font-medium">{{ $t('charactersTab.charactersNotFound') }}</p>
     </div>
 
     <div v-else ref="parentRef" class="h-full overflow-y-auto bg-surface-app" style="contain: strict">

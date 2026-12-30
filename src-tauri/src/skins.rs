@@ -183,7 +183,16 @@ fn plugin_dir(state: &AppState) -> Result<PathBuf, String> {
     let config = state.config.lock().map_err(|e| e.to_string())?;
     let game = get_game_dir(&config).ok_or("请先在设置中选择游戏目录")?;
     if !game.join("BrownDust II.exe").exists() { return Err("游戏目录无效".into()); }
-    Ok(plugin_dir_for_game(&game))
+    checked_plugin_dir(&game)
+}
+
+fn checked_plugin_dir(game: &Path) -> Result<PathBuf, String> {
+    let dir = plugin_dir_for_game(game);
+    for name in [PLUGIN_DLL, "settings.json"] {
+        crate::utils::archive::check_destination(game, &format!("BepInEx/plugins/BD2CostumeSkins/{name}"))
+            .map_err(|e| e.to_string())?;
+    }
+    Ok(dir)
 }
 
 fn plugin_dir_for_game(game: &Path) -> PathBuf {
@@ -345,7 +354,7 @@ fn sync_settings_in_dir(
 }
 
 pub(crate) fn sync_settings_for_game(app: &tauri::AppHandle, game: &Path, assets: &Path, package: &Package) -> Result<bool, String> {
-    let dir = plugin_dir_for_game(game);
+    let dir = checked_plugin_dir(game)?;
     let manager = manager_path(app)?;
     let fixed = with_download(app, package_defaults(package)?);
     validate_against_catalog(&fixed, &game_catalog(app, assets)?)?;
@@ -353,10 +362,7 @@ pub(crate) fn sync_settings_for_game(app: &tauri::AppHandle, game: &Path, assets
 }
 
 fn write_json(path: &Path, settings: &SkinSettings) -> Result<(), String> {
-    fs::create_dir_all(path.parent().ok_or("配置路径无效")?).map_err(|e| e.to_string())?;
-    let temporary = path.with_extension("manager.tmp");
-    fs::write(&temporary, serde_json::to_vec_pretty(settings).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
-    fs::rename(temporary, path).map_err(|e| e.to_string())
+    crate::utils::files::write_json_atomic(path, settings).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -433,7 +439,7 @@ pub async fn uninstall_costume_skins(state: tauri::State<'_, AppState>) -> Resul
 }
 
 pub(crate) fn deploy_bundled_plugin(app: &tauri::AppHandle, game: &Path, assets: &Path, package: &Package, force: bool) -> Result<bool, String> {
-    let dir = plugin_dir_for_game(game);
+    let dir = checked_plugin_dir(game)?;
     let fixed = with_download(app, package_defaults(package)?);
     let settings = read_settings_for_dir(app, Some(&dir), &fixed)?;
     validate_against_catalog(&settings, &game_catalog(app, assets)?)?;

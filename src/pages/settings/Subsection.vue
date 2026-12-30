@@ -5,7 +5,7 @@ defineProps<{
 </script>
 <template>
     <div class="flex flex-col gap-2">
-        <span class="text-md font-bold uppercase">
+        <span class="text-sm font-semibold text-text-primary">
             {{ title }}
         </span>
         <div class="flex flex-col gap-2 ml-1">

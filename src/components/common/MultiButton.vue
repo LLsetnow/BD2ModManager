@@ -37,12 +37,12 @@ function handleActionClick(close: () => void, action: (typeof props.actions)[num
 
 const SIZES = {
   sm: { button: 'h-7 px-2.5 text-xs gap-1.5 rounded-l-sm', chevron: 'h-7 w-6 rounded-r-sm' },
-  md: { button: 'h-8 px-3 text-sm gap-2 rounded-l-md', chevron: 'h-8 w-7 rounded-r-md' },
+  md: { button: 'h-control px-3 text-sm gap-2 rounded-l-control', chevron: 'h-control w-7 rounded-r-control' },
   lg: { button: 'h-12 px-4 text-sm gap-2 rounded-l-lg', chevron: 'h-12 w-10 rounded-r-lg' },
 }
 
 const VARIANTS = {
-  primary: 'bg-accent hover:bg-accent-hover active:bg-accent-active text-text-on-accent border-transparent',
+  primary: 'bg-accent hover:bg-accent-hover active:bg-accent-hover text-text-on-accent border-transparent',
   default: 'bg-surface-input border-border-default text-text-primary hover:border-border-strong active:bg-state-active'
 }
 
@@ -71,7 +71,7 @@ const classList = computed(() => [
           'inline-flex items-center justify-center border font-medium cursor-pointer select-none transition-colors disabled:pointer-events-none disabled:opacity-50',
           VARIANTS[props.variant ?? 'default'],
           SIZES[props.size ?? 'md'].chevron
-        ]" aria-haspopup="true" :aria-expanded="isOpen" @click="toggle">
+        ]"  :aria-label="$t('common.actions.more')" aria-haspopup="true" :aria-expanded="isOpen" @click="toggle">
           <ChevronDown class="size-[1em] transition-transform duration-150" :class="{ 'rotate-180': isOpen }"
             stroke-width="2.5" />
         </button>

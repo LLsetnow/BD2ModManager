@@ -50,8 +50,7 @@ const routes = [
     {
         name: 'settings',
         path: '/settings',
-        component: SettingsTab,
-        meta: { title: 'Settings' }
+        component: SettingsTab
     }
 ]
 

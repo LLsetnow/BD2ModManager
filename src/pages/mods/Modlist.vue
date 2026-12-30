@@ -13,7 +13,7 @@ import {
 } from '@tanstack/vue-table'
 import Checkbox from '../../components/common/Checkbox.vue'
 import { usePreferencesStore } from '../../stores/preferences'
-import { AlertTriangle, ArrowDownWideNarrow, ArrowUpNarrowWide, TriangleAlert } from '@lucide/vue'
+import { FolderOpen, AlertTriangle, ArrowDownWideNarrow, ArrowUpNarrowWide, TriangleAlert } from '@lucide/vue'
 import type { ContextMenuItem } from '../../components/common/ContextMenu.vue'
 import ContextMenu from '../../components/common/ContextMenu.vue'
 import { useI18n } from 'vue-i18n'
@@ -247,7 +247,7 @@ function handleRowClick(e: MouseEvent, rowIndex: number) {
     const row = rows.value[rowIndex]
     const isSelected = row.getIsSelected()
 
-    if (e.shiftKey && anchorRowIndex.value !== null) {
+    if (e.shiftKey && anchorRowIndex.value !== null && rows.value[anchorRowIndex.value]) {
         const start = Math.min(anchorRowIndex.value, rowIndex)
         const end = Math.max(anchorRowIndex.value, rowIndex)
 
@@ -358,6 +358,7 @@ const selectedMods = computed(() => {
 })
 
 const parentRef = ref<HTMLElement | null>(null)
+const headerHeight = 44
 
 const rowVirtualizerOptions = computed(() => ({
     count: rows.value.length,
@@ -690,14 +691,14 @@ function handleHeaderMouseDown(e: MouseEvent, headerId: string) {
     <!-- the header can be surface-app or surface-card -->
     <div class="flex h-full">
         <div ref="parentRef"
-            class="flex-1 overflow-auto border border-border-subtle rounded relative focus:outline-none bg-surface-panel"
-            tabindex="0" @keydown="handleKeyDown">
-            <div :style="{ height: `${totalSize + 46.39}px` }" class="relative">
+            class="flex-1 overflow-auto border border-border-default rounded-panel relative focus:outline-none bg-surface-panel"
+            tabindex="0" @keydown="handleKeyDown" role="region" :aria-label="$t('modsTab.title')">
+            <div :style="{ height: `${totalSize + headerHeight}px` }" class="relative">
                 <div class="w-full h-full ">
-                    <div class="sticky top-0 z-1 bg-surface-app grid border-b border-border-default"
-                        :style="{ gridTemplateColumns }">
+                    <div class="sticky top-0 z-1 bg-surface-card grid border-b border-border-default"
+                        :style="{ gridTemplateColumns, height: headerHeight + 'px' }">
                         <div v-for="header in table.getFlatHeaders()" :key="header.id" :data-header-id="header.id"
-                            class="p-3 px-2 flex items-center gap-2 transition-colors cursor-default font-semibold select-none relative bg-surface-app hover:bg-state-hover has-[.filter-button:hover]:bg-transparent"
+                            class="py-2 px-3 flex items-center gap-2 transition-colors cursor-default font-semibold select-none relative text-text-secondary text-xs hover:bg-state-hover has-[.filter-button:hover]:bg-transparent"
                             :class="{
                                 'opacity-50 cursor-move': draggedColumnId === header.id,
                                 'border-l-2 border-accent': dragOverColumnId === header.id
@@ -749,9 +750,14 @@ function handleHeaderMouseDown(e: MouseEvent, headerId: string) {
                         </div>
                     </div>
 
+                    <div v-if="!rows.length" role="status" class="empty-state sticky left-0 py-12">
+                        <FolderOpen class="size-7 mb-1" aria-hidden="true" />
+                        <p class="font-medium text-text-primary">{{ t('modsTab.emptyTitle') }}</p>
+                        <p class="text-xs">{{ t('modsTab.emptyHint') }}</p>
+                    </div>
                     <div v-for="virtualRow in virtualRows" :key="virtualRow.index" :style="{
                         height: `${virtualRow.size}px`,
-                        transform: `translateY(${virtualRow.start + 46.39}px)`,
+                        transform: `translateY(${virtualRow.start + headerHeight}px)`,
                         gridTemplateColumns
                     }" class="absolute top-0 left-0 min-w-full grid items-center hover:bg-state-hover border-b border-border-default"
                         @contextmenu="handleContextMenu($event, virtualRow.index)"
@@ -759,7 +765,7 @@ function handleHeaderMouseDown(e: MouseEvent, headerId: string) {
                         @dblclick="handleRowDoubleClick($event, virtualRow.index)"
                         :class="{ 'bg-state-selected!': rows[virtualRow.index].getIsSelected() }">
                         <div v-for="cell in rows[virtualRow.index].getVisibleCells()" :key="cell.id"
-                            class="p-3 px-2 overflow-hidden">
+                            class="py-3 px-3 overflow-hidden">
                             <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
                         </div>
                     </div>

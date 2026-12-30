@@ -53,7 +53,7 @@ pub fn validate_game_path(path: String) -> bool {
     is_valid_game_path(Path::new(&path))
 }
 
-fn is_valid_game_path(path: &Path) -> bool {
+pub(super) fn is_valid_game_path(path: &Path) -> bool {
     path.is_absolute() && path.join("BrownDust II.exe").is_file() && path.join("BrownDust II_Data").is_dir()
 }
 
@@ -288,13 +288,7 @@ pub async fn install_bepinex(
             .map(PathBuf::from)
             .ok_or_else(|| installer::InstallBepInExError::GamePathNotSet)?
     };
-
-    
-    match (path, url) {
-        (Some(path), None) => installer::install_bepinex_from_archive(&app_handle, game_path.clone(), path).await,
-        (None, Some(url)) => installer::install_bepinex_from_url(&app_handle, game_path.clone(), url).await,
-        _ => Err(installer::InstallBepInExError::Unknown("Either path or url must be provided".to_string())),
-    }
+    installer::install_component(app_handle, game_path, installer::Component::Framework, path, url).await.map_err(Into::into)
 }
 
 #[tauri::command]
@@ -326,12 +320,7 @@ pub async fn install_browndustx(
             .map(PathBuf::from)
             .ok_or_else(|| installer::InstallPluginError::GamePathNotSet)?
     };
-
-    match (path, url) {
-        (Some(path), None) => installer::install_browndustx_plugin_from_archive(&app_handle, &game_path, path).await,
-        (None, Some(url)) => installer::install_browndustx_plugin_from_url(&app_handle, &game_path, url).await,
-        _ => Err(installer::InstallPluginError::Unknown("Either path or url must be provided".to_string())),
-    }
+    installer::install_component(app_handle, game_path, installer::Component::BrownDustX, path, url).await
 }
 
 #[tauri::command]
@@ -348,7 +337,7 @@ pub async fn uninstall_browndustx(
             .ok_or_else(|| installer::UninstallPluginError::GamePathNotSet)?
     };
 
-    installer::uninstall_browndustx_plugin(&app_handle, &game_path).await
+    installer::uninstall_plugin(&app_handle, &game_path, installer::Component::BrownDustX).await
 }
 
 #[tauri::command]
@@ -366,12 +355,7 @@ pub async fn install_configmanager(
             .map(PathBuf::from)
             .ok_or_else(|| installer::InstallPluginError::GamePathNotSet)?
     };
-
-    match (path, url) {
-        (Some(path), None) => installer::install_configmanager_plugin_from_archive(&app_handle, &game_path, path).await,
-        (None, Some(url)) => installer::install_configmanager_plugin_from_url(&app_handle, &game_path, url).await,
-        _ => Err(installer::InstallPluginError::Unknown("Either path or url must be provided".to_string())),
-    }
+    installer::install_component(app_handle, game_path, installer::Component::ConfigurationManager, path, url).await
 }
 
 #[tauri::command]
@@ -388,7 +372,7 @@ pub async fn uninstall_configmanager(
             .ok_or_else(|| installer::UninstallPluginError::GamePathNotSet)?
     };
 
-    installer::uninstall_configmanager_plugin(&app_handle, &game_path).await
+    installer::uninstall_plugin(&app_handle, &game_path, installer::Component::ConfigurationManager).await
 }
 
 #[tauri::command]

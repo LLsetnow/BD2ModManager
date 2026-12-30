@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch, onBeforeUnmount } from 'vue';
 import { DownloadIcon, SquareArrowOutUpRight, TriangleAlert, Upload } from '@lucide/vue';
+import { useI18n } from 'vue-i18n'
 import { openUrl } from '@tauri-apps/plugin-opener';
 import Modal from '../../../components/common/Modal.vue';
 import Button from '../../../components/common/Button.vue';
 import Checkbox from '../../../components/common/Checkbox.vue';
 import { useLoggingStore } from '../../../stores/logging';
+import { brownDustXReleases, type GithubRelease as Release, type ReleaseAsset } from '../../../utils/brownDustX'
 
 const loggingStore = useLoggingStore()
+const { t } = useI18n()
 
 const showModal = defineModel('show', {
     type: Boolean,
@@ -82,36 +85,49 @@ const resolvedRecommendedVersion = computed(() =>
         : props.recommendedVersion
 )
 
-function filterAssets(assets: any[]) {
+function filterAssets(assets: ReleaseAsset[]) {
     if (!props.assetsFilterRegex) return assets
 
     return assets.filter(asset => props.assetsFilterRegex?.test(asset.name) && asset.name.endsWith('.zip'))
 }
 
+let request: AbortController | undefined
+onBeforeUnmount(() => request?.abort())
+
 async function getReleases() {
+    request?.abort()
+    request = new AbortController()
+    const { signal } = request
+    releases.value = []
     isLoading.value = true
     loadError.value = null
 
     try {
         if (props.loadRecommended) {
             const version = await props.loadRecommended()
+            if (signal.aborted) return
             releases.value = version ? [{ version, downloadUrl: '' }] : []
             return
         }
         if (!props.releasesUrl) return
-        const response = await fetch(props.releasesUrl)
+        const response = await fetch(props.releasesUrl, { signal })
         if (!response.ok) throw new Error(`GitHub returned ${response.status}`)
 
-        const data: any[] = await response.json()
+        const data: Release[] = await response.json()
+        if (signal.aborted) return
+        if (props.componentName === 'BrownDustX') {
+            releases.value = brownDustXReleases(data).slice(0, 10)
+            return
+        }
 
         // filter out pre-releases and limit to 10, then map to our GithubRelease type, filtering the assets
-        releases.value = data.filter((release: any) => !release.prerelease && !release.draft).map(release => ({
+        releases.value = data.filter(release => !release.prerelease && !release.draft).map(release => ({
             version: release.tag_name,
             published_at: release.published_at,
             downloadUrl: filterAssets(release.assets)
                 .find(asset => !props.installRecommendedOnly || release.assets.some((signature: { name: string }) => signature.name === `${asset.name}.sig`))
                 ?.browser_download_url,
-        })).filter(release => release.downloadUrl)
+        })).filter((release): release is typeof release & { downloadUrl: string } => !!release.downloadUrl)
 
         if (props.installRecommendedOnly) {
             const components = (tag: string) => tag.match(/-v(\d+)\.(\d+)\.(\d+)$/)?.slice(1).map(Number)
@@ -133,17 +149,22 @@ async function getReleases() {
         }
         releases.value = releases.value.slice(0, 10)
     } catch (error) {
+        if (signal.aborted) return
         releases.value = []
-        loadError.value = error instanceof Error ? error.message : String(error)
+        loadError.value = t('modLoaderTab.pageUpdate.network')
         loggingStore.logError(`Error getting github releases from ${props.releasesUrl}:`, error)
     } finally {
-        isLoading.value = false
+        if (!signal.aborted) isLoading.value = false
     }
 }
 
 watch(() => showModal.value,
     async (newVal) => {
-        if (newVal && !isLoading.value) {
+        enableOtherVersions.value = false
+        if (!newVal) {
+            request?.abort()
+            isLoading.value = false
+        } else {
             await getReleases();
         }
     }
@@ -181,7 +202,7 @@ function handleInstallFromFile() {
         </template>
 
         <div class="p-4">
-            <div v-if="isLoading" class="text-center py-8 text-text-secondary">
+            <div v-if="isLoading" role="status" class="empty-state">
                 {{ $t('modLoaderTab.modals.installFromGithub.loading') }}
             </div>
 
@@ -195,16 +216,16 @@ function handleInstallFromFile() {
                 <div class="space-y-2 overflow-y-auto max-h-96">
                     <div v-for="release in releases" :key="release.version">
                         <div
-                            class="w-full flex items-center gap-3 p-3 border border-border-default rounded transition-opacity"
+                            class="w-full flex items-center gap-3 p-3 border border-border-default rounded-lg bg-surface-panel transition-opacity"
                             :class="[
                                 release.version === resolvedRecommendedVersion || enableOtherVersions
                                     ? ''
                                     : 'opacity-40 cursor-not-allowed select-none'
                             ]"
                         >
-                            <div class="flex flex-col flex-1 items-start justify-center">
+                            <div class="flex flex-col min-w-0 flex-1 items-start justify-center">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-primary font-semibold">{{ props.componentName ? `${props.componentName} ${release.version}` : release.version }}</span>
+                                    <span class="text-text-primary wrap-anywhere font-semibold">{{ props.componentName ? `${props.componentName} ${release.version}` : release.version }}</span>
                                     <span
                                         v-if="release.version === resolvedRecommendedVersion"
                                         class="text-xs px-2.5 py-1 rounded-full bg-success-bg font-bold text-success "
@@ -239,7 +260,7 @@ function handleInstallFromFile() {
                 <div class="space-y-2">
                     <p class="text-text-secondary">{{ $t('modLoaderTab.modals.installFromGithub.failedToLoadVersions') }}</p>
                     <p v-if="displayedError"
-                        class="text-xs text-error bg-surface-primary border border-border-default rounded px-3 py-2 max-w-md mx-auto break-words">
+                        role="alert" class="feedback-error max-w-md mx-auto">
                         {{ displayedError }}
                     </p>
                 </div>

@@ -13,6 +13,17 @@ use windows_sys::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
 
 use crate::mods::{install::ModInstallError, sync::ModSyncError};
 
+/// Serialize beside the destination. A failed write leaves the previous JSON intact.
+pub(crate) fn write_json_atomic(path: &Path, value: &impl serde::Serialize) -> io::Result<()> {
+    let dir = path.parent().ok_or(io::ErrorKind::InvalidInput)?;
+    fs::create_dir_all(dir)?;
+    let mut tmp = tempfile::NamedTempFile::new_in(dir)?;
+    serde_json::to_writer_pretty(&mut tmp, value)?;
+    tmp.as_file().sync_all()?;
+    tmp.persist(path).map_err(|e| e.error)?;
+    Ok(())
+}
+
 pub fn has_extension(path: &Path, extensions: &[&str]) -> bool {
     if let Some(ext) = path.extension() {
         if let Some(ext_str) = ext.to_str() {

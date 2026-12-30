@@ -161,7 +161,10 @@
         }
     },
     "common": {
+        "pageUnavailable": "Esta página ainda não está disponível.",
         "actions": {
+            "clearInput": "Limpar campo",
+            "more": "Mais ações",
             "openFolder": "Abrir pasta",
             "gridView": "Visualização em grade",
             "listView": "Visualização em lista",
@@ -357,6 +360,9 @@
             "unsyncSuccess": "Mods Removidos com Sucesso"
         },
         "actions": {
+            "minimize": "Minimizar",
+            "maximize": "Maximizar",
+            "restore": "Restaurar janela",
             "github": "GitHub",
             "logs": "Logs"
         }
@@ -405,6 +411,8 @@
         "gameVersion": "Jogo v{version}"
     },
     "modsTab": {
+        "emptyTitle": "Nenhum mod para exibir",
+        "emptyHint": "Adicione um mod ou ajuste os filtros.",
         "unmanagedNotice": {
             "message": "Você tem mods não gerenciados",
             "title": "Mods não gerenciados",
@@ -993,6 +1001,7 @@
         "title": "Carregador de mods",
         "subtitle": "Instale e gerencie o BepInEx, o BrownDustX e o Configuration Manager.",
         "status": {
+            "unavailable": "Estado indisponível",
             "installed": "Instalado",
             "installedButOutdated": "Instalado (Desatualizado)",
             "waitingForGameExit": "Aguardando o jogo fechar",
@@ -1011,6 +1020,7 @@
             "logs": "Logs"
         },
         "descriptions": {
+            "modder": "Edite texturas e peças do Spine. Abra o recurso atual pelo Mod Preview.",
             "modPreview": "Necessário para visualizar mods e explorar os recursos oficiais.",
             "datingInteractions": "Gerencie as entradas oficiais de encontro exibidas no jogo.",
             "costumeSkins": "Substitua a aparência dos trajes no jogo usando os mapeamentos de visuais.",
@@ -1098,6 +1108,10 @@
             }
         },
         "errors": {
+            "directoryChanged": "A pasta do jogo mudou. As alterações anteriores não foram salvas.",
+            "rollbackIncomplete": "Não foi possível restaurar todos os arquivos. Local do backup e detalhes do erro — {details}",
+            "versionMismatch": "A versão do arquivo difere da versão registrada ou selecionada. Operação cancelada.",
+            "missingManifest": "Registro de instalação ausente. Desinstalação cancelada.",
             "gamePathNotSet": "O caminho do jogo não está definido.",
             "bepinexNotInstalled": "O BepInEx não está instalado. Instale o BepInEx primeiro.",
             "invalidArchive": "Arquivo compactado inválido.",

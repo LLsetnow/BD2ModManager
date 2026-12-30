@@ -161,7 +161,10 @@
         }
     },
     "common": {
+        "pageUnavailable": "此页面暂未开放。",
         "actions": {
+            "clearInput": "清空输入",
+            "more": "更多操作",
             "openFolder": "打开文件夹",
             "gridView": "网格视图",
             "listView": "列表视图",
@@ -357,6 +360,9 @@
             "unsyncSuccess": "模组已成功移除"
         },
         "actions": {
+            "minimize": "最小化",
+            "maximize": "最大化",
+            "restore": "还原窗口",
             "github": "GitHub",
             "logs": "日志"
         }
@@ -405,6 +411,8 @@
         "gameVersion": "游戏 v{version}"
     },
     "modsTab": {
+        "emptyTitle": "没有可显示的模组",
+        "emptyHint": "请添加模组，或调整筛选条件。",
         "unmanagedNotice": {
             "message": "存在未托管的模组",
             "title": "未托管的模组",
@@ -993,6 +1001,7 @@
         "title": "模组加载器",
         "subtitle": "安装并管理 BepInEx、BrownDustX 和 Configuration Manager。",
         "status": {
+            "unavailable": "读取状态失败",
             "installed": "已安装",
             "installedButOutdated": "已安装（版本过旧）",
             "waitingForGameExit": "等待退出游戏",
@@ -1099,6 +1108,10 @@
             }
         },
         "errors": {
+            "directoryChanged": "游戏目录已切换，未保存之前的修改。",
+            "rollbackIncomplete": "部分文件未能还原。备份位置和错误详情为 {details}",
+            "versionMismatch": "文件版本与安装记录或所选版本不符，操作已取消。",
+            "missingManifest": "找不到安装记录，已取消卸载。",
             "gamePathNotSet": "尚未设置游戏路径。",
             "bepinexNotInstalled": "尚未安装 BepInEx，请先安装 BepInEx。",
             "invalidArchive": "无效的压缩包文件。",

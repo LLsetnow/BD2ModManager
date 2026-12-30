@@ -16,7 +16,7 @@ import { useLoggingStore } from '../../stores/logging'
 import { globalModals } from '../../composables/useGlobalModals.ts'
 
 import DiscordIcon from '../icons/DiscordIcon.vue'
-import RefinedGithub from '../../assets/icons/github.svg'
+import GithubIcon from '../icons/GithubIcon.vue'
 
 import Button from '../common/Button.vue'
 import Input from '../common/Input.vue'
@@ -136,17 +136,17 @@ const DISCORD_URL = 'https://discord.gg/B3Aqz6tDG2'
         :title="$t(settings.isFirstLaunch ? 'app.modals.welcome.setup.title' : 'app.modals.welcome.title')"
         :subtitle="$t(settings.isFirstLaunch ? 'app.modals.welcome.setup.description' : 'app.modals.welcome.subtitle')">
         <div class="w-full h-full flex flex-col gap-4 p-4">
-            <div class="flex items-center justify-ceter gap-2">
-                <span @click="openUrl(GITHUB_URL)"
+            <div class="flex items-center justify-center gap-2">
+                <button type="button" @click="openUrl(GITHUB_URL)"
                     class="text-sm flex items-center gap-1.5 text-text-primary bg-surface-card border border-border-default rounded-full px-3 py-1 hover:text-text-primary! hover:bg-state-hover! cursor-pointer transition-colors">
-                    <RefinedGithub class="w-4 h-4 fill-text-primary" />
+                    <GithubIcon class="w-4 h-4 fill-text-primary" />
                     {{ $t('app.modals.welcome.chips.github') }}
-                </span>
-                <span @click="openUrl(DISCORD_URL)"
+                </button>
+                <button type="button" @click="openUrl(DISCORD_URL)"
                     class="text-sm flex items-center gap-1.5 text-text-primary bg-surface-card border border-border-default rounded-full px-3 py-1 hover:text-text-primary! hover:bg-state-hover! cursor-pointer transition-colors">
                     <DiscordIcon class="w-4 h-4 fill-text-primary" />
                     {{ $t('app.modals.welcome.chips.discord') }}
-                </span>
+                </button>
             </div>
 
             <div class="flex flex-col gap-3">

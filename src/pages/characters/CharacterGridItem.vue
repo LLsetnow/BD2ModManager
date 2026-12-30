@@ -26,8 +26,8 @@ const charName = computed(() => {
 </script>
 
 <template>
-    <div @click="$emit('open-mod-details', costume)"
-        class="rounded-lg cursor-pointer transition-all bg-surface-card text-text-primary hover:bg-state-hover flex flex-col h-full overflow-hidden">
+    <button type="button" @click="$emit('open-mod-details', costume)"
+        class="text-left w-full rounded-lg cursor-pointer transition-all bg-surface-card text-text-primary hover:bg-state-hover flex flex-col h-full overflow-hidden">
         <div class="relative">
             <Image :src="imageUrl" :alt="charName" class="w-full aspect-square rounded-t-md"
                 error-src="characters/standing/placeholder_character.png" skeleton error-class="bg-text-primary" />
@@ -93,7 +93,7 @@ const charName = computed(() => {
                 </div>
             </div>
         </div>
-    </div>
+    </button>
 </template>
 
 <style></style>
