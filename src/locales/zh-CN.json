@@ -4,6 +4,13 @@
         "versionLabel": "版本",
         "changelog": "更新日志",
         "allReleases": "所有版本",
+        "release4315": {
+            "title": "Mod 导入与插件安装更可靠",
+            "description": "导入失败时保留已有文件。插件安装或卸载失败时，管理器会尝试恢复原文件和安装记录。",
+            "channels": "新增 PC2 渠道识别，改进 PC、PC2 和 GPG 的安装路径匹配。",
+            "verification": "手动在线安装和自动更新 BrownDustX 时都会校验签名和版本。",
+            "interfaceChanges": "更新皮肤外观选择页，统一常用按钮、弹窗和错误提示。"
+        },
         "release4314": {
             "title": "更新器与皮肤选择修复",
             "description": "停用皮肤映射时保留已选择的皮肤外观，并改进游戏客户端更新校验与 BD2ModPreview 下载兼容性。",

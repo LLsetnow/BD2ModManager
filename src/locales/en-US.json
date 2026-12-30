@@ -4,6 +4,13 @@
         "versionLabel": "Version",
         "changelog": "Changelog",
         "allReleases": "All releases",
+        "release4315": {
+            "title": "Safer mod imports and plugin installs",
+            "description": "Failed imports leave existing files intact. If a plugin install or removal fails, the manager tries to restore the original files and installation records.",
+            "channels": "Added PC2 detection and improved install path matching for PC, PC2 and GPG.",
+            "verification": "Both manual online installs and automatic updates now check the BrownDustX signature and version.",
+            "interfaceChanges": "Updated the skin picker and made buttons, dialogs and error messages more consistent."
+        },
         "release4314": {
             "title": "Updater & Skin Selection Fixes",
             "description": "Preserves your selected skins when turning off skin mappings, and improves reliability for game client checks and BD2ModPreview downloads.",

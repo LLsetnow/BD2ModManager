@@ -4,6 +4,13 @@
         "versionLabel": "Versão",
         "changelog": "Alterações",
         "allReleases": "Todas as versões",
+        "release4315": {
+            "title": "Importação de mods e instalação de plugins mais seguras",
+            "description": "Falhas na importação preservam os arquivos existentes. Se a instalação ou remoção de um plugin falhar, o gerenciador tentará restaurar os arquivos e registros de instalação originais.",
+            "channels": "Adicionamos a detecção do PC2 e melhoramos a identificação das pastas de instalação de PC, PC2 e GPG.",
+            "verification": "A assinatura e a versão do BrownDustX agora são verificadas tanto na instalação manual online quanto nas atualizações automáticas.",
+            "interfaceChanges": "Atualizamos a seleção de visuais e padronizamos os botões, as caixas de diálogo e as mensagens de erro."
+        },
         "release4314": {
             "title": "Correções do Atualizador e Seleção de Skins",
             "description": "Preserva suas skins selecionadas ao desativar mapeamentos e melhora a confiabilidade da verificação do cliente e do download do BD2ModPreview.",
