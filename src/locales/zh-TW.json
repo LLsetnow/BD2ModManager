@@ -4,6 +4,13 @@
         "versionLabel": "版本",
         "changelog": "更新紀錄",
         "allReleases": "所有版本",
+        "release4315": {
+            "title": "更可靠的 Mod 匯入與外掛安裝",
+            "description": "匯入失敗時保留既有檔案。安裝或解除安裝外掛失敗時，管理員會嘗試還原檔案與安裝紀錄。",
+            "channels": "新增 PC2 通路辨識，改善 PC、PC2 與 GPG 的安裝路徑比對。",
+            "verification": "手動線上安裝與自動更新 BrownDustX 時都會驗證簽章與版本。",
+            "interfaceChanges": "更新造型選擇頁面，統一常用按鈕、對話框與錯誤提示。"
+        },
         "release4314": {
             "title": "更新器與造型選擇修正",
             "description": "停用造型映射時保留已選擇的造型外觀，並改進遊戲用戶端更新檢查與 BD2ModPreview 下載相容性。",

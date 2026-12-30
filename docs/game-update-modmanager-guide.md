@@ -68,10 +68,11 @@
 
 在 [BrownDustPlugin](https://github.com/LLsetnow/BrownDustPlugin) 本地构建、签名并独立发布约会或皮肤插件。BD2ModPreview 继续从独立的 [预览器仓库](https://github.com/LLsetnow/BD2ModPreview/releases/latest) 分发。
 
-在 Manager 根目录运行 `pnpm build` 检查前端生产构建。
+Manager 的日常改动通过 PR 合入 `staging`，到此为止不发版。每次要求从 `staging` 合入 `main` 时，按[项目协作与发布规则](../AGENTS.md) 在同一任务中完成一次新 Release。
 
-- 每次发布新版本前，必须同步更新应用内「更新内容」弹窗（`src/components/modals/WhatsNewModal.vue` 及全部 `src/locales/*.json` 中的 `whatsNew` 词条），补充本版本的更新日志。
-- 需要正式发布 Manager 时，按 [项目协作与发布规则](../AGENTS.md) 打包。Windows 构建入口是 `pnpm tauri build`，发布时同时核对安装器、`latest.json` 及该清单引用的签名更新包。
+1. 发布前核对两个分支的提交范围。将版本号、应用内「更新内容」弹窗和所有语言的更新日志经 PR 合入 `staging`。
+2. 固定本次采用的 BrownDustPlugin 提交。若两个仓库不相邻，将 `BD2_PLUGIN_ROOT` 设为该仓库的 `plugins` 目录，前端和 Rust 构建使用相同来源。运行 `pnpm i18n:check`、`node --test tests/*.test.mjs`、`pnpm build`、`node scripts/test-pages.mjs` 和 `cargo test --locked --manifest-path src-tauri/Cargo.toml`，记录有额外前置条件的用例。
+3. 核对发布 PR 的源提交并以 merge commit 合入 `main`。从该合并提交运行 `pnpm tauri build --features portable`，核对内嵌前端、插件页面版本和更新签名。发布后复查 GitHub 最新正式版、安装包和应用内更新清单。
 
 ## 5. 上线验收
 
