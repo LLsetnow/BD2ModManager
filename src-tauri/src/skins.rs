@@ -610,7 +610,7 @@ mod tests {
         fixed.selected_skins.remove(&last.source_id);
         fixed.mappings[0].enabled = false;
         let updated = append_mappings(fixed, &defaults());
-        assert_eq!(updated.mappings.len(), 21);
+        assert_eq!(updated.mappings.len(), defaults().mappings.len());
         assert!(!updated.mappings[0].enabled);
         assert_eq!(updated.selected_skins[&last.source_id], last.source_id);
         assert_eq!(append_mappings(updated.clone(), &defaults()), updated);
@@ -630,7 +630,9 @@ mod tests {
         let settings = defaults();
         validate(&settings).unwrap();
         assert!(settings.enabled);
-        assert_eq!(settings.mappings.len(), 21);
+        assert_eq!(settings.mappings.len(), 22);
+        assert!(settings.mappings.iter().any(|m| m.source_id == "003303" && m.target_id == "003393" && m.enabled));
+        assert!(settings.selected_skins.get("003303").is_none_or(|id| id == "003303"));
         assert_eq!(settings.selected_skins["001002"], "001002");
         assert!(settings.mappings.iter().any(|m| m.source_id == "001002" && m.target_id == "001092" && m.label == "红莲" && m.enabled));
         assert_eq!(settings.selected_skins["000306"], "000396");
@@ -678,7 +680,7 @@ mod tests {
 
         let merged = merge_missing_defaults(outdated, &defaults());
         validate(&merged).unwrap();
-        assert_eq!(merged.mappings.len(), 21);
+        assert_eq!(merged.mappings.len(), defaults().mappings.len());
         assert_eq!(merged.selected_skins["001002"], "001002");
         assert!(!merged.mappings[0].enabled);
         assert!(merged.mappings.iter().any(|m| m.source_id == "003802" && m.target_id == "003892" && m.enabled));
