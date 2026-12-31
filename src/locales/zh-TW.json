@@ -1,1655 +1,1661 @@
 {
-    "whatsNew": {
-        "title": "更新內容",
-        "versionLabel": "版本",
-        "changelog": "更新紀錄",
-        "allReleases": "所有版本",
-        "release4315": {
-            "title": "更可靠的 Mod 匯入與外掛安裝",
-            "description": "匯入失敗時保留既有檔案。安裝或解除安裝外掛失敗時，管理員會嘗試還原檔案與安裝紀錄。",
-            "channels": "新增 PC2 通路辨識，改善 PC、PC2 與 GPG 的安裝路徑比對。",
-            "verification": "手動線上安裝與自動更新 BrownDustX 時都會驗證簽章與版本。",
-            "interfaceChanges": "更新造型選擇頁面，統一常用按鈕、對話框與錯誤提示。"
-        },
-        "release4314": {
-            "title": "更新器與造型選擇修正",
-            "description": "停用造型映射時保留已選擇的造型外觀，並改進遊戲用戶端更新檢查與 BD2ModPreview 下載相容性。",
-            "clientCheck": "用戶端更新會自動比對本機實際已安裝的通路，區分安裝目錄遺失與缺少主程式，並顯示中文錯誤指引。",
-            "modPreview": "BD2ModPreview 支援讀取 Windows 系統/PAC 代理與下載備援路徑，同時開放本機 .exe/.zip 選擇與拖曳安裝備案。"
-        },
-        "release4313": {
-            "title": "外掛管理",
-            "description": "在模組載入器的外掛卡片中一併檢查外掛、設定頁面與資料更新。",
-            "skins": "支援 21 組造型對照，保留原有選擇與大廳動畫設定。",
-            "settings": "移除設定中的「實驗性功能」與舊版匯入入口。"
-        },
-        "release4312": {
-            "title": "席比雅・紅蓮",
-            "description": "「劍后」新增「紅蓮」造型，預設保留原本外觀。",
-            "owned": "搭配造型外掛 0.1.4，已擁有的造型由遊戲管理，修正頭像白塊。"
-        },
-        "release4311": {
-            "cacheTitle": "自訂共用快取位置",
-            "cacheDescription": "可在遊戲更新設定中移動共用快取，預設放在遊戲安裝目錄的上一層。跨磁碟移動會驗證副本並保留備份。",
-            "dating": "支援成組管理多部件約會 Mod，智慧啟用會略過不完整的組合。"
-        },
-        "release4310": {
-            "game24112Title": "適配遊戲 2.41.12：新增約會對象與兩套尊享造型映射",
-            "game24112Description": "內建約會互動清單新增 24 號約會對象（艾尼爾 · 暗影兔女郎，061103），內建造形映射補齊 2.41.12 新增的兩套尊享造型（004202 → 004292、068002 → 068092），累計覆蓋 24 個約會入口與 19 組造型映射。",
-            "datingAndSkinsBackfill": "既有設定的約會與造型映射清單會自動回填新增的內建條目，不覆蓋已儲存的開關與選擇。",
-            "pluginCompat": "配套支援約會互動外掛 v0.5.6（舊版約會 Mod 缺少 _v3/_v2 動畫自動回退）、造型外掛 v0.1.3 與 BrownDustX v2.41.12.1。",
-            "devLaunchAndPortable": "最佳化 Windows 啟動腳本與可攜版建置設定，直接呼叫本地 Vite/Tauri CLI 並確保可攜版內嵌前端資源。"
-        },
-        "release439": {
-            "smartEnableTitle": "角色頁新增「智慧全開」",
-            "smartEnableDescription": "在角色頁「隱藏篩選」左側新增「智慧全開」按鈕，自動保留已啟用插槽，並為每個空閒插槽自動啟用 1 個可用模組（多候選插槽預設選用首個，避免衝突）。",
-            "skinMappingLiberta": "內建造型映射補全黎維塔 · 溫泉管理者 → 享樂主義者（003802 → 003892），並自動向既有設定回填新增內建映射。",
-            "skinEnableAll": "造型映射頁面新增清單計數與「全部啟用」按鈕，參考約會互動頁風格，一鍵啟用全部映射。",
-            "multiModFilter": "角色頁額外篩選新增「僅顯示待選多模組角色」，方便快速定位需手動挑選的角色。"
-        },
-        "release438": {
-            "pluginManagementTitle": "統一的 GitHub 外掛安裝與元件自動更新",
-            "pluginManagementDescription": "BrownDustX、約會互動、皮膚替換、BD2ModPreview 與 BD Modder 現已統一支援從 GitHub 安裝、手動檢查更新與一鍵移除，所有元件自動更新開關集中至「設定 → 更新」。",
-            "datingCleanup": "移除約會互動中已棄用的 P 入口開關與舊設定頁，最佳化角色卡片樣式，並將約會設定改為自動儲存。",
-            "skinModConfig": "重構皮膚對應卡片樣式，支援直接在對應卡片內為目標角色設定模組。",
-            "settingsAndSidebar": "統一所有設定頁面的排版、字體與間距，並在左側欄「啟動遊戲」上方新增「同步模組」與「取消同步」按鈕。"
-        },
-        "release437": {
-            "modderTitle": "使用 BD Modder 編輯素材",
-            "modderDescription": "在「模組載入器」下載 BD Modder，安裝後可從左側導覽啟動。",
-            "previewHandoff": "點擊 Mod Preview 圖層旁的按鈕，即可用 BD Modder 開啟目前的 Spine 素材。官方素材會先建立可編輯副本。",
-            "pluginStatus": "改善遊戲外掛的更新狀態與回饋。"
-        },
-        "release436": {
-            "game24015Title": "BrownDust2 2.40.15 內容與外掛適配",
-            "game24015Description": "同步 2.40.15（目錄 0.0.35 / 2026.12.03.1）新增服裝與預設造型映射（003604 → 003694、067502 → 067592），內建造型映射更新至 16 條（BD2CostumeSkins 0.1.2）；新增第 23 個約會互動場景 illust_dating23，並將 BD2PreviewInteractions 升級至 0.5.3 以適配 2.40.15 原生約會獎勵掛鉤。",
-            "fixedSkinsTitle": "固定內建造型映射與自動同步",
-            "fixedSkinsDescription": "BD2CostumeSkins 的映射清單改為應用程式級固定內容，啟動、同步外掛及開啟造型頁時會自動同步最新內建映射，同時保留使用者的總開關、單項啟停與目前造型選擇（含遊戲內 Skin 按鈕切換結果）；造型映射頁移除自由新增、刪除與改名控制項。",
-            "browndustxGithubInstall": "模組載入器支援直接從 GitHub Releases（LLsetnow/BrownDustX）下載並安裝 BrownDustX。",
-            "datingBackfill": "角色目錄載入支援依服裝列 dating_id 自動補齊頂層 dating 缺失項。",
-            "skinCardHighlight": "從角色詳情點選「管理造型映射」跳轉後，會自動捲動並高亮度標示對應的內建映射卡片。",
-            "whatsNewUpdated": "補齊並更新應用程式內「更新內容」視窗，記錄 4.3.2 至 4.3.6 的變更日誌。"
-        },
-        "release435": {
-            "removeSponsorLocks": "移除管理器與配套預覽器的贊助提示、機器碼識別與啟用碼驗證，約會互動直接從已設定素材庫的 audio/dating 讀取場景設定。",
-            "modLoaderCleanup": "移除模組載入器的實驗性與風險提示；造型映射與約會互動頁顯示外掛狀態並由管理器自動更新。",
-            "previewUpgrade": "配套 BD2ModPreview 升級至 1.0.9。"
-        },
-        "release434": {
-            "catalogSync": "啟動時獨立檢查與已安裝遊戲版本相符的遊戲資產目錄 JSON，驗證 SHA-256 後寫入本機素材庫。",
-            "sharedAssetLibrary": "與 BD2ModPreview 1.0.8 共用素材庫中的角色、立繪、技能、約會與背景設定。",
-            "interactionsPlugin": "內建約會互動外掛 BD2PreviewInteractions 升級至 0.5.2。"
-        },
-        "release433": {
-            "autoUpdatePlugins": "約會互動與造型替換外掛支援在遊戲關閉時自動安裝與更新。",
-            "previewSidebar": "從「官方資源」開啟 BD2ModPreview 時預設顯示側邊欄。",
-            "modDefaults": "模組管理的遞迴搜尋與自動同步預設開啟。",
-            "updaterChain": "啟用新的自動更新簽章鏈，4.3.3 及之後版本支援應用程式內自動更新。"
-        },
-        "release432": {
-            "skinsAndDating": "整合造型映射與本機約會互動管理頁面及內建 BepInEx 外掛（BD2CostumeSkins 與 BD2PreviewInteractions 0.5.1，適配 Spine 4.2）。",
-            "officialResourcesEntry": "左側導覽新增「官方資源」入口，模組載入器顯示內建外掛狀態與管理入口。",
-            "firstLaunchSetup": "首次啟動引導設定遊戲目錄與載入器，預設簡體中文介面與程式同目錄 asset 素材庫。"
-        },
-        "release430": {
-            "modShortcuts": "新增模組快捷鍵：空白鍵啟用或停用選取的模組，Delete 刪除所選模組，P 預覽單一模組，Ctrl+R 重新整理模組清單。",
-            "separateNotifications": "修正關閉一則通知或等待其自動消失時，其他通知也一同消失的問題。",
-            "gameDataNotification": "現在僅在下載了資料或缺少的圖片後顯示遊戲資料更新通知。",
-            "characterFilters": "記住角色篩選、排序、檢視模式和篩選面板的顯示狀態。可個別移除目前的篩選或全部清除。",
-            "unmanagedNotice": "新增可關閉的未管理模組提示，說明其含義及移除方式。",
-            "previewDownloads": "BD2ModPreview 下載現在會在安裝前驗證，下載中斷不會取代已安裝的預覽器。",
-            "updateSettings": "重新設計更新設定，顯示 BD2ModManager 和 BD2ModPreview 的版本及更新狀態。",
-            "updateChannels": "可在設定中選擇穩定版或測試版更新。",
-            "renameDisplayName": "重新命名模組時只顯示模組名稱，並保留其暫存子資料夾。",
-            "stagingProtection": "新增保護，防止同步刪除暫存目錄或其中的資料夾。",
-            "multipartDating": "修正分為多個部分的約會模組的衝突偵測。",
-            "modSizeLimit": "安裝時會拒絕超過 100 MB 的模組。",
-            "compareMods": "在角色視窗中新增「全部比較」，可並排預覽模組。",
-            "characterTypeTabs": "在角色視窗中新增立繪、過場動畫和約會分頁。",
-            "previewModToggle": "連接管理器後，可直接在 BD2ModPreview 中啟用或停用模組。",
-            "autoSyncDelay": "在設定中新增可調整的自動同步延遲。",
-            "removeMissingProfileMods": "新增「移除遺失項目」按鈕，用於清理所選設定檔中已不存在的模組紀錄（問題 #91，由 {'@'}SuuKomura 貢獻）。",
-            "activeDownloads": "新增進行中的下載面板，可查看下載進度。",
-            "diskSpaceCheck": "同步前新增可用磁碟空間檢查。",
-            "modLoaderDiscord": "在模組載入器分頁中新增 BrownDustX 的 Discord 按鈕。",
-            "notificationActions": "為通知新增操作按鈕，並改善通知大小。",
-            "themeTransitions": "切換主題時新增過渡動畫。",
-            "managedMods": "同步現在會記錄由管理器安裝的模組，並保留未管理的模組，除非您選擇將其移除。",
-            "flatModFolders": "同步的模組現在使用 BD2MM 內的獨立資料夾，不再使用巢狀子資料夾。",
-            "syncProgress": "改善同步和取消同步的進度、通知及錯誤訊息。",
-            "syncResults": "同步結果現在會更清楚地說明哪些模組失敗，或因未受管理而被略過。",
-            "logFilters": "改善日誌視窗，新增等級和來源篩選、前端和後端日誌，以及複製、清除和開啟資料夾操作。",
-            "releaseLogs": "正式發布的版本現在也提供日誌按鈕。",
-            "deletionRetry": "模組刪除失敗時現在會顯示詳細資訊，並允許逐一重試。",
-            "updateControls": "改善應用程式更新控制項，並將更新狀態移至標題列。",
-            "separateUpdateActions": "應用程式更新現在提供獨立的下載和安裝操作。",
-            "groupedModErrors": "模組錯誤現在合併顯示在一個標籤中。",
-            "translatedErrors": "錯誤訊息現在會顯示翻譯後的失敗原因。",
-            "previewErrors": "模組預覽失敗時現在會顯示完整錯誤。",
-            "legacyProfiles": "改善舊版設定檔的匯入及相關錯誤訊息。",
-            "startupSettings": "儲存的設定現在會在應用程式顯示前載入。",
-            "modalLayouts": "改善彈出視窗和確認對話框的版面配置。",
-            "notificationVisibility": "通知顯示時間更長，且不再阻擋空白區域的點擊。",
-            "folderMenuIcons": "為資料夾選單操作加入圖示。",
-            "renamedProfileMods": "修正重新命名模組後設定檔未更新的問題。",
-            "checkboxToggle": "修正核取方塊有時切換兩次的問題。",
-            "nestedDirectories": "修正允許暫存目錄與遊戲模組目錄重疊的問題。",
-            "sourceLinks": "修正模組內的符號連結和目錄接合在同步或安裝時引發的問題。",
-            "discoveryFailures": "修正模組掃描失敗或無法讀取遊戲模組目錄後仍繼續同步的問題。",
-            "partialCopies": "修正替換失敗後殘留不完整模組副本的問題。",
-            "replacementRemoval": "修正舊模組資料夾刪除失敗後仍安裝新資料夾的問題。",
-            "syncDeadlock": "修正檢查是否需要同步時發生死結的問題。",
-            "syncListeners": "修正開始操作時偶爾遺漏同步事件的問題。",
-            "pendingAutoSync": "修正手動同步或取消同步後仍執行待處理的自動同步的問題。",
-            "syncCloseProtection": "修正同步期間仍可關閉應用程式或安裝更新的問題。",
-            "responsiveUpdates": "修正更新 BD2ModPreview 或作者資訊時應用程式無回應的問題。",
-            "repeatedUpdateChecks": "修正檢查更新時可重複點擊更新按鈕的問題。",
-            "failedUpdateIndicator": "修正應用程式更新失敗後標題列留下空白指示器的問題。",
-            "frontendRequests": "修正正式發布版本中對 GitHub 和我的 API 的請求。",
-            "characterAssets": "修正遺失的角色技能圖片，以及立繪和過場動畫可用狀態不正確的問題。",
-            "standingPreviews": "修正 Nekyndalia 和 Tyr 的立繪預覽。",
-            "contributorTooltip": "修正貢獻者提示框的位置。",
-            "sidebarHeader": "修正側邊欄標題區域縮小的問題。",
-            "scrollbarCorner": "修正捲動條角落顯示為白色的問題。",
-            "modLoaderName": "將 BrownDustX 分頁重新命名為「模組載入器」。",
-            "removedDiscovery": "移除探索模組功能。",
-            "syncTitle": "改善模組同步",
-            "syncDescription": "同步現在會記錄由 BD2ModManager 安裝的模組，並檢查哪些需要新增、替換或移除。沒有變更的模組將保持原樣。",
-            "syncManagedTitle": "受管理的模組",
-            "syncManaged": "已安裝且記錄在管理器清單中的模組。例如，停用受管理的模組後，下次同步會移除遊戲中的安裝副本，但暫存目錄中的檔案會保留。",
-            "syncUnmanagedTitle": "未受管理的模組",
-            "syncUnmanaged": "遊戲資料夾中未記錄在清單中的模組。一般同步不會修改它們。手動安裝模組或刪除清單後，都可能出現這種情況。",
-            "syncReinstallTitle": "同步並移除未受管理的模組",
-            "syncReinstall": "「同步並移除未受管理的模組」會移除管理器找到的未受管理模組。如果已啟用且有效的暫存模組在目標位置有未受管理的副本，該副本會被移除並重新安裝，然後加入清單。沒有已啟用暫存副本的未受管理模組會被移除，使用此選項前請保存需要保留的檔案。",
-            "syncFoldersTitle": "安裝資料夾名稱",
-            "syncFolders": "安裝資料夾現在在 BD2MM 內使用 ModName_123abc 這樣的名稱，不再重建暫存目錄的子資料夾結構。繼續在暫存目錄中整理和編輯模組即可，無需重新命名安裝資料夾。",
-            "previewTitle": "並排比較模組",
-            "previewDescription": "開啟同一角色的多個模組，在 BD2ModPreview 中進行比較。"
-        }
+  "whatsNew": {
+    "title": "更新內容",
+    "versionLabel": "版本",
+    "changelog": "更新紀錄",
+    "allReleases": "所有版本",
+    "release4316": {
+      "title": "適配遊戲 2.42.10 目錄與配套外掛",
+      "description": "同步遊戲 2.42.10 角色目錄與預設造型對映，並配套新版外掛與預覽器。",
+      "catalogAndSkins": "內建離線角色目錄升級至 v0.0.37（含 2.42.10 新增服裝與內布利斯約會更新），同步 22 項預設造型對映驗證。",
+      "pluginsAndPreview": "配套 BrownDustX 2.42.10、BD2PreviewInteractions 0.5.9、BD2CostumeSkins 0.2.3 與 BD2ModPreview 1.0.21。"
     },
-    "common": {
-        "pageUnavailable": "此頁面尚未開放。",
+    "release4315": {
+      "title": "更可靠的 Mod 匯入與外掛安裝",
+      "description": "匯入失敗時保留既有檔案。安裝或解除安裝外掛失敗時，管理員會嘗試還原檔案與安裝紀錄。",
+      "channels": "新增 PC2 通路辨識，改善 PC、PC2 與 GPG 的安裝路徑比對。",
+      "verification": "手動線上安裝與自動更新 BrownDustX 時都會驗證簽章與版本。",
+      "interfaceChanges": "更新造型選擇頁面，統一常用按鈕、對話框與錯誤提示。"
+    },
+    "release4314": {
+      "title": "更新器與造型選擇修正",
+      "description": "停用造型映射時保留已選擇的造型外觀，並改進遊戲用戶端更新檢查與 BD2ModPreview 下載相容性。",
+      "clientCheck": "用戶端更新會自動比對本機實際已安裝的通路，區分安裝目錄遺失與缺少主程式，並顯示中文錯誤指引。",
+      "modPreview": "BD2ModPreview 支援讀取 Windows 系統/PAC 代理與下載備援路徑，同時開放本機 .exe/.zip 選擇與拖曳安裝備案。"
+    },
+    "release4313": {
+      "title": "外掛管理",
+      "description": "在模組載入器的外掛卡片中一併檢查外掛、設定頁面與資料更新。",
+      "skins": "支援 21 組造型對照，保留原有選擇與大廳動畫設定。",
+      "settings": "移除設定中的「實驗性功能」與舊版匯入入口。"
+    },
+    "release4312": {
+      "title": "席比雅・紅蓮",
+      "description": "「劍后」新增「紅蓮」造型，預設保留原本外觀。",
+      "owned": "搭配造型外掛 0.1.4，已擁有的造型由遊戲管理，修正頭像白塊。"
+    },
+    "release4311": {
+      "cacheTitle": "自訂共用快取位置",
+      "cacheDescription": "可在遊戲更新設定中移動共用快取，預設放在遊戲安裝目錄的上一層。跨磁碟移動會驗證副本並保留備份。",
+      "dating": "支援成組管理多部件約會 Mod，智慧啟用會略過不完整的組合。"
+    },
+    "release4310": {
+      "game24112Title": "適配遊戲 2.41.12：新增約會對象與兩套尊享造型映射",
+      "game24112Description": "內建約會互動清單新增 24 號約會對象（艾尼爾 · 暗影兔女郎，061103），內建造形映射補齊 2.41.12 新增的兩套尊享造型（004202 → 004292、068002 → 068092），累計覆蓋 24 個約會入口與 19 組造型映射。",
+      "datingAndSkinsBackfill": "既有設定的約會與造型映射清單會自動回填新增的內建條目，不覆蓋已儲存的開關與選擇。",
+      "pluginCompat": "配套支援約會互動外掛 v0.5.6（舊版約會 Mod 缺少 _v3/_v2 動畫自動回退）、造型外掛 v0.1.3 與 BrownDustX v2.41.12.1。",
+      "devLaunchAndPortable": "最佳化 Windows 啟動腳本與可攜版建置設定，直接呼叫本地 Vite/Tauri CLI 並確保可攜版內嵌前端資源。"
+    },
+    "release439": {
+      "smartEnableTitle": "角色頁新增「智慧全開」",
+      "smartEnableDescription": "在角色頁「隱藏篩選」左側新增「智慧全開」按鈕，自動保留已啟用插槽，並為每個空閒插槽自動啟用 1 個可用模組（多候選插槽預設選用首個，避免衝突）。",
+      "skinMappingLiberta": "內建造型映射補全黎維塔 · 溫泉管理者 → 享樂主義者（003802 → 003892），並自動向既有設定回填新增內建映射。",
+      "skinEnableAll": "造型映射頁面新增清單計數與「全部啟用」按鈕，參考約會互動頁風格，一鍵啟用全部映射。",
+      "multiModFilter": "角色頁額外篩選新增「僅顯示待選多模組角色」，方便快速定位需手動挑選的角色。"
+    },
+    "release438": {
+      "pluginManagementTitle": "統一的 GitHub 外掛安裝與元件自動更新",
+      "pluginManagementDescription": "BrownDustX、約會互動、皮膚替換、BD2ModPreview 與 BD Modder 現已統一支援從 GitHub 安裝、手動檢查更新與一鍵移除，所有元件自動更新開關集中至「設定 → 更新」。",
+      "datingCleanup": "移除約會互動中已棄用的 P 入口開關與舊設定頁，最佳化角色卡片樣式，並將約會設定改為自動儲存。",
+      "skinModConfig": "重構皮膚對應卡片樣式，支援直接在對應卡片內為目標角色設定模組。",
+      "settingsAndSidebar": "統一所有設定頁面的排版、字體與間距，並在左側欄「啟動遊戲」上方新增「同步模組」與「取消同步」按鈕。"
+    },
+    "release437": {
+      "modderTitle": "使用 BD Modder 編輯素材",
+      "modderDescription": "在「模組載入器」下載 BD Modder，安裝後可從左側導覽啟動。",
+      "previewHandoff": "點擊 Mod Preview 圖層旁的按鈕，即可用 BD Modder 開啟目前的 Spine 素材。官方素材會先建立可編輯副本。",
+      "pluginStatus": "改善遊戲外掛的更新狀態與回饋。"
+    },
+    "release436": {
+      "game24015Title": "BrownDust2 2.40.15 內容與外掛適配",
+      "game24015Description": "同步 2.40.15（目錄 0.0.35 / 2026.12.03.1）新增服裝與預設造型映射（003604 → 003694、067502 → 067592），內建造型映射更新至 16 條（BD2CostumeSkins 0.1.2）；新增第 23 個約會互動場景 illust_dating23，並將 BD2PreviewInteractions 升級至 0.5.3 以適配 2.40.15 原生約會獎勵掛鉤。",
+      "fixedSkinsTitle": "固定內建造型映射與自動同步",
+      "fixedSkinsDescription": "BD2CostumeSkins 的映射清單改為應用程式級固定內容，啟動、同步外掛及開啟造型頁時會自動同步最新內建映射，同時保留使用者的總開關、單項啟停與目前造型選擇（含遊戲內 Skin 按鈕切換結果）；造型映射頁移除自由新增、刪除與改名控制項。",
+      "browndustxGithubInstall": "模組載入器支援直接從 GitHub Releases（LLsetnow/BrownDustX）下載並安裝 BrownDustX。",
+      "datingBackfill": "角色目錄載入支援依服裝列 dating_id 自動補齊頂層 dating 缺失項。",
+      "skinCardHighlight": "從角色詳情點選「管理造型映射」跳轉後，會自動捲動並高亮度標示對應的內建映射卡片。",
+      "whatsNewUpdated": "補齊並更新應用程式內「更新內容」視窗，記錄 4.3.2 至 4.3.6 的變更日誌。"
+    },
+    "release435": {
+      "removeSponsorLocks": "移除管理器與配套預覽器的贊助提示、機器碼識別與啟用碼驗證，約會互動直接從已設定素材庫的 audio/dating 讀取場景設定。",
+      "modLoaderCleanup": "移除模組載入器的實驗性與風險提示；造型映射與約會互動頁顯示外掛狀態並由管理器自動更新。",
+      "previewUpgrade": "配套 BD2ModPreview 升級至 1.0.9。"
+    },
+    "release434": {
+      "catalogSync": "啟動時獨立檢查與已安裝遊戲版本相符的遊戲資產目錄 JSON，驗證 SHA-256 後寫入本機素材庫。",
+      "sharedAssetLibrary": "與 BD2ModPreview 1.0.8 共用素材庫中的角色、立繪、技能、約會與背景設定。",
+      "interactionsPlugin": "內建約會互動外掛 BD2PreviewInteractions 升級至 0.5.2。"
+    },
+    "release433": {
+      "autoUpdatePlugins": "約會互動與造型替換外掛支援在遊戲關閉時自動安裝與更新。",
+      "previewSidebar": "從「官方資源」開啟 BD2ModPreview 時預設顯示側邊欄。",
+      "modDefaults": "模組管理的遞迴搜尋與自動同步預設開啟。",
+      "updaterChain": "啟用新的自動更新簽章鏈，4.3.3 及之後版本支援應用程式內自動更新。"
+    },
+    "release432": {
+      "skinsAndDating": "整合造型映射與本機約會互動管理頁面及內建 BepInEx 外掛（BD2CostumeSkins 與 BD2PreviewInteractions 0.5.1，適配 Spine 4.2）。",
+      "officialResourcesEntry": "左側導覽新增「官方資源」入口，模組載入器顯示內建外掛狀態與管理入口。",
+      "firstLaunchSetup": "首次啟動引導設定遊戲目錄與載入器，預設簡體中文介面與程式同目錄 asset 素材庫。"
+    },
+    "release430": {
+      "modShortcuts": "新增模組快捷鍵：空白鍵啟用或停用選取的模組，Delete 刪除所選模組，P 預覽單一模組，Ctrl+R 重新整理模組清單。",
+      "separateNotifications": "修正關閉一則通知或等待其自動消失時，其他通知也一同消失的問題。",
+      "gameDataNotification": "現在僅在下載了資料或缺少的圖片後顯示遊戲資料更新通知。",
+      "characterFilters": "記住角色篩選、排序、檢視模式和篩選面板的顯示狀態。可個別移除目前的篩選或全部清除。",
+      "unmanagedNotice": "新增可關閉的未管理模組提示，說明其含義及移除方式。",
+      "previewDownloads": "BD2ModPreview 下載現在會在安裝前驗證，下載中斷不會取代已安裝的預覽器。",
+      "updateSettings": "重新設計更新設定，顯示 BD2ModManager 和 BD2ModPreview 的版本及更新狀態。",
+      "updateChannels": "可在設定中選擇穩定版或測試版更新。",
+      "renameDisplayName": "重新命名模組時只顯示模組名稱，並保留其暫存子資料夾。",
+      "stagingProtection": "新增保護，防止同步刪除暫存目錄或其中的資料夾。",
+      "multipartDating": "修正分為多個部分的約會模組的衝突偵測。",
+      "modSizeLimit": "安裝時會拒絕超過 100 MB 的模組。",
+      "compareMods": "在角色視窗中新增「全部比較」，可並排預覽模組。",
+      "characterTypeTabs": "在角色視窗中新增立繪、過場動畫和約會分頁。",
+      "previewModToggle": "連接管理器後，可直接在 BD2ModPreview 中啟用或停用模組。",
+      "autoSyncDelay": "在設定中新增可調整的自動同步延遲。",
+      "removeMissingProfileMods": "新增「移除遺失項目」按鈕，用於清理所選設定檔中已不存在的模組紀錄（問題 #91，由 {'@'}SuuKomura 貢獻）。",
+      "activeDownloads": "新增進行中的下載面板，可查看下載進度。",
+      "diskSpaceCheck": "同步前新增可用磁碟空間檢查。",
+      "modLoaderDiscord": "在模組載入器分頁中新增 BrownDustX 的 Discord 按鈕。",
+      "notificationActions": "為通知新增操作按鈕，並改善通知大小。",
+      "themeTransitions": "切換主題時新增過渡動畫。",
+      "managedMods": "同步現在會記錄由管理器安裝的模組，並保留未管理的模組，除非您選擇將其移除。",
+      "flatModFolders": "同步的模組現在使用 BD2MM 內的獨立資料夾，不再使用巢狀子資料夾。",
+      "syncProgress": "改善同步和取消同步的進度、通知及錯誤訊息。",
+      "syncResults": "同步結果現在會更清楚地說明哪些模組失敗，或因未受管理而被略過。",
+      "logFilters": "改善日誌視窗，新增等級和來源篩選、前端和後端日誌，以及複製、清除和開啟資料夾操作。",
+      "releaseLogs": "正式發布的版本現在也提供日誌按鈕。",
+      "deletionRetry": "模組刪除失敗時現在會顯示詳細資訊，並允許逐一重試。",
+      "updateControls": "改善應用程式更新控制項，並將更新狀態移至標題列。",
+      "separateUpdateActions": "應用程式更新現在提供獨立的下載和安裝操作。",
+      "groupedModErrors": "模組錯誤現在合併顯示在一個標籤中。",
+      "translatedErrors": "錯誤訊息現在會顯示翻譯後的失敗原因。",
+      "previewErrors": "模組預覽失敗時現在會顯示完整錯誤。",
+      "legacyProfiles": "改善舊版設定檔的匯入及相關錯誤訊息。",
+      "startupSettings": "儲存的設定現在會在應用程式顯示前載入。",
+      "modalLayouts": "改善彈出視窗和確認對話框的版面配置。",
+      "notificationVisibility": "通知顯示時間更長，且不再阻擋空白區域的點擊。",
+      "folderMenuIcons": "為資料夾選單操作加入圖示。",
+      "renamedProfileMods": "修正重新命名模組後設定檔未更新的問題。",
+      "checkboxToggle": "修正核取方塊有時切換兩次的問題。",
+      "nestedDirectories": "修正允許暫存目錄與遊戲模組目錄重疊的問題。",
+      "sourceLinks": "修正模組內的符號連結和目錄接合在同步或安裝時引發的問題。",
+      "discoveryFailures": "修正模組掃描失敗或無法讀取遊戲模組目錄後仍繼續同步的問題。",
+      "partialCopies": "修正替換失敗後殘留不完整模組副本的問題。",
+      "replacementRemoval": "修正舊模組資料夾刪除失敗後仍安裝新資料夾的問題。",
+      "syncDeadlock": "修正檢查是否需要同步時發生死結的問題。",
+      "syncListeners": "修正開始操作時偶爾遺漏同步事件的問題。",
+      "pendingAutoSync": "修正手動同步或取消同步後仍執行待處理的自動同步的問題。",
+      "syncCloseProtection": "修正同步期間仍可關閉應用程式或安裝更新的問題。",
+      "responsiveUpdates": "修正更新 BD2ModPreview 或作者資訊時應用程式無回應的問題。",
+      "repeatedUpdateChecks": "修正檢查更新時可重複點擊更新按鈕的問題。",
+      "failedUpdateIndicator": "修正應用程式更新失敗後標題列留下空白指示器的問題。",
+      "frontendRequests": "修正正式發布版本中對 GitHub 和我的 API 的請求。",
+      "characterAssets": "修正遺失的角色技能圖片，以及立繪和過場動畫可用狀態不正確的問題。",
+      "standingPreviews": "修正 Nekyndalia 和 Tyr 的立繪預覽。",
+      "contributorTooltip": "修正貢獻者提示框的位置。",
+      "sidebarHeader": "修正側邊欄標題區域縮小的問題。",
+      "scrollbarCorner": "修正捲動條角落顯示為白色的問題。",
+      "modLoaderName": "將 BrownDustX 分頁重新命名為「模組載入器」。",
+      "removedDiscovery": "移除探索模組功能。",
+      "syncTitle": "改善模組同步",
+      "syncDescription": "同步現在會記錄由 BD2ModManager 安裝的模組，並檢查哪些需要新增、替換或移除。沒有變更的模組將保持原樣。",
+      "syncManagedTitle": "受管理的模組",
+      "syncManaged": "已安裝且記錄在管理器清單中的模組。例如，停用受管理的模組後，下次同步會移除遊戲中的安裝副本，但暫存目錄中的檔案會保留。",
+      "syncUnmanagedTitle": "未受管理的模組",
+      "syncUnmanaged": "遊戲資料夾中未記錄在清單中的模組。一般同步不會修改它們。手動安裝模組或刪除清單後，都可能出現這種情況。",
+      "syncReinstallTitle": "同步並移除未受管理的模組",
+      "syncReinstall": "「同步並移除未受管理的模組」會移除管理器找到的未受管理模組。如果已啟用且有效的暫存模組在目標位置有未受管理的副本，該副本會被移除並重新安裝，然後加入清單。沒有已啟用暫存副本的未受管理模組會被移除，使用此選項前請保存需要保留的檔案。",
+      "syncFoldersTitle": "安裝資料夾名稱",
+      "syncFolders": "安裝資料夾現在在 BD2MM 內使用 ModName_123abc 這樣的名稱，不再重建暫存目錄的子資料夾結構。繼續在暫存目錄中整理和編輯模組即可，無需重新命名安裝資料夾。",
+      "previewTitle": "並排比較模組",
+      "previewDescription": "開啟同一角色的多個模組，在 BD2ModPreview 中進行比較。"
+    }
+  },
+  "common": {
+    "pageUnavailable": "此頁面尚未開放。",
+    "actions": {
+      "clearInput": "清除輸入",
+      "more": "更多操作",
+      "openFolder": "開啟資料夾",
+      "gridView": "網格檢視",
+      "listView": "清單檢視",
+      "refreshMods": "重新整理模組",
+      "cancel": "取消",
+      "close": "關閉",
+      "refresh": "重新整理",
+      "continue": "繼續",
+      "browse": "瀏覽",
+      "save": "儲存",
+      "delete": "刪除",
+      "add": "新增",
+      "enableAll": "全部啟用",
+      "disableAll": "全部停用",
+      "saveSettings": "儲存設定",
+      "rescan": "重新掃描",
+      "choose": "選擇{label}"
+    },
+    "modTypes": {
+      "cutscene": "過場動畫",
+      "standing": "立繪",
+      "scene": "場景",
+      "dating": "約會",
+      "npc": "NPC",
+      "minigame": "迷你遊戲"
+    },
+    "messages": {
+      "selectEmptyState": "這裡什麼都沒有..."
+    },
+    "error": "錯誤",
+    "status": {
+      "enabled": "已啟用",
+      "disabled": "已停用",
+      "saving": "正在儲存…",
+      "autoSaved": "已自動儲存"
+    },
+    "plugin": {
+      "current": "已安裝目前版本",
+      "gameRunning": "請結束遊戲後再安裝或更新外掛。",
+      "updateAvailable": "可更新至目前版本",
+      "notInstalled": "尚未安裝"
+    },
+    "editableSelect": {
+      "placeholder": "輸入{label} ID / 名稱，或從清單選擇",
+      "empty": "找不到相符項目，請輸入清單中的 ID 或名稱。"
+    },
+    "seconds": "秒"
+  },
+  "app": {
+    "confirmations": {
+      "exit": {
+        "title": "退出模組管理器？",
+        "message": "您有尚未同步的模組，這些模組將不會套用至遊戲。確定要退出嗎？",
         "actions": {
-            "clearInput": "清除輸入",
-            "more": "更多操作",
-            "openFolder": "開啟資料夾",
-            "gridView": "網格檢視",
-            "listView": "清單檢視",
-            "refreshMods": "重新整理模組",
-            "cancel": "取消",
-            "close": "關閉",
-            "refresh": "重新整理",
-            "continue": "繼續",
-            "browse": "瀏覽",
-            "save": "儲存",
-            "delete": "刪除",
-            "add": "新增",
-            "enableAll": "全部啟用",
-            "disableAll": "全部停用",
-            "saveSettings": "儲存設定",
-            "rescan": "重新掃描",
-            "choose": "選擇{label}"
-        },
-        "modTypes": {
-            "cutscene": "過場動畫",
-            "standing": "立繪",
-            "scene": "場景",
-            "dating": "約會",
-            "npc": "NPC",
-            "minigame": "迷你遊戲"
-        },
-        "messages": {
-            "selectEmptyState": "這裡什麼都沒有..."
-        },
-        "error": "錯誤",
-        "status": {
-            "enabled": "已啟用",
-            "disabled": "已停用",
-            "saving": "正在儲存…",
-            "autoSaved": "已自動儲存"
-        },
-        "plugin": {
-            "current": "已安裝目前版本",
-            "gameRunning": "請結束遊戲後再安裝或更新外掛。",
-            "updateAvailable": "可更新至目前版本",
-            "notInstalled": "尚未安裝"
-        },
-        "editableSelect": {
-            "placeholder": "輸入{label} ID / 名稱，或從清單選擇",
-            "empty": "找不到相符項目，請輸入清單中的 ID 或名稱。"
-        },
-        "seconds": "秒"
-    },
-    "app": {
-        "confirmations": {
-            "exit": {
-                "title": "退出模組管理器？",
-                "message": "您有尚未同步的模組，這些模組將不會套用至遊戲。確定要退出嗎？",
-                "actions": {
-                    "exit": "退出"
-                }
-            }
-        },
-        "notifications": {
-            "brownDustXOutdated": {
-                "title": "BrownDustX 版本過舊",
-                "message": "BrownDustX 已過時，在更新之前模組將無法正常運作。"
-            },
-            "logs": {
-                "cleared": {
-                    "title": "日誌已清除"
-                },
-                "copied": {
-                    "title": "日誌已複製到剪貼簿"
-                }
-            },
-            "appUpdate": {
-                "downloadFailed": {
-                    "title": "更新下載失敗"
-                },
-                "checkFailed": {
-                    "title": "檢查更新失敗",
-                    "message": "無法檢查更新：{error}"
-                },
-                "installFailed": {
-                    "title": "更新失敗",
-                    "message": "無法安裝更新。請嘗試從 GitHub 手動下載。"
-                },
-                "noUpdateAvailable": {
-                    "title": "沒有可用更新",
-                    "message": "沒有可供下載的更新。"
-                }
-            },
-            "modPreviewUpdate": {
-                "retry": "重試",
-                "updated": {
-                    "title": "BD2ModPreview v{version} 已更新"
-                },
-                "failed": {
-                    "title": "BD2ModPreview 更新失敗"
-                },
-                "noUpdateAvailable": {
-                    "title": "BD2ModPreview 已是最新版本"
-                }
-            },
-            "gameDataUpdate": {
-                "updated": {
-                    "title": "遊戲資料已更新"
-                },
-                "failed": {
-                    "title": "遊戲資料更新失敗"
-                }
-            }
-        },
-        "modals": {
-            "confirmation": {
-                "rememberChoice": "不再顯示"
-            },
-            "logs": {
-                "title": "應用程式日誌",
-                "noLogs": "沒有可用的日誌。",
-                "levels": {
-                    "debug": "偵錯",
-                    "success": "成功",
-                    "info": "資訊",
-                    "warning": "警告",
-                    "error": "錯誤"
-                },
-                "sources": {
-                    "frontend": "前端",
-                    "backend": "後端"
-                },
-                "actions": {
-                    "clear": "清除所有日誌",
-                    "goToFirst": "跳至第一筆日誌",
-                    "goToLast": "跳至最新日誌",
-                    "copyAll": "將所有日誌複製到剪貼簿",
-                    "openFolder": "開啟日誌資料夾"
-                }
-            },
-            "welcome": {
-                "setup": {
-                    "title": "首次設定 · 1/2",
-                    "description": "先確認遊戲目錄，再安裝模組框架與外掛。",
-                    "next": "設定框架與外掛"
-                },
-                "title": "歡迎使用 BD2ModManager！",
-                "subtitle": "這似乎是您第一次啟動此應用程式。您可以現在設定遊戲目錄，或跳過並稍後在設定中完成。",
-                "chips": {
-                    "github": "前往我們的 GitHub",
-                    "discord": "BrownDustX Discord"
-                },
-                "selectGameDirectory": {
-                    "title": "遊戲目錄",
-                    "description": "請選取包含「BrownDust II.exe」的資料夾。",
-                    "placeholders": {
-                        "gamePath": "棕色塵埃 II 遊戲目錄路徑"
-                    },
-                    "labels": {
-                        "foundPaths": "找到的路徑："
-                    },
-                    "validPath": "遊戲目錄設定成功。",
-                    "errors": {
-                        "invalidGameExecutable": "所選檔案不是棕色塵埃 II 的執行檔。",
-                        "invalidDirectory": "所選目錄中沒有有效的棕色塵埃 II 安裝。",
-                        "unknownError": "發生未知錯誤：{error}"
-                    }
-                }
-            },
-            "updateAvailable": {
-                "title": "有可用更新",
-                "subtitle": "新版本 v{version} 已發布。",
-                "changelogLabel": "更新內容",
-                "skipLabel": "不再提示",
-                "actions": {
-                    "downloadUpdate": "下載更新",
-                    "later": "稍後",
-                    "goToReleases": "前往發布頁"
-                }
-            }
+          "exit": "退出"
         }
+      }
     },
-    "titlebar": {
-        "activeDownloads": {
-            "characterAssets": "角色資源",
-            "title": "下載",
-            "empty": "目前沒有進行中的下載"
+    "notifications": {
+      "brownDustXOutdated": {
+        "title": "BrownDustX 版本過舊",
+        "message": "BrownDustX 已過時，在更新之前模組將無法正常運作。"
+      },
+      "logs": {
+        "cleared": {
+          "title": "日誌已清除"
         },
-        "appUpdate": {
-            "checking": "正在檢查更新...",
-            "available": "有可用更新：v{version}",
-            "downloaded": "v{version} 已就緒！點擊以套用更新",
-            "updating": "正在更新至 v{version}…"
+        "copied": {
+          "title": "日誌已複製到剪貼簿"
+        }
+      },
+      "appUpdate": {
+        "downloadFailed": {
+          "title": "更新下載失敗"
         },
-        "sync": {
-            "applying": "正在套用：{modName}",
-            "syncSuccess": "模組同步成功",
-            "unsyncSuccess": "模組已成功移除"
+        "checkFailed": {
+          "title": "檢查更新失敗",
+          "message": "無法檢查更新：{error}"
+        },
+        "installFailed": {
+          "title": "更新失敗",
+          "message": "無法安裝更新。請嘗試從 GitHub 手動下載。"
+        },
+        "noUpdateAvailable": {
+          "title": "沒有可用更新",
+          "message": "沒有可供下載的更新。"
+        }
+      },
+      "modPreviewUpdate": {
+        "retry": "重試",
+        "updated": {
+          "title": "BD2ModPreview v{version} 已更新"
+        },
+        "failed": {
+          "title": "BD2ModPreview 更新失敗"
+        },
+        "noUpdateAvailable": {
+          "title": "BD2ModPreview 已是最新版本"
+        }
+      },
+      "gameDataUpdate": {
+        "updated": {
+          "title": "遊戲資料已更新"
+        },
+        "failed": {
+          "title": "遊戲資料更新失敗"
+        }
+      }
+    },
+    "modals": {
+      "confirmation": {
+        "rememberChoice": "不再顯示"
+      },
+      "logs": {
+        "title": "應用程式日誌",
+        "noLogs": "沒有可用的日誌。",
+        "levels": {
+          "debug": "偵錯",
+          "success": "成功",
+          "info": "資訊",
+          "warning": "警告",
+          "error": "錯誤"
+        },
+        "sources": {
+          "frontend": "前端",
+          "backend": "後端"
         },
         "actions": {
-            "minimize": "最小化",
-            "maximize": "最大化",
-            "restore": "還原視窗",
-            "github": "GitHub",
-            "logs": "日誌"
+          "clear": "清除所有日誌",
+          "goToFirst": "跳至第一筆日誌",
+          "goToLast": "跳至最新日誌",
+          "copyAll": "將所有日誌複製到剪貼簿",
+          "openFolder": "開啟日誌資料夾"
         }
-    },
-    "sidebar": {
-        "sections": {
-            "navigation": "導覽",
-            "settings": "設定",
-            "currentProfile": "目前設定檔",
-            "currentProfilePlaceholder": "選擇設定檔"
-        },
-        "tabs": {
-            "officialResources": "官方資源",
-            "mods": "模組",
-            "characters": "角色",
-            "profiles": "設定檔",
-            "modLoader": "模組載入器",
-            "settings": "設定",
-            "interactions": "約會互動",
-            "skins": "造型映射"
-        },
-        "notifications": {
-            "launchGame": {
-                "success": {
-                    "title": "遊戲已啟動"
-                },
-                "error": {
-                    "title": "遊戲啟動失敗",
-                    "message": "無法啟動遊戲。"
-                }
-            }
-        },
-        "confirmations": {
-            "unsyncedMods": {
-                "title": "偵測到未同步的模組",
-                "message": "您有尚未同步的模組，這些模組將不會套用至遊戲。仍要啟動遊戲嗎？",
-                "actions": {
-                    "launchAnyway": "仍要啟動"
-                }
-            }
-        },
-        "actions": {
-            "launchGame": "啟動遊戲",
-            "launchGameWithoutMods": "啟動（原版）"
-        },
-        "gameVersion": "遊戲 v{version}"
-    },
-    "modsTab": {
-        "emptyTitle": "沒有可顯示的模組",
-        "emptyHint": "請新增模組或調整篩選條件。",
-        "unmanagedNotice": {
-            "message": "存在未受管理的模組",
-            "title": "未受管理的模組",
-            "meaningTitle": "這是什麼意思？",
-            "meaning": "這些模組位於遊戲資料夾中，但不受 BD2MM 管理。一般同步不會變更它們。",
-            "backupTitle": "請先備份",
-            "backup": "建議在移除前備份您想保留的未受管理模組。",
-            "insideTitle": "BD2MM 資料夾內",
-            "inside": "在同步選單中選擇「同步並移除未受管理模組」。這會移除 BD2MM 內的未受管理模組。暫存資料夾中已啟用且有效的副本會重新安裝，並成為受管理模組。",
-            "outsideTitle": "BD2MM 資料夾外",
-            "outside": "此選項不會移除 BD2MM 外的模組。請從遊戲模組資料夾中手動移除它們。"
-        },
-        "title": "模組",
-        "subtitle": "{totalModsCount} 個模組中已啟用 {enabledModsCount} 個",
-        "actions": {
-            "addMod": "新增模組",
-            "installFromZip": "從 ZIP 安裝",
-            "installFromFolder": "從資料夾安裝",
-            "openModsFolder": "開啟模組資料夾",
-            "syncMods": "同步模組",
-            "unsyncMods": "取消同步模組",
-            "syncModsAndRemoveUnmanaged": "同步並移除未管理的模組",
-            "unsyncModsAndRemoveUnmanaged": "取消同步並移除未管理的模組",
-            "openGameFolder": "開啟遊戲資料夾",
-            "openGameModsFolder": "開啟遊戲 Mod 資料夾"
-        },
-        "modLoader": {
-            "status": {
-                "installed": "BrownDustX v{version}",
-                "installedButOutdated": "BrownDustX v{version}（版本過舊）",
-                "gameNotFound": "未設定遊戲目錄",
-                "notInstalled": "BrownDustX 未安裝"
-            },
-            "navigation": "前往模組載入器"
-        },
-        "header": {
-            "searchPlaceholder": "搜尋模組、角色、作者...",
-            "actions": {
-                "filters": "篩選"
-            },
-            "advancedFilters": {
-                "title": "進階篩選",
-                "actions": {
-                    "onlyEnabledMods": "僅顯示已啟用模組",
-                    "onlyDisabledMods": "僅顯示已停用模組",
-                    "onlyConflictsMods": "僅顯示衝突模組",
-                    "onlyErrorsMods": "僅顯示錯誤模組",
-                    "hideErrorsMods": "隱藏錯誤模組"
-                }
-            }
-        },
-        "modlist": {
-            "header": {
-                "modName": "模組名稱",
-                "modType": "模組類型",
-                "character": "角色",
-                "author": "作者"
-            },
-            "contextMenu": {
-                "refreshMods": "重新整理模組",
-                "selectMods": "選取模組",
-                "selectAllMods": "選取所有模組",
-                "selectEnabledMods": "選取已啟用模組",
-                "selectDisabledMods": "選取已停用模組",
-                "deselectMods": "取消選取模組",
-                "enableMod": "啟用模組",
-                "enableSelectedMods": "啟用所選模組",
-                "disableMod": "停用模組",
-                "disableSelectedMods": "停用所選模組",
-                "changeModAuthor": "變更模組作者",
-                "changeSelectedModsAuthor": "變更所選模組作者",
-                "renameMod": "重新命名模組",
-                "deleteMod": "刪除模組",
-                "deleteSelectedMods": "刪除所選模組",
-                "openModFolder": "開啟模組資料夾",
-                "previewMod": "預覽模組",
-                "previewModShortcut": "雙擊",
-                "migrateModId": "複製並遷移角色 ID…"
-            },
-            "partBadge": "部件 {index}/{total}"
-        },
-        "confirmations": {
-            "syncMods": {
-                "title": "同步模組？",
-                "titleWithConflicts": "同步存在衝突的模組",
-                "message": "此操作將覆蓋遊戲資料夾中的模組，且無法復原。",
-                "messageWithConflicts": "部分模組之間存在衝突，在解決衝突之前遊戲可能無法啟動。",
-                "actions": {
-                    "sync": "同步",
-                    "syncAnyway": "仍要同步",
-                    "syncAndRemoveUnmanaged": "同步並刪除非託管模組"
-                },
-                "messageWithRemoveUnmanaged": "將同步遊戲資料夾中的模組，並刪除 BD2MM 內的非託管模組。此操作無法復原。"
-            },
-            "unsyncMods": {
-                "title": "取消同步模組？",
-                "message": "此操作將移除遊戲資料夾中的所有模組，且無法復原。",
-                "actions": {
-                    "unsync": "取消同步"
-                }
-            },
-            "deleteMod": {
-                "title": "刪除模組？ | 刪除 {count} 個模組？",
-                "message": "確定要刪除模組「{modName}」嗎？此操作無法復原。 | 確定要刪除這 {count} 個模組嗎？此操作無法復原。",
-                "actions": {
-                    "delete": "刪除"
-                }
-            }
-        },
-        "notifications": {
-            "syncMods": {
-                "skippedUnmanaged": {
-                    "title": "已略過部分模組",
-                    "message": "{count} 個未受管理的模組保持不變。請選擇「{action}」以替換或移除它們。"
-                },
-                "completedWithErrors": {
-                    "title": "同步已完成，但發生錯誤",
-                    "message": "已同步 {synced}/{total} 個模組。開啟同步詳細資訊以查看哪些模組失敗。",
-                    "details": "查看詳細資訊"
-                },
-                "success": {
-                    "title": "模組已同步",
-                    "message": "模組已成功與遊戲資料夾同步。",
-                    "details": "查看詳情"
-                },
-                "error": {
-                    "title": "同步失敗"
-                },
-                "noChanges": {
-                    "title": "同步模組",
-                    "message": "同步過程中未進行任何變更。"
-                }
-            },
-            "unsyncMods": {
-                "skippedUnmanaged": {
-                    "title": "部分模組已略過",
-                    "message": "{count} 個未受管理的模組保持不變。選擇「{action}」以刪除它們。",
-                    "action": "取消同步並刪除未受管理的模組"
-                },
-                "completedWithErrors": {
-                    "title": "取消同步已完成，但發生錯誤",
-                    "message": "已刪除 {total} 個模組中的 {synced} 個。開啟同步詳細資訊查看失敗的模組。",
-                    "details": "查看詳細資訊"
-                },
-                "noChanges": {
-                    "title": "取消模組同步",
-                    "message": "沒有可取消同步的受管理模組。"
-                },
-                "success": {
-                    "title": "模組已取消同步",
-                    "message": "模組已成功從遊戲資料夾中移除。"
-                },
-                "error": {
-                    "title": "取消同步失敗"
-                }
-            },
-            "renameMod": {
-                "success": {
-                    "title": "模組已重新命名",
-                    "message": "'{oldName}' 已重新命名為 '{newName}'。"
-                },
-                "error": {
-                    "title": "重新命名模組失敗"
-                }
-            },
-            "installMod": {
-                "success": {
-                    "title": "模組已安裝",
-                    "message": "模組 '{modName}' 已成功安裝。"
-                },
-                "error": {
-                    "title": "無法安裝「{modName}」"
-                }
-            },
-            "deleteMod": {
-                "success": {
-                    "title": "模組刪除成功 | 模組刪除成功",
-                    "message": "模組 '{modName}' 已成功刪除。 | 已成功刪除 {count} 個模組。"
-                },
-                "error": {
-                    "title": "模組刪除失敗 | 部分模組無法刪除",
-                    "message": "無法刪除「{modName}」：{error} | 已刪除 {deletedCount}/{totalCount} 個模組。",
-                    "unexpectedMessage": "刪除模組時發生未預期的錯誤。請查看記錄以取得詳細資訊。",
-                    "actions": {
-                        "viewDetails": "查看詳細資訊"
-                    }
-                }
-            },
-            "autoSync": {
-                "error": {
-                    "title": "自動同步失敗"
-                }
-            },
-            "previewMod": {
-                "error": {
-                    "title": "無法預覽模組"
-                }
-            },
-            "openModFolder": {
-                "error": {
-                    "notFound": {
-                        "title": "找不到模組資料夾",
-                        "message": "未找到 '{modName}' 的模組資料夾。"
-                    },
-                    "notDirectory": {
-                        "title": "模組路徑不是目錄",
-                        "message": "'{modName}' 的模組路徑不是一個目錄。"
-                    }
-                }
-            },
-            "openStagingModsFolder": {
-                "error": {
-                    "notSet": {
-                        "title": "尚未設定暫存目錄",
-                        "message": "暫存目錄尚未設定。"
-                    },
-                    "notFound": {
-                        "title": "找不到暫存目錄",
-                        "message": "在 '{stagingDir}' 處未找到暫存目錄，請檢查設定。"
-                    }
-                }
-            },
-            "openGameFolder": {
-                "error": {
-                    "notSet": {
-                        "title": "尚未設定遊戲目錄",
-                        "message": "尚未設定遊戲目錄，請檢查設定。"
-                    },
-                    "notFound": {
-                        "title": "找不到遊戲目錄",
-                        "message": "在 '{gameDirectory}' 處找不到遊戲目錄，請檢查設定。"
-                    },
-                    "notDirectory": {
-                        "title": "遊戲路徑不是目錄",
-                        "message": "遊戲路徑 '{gameDirectory}' 不是一個目錄。"
-                    }
-                }
-            },
-            "openGameModsFolder": {
-                "error": {
-                    "gameDirectoryNotSet": {
-                        "title": "尚未設定遊戲目錄",
-                        "message": "尚未設定遊戲目錄，請檢查設定。"
-                    },
-                    "notFound": {
-                        "title": "找不到遊戲模組目錄",
-                        "message": "在 '{gameModsDirectory}' 處找不到遊戲模組目錄。"
-                    },
-                    "notDirectory": {
-                        "title": "遊戲模組路徑不是目錄",
-                        "message": "遊戲模組路徑 '{gameModsDirectory}' 不是一個目錄。"
-                    }
-                }
-            },
-            "migrateModId": {
-                "success": {
-                    "title": "已建立遷移副本",
-                    "message": "已為角色 ID {targetId} 建立「{modName}」，來源模組保持不變。"
-                },
-                "error": {
-                    "title": "建立遷移副本失敗"
-                }
-            }
-        },
-        "modals": {
-            "modsDeleteFailed": {
-                "title": "部分模組刪除失敗",
-                "subtitle": "有 {count} 個模組無法刪除。",
-                "actions": {
-                    "retry": "重試"
-                }
-            },
-            "sync": {
-                "titles": {
-                    "syncing": "正在同步模組...",
-                    "completed": "同步完成",
-                    "failed": "同步失敗",
-                    "idle": "同步模組",
-                    "removing": "正在移除模組...",
-                    "removed": "模組已移除",
-                    "failedToRemove": "移除模組失敗",
-                    "idleToRemove": "移除模組",
-                    "waitingForAction": "等待操作"
-                },
-                "actions": {
-                    "close": "關閉"
-                },
-                "log": {
-                    "title": "同步日誌",
-                    "waitingToStart": "等待同步開始...",
-                    "mods": "個模組"
-                },
-                "status": {
-                    "synced": "已同步",
-                    "upToDate": "已是最新",
-                    "removed": "已移除",
-                    "failed": "失敗"
-                }
-            },
-            "changeModAuthor": {
-                "title": "變更模組作者",
-                "description": "輸入模組「{modName}」的新作者名稱。",
-                "descriptionMultiple": "輸入所選模組的新作者名稱。",
-                "placeholder": "輸入新作者名稱",
-                "labels": {
-                    "modName": "模組名稱",
-                    "newAuthor": "新作者名稱"
-                }
-            },
-            "changeModName": {
-                "title": "重新命名模組",
-                "description": "輸入模組「{modName}」的新名稱。",
-                "labels": {
-                    "modName": "模組名稱"
-                }
-            },
-            "conflicts": {
-                "title": "衝突的模組",
-                "subtitle": "{count} 個角色啟用了多個模組。",
-                "searchPlaceholder": "搜尋角色...",
-                "noResults": "找不到角色。",
-                "empty": "沒有啟用的衝突模組。",
-                "sceneLabel": "場景 {id}",
-                "hint": "點擊模組僅保留該模組。使用核取方塊或 Ctrl+點擊可保留多個。",
-                "apply": "套用變更 | 套用 {count} 項變更 | 套用 {count} 項變更",
-                "applyAndSync": "套用並同步"
-            },
-            "migrateModId": {
-                "title": "複製模組並遷移角色 ID",
-                "description": "建立「{modName}」的副本，原模組與檔案不會變更。",
-                "resourceType": "資源類型",
-                "sourceId": "來源 ID",
-                "targetId": "目標 ID",
-                "targetIdPlaceholder": "輸入 6 位角色 ID",
-                "copyNote": "副本將建立在同一分類中。貼圖檔名保持不變，並依 atlas 中記錄的名稱載入。",
-                "invalidTargetId": "請輸入與來源不同的 6 位數字 ID。",
-                "createCopy": "建立副本"
-            }
-        }
-    },
-    "charactersTab": {
-        "title": "角色",
-        "subtitle": "{totalModsCount} 個模組中已啟用 {enabledModsCount} 個",
-        "charactersNotFound": "找不到角色。",
-        "filters": {
-            "show": "顯示篩選",
-            "hide": "隱藏篩選",
-            "noActiveFilters": "未啟用篩選",
-            "removeFilter": "移除篩選：{filter}",
-            "clearAll": "清除全部",
-            "noResults": "沒有符合這些篩選條件的角色。",
-            "clear": "清除篩選",
-            "activeSearch": "搜尋：{query}",
-            "clearWithCount": "清除篩選（{count}）",
-            "title": "篩選",
-            "searchPlaceholder": "搜尋角色...",
-            "sortBy": {
-                "title": "排序方式",
-                "options": {
-                    "nameAsc": "名稱（A-Z）",
-                    "nameDesc": "名稱（Z-A）",
-                    "releaseAsc": "發布日期（最新）",
-                    "releaseDesc": "發布日期（最舊）",
-                    "modsAsc": "模組數量（最少）",
-                    "modsDesc": "模組數量（最多）"
-                }
-            },
-            "modStatus": {
-                "title": "模組狀態",
-                "hasCutscene": "有過場動畫模組",
-                "hasStanding": "有立繪模組",
-                "hasDating": "有約會模組",
-                "options": {
-                    "any": "全部",
-                    "enabled": "已啟用",
-                    "disabled": "已停用"
-                }
-            },
-            "extraFilters": {
-                "title": "額外篩選",
-                "hideMenCharacters": "隱藏男性角色",
-                "hideWomenCharacters": "隱藏女性角色",
-                "onlyCharactersWithMods": "僅顯示有模組的角色",
-                "onlyCharactersWithoutMods": "僅顯示沒有模組的角色",
-                "onlyUnselectedMultiModSlots": "僅顯示待選多模組角色",
-                "onlyCollabCharacters": "僅顯示聯名角色"
-            },
-            "releasePeriod": {
-                "title": "發布時間",
-                "options": {
-                    "all": "所有時間",
-                    "lastWeek": "最近一週",
-                    "lastTwoWeeks": "最近兩週",
-                    "lastMonth": "最近一個月",
-                    "lastThreeMonths": "最近三個月",
-                    "lastSixMonths": "最近六個月",
-                    "lastYear": "最近一年"
-                }
-            }
-        },
-        "actions": {
-            "smartEnableAll": "智慧全開",
-            "addMod": "新增模組",
-            "installFromZip": "從 ZIP 安裝",
-            "installFromFolder": "從資料夾安裝"
-        },
-        "notifications": {
-            "smartEnable": {
-                "title": "智慧全開",
-                "errorTitle": "智慧全開失敗",
-                "enabled": "已智慧啟用 {enabled} 個模組。",
-                "enabledWithAutoPicked": "已智慧啟用 {enabled} 個模組（其中 {autoPicked} 個來自多候選插槽，預設選用首個，可依需求手動切換）。",
-                "nothingToEnable": "目前清單所有可用插槽均已啟用。"
-            }
-        },
-        "tags": {
-            "new": "新角色",
-            "collab": "聯名",
-            "modsCount": "{count} 個模組 | {count} 個模組"
-        },
-        "modTypes": {
-            "cutscene": "過場動畫",
-            "standing": "立繪",
-            "dating": "約會",
-            "states": {
-                "enabled": "已啟用",
-                "disabled": "已停用"
-            }
-        },
-        "characterModal": {
-            "enabledMods": "已啟用模組",
-            "totalMods": "模組總數",
-            "noModsFound": {
-                "title": "找不到模組",
-                "description": "請前往模組分頁為此角色安裝模組。"
-            },
-            "discoverModsDescription": "在這裡你可以瀏覽該角色所有可用的模組。注意：清單可能不包含最新的模組。最後更新：{latestUpdate}",
-            "modsTab": "我的模組",
-            "discoverModsTab": "探索模組",
-            "paidMod": "付費",
-            "freeMod": "免費",
-            "noIndexModsFound": {
-                "title": "未找到模組",
-                "description": "該角色在索引中沒有可用的模組。"
-            },
-            "compareAll": "比較全部",
-            "previewMod": "預覽模組",
-            "deleteFromLibrary": "刪除模組庫中的來源檔案",
-            "manageSkins": "管理造型映射",
-            "partsCount": "{count} 個部件",
-            "partialEnabled": "部分啟用",
-            "expandParts": "展開部件",
-            "collapseParts": "收起部件"
-        }
-    },
-    "profilesTab": {
-        "title": "設定檔",
-        "subtitle": "管理您的模組設定檔，輕鬆切換不同的模組配置。",
-        "defaultProfile": "預設設定檔",
-        "emptyDescription": "未提供描述。",
-        "activeProfile": "使用中的設定檔",
-        "enabledMods": "{count} 個已啟用的模組 | {count} 個已啟用的模組",
-        "noModsEnabled": "未啟用任何模組。",
-        "noProfileSelected": "未選取設定檔。請選取一個設定檔以查看詳細資訊。",
-        "actions": {
-            "cleanMissingMods": "移除遺失項目",
-            "createProfile": "建立設定檔",
-            "editProfile": "編輯設定檔",
-            "deleteProfile": "刪除設定檔",
-            "setAsCurrent": "設為目前設定檔",
-            "refreshProfiles": "重新整理設定檔"
-        },
-        "notifications": {
-            "cleanMissingMods": {
-                "success": {
-                    "title": "設定檔清理完成",
-                    "message": "「{profileName}」中沒有遺失的模組。 | 已從「{profileName}」中移除 {count} 個遺失的模組紀錄。 | 已從「{profileName}」中移除 {count} 個遺失的模組紀錄。"
-                },
-                "error": {
-                    "title": "設定檔清理失敗"
-                }
-            },
-            "createProfile": {
-                "success": {
-                    "title": "設定檔已建立",
-                    "message": "設定檔「{profileName}」已成功建立。"
-                },
-                "error": {
-                    "title": "建立設定檔失敗",
-                    "message": "建立設定檔「{profileName}」時發生錯誤。"
-                }
-            },
-            "updateProfile": {
-                "success": {
-                    "title": "設定檔已更新",
-                    "message": "設定檔「{profileName}」已成功更新。"
-                },
-                "error": {
-                    "title": "更新設定檔失敗",
-                    "message": "更新設定檔「{profileName}」時發生錯誤。"
-                }
-            },
-            "deleteProfile": {
-                "success": {
-                    "title": "設定檔已刪除",
-                    "message": "設定檔「{profileName}」已成功刪除。"
-                },
-                "error": {
-                    "title": "刪除設定檔失敗",
-                    "message": "刪除設定檔「{profileName}」時發生錯誤。"
-                }
-            },
-            "switchProfile": {
-                "error": {
-                    "title": "切換設定檔失敗",
-                    "message": "切換至設定檔「{profileName}」時發生錯誤。"
-                }
-            }
-        },
-        "confirmations": {
-            "deleteProfile": {
-                "title": "刪除設定檔？",
-                "message": "確定要刪除設定檔「{profileName}」嗎？此操作無法復原。",
-                "actions": {
-                    "deleteProfile": "刪除設定檔"
-                }
-            }
-        },
-        "modals": {
-            "createProfile": {
-                "title": "建立新設定檔",
-                "description": "輸入新設定檔的名稱和可選的描述。",
-                "nameField": {
-                    "label": "設定檔名稱",
-                    "placeholder": "輸入設定檔名稱"
-                },
-                "descriptionField": {
-                    "label": "設定檔描述（選填）",
-                    "placeholder": "輸入設定檔描述"
-                },
-                "templateField": {
-                    "label": "範本設定檔（選填）",
-                    "placeholder": "選取範本設定檔"
-                },
-                "actions": {
-                    "createProfile": "建立設定檔"
-                }
-            },
-            "editProfile": {
-                "title": "編輯設定檔",
-                "nameField": {
-                    "label": "設定檔名稱",
-                    "placeholder": "輸入設定檔名稱"
-                },
-                "descriptionField": {
-                    "label": "設定檔描述（選填）",
-                    "placeholder": "輸入設定檔描述"
-                },
-                "actions": {
-                    "saveChanges": "儲存變更"
-                },
-                "description": "編輯設定檔的名稱和描述。"
-            }
-        }
-    },
-    "modLoaderTab": {
-        "pageUpdate": {
-            "checking": "正在檢查頁面與資料…",
-            "updated": "已更新，重新進入設定頁後生效。",
-            "current": "已是最新版本。",
-            "unavailable": "暫時無法取得或驗證更新，繼續使用現有版本。",
-            "page": "頁面 · {result}",
-            "mappings": "造型對照表 · {result}",
-            "missing": "找不到線上更新套件，繼續使用目前版本。",
-            "network": "網路請求失敗，請稍後再試。",
-            "unsigned": "更新套件缺少簽章，未安裝。",
-            "invalid": "簽章驗證失敗，未安裝。"
-        },
+      },
+      "welcome": {
         "setup": {
-            "title": "首次設定 · 2/2",
-            "description": "先安裝 BepInEx，再安裝 BrownDustX 和 Configuration Manager。BD2ModPreview 是必裝工具，請在「工具」中下載。約會與造型外掛可按需要安裝。",
-            "progress": "已安裝 {count}/4 個必裝元件",
-            "back": "返回遊戲目錄",
-            "finish": "完成設定"
+          "title": "首次設定 · 1/2",
+          "description": "先確認遊戲目錄，再安裝模組框架與外掛。",
+          "next": "設定框架與外掛"
         },
-        "title": "模組載入器",
-        "subtitle": "安裝並管理 BepInEx、BrownDustX 和 Configuration Manager。",
-        "status": {
-            "unavailable": "讀取狀態失敗",
-            "installed": "已安裝",
-            "installedButOutdated": "已安裝（版本過舊）",
-            "waitingForGameExit": "等待結束遊戲",
-            "newPluginBuild": "有新組建可用",
-            "pluginVersionAvailable": "可更新至 v{version}",
-            "notInstalled": "未安裝",
-            "bepinexMissing": "缺少 BepInEx。"
+        "title": "歡迎使用 BD2ModManager！",
+        "subtitle": "這似乎是您第一次啟動此應用程式。您可以現在設定遊戲目錄，或跳過並稍後在設定中完成。",
+        "chips": {
+          "github": "前往我們的 GitHub",
+          "discord": "BrownDustX Discord"
         },
-        "labels": {
-            "costumeSkins": "造型替換",
-            "bundledVersion": "隨附 v{version}",
-            "gameDirectory": "遊戲目錄：",
-            "frameworkAndPlugins": "遊戲框架",
-            "pluginManager": "外掛管理",
-            "tools": "工具",
-            "logs": "日誌"
+        "selectGameDirectory": {
+          "title": "遊戲目錄",
+          "description": "請選取包含「BrownDust II.exe」的資料夾。",
+          "placeholders": {
+            "gamePath": "棕色塵埃 II 遊戲目錄路徑"
+          },
+          "labels": {
+            "foundPaths": "找到的路徑："
+          },
+          "validPath": "遊戲目錄設定成功。",
+          "errors": {
+            "invalidGameExecutable": "所選檔案不是棕色塵埃 II 的執行檔。",
+            "invalidDirectory": "所選目錄中沒有有效的棕色塵埃 II 安裝。",
+            "unknownError": "發生未知錯誤：{error}"
+          }
+        }
+      },
+      "updateAvailable": {
+        "title": "有可用更新",
+        "subtitle": "新版本 v{version} 已發布。",
+        "changelogLabel": "更新內容",
+        "skipLabel": "不再提示",
+        "actions": {
+          "downloadUpdate": "下載更新",
+          "later": "稍後",
+          "goToReleases": "前往發布頁"
+        }
+      }
+    }
+  },
+  "titlebar": {
+    "activeDownloads": {
+      "characterAssets": "角色資源",
+      "title": "下載",
+      "empty": "目前沒有進行中的下載"
+    },
+    "appUpdate": {
+      "checking": "正在檢查更新...",
+      "available": "有可用更新：v{version}",
+      "downloaded": "v{version} 已就緒！點擊以套用更新",
+      "updating": "正在更新至 v{version}…"
+    },
+    "sync": {
+      "applying": "正在套用：{modName}",
+      "syncSuccess": "模組同步成功",
+      "unsyncSuccess": "模組已成功移除"
+    },
+    "actions": {
+      "minimize": "最小化",
+      "maximize": "最大化",
+      "restore": "還原視窗",
+      "github": "GitHub",
+      "logs": "日誌"
+    }
+  },
+  "sidebar": {
+    "sections": {
+      "navigation": "導覽",
+      "settings": "設定",
+      "currentProfile": "目前設定檔",
+      "currentProfilePlaceholder": "選擇設定檔"
+    },
+    "tabs": {
+      "officialResources": "官方資源",
+      "mods": "模組",
+      "characters": "角色",
+      "profiles": "設定檔",
+      "modLoader": "模組載入器",
+      "settings": "設定",
+      "interactions": "約會互動",
+      "skins": "造型映射"
+    },
+    "notifications": {
+      "launchGame": {
+        "success": {
+          "title": "遊戲已啟動"
         },
-        "descriptions": {
-            "modder": "編輯 Spine 貼圖與部件。可從 Mod Preview 開啟目前的素材。",
-            "modPreview": "預覽模組和瀏覽官方資源所需的工具。",
-            "datingInteractions": "管理遊戲中的官方原生約會入口。",
-            "costumeSkins": "在遊戲中依照對應設定替換角色服裝外觀。",
-            "bepinex": "BepInEx 是一個模組框架，BrownDustX 正常運作需要它。",
-            "browndustx": "BrownDustX 是一個 BepInEx 外掛，提供各種便利功能，並讓您在《棕色塵埃 II》中使用模組。",
-            "configurationManager": "Configuration Manager 是一個 BepInEx 外掛，讓您可以在遊戲中設定 BrownDustX 的選項。"
+        "error": {
+          "title": "遊戲啟動失敗",
+          "message": "無法啟動遊戲。"
+        }
+      }
+    },
+    "confirmations": {
+      "unsyncedMods": {
+        "title": "偵測到未同步的模組",
+        "message": "您有尚未同步的模組，這些模組將不會套用至遊戲。仍要啟動遊戲嗎？",
+        "actions": {
+          "launchAnyway": "仍要啟動"
+        }
+      }
+    },
+    "actions": {
+      "launchGame": "啟動遊戲",
+      "launchGameWithoutMods": "啟動（原版）"
+    },
+    "gameVersion": "遊戲 v{version}"
+  },
+  "modsTab": {
+    "emptyTitle": "沒有可顯示的模組",
+    "emptyHint": "請新增模組或調整篩選條件。",
+    "unmanagedNotice": {
+      "message": "存在未受管理的模組",
+      "title": "未受管理的模組",
+      "meaningTitle": "這是什麼意思？",
+      "meaning": "這些模組位於遊戲資料夾中，但不受 BD2MM 管理。一般同步不會變更它們。",
+      "backupTitle": "請先備份",
+      "backup": "建議在移除前備份您想保留的未受管理模組。",
+      "insideTitle": "BD2MM 資料夾內",
+      "inside": "在同步選單中選擇「同步並移除未受管理模組」。這會移除 BD2MM 內的未受管理模組。暫存資料夾中已啟用且有效的副本會重新安裝，並成為受管理模組。",
+      "outsideTitle": "BD2MM 資料夾外",
+      "outside": "此選項不會移除 BD2MM 外的模組。請從遊戲模組資料夾中手動移除它們。"
+    },
+    "title": "模組",
+    "subtitle": "{totalModsCount} 個模組中已啟用 {enabledModsCount} 個",
+    "actions": {
+      "addMod": "新增模組",
+      "installFromZip": "從 ZIP 安裝",
+      "installFromFolder": "從資料夾安裝",
+      "openModsFolder": "開啟模組資料夾",
+      "syncMods": "同步模組",
+      "unsyncMods": "取消同步模組",
+      "syncModsAndRemoveUnmanaged": "同步並移除未管理的模組",
+      "unsyncModsAndRemoveUnmanaged": "取消同步並移除未管理的模組",
+      "openGameFolder": "開啟遊戲資料夾",
+      "openGameModsFolder": "開啟遊戲 Mod 資料夾"
+    },
+    "modLoader": {
+      "status": {
+        "installed": "BrownDustX v{version}",
+        "installedButOutdated": "BrownDustX v{version}（版本過舊）",
+        "gameNotFound": "未設定遊戲目錄",
+        "notInstalled": "BrownDustX 未安裝"
+      },
+      "navigation": "前往模組載入器"
+    },
+    "header": {
+      "searchPlaceholder": "搜尋模組、角色、作者...",
+      "actions": {
+        "filters": "篩選"
+      },
+      "advancedFilters": {
+        "title": "進階篩選",
+        "actions": {
+          "onlyEnabledMods": "僅顯示已啟用模組",
+          "onlyDisabledMods": "僅顯示已停用模組",
+          "onlyConflictsMods": "僅顯示衝突模組",
+          "onlyErrorsMods": "僅顯示錯誤模組",
+          "hideErrorsMods": "隱藏錯誤模組"
+        }
+      }
+    },
+    "modlist": {
+      "header": {
+        "modName": "模組名稱",
+        "modType": "模組類型",
+        "character": "角色",
+        "author": "作者"
+      },
+      "contextMenu": {
+        "refreshMods": "重新整理模組",
+        "selectMods": "選取模組",
+        "selectAllMods": "選取所有模組",
+        "selectEnabledMods": "選取已啟用模組",
+        "selectDisabledMods": "選取已停用模組",
+        "deselectMods": "取消選取模組",
+        "enableMod": "啟用模組",
+        "enableSelectedMods": "啟用所選模組",
+        "disableMod": "停用模組",
+        "disableSelectedMods": "停用所選模組",
+        "changeModAuthor": "變更模組作者",
+        "changeSelectedModsAuthor": "變更所選模組作者",
+        "renameMod": "重新命名模組",
+        "deleteMod": "刪除模組",
+        "deleteSelectedMods": "刪除所選模組",
+        "openModFolder": "開啟模組資料夾",
+        "previewMod": "預覽模組",
+        "previewModShortcut": "雙擊",
+        "migrateModId": "複製並遷移角色 ID…"
+      },
+      "partBadge": "部件 {index}/{total}"
+    },
+    "confirmations": {
+      "syncMods": {
+        "title": "同步模組？",
+        "titleWithConflicts": "同步存在衝突的模組",
+        "message": "此操作將覆蓋遊戲資料夾中的模組，且無法復原。",
+        "messageWithConflicts": "部分模組之間存在衝突，在解決衝突之前遊戲可能無法啟動。",
+        "actions": {
+          "sync": "同步",
+          "syncAnyway": "仍要同步",
+          "syncAndRemoveUnmanaged": "同步並刪除非託管模組"
         },
-        "messages": {
-            "bepinexMissing": "執行 BrownDustX 需要 BepInEx，請先安裝 BepInEx。",
-            "configurationManagerMissing": "Configuration Manager 未安裝，您將無法在遊戲中設定 BrownDustX 選項。",
-            "brownDustXMissing": "BrownDustX 未安裝，沒有它模組將無法載入。",
-            "noLogsYet": "目前沒有日誌。",
-            "dragAndDrop": "您也可以將 BepInEx 或 BrownDustX 壓縮檔拖放至此處進行安裝",
-            "gameDirectoryNotSet": "未設定遊戲目錄，請在設定中設定後才能安裝 BrownDustX。"
+        "messageWithRemoveUnmanaged": "將同步遊戲資料夾中的模組，並刪除 BD2MM 內的非託管模組。此操作無法復原。"
+      },
+      "unsyncMods": {
+        "title": "取消同步模組？",
+        "message": "此操作將移除遊戲資料夾中的所有模組，且無法復原。",
+        "actions": {
+          "unsync": "取消同步"
+        }
+      },
+      "deleteMod": {
+        "title": "刪除模組？ | 刪除 {count} 個模組？",
+        "message": "確定要刪除模組「{modName}」嗎？此操作無法復原。 | 確定要刪除這 {count} 個模組嗎？此操作無法復原。",
+        "actions": {
+          "delete": "刪除"
+        }
+      }
+    },
+    "notifications": {
+      "syncMods": {
+        "skippedUnmanaged": {
+          "title": "已略過部分模組",
+          "message": "{count} 個未受管理的模組保持不變。請選擇「{action}」以替換或移除它們。"
+        },
+        "completedWithErrors": {
+          "title": "同步已完成，但發生錯誤",
+          "message": "已同步 {synced}/{total} 個模組。開啟同步詳細資訊以查看哪些模組失敗。",
+          "details": "查看詳細資訊"
+        },
+        "success": {
+          "title": "模組已同步",
+          "message": "模組已成功與遊戲資料夾同步。",
+          "details": "查看詳情"
+        },
+        "error": {
+          "title": "同步失敗"
+        },
+        "noChanges": {
+          "title": "同步模組",
+          "message": "同步過程中未進行任何變更。"
+        }
+      },
+      "unsyncMods": {
+        "skippedUnmanaged": {
+          "title": "部分模組已略過",
+          "message": "{count} 個未受管理的模組保持不變。選擇「{action}」以刪除它們。",
+          "action": "取消同步並刪除未受管理的模組"
+        },
+        "completedWithErrors": {
+          "title": "取消同步已完成，但發生錯誤",
+          "message": "已刪除 {total} 個模組中的 {synced} 個。開啟同步詳細資訊查看失敗的模組。",
+          "details": "查看詳細資訊"
+        },
+        "noChanges": {
+          "title": "取消模組同步",
+          "message": "沒有可取消同步的受管理模組。"
+        },
+        "success": {
+          "title": "模組已取消同步",
+          "message": "模組已成功從遊戲資料夾中移除。"
+        },
+        "error": {
+          "title": "取消同步失敗"
+        }
+      },
+      "renameMod": {
+        "success": {
+          "title": "模組已重新命名",
+          "message": "'{oldName}' 已重新命名為 '{newName}'。"
+        },
+        "error": {
+          "title": "重新命名模組失敗"
+        }
+      },
+      "installMod": {
+        "success": {
+          "title": "模組已安裝",
+          "message": "模組 '{modName}' 已成功安裝。"
+        },
+        "error": {
+          "title": "無法安裝「{modName}」"
+        }
+      },
+      "deleteMod": {
+        "success": {
+          "title": "模組刪除成功 | 模組刪除成功",
+          "message": "模組 '{modName}' 已成功刪除。 | 已成功刪除 {count} 個模組。"
+        },
+        "error": {
+          "title": "模組刪除失敗 | 部分模組無法刪除",
+          "message": "無法刪除「{modName}」：{error} | 已刪除 {deletedCount}/{totalCount} 個模組。",
+          "unexpectedMessage": "刪除模組時發生未預期的錯誤。請查看記錄以取得詳細資訊。",
+          "actions": {
+            "viewDetails": "查看詳細資訊"
+          }
+        }
+      },
+      "autoSync": {
+        "error": {
+          "title": "自動同步失敗"
+        }
+      },
+      "previewMod": {
+        "error": {
+          "title": "無法預覽模組"
+        }
+      },
+      "openModFolder": {
+        "error": {
+          "notFound": {
+            "title": "找不到模組資料夾",
+            "message": "未找到 '{modName}' 的模組資料夾。"
+          },
+          "notDirectory": {
+            "title": "模組路徑不是目錄",
+            "message": "'{modName}' 的模組路徑不是一個目錄。"
+          }
+        }
+      },
+      "openStagingModsFolder": {
+        "error": {
+          "notSet": {
+            "title": "尚未設定暫存目錄",
+            "message": "暫存目錄尚未設定。"
+          },
+          "notFound": {
+            "title": "找不到暫存目錄",
+            "message": "在 '{stagingDir}' 處未找到暫存目錄，請檢查設定。"
+          }
+        }
+      },
+      "openGameFolder": {
+        "error": {
+          "notSet": {
+            "title": "尚未設定遊戲目錄",
+            "message": "尚未設定遊戲目錄，請檢查設定。"
+          },
+          "notFound": {
+            "title": "找不到遊戲目錄",
+            "message": "在 '{gameDirectory}' 處找不到遊戲目錄，請檢查設定。"
+          },
+          "notDirectory": {
+            "title": "遊戲路徑不是目錄",
+            "message": "遊戲路徑 '{gameDirectory}' 不是一個目錄。"
+          }
+        }
+      },
+      "openGameModsFolder": {
+        "error": {
+          "gameDirectoryNotSet": {
+            "title": "尚未設定遊戲目錄",
+            "message": "尚未設定遊戲目錄，請檢查設定。"
+          },
+          "notFound": {
+            "title": "找不到遊戲模組目錄",
+            "message": "在 '{gameModsDirectory}' 處找不到遊戲模組目錄。"
+          },
+          "notDirectory": {
+            "title": "遊戲模組路徑不是目錄",
+            "message": "遊戲模組路徑 '{gameModsDirectory}' 不是一個目錄。"
+          }
+        }
+      },
+      "migrateModId": {
+        "success": {
+          "title": "已建立遷移副本",
+          "message": "已為角色 ID {targetId} 建立「{modName}」，來源模組保持不變。"
+        },
+        "error": {
+          "title": "建立遷移副本失敗"
+        }
+      }
+    },
+    "modals": {
+      "modsDeleteFailed": {
+        "title": "部分模組刪除失敗",
+        "subtitle": "有 {count} 個模組無法刪除。",
+        "actions": {
+          "retry": "重試"
+        }
+      },
+      "sync": {
+        "titles": {
+          "syncing": "正在同步模組...",
+          "completed": "同步完成",
+          "failed": "同步失敗",
+          "idle": "同步模組",
+          "removing": "正在移除模組...",
+          "removed": "模組已移除",
+          "failedToRemove": "移除模組失敗",
+          "idleToRemove": "移除模組",
+          "waitingForAction": "等待操作"
         },
         "actions": {
-            "manage": "管理",
-            "installFromGithub": "從 GitHub 安裝",
-            "selectFile": "選取檔案",
-            "remove": "移除"
+          "close": "關閉"
         },
-        "confirmations": {
-            "removeBepInEx": {
-                "title": "移除 BepInEx？",
-                "message": "確定要移除 BepInEx 嗎？此操作將從遊戲目錄中移除所有 BepInEx 檔案，且無法復原。",
-                "actions": {
-                    "confirm": "移除 BepInEx"
-                }
-            },
-            "removeBrownDustX": {
-                "title": "移除 BrownDustX？",
-                "message": "確定要移除 BrownDustX 嗎？此操作將從遊戲目錄中移除所有 BrownDustX 檔案，包含您的所有模組，且無法復原。",
-                "actions": {
-                    "confirm": "移除 BrownDustX"
-                }
-            },
-            "removeTool": {
-                "developerMode": "請在「設定 → 進階」關閉此工具的開發者模式，再管理 GitHub 版本。",
-                "title": "移除 {name}？",
-                "message": "移除程式後會保留工具設定與檔案。之後可從 GitHub 重新安裝。",
-                "failed": "無法移除 {name}。如果工具正在執行，請關閉後再試。"
-            },
-            "removeDatingInteractions": {
-                "title": "移除約會互動外掛？",
-                "message": "確定要移除約會互動外掛嗎？此操作只會移除外掛檔案，並保留現有設定。",
-                "actions": {
-                    "confirm": "移除外掛"
-                }
-            },
-            "removeCostumeSkins": {
-                "title": "移除服裝替換外掛？",
-                "message": "確定要移除服裝替換外掛嗎？此操作只會移除外掛檔案，並保留現有設定。",
-                "actions": {
-                    "confirm": "移除外掛"
-                }
-            },
-            "removeConfigManager": {
-                "title": "要移除 Configuration Manager 嗎？",
-                "message": "確定要移除 Configuration Manager 嗎？此操作將刪除遊戲目錄中所有 Configuration Manager 檔案，且無法復原。",
-                "actions": {
-                    "confirm": "移除 Configuration Manager"
-                }
-            }
+        "log": {
+          "title": "同步日誌",
+          "waitingToStart": "等待同步開始...",
+          "mods": "個模組"
         },
-        "modals": {
-            "installFromGithub": {
-                "title": "從 GitHub 安裝",
-                "loading": "正在從 GitHub 載入發行版本...",
-                "failedToLoadVersions": "載入版本失敗",
-                "bepinexTitle": "安裝 BepInEx",
-                "browndustxTitle": "安裝 BrownDustX",
-                "configManagerTitle": "安裝 Configuration Manager",
-                "badges": {
-                    "recommended": "推薦"
-                },
-                "options": {
-                    "enableOtherVersions": "我接受風險，想安裝其他版本"
-                },
-                "enableOtherVersionsWarning": "其他版本可能會與 BrownDustX 產生相容性問題。若遇到問題，請在回報前先切換回推薦版本。",
-                "actions": {
-                    "install": "安裝",
-                    "retry": "重試",
-                    "openReleasesPage": "開啟 GitHub Releases"
-                }
-            }
-        },
-        "errors": {
-            "directoryChanged": "遊戲目錄已切換，未儲存先前的修改。",
-            "rollbackIncomplete": "部分檔案無法還原。備份位置和錯誤詳情為 {details}",
-            "versionMismatch": "檔案版本與安裝紀錄或所選版本不符，已取消操作。",
-            "missingManifest": "找不到安裝紀錄，已取消解除安裝。",
-            "gamePathNotSet": "尚未設定遊戲路徑。",
-            "bepinexNotInstalled": "尚未安裝 BepInEx，請先安裝 BepInEx。",
-            "invalidArchive": "無效的壓縮檔。",
-            "alreadyInstalled": "已安裝。",
-            "archiveNotFound": "找不到壓縮檔：{error}",
-            "extractionFailed": "解壓縮失敗：{error}",
-            "downloadFailed": "下載失敗：{error}",
-            "unknown": "發生未知錯誤：{error}。"
-        },
-        "logs": {
-            "versionInstalled": "{scope} 版本 {version} 已安裝。",
-            "notInstalled": "{scope} 尚未安裝。",
-            "fetchError": "取得 {scope} 狀態時發生錯誤：{error}。",
-            "installingFromArchive": "開始從壓縮檔安裝 {scope}：{path}",
-            "installingFromUrl": "開始從 URL 安裝 {scope}：{url}",
-            "installedSuccess": "{scope} 安裝成功。",
-            "installError": "安裝 {scope} 時發生錯誤：{error}",
-            "gameDirectorySet": "遊戲目錄已設定為 {path}。正在重新檢查安裝狀態...",
-            "gameDirectoryUnset": "尚未設定遊戲目錄。請設定遊戲目錄以管理安裝項目。",
-            "unsupportedFile": "拖曳了不支援的檔案類型：{path}",
-            "unknownArchiveType": "無法判斷此檔案的壓縮檔類型：{path}。請將檔案重新命名，使其包含「BepInEx」、「BrownDustX」或「ConfigManager」字樣。",
-            "uninstalling": "正在解除安裝 {scope}...",
-            "uninstalledSuccess": "{scope} 解除安裝成功。",
-            "uninstallError": "解除安裝 {scope} 時發生錯誤：{error}"
-        },
-        "fileDialog": {
-            "archiveFilter": "壓縮檔",
-            "modPreviewFilter": "執行檔或壓縮檔",
-            "bepinexTitle": "選擇 BepInEx 壓縮檔",
-            "browndustxTitle": "選擇 BrownDustX 壓縮檔",
-            "configManagerTitle": "選擇 Configuration Manager 壓縮檔",
-            "modPreviewTitle": "選擇 BD2ModPreview 執行檔或壓縮檔"
-        },
-        "canRemoveReasons": {
-            "VersionMismatch": "在 BD2ModManager 之外安裝",
-            "PluginsInstalled": "請先移除其他外掛",
-            "NotInstalled": "尚未安裝。"
+        "status": {
+          "synced": "已同步",
+          "upToDate": "已是最新",
+          "removed": "已移除",
+          "failed": "失敗"
         }
+      },
+      "changeModAuthor": {
+        "title": "變更模組作者",
+        "description": "輸入模組「{modName}」的新作者名稱。",
+        "descriptionMultiple": "輸入所選模組的新作者名稱。",
+        "placeholder": "輸入新作者名稱",
+        "labels": {
+          "modName": "模組名稱",
+          "newAuthor": "新作者名稱"
+        }
+      },
+      "changeModName": {
+        "title": "重新命名模組",
+        "description": "輸入模組「{modName}」的新名稱。",
+        "labels": {
+          "modName": "模組名稱"
+        }
+      },
+      "conflicts": {
+        "title": "衝突的模組",
+        "subtitle": "{count} 個角色啟用了多個模組。",
+        "searchPlaceholder": "搜尋角色...",
+        "noResults": "找不到角色。",
+        "empty": "沒有啟用的衝突模組。",
+        "sceneLabel": "場景 {id}",
+        "hint": "點擊模組僅保留該模組。使用核取方塊或 Ctrl+點擊可保留多個。",
+        "apply": "套用變更 | 套用 {count} 項變更 | 套用 {count} 項變更",
+        "applyAndSync": "套用並同步"
+      },
+      "migrateModId": {
+        "title": "複製模組並遷移角色 ID",
+        "description": "建立「{modName}」的副本，原模組與檔案不會變更。",
+        "resourceType": "資源類型",
+        "sourceId": "來源 ID",
+        "targetId": "目標 ID",
+        "targetIdPlaceholder": "輸入 6 位角色 ID",
+        "copyNote": "副本將建立在同一分類中。貼圖檔名保持不變，並依 atlas 中記錄的名稱載入。",
+        "invalidTargetId": "請輸入與來源不同的 6 位數字 ID。",
+        "createCopy": "建立副本"
+      }
+    }
+  },
+  "charactersTab": {
+    "title": "角色",
+    "subtitle": "{totalModsCount} 個模組中已啟用 {enabledModsCount} 個",
+    "charactersNotFound": "找不到角色。",
+    "filters": {
+      "show": "顯示篩選",
+      "hide": "隱藏篩選",
+      "noActiveFilters": "未啟用篩選",
+      "removeFilter": "移除篩選：{filter}",
+      "clearAll": "清除全部",
+      "noResults": "沒有符合這些篩選條件的角色。",
+      "clear": "清除篩選",
+      "activeSearch": "搜尋：{query}",
+      "clearWithCount": "清除篩選（{count}）",
+      "title": "篩選",
+      "searchPlaceholder": "搜尋角色...",
+      "sortBy": {
+        "title": "排序方式",
+        "options": {
+          "nameAsc": "名稱（A-Z）",
+          "nameDesc": "名稱（Z-A）",
+          "releaseAsc": "發布日期（最新）",
+          "releaseDesc": "發布日期（最舊）",
+          "modsAsc": "模組數量（最少）",
+          "modsDesc": "模組數量（最多）"
+        }
+      },
+      "modStatus": {
+        "title": "模組狀態",
+        "hasCutscene": "有過場動畫模組",
+        "hasStanding": "有立繪模組",
+        "hasDating": "有約會模組",
+        "options": {
+          "any": "全部",
+          "enabled": "已啟用",
+          "disabled": "已停用"
+        }
+      },
+      "extraFilters": {
+        "title": "額外篩選",
+        "hideMenCharacters": "隱藏男性角色",
+        "hideWomenCharacters": "隱藏女性角色",
+        "onlyCharactersWithMods": "僅顯示有模組的角色",
+        "onlyCharactersWithoutMods": "僅顯示沒有模組的角色",
+        "onlyUnselectedMultiModSlots": "僅顯示待選多模組角色",
+        "onlyCollabCharacters": "僅顯示聯名角色"
+      },
+      "releasePeriod": {
+        "title": "發布時間",
+        "options": {
+          "all": "所有時間",
+          "lastWeek": "最近一週",
+          "lastTwoWeeks": "最近兩週",
+          "lastMonth": "最近一個月",
+          "lastThreeMonths": "最近三個月",
+          "lastSixMonths": "最近六個月",
+          "lastYear": "最近一年"
+        }
+      }
     },
-    "settingsTab": {
-        "general": {
-            "label": "一般",
-            "notifications": {
-                "stagingDirectoryUpdated": {
-                    "title": "模組暫存目錄已更新",
-                    "message": "模組暫存目錄已更新為 {path}。"
-                },
-                "invalidGameDirectory": {
-                    "title": "遊戲目錄無效",
-                    "message": "所選遊戲目錄 {path} 無效。"
-                },
-                "gameDirectoryUpdated": {
-                    "title": "遊戲目錄已更新",
-                    "message": "遊戲目錄已更新為 {path}。"
-                },
-                "invalidStagingDirectory": {
-                    "title": "暫存資料夾無效",
-                    "message": "請選擇與 BrownDustX/mods 分開的資料夾，兩者不能互相包含。"
-                }
-            },
-            "sections": {
-                "application": {
-                    "title": "應用程式",
-                    "theme": {
-                        "label": "主題",
-                        "placeholder": "選取主題",
-                        "unknownAuthor": "未知",
-                        "actions": {
-                            "new": "新增",
-                            "create": "建立主題",
-                            "edit": "編輯「{name}」",
-                            "delete": "刪除「{name}」",
-                            "openFolder": "開啟主題資料夾"
-                        },
-                        "deleteConfirmation": {
-                            "title": "刪除主題",
-                            "message": "刪除「{themeName}」？其檔案將被移除，且無法復原。"
-                        },
-                        "editor": {
-                            "createTitle": "建立主題",
-                            "editTitle": "編輯主題",
-                            "name": "名稱",
-                            "namePlaceholder": "我的主題",
-                            "author": "作者（選填）",
-                            "authorPlaceholder": "你的名字",
-                            "reset": "重設",
-                            "background": "背景",
-                            "groups": {
-                                "surfaces": "表面",
-                                "texts": "文字",
-                                "borders": "邊框",
-                                "states": "互動狀態",
-                                "accent": "強調色",
-                                "mods": "Mod 類型",
-                                "statuses": "狀態",
-                                "changelogs": "更新日誌"
-                            },
-                            "errors": {
-                                "empty": "請輸入名稱。",
-                                "invalidChar": "名稱不能包含「{char}」。",
-                                "controlChar": "名稱不能包含控制字元。",
-                                "reserved": "「{name}」是 Windows 保留名稱。",
-                                "trailing": "名稱不能以句點或空格結尾。",
-                                "tooLong": "請使用 200 個字元以內。",
-                                "taken": "已存在同名主題。"
-                            }
-                        },
-                        "notifications": {
-                            "created": "已建立主題「{name}」",
-                            "updated": "已更新主題「{name}」",
-                            "deleted": "已刪除主題「{name}」",
-                            "createFailed": "無法建立主題",
-                            "updateFailed": "無法更新主題",
-                            "deleteFailed": "無法刪除主題"
-                        }
-                    },
-                    "language": {
-                        "label": "語言",
-                        "placeholder": "選取語言"
-                    },
-                    "forceEnglishNames": {
-                        "label": "使用英文角色名稱",
-                        "description": "無論選擇何種語言，一律以英文顯示角色名稱。"
-                    }
-                },
-                "directories": {
-                    "title": "目錄",
-                    "gameDirectory": {
-                        "label": "遊戲目錄",
-                        "placeholder": "選取您的遊戲目錄"
-                    },
-                    "modsDirectory": {
-                        "label": "模組暫存目錄",
-                        "placeholder": "選取同步前用於存放模組的目錄"
-                    },
-                    "assetLibraryDirectory": {
-                        "label": "美術素材庫目錄",
-                        "description": "約會設定、音訊和預覽素材會從儲存庫按需下載到此目錄。"
-                    }
-                },
-                "modManagement": {
-                    "title": "模組管理",
-                    "searchRecursively": {
-                        "label": "遞迴搜尋模組",
-                        "description": "啟用此選項以在模組暫存目錄的子目錄中搜尋模組。"
-                    },
-                    "autoSyncMods": {
-                        "label": "自動同步模組",
-                        "description": "啟用此選項，在啟用或停用模組時自動將其同步至遊戲資料夾。",
-                        "delay": {
-                            "label": "自動同步延遲",
-                            "description": "自動同步模組前的等待時間。"
-                        }
-                    },
-                    "syncMethod": {
-                        "label": "同步方式",
-                        "description": "模組安裝至遊戲資料夾的方式。",
-                        "options": {
-                            "copy": "複製",
-                            "symlink": "符號連結（需要系統管理員權限）"
-                        }
-                    }
-                }
-            }
+    "actions": {
+      "smartEnableAll": "智慧全開",
+      "addMod": "新增模組",
+      "installFromZip": "從 ZIP 安裝",
+      "installFromFolder": "從資料夾安裝"
+    },
+    "notifications": {
+      "smartEnable": {
+        "title": "智慧全開",
+        "errorTitle": "智慧全開失敗",
+        "enabled": "已智慧啟用 {enabled} 個模組。",
+        "enabledWithAutoPicked": "已智慧啟用 {enabled} 個模組（其中 {autoPicked} 個來自多候選插槽，預設選用首個，可依需求手動切換）。",
+        "nothingToEnable": "目前清單所有可用插槽均已啟用。"
+      }
+    },
+    "tags": {
+      "new": "新角色",
+      "collab": "聯名",
+      "modsCount": "{count} 個模組 | {count} 個模組"
+    },
+    "modTypes": {
+      "cutscene": "過場動畫",
+      "standing": "立繪",
+      "dating": "約會",
+      "states": {
+        "enabled": "已啟用",
+        "disabled": "已停用"
+      }
+    },
+    "characterModal": {
+      "enabledMods": "已啟用模組",
+      "totalMods": "模組總數",
+      "noModsFound": {
+        "title": "找不到模組",
+        "description": "請前往模組分頁為此角色安裝模組。"
+      },
+      "discoverModsDescription": "在這裡你可以瀏覽該角色所有可用的模組。注意：清單可能不包含最新的模組。最後更新：{latestUpdate}",
+      "modsTab": "我的模組",
+      "discoverModsTab": "探索模組",
+      "paidMod": "付費",
+      "freeMod": "免費",
+      "noIndexModsFound": {
+        "title": "未找到模組",
+        "description": "該角色在索引中沒有可用的模組。"
+      },
+      "compareAll": "比較全部",
+      "previewMod": "預覽模組",
+      "deleteFromLibrary": "刪除模組庫中的來源檔案",
+      "manageSkins": "管理造型映射",
+      "partsCount": "{count} 個部件",
+      "partialEnabled": "部分啟用",
+      "expandParts": "展開部件",
+      "collapseParts": "收起部件"
+    }
+  },
+  "profilesTab": {
+    "title": "設定檔",
+    "subtitle": "管理您的模組設定檔，輕鬆切換不同的模組配置。",
+    "defaultProfile": "預設設定檔",
+    "emptyDescription": "未提供描述。",
+    "activeProfile": "使用中的設定檔",
+    "enabledMods": "{count} 個已啟用的模組 | {count} 個已啟用的模組",
+    "noModsEnabled": "未啟用任何模組。",
+    "noProfileSelected": "未選取設定檔。請選取一個設定檔以查看詳細資訊。",
+    "actions": {
+      "cleanMissingMods": "移除遺失項目",
+      "createProfile": "建立設定檔",
+      "editProfile": "編輯設定檔",
+      "deleteProfile": "刪除設定檔",
+      "setAsCurrent": "設為目前設定檔",
+      "refreshProfiles": "重新整理設定檔"
+    },
+    "notifications": {
+      "cleanMissingMods": {
+        "success": {
+          "title": "設定檔清理完成",
+          "message": "「{profileName}」中沒有遺失的模組。 | 已從「{profileName}」中移除 {count} 個遺失的模組紀錄。 | 已從「{profileName}」中移除 {count} 個遺失的模組紀錄。"
         },
-        "interface": {
-            "label": "介面",
-            "sections": {
-                "columns": {
-                    "title": "模組清單欄位",
-                    "visibleColumns": {
-                        "label": "顯示欄位",
-                        "description": "選取要在模組清單中顯示的欄位。",
-                        "options": {
-                            "modName": "模組名稱",
-                            "character": "角色",
-                            "modType": "模組類型",
-                            "author": "作者"
-                        }
-                    }
-                },
-                "modNameColumn": {
-                    "label": "模組名稱欄位",
-                    "description": "顯示模組名稱時是否包含子資料夾。",
-                    "options": {
-                        "short": "模組名稱",
-                        "full": "模組名稱（含子資料夾）"
-                    }
-                },
-                "characterColumn": {
-                    "label": "角色欄位",
-                    "description": "顯示角色圖示、名稱或兩者皆顯示。",
-                    "options": {
-                        "full": "圖示和名稱",
-                        "iconOnly": "僅圖示",
-                        "nameOnly": "僅名稱"
-                    }
-                },
-                "modTypeColumn": {
-                    "label": "模組類型欄位",
-                    "description": "顯示模組類型圖示、標籤或兩者皆顯示。",
-                    "options": {
-                        "full": "標籤和圖示",
-                        "iconOnly": "僅圖示",
-                        "labelOnly": "僅標籤"
-                    },
-                    "enableColors": {
-                        "label": "啟用模組類型顏色",
-                        "description": "為每種模組類型套用不同顏色（立繪、過場動畫、約會等）。"
-                    }
-                }
-            }
-        },
-        "updates": {
-            "label": "更新",
-            "automaticComponents": {
-                "title": "元件自動更新",
-                "description": "只會自動檢查和更新已安裝的元件。",
-                "updateFailed": "無法檢查或安裝更新。請查看記錄以取得詳細資訊。"
-            },
-            "sections": {
-                "updates": {
-                    "title": "應用程式更新",
-                    "autoCheckForUpdates": {
-                        "label": "自動檢查更新",
-                        "description": "啟用此選項以在啟動時自動檢查應用程式更新。"
-                    },
-                    "autoUpdateModPreview": {
-                        "label": "自動更新模組預覽",
-                        "description": "啟用此選項以在應用程式啟動時自動檢查 BD2ModPreview 的更新，並在有新版本時自動更新。"
-                    },
-                    "updateChannel": {
-                        "label": "更新頻道",
-                        "placeholder": "選擇更新頻道",
-                        "options": {
-                            "stable": {
-                                "label": "穩定版",
-                                "description": "僅接收穩定版更新。"
-                            },
-                            "beta": {
-                                "label": "測試版",
-                                "description": "透過測試版搶先體驗新功能。這些版本可能存在錯誤，或導致部分功能無法正常使用。"
-                            }
-                        }
-                    },
-                    "status": {
-                        "updateAvailable": "更新 v{version} 可用。"
-                    },
-                    "actions": {
-                        "checkForUpdates": "檢查更新",
-                        "checkingForUpdates": "正在檢查更新...",
-                        "update": "更新"
-                    }
-                }
-            },
-            "version": "v{version}",
-            "unknown": "未知",
-            "downloadAndInstall": "下載並安裝",
-            "status": {
-                "upToDate": "已是最新版本",
-                "checking": "正在檢查更新…",
-                "downloading": "正在下載…",
-                "downloadProgress": "正在下載 {percent}%",
-                "installing": "正在安裝…"
-            },
-            "gameUpdater": {
-                "title": "遊戲用戶端與資源更新",
-                "description": "透過官方完整包自動備份更新用戶端，並將 Unity 遊戲資源預下載與驗證至共用快取。",
-                "updateBadge": "可更新",
-                "gameRunningWarning": "偵測到遊戲或啟動器正在執行，請先關閉後再更新用戶端或預下載資源。",
-                "cancelling": "正在取消...",
-                "channels": {
-                    "pc": "獨立 PC 版 (10000002)",
-                    "pc2": "獨立 PC 版 (10000003)",
-                    "gpg": "Google Play 版 (10000001)"
-                },
-                "voices": {
-                    "auto": "自動（跟隨遊戲設定）",
-                    "jp": "日語配音 (jp)",
-                    "kr": "韓語配音 (kr)",
-                    "all": "全部配音（日語 + 韓語）"
-                },
-                "options": {
-                    "channel": "安裝渠道",
-                    "voice": "配音語言",
-                    "jobs": "下載並行數"
-                },
-                "client": {
-                    "title": "棕色塵埃 2 用戶端",
-                    "notChecked": "點擊檢查更新以核對本機版本與官方補丁。",
-                    "upToDate": "已是最新官方補丁 ({build})",
-                    "updateAvailable": "發現新官方補丁 {build}（約 {size}）",
-                    "downloadingDetail": "正在下載完整包：{downloaded} / {total}（{speed}）",
-                    "verifying": "正在驗證雙層壓縮包與本機官方檔案...",
-                    "applying": "正在備份原檔案並套用用戶端更新...",
-                    "updateAction": "更新用戶端",
-                    "backupLocation": "本次備份位於：{path}"
-                },
-                "resources": {
-                    "title": "遊戲內資源預下載",
-                    "notChecked": "檢查更新後將統計目前目錄缺少的 Unity 資源包。",
-                    "upToDate": "共用快取已就緒（{cached}/{total} 包）",
-                    "missingSummary": "缺少 {missing}/{total} 包（約 {size}）",
-                    "needsGameRefresh": "請先啟動遊戲進入下載確認頁重新整理資源目錄，再關閉遊戲後重新檢查。",
-                    "downloadingDetail": "正在下載 {completed}/{total} 包 · {downloaded} / {totalSize}（{speed}）",
-                    "verifying": "正在驗證共用快取檔案（MD5）...",
-                    "downloadAction": "補齊資源",
-                    "verifyAction": "驗證快取",
-                    "pick": "選擇快取目錄",
-                    "resetPath": "使用預設目錄",
-                    "defaultPath": "預設位置：{path}",
-                    "move": "將共用快取移至以下位置？\n{path}\n遊戲仍透過磁碟根目錄的連接點存取快取。跨磁碟複製會保留備份。完成前請勿啟動遊戲或關閉管理器。",
-                    "moving": "正在設定快取目錄，請勿關閉管理器。",
-                    "backup": "舊快取備份：{path}",
-                    "invalid": "請檢查遊戲安裝路徑與快取目錄，選擇有效的本機資料夾。",
-                    "busy": "請關閉遊戲與啟動器，並等候更新完成。",
-                    "occupied": "目標目錄已有檔案，請選擇其他空目錄。",
-                    "io": "移動失敗，請檢查權限、磁碟空間與目錄連接支援。",
-                    "rollback": "還原失敗，啟動遊戲前請檢查快取與備份。",
-                    "cacheDir": "共用快取：{path}"
-                },
-                "notifications": {
-                    "clientUpdatedTitle": "遊戲用戶端已更新",
-                    "clientUpdatedMessage": "已更新至 v{version}（{build}）。",
-                    "resourcesUpdatedTitle": "遊戲資源驗證通過",
-                    "resourcesUpdatedMessage": "共 {total} 個資源包已全部就緒。"
-                },
-                "errors": {
-                    "missingRegistry": "找不到 {channel}（{ssn}）通路的 BrownDust II 啟動器登錄機碼。請先執行一次官方啟動器，或切換至實際安裝的通路。",
-                    "missingDirectory": "{channel}（{ssn}）通路指向的遊戲安裝目錄不存在：{path}。請執行官方啟動器修復路徑，或切換至實際安裝的通路。",
-                    "incompleteInstallation": "遊戲安裝不完整，在 {path} 缺少 {file}。",
-                    "channelMismatch": "目前選擇的通路與遊戲登錄安裝目錄不符：{path}，請嘗試切換通路。",
-                    "serviceMismatch": "launcher.settings 中的通路設定不符：預期為 {expected}，實際為 {actual}。",
-                    "packageMismatch": "{path} 中的版本套件不符：預期僅為 {expected}。",
-                    "closeGameFirst": "請先關閉遊戲與官方啟動器：{processes}"
-                }
-            }
-        },
-        "advanced": {
-            "label": "進階",
-            "sections": {
-                "debugMode": {
-                    "title": "Debug 模式",
-                    "enable": {
-                        "label": "啟用 Debug 模式",
-                        "description": "允許為指定外掛啟用開發者模式，以本地原始碼倉庫方式啟動（非 exe 啟動）。關閉後將恢復正常 exe 啟動，已儲存的倉庫路徑會保留。"
-                    },
-                    "pluginToggleLabel": "{plugin} 開發者模式",
-                    "plugins": {
-                        "modPreview": {
-                            "description": "透過 Tauri 原始碼開發模式啟動 BD2ModPreview，而非已打包的 BD2ModPreview.exe。",
-                            "repoHint": "請選擇包含 package.json 與 src-tauri/tauri.conf.json 的 BD2ModPreview 倉庫根目錄。"
-                        },
-                        "modder": {
-                            "description": "透過 Electron 原始碼方式啟動 BD Modder，而非已打包的 BDModder.exe。",
-                            "repoHint": "請選擇包含 package.json 與 scripts/launch.cjs 的 BD Modder 倉庫根目錄。"
-                        }
-                    },
-                    "repoPath": {
-                        "label": "倉庫路徑",
-                        "placeholder": "選擇本地原始碼倉庫根目錄",
-                        "clear": "清除倉庫路徑"
-                    },
-                    "status": {
-                        "missingRepo": "已啟用開發者模式，請先設定對應的倉庫路徑。",
-                        "invalidRepo": "目前路徑不是有效的 {plugin} 倉庫目錄，請重新選擇。",
-                        "ready": "倉庫路徑有效，啟動時將使用原始碼開發者模式（非 exe）。"
-                    },
-                    "notifications": {
-                        "invalidRepo": {
-                            "title": "倉庫路徑無效",
-                            "message": "所選目錄不是有效的 {plugin} 原始碼倉庫：{path}"
-                        },
-                        "repoUpdated": {
-                            "title": "倉庫路徑已更新",
-                            "message": "{plugin} 開發者模式倉庫已設定為：{path}"
-                        }
-                    }
-                }
-            }
+        "error": {
+          "title": "設定檔清理失敗"
         }
+      },
+      "createProfile": {
+        "success": {
+          "title": "設定檔已建立",
+          "message": "設定檔「{profileName}」已成功建立。"
+        },
+        "error": {
+          "title": "建立設定檔失敗",
+          "message": "建立設定檔「{profileName}」時發生錯誤。"
+        }
+      },
+      "updateProfile": {
+        "success": {
+          "title": "設定檔已更新",
+          "message": "設定檔「{profileName}」已成功更新。"
+        },
+        "error": {
+          "title": "更新設定檔失敗",
+          "message": "更新設定檔「{profileName}」時發生錯誤。"
+        }
+      },
+      "deleteProfile": {
+        "success": {
+          "title": "設定檔已刪除",
+          "message": "設定檔「{profileName}」已成功刪除。"
+        },
+        "error": {
+          "title": "刪除設定檔失敗",
+          "message": "刪除設定檔「{profileName}」時發生錯誤。"
+        }
+      },
+      "switchProfile": {
+        "error": {
+          "title": "切換設定檔失敗",
+          "message": "切換至設定檔「{profileName}」時發生錯誤。"
+        }
+      }
+    },
+    "confirmations": {
+      "deleteProfile": {
+        "title": "刪除設定檔？",
+        "message": "確定要刪除設定檔「{profileName}」嗎？此操作無法復原。",
+        "actions": {
+          "deleteProfile": "刪除設定檔"
+        }
+      }
+    },
+    "modals": {
+      "createProfile": {
+        "title": "建立新設定檔",
+        "description": "輸入新設定檔的名稱和可選的描述。",
+        "nameField": {
+          "label": "設定檔名稱",
+          "placeholder": "輸入設定檔名稱"
+        },
+        "descriptionField": {
+          "label": "設定檔描述（選填）",
+          "placeholder": "輸入設定檔描述"
+        },
+        "templateField": {
+          "label": "範本設定檔（選填）",
+          "placeholder": "選取範本設定檔"
+        },
+        "actions": {
+          "createProfile": "建立設定檔"
+        }
+      },
+      "editProfile": {
+        "title": "編輯設定檔",
+        "nameField": {
+          "label": "設定檔名稱",
+          "placeholder": "輸入設定檔名稱"
+        },
+        "descriptionField": {
+          "label": "設定檔描述（選填）",
+          "placeholder": "輸入設定檔描述"
+        },
+        "actions": {
+          "saveChanges": "儲存變更"
+        },
+        "description": "編輯設定檔的名稱和描述。"
+      }
+    }
+  },
+  "modLoaderTab": {
+    "pageUpdate": {
+      "checking": "正在檢查頁面與資料…",
+      "updated": "已更新，重新進入設定頁後生效。",
+      "current": "已是最新版本。",
+      "unavailable": "暫時無法取得或驗證更新，繼續使用現有版本。",
+      "page": "頁面 · {result}",
+      "mappings": "造型對照表 · {result}",
+      "missing": "找不到線上更新套件，繼續使用目前版本。",
+      "network": "網路請求失敗，請稍後再試。",
+      "unsigned": "更新套件缺少簽章，未安裝。",
+      "invalid": "簽章驗證失敗，未安裝。"
+    },
+    "setup": {
+      "title": "首次設定 · 2/2",
+      "description": "先安裝 BepInEx，再安裝 BrownDustX 和 Configuration Manager。BD2ModPreview 是必裝工具，請在「工具」中下載。約會與造型外掛可按需要安裝。",
+      "progress": "已安裝 {count}/4 個必裝元件",
+      "back": "返回遊戲目錄",
+      "finish": "完成設定"
+    },
+    "title": "模組載入器",
+    "subtitle": "安裝並管理 BepInEx、BrownDustX 和 Configuration Manager。",
+    "status": {
+      "unavailable": "讀取狀態失敗",
+      "installed": "已安裝",
+      "installedButOutdated": "已安裝（版本過舊）",
+      "waitingForGameExit": "等待結束遊戲",
+      "newPluginBuild": "有新組建可用",
+      "pluginVersionAvailable": "可更新至 v{version}",
+      "notInstalled": "未安裝",
+      "bepinexMissing": "缺少 BepInEx。"
+    },
+    "labels": {
+      "costumeSkins": "造型替換",
+      "bundledVersion": "隨附 v{version}",
+      "gameDirectory": "遊戲目錄：",
+      "frameworkAndPlugins": "遊戲框架",
+      "pluginManager": "外掛管理",
+      "tools": "工具",
+      "logs": "日誌"
+    },
+    "descriptions": {
+      "modder": "編輯 Spine 貼圖與部件。可從 Mod Preview 開啟目前的素材。",
+      "modPreview": "預覽模組和瀏覽官方資源所需的工具。",
+      "datingInteractions": "管理遊戲中的官方原生約會入口。",
+      "costumeSkins": "在遊戲中依照對應設定替換角色服裝外觀。",
+      "bepinex": "BepInEx 是一個模組框架，BrownDustX 正常運作需要它。",
+      "browndustx": "BrownDustX 是一個 BepInEx 外掛，提供各種便利功能，並讓您在《棕色塵埃 II》中使用模組。",
+      "configurationManager": "Configuration Manager 是一個 BepInEx 外掛，讓您可以在遊戲中設定 BrownDustX 的選項。"
+    },
+    "messages": {
+      "bepinexMissing": "執行 BrownDustX 需要 BepInEx，請先安裝 BepInEx。",
+      "configurationManagerMissing": "Configuration Manager 未安裝，您將無法在遊戲中設定 BrownDustX 選項。",
+      "brownDustXMissing": "BrownDustX 未安裝，沒有它模組將無法載入。",
+      "noLogsYet": "目前沒有日誌。",
+      "dragAndDrop": "您也可以將 BepInEx 或 BrownDustX 壓縮檔拖放至此處進行安裝",
+      "gameDirectoryNotSet": "未設定遊戲目錄，請在設定中設定後才能安裝 BrownDustX。"
+    },
+    "actions": {
+      "manage": "管理",
+      "installFromGithub": "從 GitHub 安裝",
+      "selectFile": "選取檔案",
+      "remove": "移除"
+    },
+    "confirmations": {
+      "removeBepInEx": {
+        "title": "移除 BepInEx？",
+        "message": "確定要移除 BepInEx 嗎？此操作將從遊戲目錄中移除所有 BepInEx 檔案，且無法復原。",
+        "actions": {
+          "confirm": "移除 BepInEx"
+        }
+      },
+      "removeBrownDustX": {
+        "title": "移除 BrownDustX？",
+        "message": "確定要移除 BrownDustX 嗎？此操作將從遊戲目錄中移除所有 BrownDustX 檔案，包含您的所有模組，且無法復原。",
+        "actions": {
+          "confirm": "移除 BrownDustX"
+        }
+      },
+      "removeTool": {
+        "developerMode": "請在「設定 → 進階」關閉此工具的開發者模式，再管理 GitHub 版本。",
+        "title": "移除 {name}？",
+        "message": "移除程式後會保留工具設定與檔案。之後可從 GitHub 重新安裝。",
+        "failed": "無法移除 {name}。如果工具正在執行，請關閉後再試。"
+      },
+      "removeDatingInteractions": {
+        "title": "移除約會互動外掛？",
+        "message": "確定要移除約會互動外掛嗎？此操作只會移除外掛檔案，並保留現有設定。",
+        "actions": {
+          "confirm": "移除外掛"
+        }
+      },
+      "removeCostumeSkins": {
+        "title": "移除服裝替換外掛？",
+        "message": "確定要移除服裝替換外掛嗎？此操作只會移除外掛檔案，並保留現有設定。",
+        "actions": {
+          "confirm": "移除外掛"
+        }
+      },
+      "removeConfigManager": {
+        "title": "要移除 Configuration Manager 嗎？",
+        "message": "確定要移除 Configuration Manager 嗎？此操作將刪除遊戲目錄中所有 Configuration Manager 檔案，且無法復原。",
+        "actions": {
+          "confirm": "移除 Configuration Manager"
+        }
+      }
+    },
+    "modals": {
+      "installFromGithub": {
+        "title": "從 GitHub 安裝",
+        "loading": "正在從 GitHub 載入發行版本...",
+        "failedToLoadVersions": "載入版本失敗",
+        "bepinexTitle": "安裝 BepInEx",
+        "browndustxTitle": "安裝 BrownDustX",
+        "configManagerTitle": "安裝 Configuration Manager",
+        "badges": {
+          "recommended": "推薦"
+        },
+        "options": {
+          "enableOtherVersions": "我接受風險，想安裝其他版本"
+        },
+        "enableOtherVersionsWarning": "其他版本可能會與 BrownDustX 產生相容性問題。若遇到問題，請在回報前先切換回推薦版本。",
+        "actions": {
+          "install": "安裝",
+          "retry": "重試",
+          "openReleasesPage": "開啟 GitHub Releases"
+        }
+      }
     },
     "errors": {
-        "ModPreviewUpdateError": {
-            "InstallFailed": "無法安裝已下載的更新。如果 BD2ModPreview 已開啟，請關閉後重試。{reason}",
-            "CheckFailed": "檢查 Mod Preview 更新失敗。{reason}",
-            "ReleaseFileNotFound": "此版本不包含 BD2ModPreview.exe。",
-            "InstallationPathNotFound": "找不到 Mod Preview 安裝路徑。",
-            "InvalidExecutable": "所選檔案不是有效的 BD2ModPreview.exe 或未包含該執行檔的壓縮檔。",
-            "DownloadFailed": "下載 Mod Preview 失敗。{reason}",
-            "SaveFailed": "無法將 Mod Preview 儲存至「{path}」。{reason}"
-        },
-        "ModInstallError": {
-            "ModTooBig": "此模組超過了 100 MB 的大小限制。",
-            "ModContainsSymlink": "此模組包含符號連結或目錄接合點：「{path}」。請先將其替換為實際檔案，再進行安裝。",
-            "ModAlreadyExists": "同名模組已存在。",
-            "PathNotFound": "找不到所選模組路徑。",
-            "InvalidName": "所選路徑沒有有效的模組名稱。",
-            "UnsupportedFormat": "不支援此壓縮格式，僅支援 .zip、.rar 和 .7z。",
-            "InvalidArchive": "壓縮檔已損毀或無法讀取。",
-            "MissingModFile": "不是有效模組：找不到 .modfile。",
-            "MultipleModsFound": "找到多個 .modfile 檔案，請確保只有一個模組。",
-            "NotAMod": "所選檔案或資料夾不是有效的 BrownDustX 模組。"
-        },
-        "ModSyncError": {
-            "ManifestCorrupt": "同步清單已損毀。{reason}",
-            "ManifestSaveFailed": "無法儲存同步清單。{reason}",
-            "NoAvailableDiskSpace": "磁碟空間不足。",
-            "SymlinkAdminRequired": "建立符號連結需要系統管理員權限。",
-            "CopyFailed": "無法複製模組。{reason}",
-            "SymlinkFailed": "無法建立符號連結。{reason}",
-            "RemovalFailed": "無法刪除已同步的模組。{reason}",
-            "DirectoryCreationFailed": "無法建立所需資料夾。{reason}",
-            "DirectoriesNested": "暫存資料夾與遊戲模組資料夾存在包含關係。同步前請選擇互不包含的資料夾。",
-            "DestinationContainsSymlink": "目標路徑包含符號連結或目錄連接：「{path}」。同步前請將其替換為一般資料夾。",
-            "ModContainsSymlink": "此模組包含符號連結或目錄接合點：「{path}」。請先將其替換為實際檔案，再進行同步。"
-        },
-        "ThemesError": {
-            "AlreadyExists": "名為「{theme_name}」的主題已存在。",
-            "NotFound": "找不到主題「{theme_name}」。",
-            "InvalidName": "無效的主題名稱「{theme_name}」（{reason}）",
-            "Json": "主題檔案不是有效的 JSON（第 {line} 行，第 {column} 欄）。"
-        },
-        "MigrateError": {
-            "title": "遷移失敗",
-            "IoError": "I/O 錯誤：{reason}",
-            "ProfileImportError": "匯入設定檔失敗：{reason}",
-            "ProfileDeleteError": "刪除舊版設定檔失敗：{reason}",
-            "ModsImportError": "匯入舊版模組作者失敗：{reason}",
-            "ModsParseError": "解析舊版 Mod 失敗：{reason}",
-            "ModsDeleteError": "刪除舊版 Mod 檔案失敗：{reason}",
-            "ModsRefreshError": "匯入後重新整理 Mod 失敗：{reason}"
-        },
-        "syncFailed": "模組同步失敗",
-        "unsyncFailed": "取消同步模組失敗",
-        "modAlreadyExists": "已存在相同名稱的模組。",
-        "multipleModsFound": "找到多個模組，請確保只存在一個模組。",
-        "modPreviewContainsErrors": "此模組包含錯誤，無法預覽。",
-        "gameDirectoryNotSet": "未設定遊戲目錄，請在設定中設定。",
-        "stagingDirectoryNotSet": "未設定模組暫存目錄，請在設定中設定。",
-        "syncMethodInvalid": "無效的同步方式：{method}",
-        "symlinkAdminRequired": "建立符號連結需要系統管理員權限。",
-        "modPathNotFound": "找不到模組路徑：{path}",
-        "copyFailed": "複製模組檔案失敗：{error}",
-        "symlinkFailed": "建立符號連結失敗：{error}",
-        "hardlinkFailed": "建立硬式連結失敗：{error}",
-        "directoryCreationFailed": "建立目錄失敗：{error}",
-        "removalFailed": "移除檔案或目錄失敗：{error}",
-        "unknownError": "發生未知錯誤：{error}",
-        "modInstallFailed": {
-            "title": "安裝模組失敗"
-        },
-        "invalidMod": "所選檔案或資料夾不是有效的 BrownDustX 模組。",
-        "invalidFormat": "不支援的模組格式，請選取有效的模組檔案或資料夾。",
-        "unsupportedFormat": "不支援的檔案格式，請選取有效的模組檔案或資料夾。",
-        "AppError": {
-            "GameDirectoryNotSet": "尚未設定遊戲目錄，請至設定中配置。",
-            "SyncMethodInvalid": "無效的同步方式：{method}",
-            "GameRunning": "遊戲已在執行。",
-            "Unknown": "發生非預期錯誤，請查看記錄以了解詳情。"
-        },
-        "Io": {
-            "NotFound": "檔案或資料夾不存在。",
-            "PermissionDenied": "存取遭拒。",
-            "AlreadyExists": "檔案或資料夾已存在。",
-            "DirectoryNotEmpty": "目錄不是空的。",
-            "NotADirectory": "需要資料夾，但找到的是檔案。",
-            "IsADirectory": "需要檔案，但找到的是資料夾。",
-            "InvalidInput": "此操作的輸入無效。",
-            "InvalidData": "檔案包含無效資料。",
-            "TimedOut": "操作逾時。",
-            "WriteZero": "無法將資料寫入磁碟。",
-            "UnexpectedEof": "檔案意外結束，可能已損毀。",
-            "OutOfMemory": "記憶體不足。",
-            "StorageFull": "磁碟空間不足。"
-        },
-        "ModDeleteError": {
-            "ModNotFound": "找不到模組",
-            "PathNotFound": "路徑不存在或已遭刪除"
-        },
-        "ModRenameError": {
-            "ModNotFound": "找不到模組「{mod_name}」",
-            "PathNotFound": "路徑不存在或已遭刪除",
-            "InvalidName": "無效的模組名稱「{name}」（{reason}）",
-            "ModAlreadyExists": "名為「{mod_name}」的模組已存在"
-        },
-        "ModIdMigrationError": {
-            "ModNotFound": "找不到來源模組：{mod_name}",
-            "InvalidTargetId": "目標 ID 必須是 6 位數字。",
-            "UnsupportedModType": "僅支援遷移立繪與技能動畫模組。",
-            "SameId": "目標 ID 與來源 ID 相同。",
-            "InvalidModfile": "模組目錄必須只包含一個與資源 ID 相符的 .modfile。",
-            "DestinationAlreadyExists": "目標副本或資源檔案已存在：{path}",
-            "ModContainsSymlink": "模組包含符號連結或目錄連接：「{path}」。請先替換為實際檔案。"
-        },
-        "ProfileError": {
-            "ProfileNotFound": "找不到設定檔「{profile_id}」",
-            "ProfileAlreadyExists": "名為「{profile_name}」的設定檔已存在",
-            "InvalidName": "無效的設定檔名稱「{profile_name}」（{reason}）",
-            "AlreadyActive": "設定檔「{profile_name}」已啟用",
-            "CannotDeleteActive": "無法刪除目前啟用的設定檔「{profile_name}」",
-            "CannotDeleteDefault": "無法刪除預設設定檔",
-            "NoActiveProfile": "尚未設定啟用的設定檔",
-            "LoadFailed": "載入設定檔失敗：{reason}",
-            "SaveFailed": "儲存設定檔「{profile_name}」失敗：{reason}",
-            "CreateFailed": "建立設定檔「{profile_name}」失敗：{reason}",
-            "SerializeFailed": "序列化設定檔「{profile_name}」失敗",
-            "UpdateFailed": "更新設定檔「{profile_name}」失敗：{reason}",
-            "DeleteFailed": "刪除設定檔「{profile_name}」失敗：{reason}",
-            "ProfilesDirectoryNotFound": "找不到設定檔目錄「{path}」"
-        },
-        "MetadataError": {
-            "Load": "載入模組中繼資料失敗：{reason}",
-            "Save": "儲存模組中繼資料失敗：{reason}",
-            "Serialize": "序列化模組中繼資料失敗"
-        },
-        "PreviewError": {
-            "ModNotFound": "找不到模組「{mod_name}」",
-            "ModHasErrors": "模組「{mod_name}」包含錯誤，無法預覽",
-            "ModPreviewNotFound": "找不到模組預覽工具。可至設定中點選「檢查更新」重新安裝。",
-            "PreviewFailed": "模組預覽失敗：{reason}"
-        }
+      "directoryChanged": "遊戲目錄已切換，未儲存先前的修改。",
+      "rollbackIncomplete": "部分檔案無法還原。備份位置和錯誤詳情為 {details}",
+      "versionMismatch": "檔案版本與安裝紀錄或所選版本不符，已取消操作。",
+      "missingManifest": "找不到安裝紀錄，已取消解除安裝。",
+      "gamePathNotSet": "尚未設定遊戲路徑。",
+      "bepinexNotInstalled": "尚未安裝 BepInEx，請先安裝 BepInEx。",
+      "invalidArchive": "無效的壓縮檔。",
+      "alreadyInstalled": "已安裝。",
+      "archiveNotFound": "找不到壓縮檔：{error}",
+      "extractionFailed": "解壓縮失敗：{error}",
+      "downloadFailed": "下載失敗：{error}",
+      "unknown": "發生未知錯誤：{error}。"
     },
-    "modErrors": {
-        "missingTextures": "您需要在模組資料夾內建立一個名為「textures」的資料夾。",
-        "missingModfile": "您需要在此模組資料夾內建立一個 .modfile 檔案。",
-        "archiveNotExtracted": "此模組是一個尚未解壓縮的壓縮檔，請在嘗試啟用前先解壓縮。",
-        "shouldBeInFolder": "此模組應放置在一個資料夾內，請建立一個與模組同名的資料夾，並將模組檔案移入其中。",
-        "missingAtlasFile": "此模組缺少圖集檔案。",
-        "unmanaged": "此模組位於遊戲資料夾中，但未由 BD2MM 管理，無法在此啟用或停用。",
-        "noDescription": "未提供描述。",
-        "unmanagedButInStaging": "此模組已在遊戲資料夾中，但非由 BD2MM 安裝，啟用後同步也不會變更它。請使用「同步並刪除非託管模組」進行替換。"
+    "logs": {
+      "versionInstalled": "{scope} 版本 {version} 已安裝。",
+      "notInstalled": "{scope} 尚未安裝。",
+      "fetchError": "取得 {scope} 狀態時發生錯誤：{error}。",
+      "installingFromArchive": "開始從壓縮檔安裝 {scope}：{path}",
+      "installingFromUrl": "開始從 URL 安裝 {scope}：{url}",
+      "installedSuccess": "{scope} 安裝成功。",
+      "installError": "安裝 {scope} 時發生錯誤：{error}",
+      "gameDirectorySet": "遊戲目錄已設定為 {path}。正在重新檢查安裝狀態...",
+      "gameDirectoryUnset": "尚未設定遊戲目錄。請設定遊戲目錄以管理安裝項目。",
+      "unsupportedFile": "拖曳了不支援的檔案類型：{path}",
+      "unknownArchiveType": "無法判斷此檔案的壓縮檔類型：{path}。請將檔案重新命名，使其包含「BepInEx」、「BrownDustX」或「ConfigManager」字樣。",
+      "uninstalling": "正在解除安裝 {scope}...",
+      "uninstalledSuccess": "{scope} 解除安裝成功。",
+      "uninstallError": "解除安裝 {scope} 時發生錯誤：{error}"
+    },
+    "fileDialog": {
+      "archiveFilter": "壓縮檔",
+      "modPreviewFilter": "執行檔或壓縮檔",
+      "bepinexTitle": "選擇 BepInEx 壓縮檔",
+      "browndustxTitle": "選擇 BrownDustX 壓縮檔",
+      "configManagerTitle": "選擇 Configuration Manager 壓縮檔",
+      "modPreviewTitle": "選擇 BD2ModPreview 執行檔或壓縮檔"
+    },
+    "canRemoveReasons": {
+      "VersionMismatch": "在 BD2ModManager 之外安裝",
+      "PluginsInstalled": "請先移除其他外掛",
+      "NotInstalled": "尚未安裝。"
     }
+  },
+  "settingsTab": {
+    "general": {
+      "label": "一般",
+      "notifications": {
+        "stagingDirectoryUpdated": {
+          "title": "模組暫存目錄已更新",
+          "message": "模組暫存目錄已更新為 {path}。"
+        },
+        "invalidGameDirectory": {
+          "title": "遊戲目錄無效",
+          "message": "所選遊戲目錄 {path} 無效。"
+        },
+        "gameDirectoryUpdated": {
+          "title": "遊戲目錄已更新",
+          "message": "遊戲目錄已更新為 {path}。"
+        },
+        "invalidStagingDirectory": {
+          "title": "暫存資料夾無效",
+          "message": "請選擇與 BrownDustX/mods 分開的資料夾，兩者不能互相包含。"
+        }
+      },
+      "sections": {
+        "application": {
+          "title": "應用程式",
+          "theme": {
+            "label": "主題",
+            "placeholder": "選取主題",
+            "unknownAuthor": "未知",
+            "actions": {
+              "new": "新增",
+              "create": "建立主題",
+              "edit": "編輯「{name}」",
+              "delete": "刪除「{name}」",
+              "openFolder": "開啟主題資料夾"
+            },
+            "deleteConfirmation": {
+              "title": "刪除主題",
+              "message": "刪除「{themeName}」？其檔案將被移除，且無法復原。"
+            },
+            "editor": {
+              "createTitle": "建立主題",
+              "editTitle": "編輯主題",
+              "name": "名稱",
+              "namePlaceholder": "我的主題",
+              "author": "作者（選填）",
+              "authorPlaceholder": "你的名字",
+              "reset": "重設",
+              "background": "背景",
+              "groups": {
+                "surfaces": "表面",
+                "texts": "文字",
+                "borders": "邊框",
+                "states": "互動狀態",
+                "accent": "強調色",
+                "mods": "Mod 類型",
+                "statuses": "狀態",
+                "changelogs": "更新日誌"
+              },
+              "errors": {
+                "empty": "請輸入名稱。",
+                "invalidChar": "名稱不能包含「{char}」。",
+                "controlChar": "名稱不能包含控制字元。",
+                "reserved": "「{name}」是 Windows 保留名稱。",
+                "trailing": "名稱不能以句點或空格結尾。",
+                "tooLong": "請使用 200 個字元以內。",
+                "taken": "已存在同名主題。"
+              }
+            },
+            "notifications": {
+              "created": "已建立主題「{name}」",
+              "updated": "已更新主題「{name}」",
+              "deleted": "已刪除主題「{name}」",
+              "createFailed": "無法建立主題",
+              "updateFailed": "無法更新主題",
+              "deleteFailed": "無法刪除主題"
+            }
+          },
+          "language": {
+            "label": "語言",
+            "placeholder": "選取語言"
+          },
+          "forceEnglishNames": {
+            "label": "使用英文角色名稱",
+            "description": "無論選擇何種語言，一律以英文顯示角色名稱。"
+          }
+        },
+        "directories": {
+          "title": "目錄",
+          "gameDirectory": {
+            "label": "遊戲目錄",
+            "placeholder": "選取您的遊戲目錄"
+          },
+          "modsDirectory": {
+            "label": "模組暫存目錄",
+            "placeholder": "選取同步前用於存放模組的目錄"
+          },
+          "assetLibraryDirectory": {
+            "label": "美術素材庫目錄",
+            "description": "約會設定、音訊和預覽素材會從儲存庫按需下載到此目錄。"
+          }
+        },
+        "modManagement": {
+          "title": "模組管理",
+          "searchRecursively": {
+            "label": "遞迴搜尋模組",
+            "description": "啟用此選項以在模組暫存目錄的子目錄中搜尋模組。"
+          },
+          "autoSyncMods": {
+            "label": "自動同步模組",
+            "description": "啟用此選項，在啟用或停用模組時自動將其同步至遊戲資料夾。",
+            "delay": {
+              "label": "自動同步延遲",
+              "description": "自動同步模組前的等待時間。"
+            }
+          },
+          "syncMethod": {
+            "label": "同步方式",
+            "description": "模組安裝至遊戲資料夾的方式。",
+            "options": {
+              "copy": "複製",
+              "symlink": "符號連結（需要系統管理員權限）"
+            }
+          }
+        }
+      }
+    },
+    "interface": {
+      "label": "介面",
+      "sections": {
+        "columns": {
+          "title": "模組清單欄位",
+          "visibleColumns": {
+            "label": "顯示欄位",
+            "description": "選取要在模組清單中顯示的欄位。",
+            "options": {
+              "modName": "模組名稱",
+              "character": "角色",
+              "modType": "模組類型",
+              "author": "作者"
+            }
+          }
+        },
+        "modNameColumn": {
+          "label": "模組名稱欄位",
+          "description": "顯示模組名稱時是否包含子資料夾。",
+          "options": {
+            "short": "模組名稱",
+            "full": "模組名稱（含子資料夾）"
+          }
+        },
+        "characterColumn": {
+          "label": "角色欄位",
+          "description": "顯示角色圖示、名稱或兩者皆顯示。",
+          "options": {
+            "full": "圖示和名稱",
+            "iconOnly": "僅圖示",
+            "nameOnly": "僅名稱"
+          }
+        },
+        "modTypeColumn": {
+          "label": "模組類型欄位",
+          "description": "顯示模組類型圖示、標籤或兩者皆顯示。",
+          "options": {
+            "full": "標籤和圖示",
+            "iconOnly": "僅圖示",
+            "labelOnly": "僅標籤"
+          },
+          "enableColors": {
+            "label": "啟用模組類型顏色",
+            "description": "為每種模組類型套用不同顏色（立繪、過場動畫、約會等）。"
+          }
+        }
+      }
+    },
+    "updates": {
+      "label": "更新",
+      "automaticComponents": {
+        "title": "元件自動更新",
+        "description": "只會自動檢查和更新已安裝的元件。",
+        "updateFailed": "無法檢查或安裝更新。請查看記錄以取得詳細資訊。"
+      },
+      "sections": {
+        "updates": {
+          "title": "應用程式更新",
+          "autoCheckForUpdates": {
+            "label": "自動檢查更新",
+            "description": "啟用此選項以在啟動時自動檢查應用程式更新。"
+          },
+          "autoUpdateModPreview": {
+            "label": "自動更新模組預覽",
+            "description": "啟用此選項以在應用程式啟動時自動檢查 BD2ModPreview 的更新，並在有新版本時自動更新。"
+          },
+          "updateChannel": {
+            "label": "更新頻道",
+            "placeholder": "選擇更新頻道",
+            "options": {
+              "stable": {
+                "label": "穩定版",
+                "description": "僅接收穩定版更新。"
+              },
+              "beta": {
+                "label": "測試版",
+                "description": "透過測試版搶先體驗新功能。這些版本可能存在錯誤，或導致部分功能無法正常使用。"
+              }
+            }
+          },
+          "status": {
+            "updateAvailable": "更新 v{version} 可用。"
+          },
+          "actions": {
+            "checkForUpdates": "檢查更新",
+            "checkingForUpdates": "正在檢查更新...",
+            "update": "更新"
+          }
+        }
+      },
+      "version": "v{version}",
+      "unknown": "未知",
+      "downloadAndInstall": "下載並安裝",
+      "status": {
+        "upToDate": "已是最新版本",
+        "checking": "正在檢查更新…",
+        "downloading": "正在下載…",
+        "downloadProgress": "正在下載 {percent}%",
+        "installing": "正在安裝…"
+      },
+      "gameUpdater": {
+        "title": "遊戲用戶端與資源更新",
+        "description": "透過官方完整包自動備份更新用戶端，並將 Unity 遊戲資源預下載與驗證至共用快取。",
+        "updateBadge": "可更新",
+        "gameRunningWarning": "偵測到遊戲或啟動器正在執行，請先關閉後再更新用戶端或預下載資源。",
+        "cancelling": "正在取消...",
+        "channels": {
+          "pc": "獨立 PC 版 (10000002)",
+          "pc2": "獨立 PC 版 (10000003)",
+          "gpg": "Google Play 版 (10000001)"
+        },
+        "voices": {
+          "auto": "自動（跟隨遊戲設定）",
+          "jp": "日語配音 (jp)",
+          "kr": "韓語配音 (kr)",
+          "all": "全部配音（日語 + 韓語）"
+        },
+        "options": {
+          "channel": "安裝渠道",
+          "voice": "配音語言",
+          "jobs": "下載並行數"
+        },
+        "client": {
+          "title": "棕色塵埃 2 用戶端",
+          "notChecked": "點擊檢查更新以核對本機版本與官方補丁。",
+          "upToDate": "已是最新官方補丁 ({build})",
+          "updateAvailable": "發現新官方補丁 {build}（約 {size}）",
+          "downloadingDetail": "正在下載完整包：{downloaded} / {total}（{speed}）",
+          "verifying": "正在驗證雙層壓縮包與本機官方檔案...",
+          "applying": "正在備份原檔案並套用用戶端更新...",
+          "updateAction": "更新用戶端",
+          "backupLocation": "本次備份位於：{path}"
+        },
+        "resources": {
+          "title": "遊戲內資源預下載",
+          "notChecked": "檢查更新後將統計目前目錄缺少的 Unity 資源包。",
+          "upToDate": "共用快取已就緒（{cached}/{total} 包）",
+          "missingSummary": "缺少 {missing}/{total} 包（約 {size}）",
+          "needsGameRefresh": "請先啟動遊戲進入下載確認頁重新整理資源目錄，再關閉遊戲後重新檢查。",
+          "downloadingDetail": "正在下載 {completed}/{total} 包 · {downloaded} / {totalSize}（{speed}）",
+          "verifying": "正在驗證共用快取檔案（MD5）...",
+          "downloadAction": "補齊資源",
+          "verifyAction": "驗證快取",
+          "pick": "選擇快取目錄",
+          "resetPath": "使用預設目錄",
+          "defaultPath": "預設位置：{path}",
+          "move": "將共用快取移至以下位置？\n{path}\n遊戲仍透過磁碟根目錄的連接點存取快取。跨磁碟複製會保留備份。完成前請勿啟動遊戲或關閉管理器。",
+          "moving": "正在設定快取目錄，請勿關閉管理器。",
+          "backup": "舊快取備份：{path}",
+          "invalid": "請檢查遊戲安裝路徑與快取目錄，選擇有效的本機資料夾。",
+          "busy": "請關閉遊戲與啟動器，並等候更新完成。",
+          "occupied": "目標目錄已有檔案，請選擇其他空目錄。",
+          "io": "移動失敗，請檢查權限、磁碟空間與目錄連接支援。",
+          "rollback": "還原失敗，啟動遊戲前請檢查快取與備份。",
+          "cacheDir": "共用快取：{path}"
+        },
+        "notifications": {
+          "clientUpdatedTitle": "遊戲用戶端已更新",
+          "clientUpdatedMessage": "已更新至 v{version}（{build}）。",
+          "resourcesUpdatedTitle": "遊戲資源驗證通過",
+          "resourcesUpdatedMessage": "共 {total} 個資源包已全部就緒。"
+        },
+        "errors": {
+          "missingRegistry": "找不到 {channel}（{ssn}）通路的 BrownDust II 啟動器登錄機碼。請先執行一次官方啟動器，或切換至實際安裝的通路。",
+          "missingDirectory": "{channel}（{ssn}）通路指向的遊戲安裝目錄不存在：{path}。請執行官方啟動器修復路徑，或切換至實際安裝的通路。",
+          "incompleteInstallation": "遊戲安裝不完整，在 {path} 缺少 {file}。",
+          "channelMismatch": "目前選擇的通路與遊戲登錄安裝目錄不符：{path}，請嘗試切換通路。",
+          "serviceMismatch": "launcher.settings 中的通路設定不符：預期為 {expected}，實際為 {actual}。",
+          "packageMismatch": "{path} 中的版本套件不符：預期僅為 {expected}。",
+          "closeGameFirst": "請先關閉遊戲與官方啟動器：{processes}"
+        }
+      }
+    },
+    "advanced": {
+      "label": "進階",
+      "sections": {
+        "debugMode": {
+          "title": "Debug 模式",
+          "enable": {
+            "label": "啟用 Debug 模式",
+            "description": "允許為指定外掛啟用開發者模式，以本地原始碼倉庫方式啟動（非 exe 啟動）。關閉後將恢復正常 exe 啟動，已儲存的倉庫路徑會保留。"
+          },
+          "pluginToggleLabel": "{plugin} 開發者模式",
+          "plugins": {
+            "modPreview": {
+              "description": "透過 Tauri 原始碼開發模式啟動 BD2ModPreview，而非已打包的 BD2ModPreview.exe。",
+              "repoHint": "請選擇包含 package.json 與 src-tauri/tauri.conf.json 的 BD2ModPreview 倉庫根目錄。"
+            },
+            "modder": {
+              "description": "透過 Electron 原始碼方式啟動 BD Modder，而非已打包的 BDModder.exe。",
+              "repoHint": "請選擇包含 package.json 與 scripts/launch.cjs 的 BD Modder 倉庫根目錄。"
+            }
+          },
+          "repoPath": {
+            "label": "倉庫路徑",
+            "placeholder": "選擇本地原始碼倉庫根目錄",
+            "clear": "清除倉庫路徑"
+          },
+          "status": {
+            "missingRepo": "已啟用開發者模式，請先設定對應的倉庫路徑。",
+            "invalidRepo": "目前路徑不是有效的 {plugin} 倉庫目錄，請重新選擇。",
+            "ready": "倉庫路徑有效，啟動時將使用原始碼開發者模式（非 exe）。"
+          },
+          "notifications": {
+            "invalidRepo": {
+              "title": "倉庫路徑無效",
+              "message": "所選目錄不是有效的 {plugin} 原始碼倉庫：{path}"
+            },
+            "repoUpdated": {
+              "title": "倉庫路徑已更新",
+              "message": "{plugin} 開發者模式倉庫已設定為：{path}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "ModPreviewUpdateError": {
+      "InstallFailed": "無法安裝已下載的更新。如果 BD2ModPreview 已開啟，請關閉後重試。{reason}",
+      "CheckFailed": "檢查 Mod Preview 更新失敗。{reason}",
+      "ReleaseFileNotFound": "此版本不包含 BD2ModPreview.exe。",
+      "InstallationPathNotFound": "找不到 Mod Preview 安裝路徑。",
+      "InvalidExecutable": "所選檔案不是有效的 BD2ModPreview.exe 或未包含該執行檔的壓縮檔。",
+      "DownloadFailed": "下載 Mod Preview 失敗。{reason}",
+      "SaveFailed": "無法將 Mod Preview 儲存至「{path}」。{reason}"
+    },
+    "ModInstallError": {
+      "ModTooBig": "此模組超過了 100 MB 的大小限制。",
+      "ModContainsSymlink": "此模組包含符號連結或目錄接合點：「{path}」。請先將其替換為實際檔案，再進行安裝。",
+      "ModAlreadyExists": "同名模組已存在。",
+      "PathNotFound": "找不到所選模組路徑。",
+      "InvalidName": "所選路徑沒有有效的模組名稱。",
+      "UnsupportedFormat": "不支援此壓縮格式，僅支援 .zip、.rar 和 .7z。",
+      "InvalidArchive": "壓縮檔已損毀或無法讀取。",
+      "MissingModFile": "不是有效模組：找不到 .modfile。",
+      "MultipleModsFound": "找到多個 .modfile 檔案，請確保只有一個模組。",
+      "NotAMod": "所選檔案或資料夾不是有效的 BrownDustX 模組。"
+    },
+    "ModSyncError": {
+      "ManifestCorrupt": "同步清單已損毀。{reason}",
+      "ManifestSaveFailed": "無法儲存同步清單。{reason}",
+      "NoAvailableDiskSpace": "磁碟空間不足。",
+      "SymlinkAdminRequired": "建立符號連結需要系統管理員權限。",
+      "CopyFailed": "無法複製模組。{reason}",
+      "SymlinkFailed": "無法建立符號連結。{reason}",
+      "RemovalFailed": "無法刪除已同步的模組。{reason}",
+      "DirectoryCreationFailed": "無法建立所需資料夾。{reason}",
+      "DirectoriesNested": "暫存資料夾與遊戲模組資料夾存在包含關係。同步前請選擇互不包含的資料夾。",
+      "DestinationContainsSymlink": "目標路徑包含符號連結或目錄連接：「{path}」。同步前請將其替換為一般資料夾。",
+      "ModContainsSymlink": "此模組包含符號連結或目錄接合點：「{path}」。請先將其替換為實際檔案，再進行同步。"
+    },
+    "ThemesError": {
+      "AlreadyExists": "名為「{theme_name}」的主題已存在。",
+      "NotFound": "找不到主題「{theme_name}」。",
+      "InvalidName": "無效的主題名稱「{theme_name}」（{reason}）",
+      "Json": "主題檔案不是有效的 JSON（第 {line} 行，第 {column} 欄）。"
+    },
+    "MigrateError": {
+      "title": "遷移失敗",
+      "IoError": "I/O 錯誤：{reason}",
+      "ProfileImportError": "匯入設定檔失敗：{reason}",
+      "ProfileDeleteError": "刪除舊版設定檔失敗：{reason}",
+      "ModsImportError": "匯入舊版模組作者失敗：{reason}",
+      "ModsParseError": "解析舊版 Mod 失敗：{reason}",
+      "ModsDeleteError": "刪除舊版 Mod 檔案失敗：{reason}",
+      "ModsRefreshError": "匯入後重新整理 Mod 失敗：{reason}"
+    },
+    "syncFailed": "模組同步失敗",
+    "unsyncFailed": "取消同步模組失敗",
+    "modAlreadyExists": "已存在相同名稱的模組。",
+    "multipleModsFound": "找到多個模組，請確保只存在一個模組。",
+    "modPreviewContainsErrors": "此模組包含錯誤，無法預覽。",
+    "gameDirectoryNotSet": "未設定遊戲目錄，請在設定中設定。",
+    "stagingDirectoryNotSet": "未設定模組暫存目錄，請在設定中設定。",
+    "syncMethodInvalid": "無效的同步方式：{method}",
+    "symlinkAdminRequired": "建立符號連結需要系統管理員權限。",
+    "modPathNotFound": "找不到模組路徑：{path}",
+    "copyFailed": "複製模組檔案失敗：{error}",
+    "symlinkFailed": "建立符號連結失敗：{error}",
+    "hardlinkFailed": "建立硬式連結失敗：{error}",
+    "directoryCreationFailed": "建立目錄失敗：{error}",
+    "removalFailed": "移除檔案或目錄失敗：{error}",
+    "unknownError": "發生未知錯誤：{error}",
+    "modInstallFailed": {
+      "title": "安裝模組失敗"
+    },
+    "invalidMod": "所選檔案或資料夾不是有效的 BrownDustX 模組。",
+    "invalidFormat": "不支援的模組格式，請選取有效的模組檔案或資料夾。",
+    "unsupportedFormat": "不支援的檔案格式，請選取有效的模組檔案或資料夾。",
+    "AppError": {
+      "GameDirectoryNotSet": "尚未設定遊戲目錄，請至設定中配置。",
+      "SyncMethodInvalid": "無效的同步方式：{method}",
+      "GameRunning": "遊戲已在執行。",
+      "Unknown": "發生非預期錯誤，請查看記錄以了解詳情。"
+    },
+    "Io": {
+      "NotFound": "檔案或資料夾不存在。",
+      "PermissionDenied": "存取遭拒。",
+      "AlreadyExists": "檔案或資料夾已存在。",
+      "DirectoryNotEmpty": "目錄不是空的。",
+      "NotADirectory": "需要資料夾，但找到的是檔案。",
+      "IsADirectory": "需要檔案，但找到的是資料夾。",
+      "InvalidInput": "此操作的輸入無效。",
+      "InvalidData": "檔案包含無效資料。",
+      "TimedOut": "操作逾時。",
+      "WriteZero": "無法將資料寫入磁碟。",
+      "UnexpectedEof": "檔案意外結束，可能已損毀。",
+      "OutOfMemory": "記憶體不足。",
+      "StorageFull": "磁碟空間不足。"
+    },
+    "ModDeleteError": {
+      "ModNotFound": "找不到模組",
+      "PathNotFound": "路徑不存在或已遭刪除"
+    },
+    "ModRenameError": {
+      "ModNotFound": "找不到模組「{mod_name}」",
+      "PathNotFound": "路徑不存在或已遭刪除",
+      "InvalidName": "無效的模組名稱「{name}」（{reason}）",
+      "ModAlreadyExists": "名為「{mod_name}」的模組已存在"
+    },
+    "ModIdMigrationError": {
+      "ModNotFound": "找不到來源模組：{mod_name}",
+      "InvalidTargetId": "目標 ID 必須是 6 位數字。",
+      "UnsupportedModType": "僅支援遷移立繪與技能動畫模組。",
+      "SameId": "目標 ID 與來源 ID 相同。",
+      "InvalidModfile": "模組目錄必須只包含一個與資源 ID 相符的 .modfile。",
+      "DestinationAlreadyExists": "目標副本或資源檔案已存在：{path}",
+      "ModContainsSymlink": "模組包含符號連結或目錄連接：「{path}」。請先替換為實際檔案。"
+    },
+    "ProfileError": {
+      "ProfileNotFound": "找不到設定檔「{profile_id}」",
+      "ProfileAlreadyExists": "名為「{profile_name}」的設定檔已存在",
+      "InvalidName": "無效的設定檔名稱「{profile_name}」（{reason}）",
+      "AlreadyActive": "設定檔「{profile_name}」已啟用",
+      "CannotDeleteActive": "無法刪除目前啟用的設定檔「{profile_name}」",
+      "CannotDeleteDefault": "無法刪除預設設定檔",
+      "NoActiveProfile": "尚未設定啟用的設定檔",
+      "LoadFailed": "載入設定檔失敗：{reason}",
+      "SaveFailed": "儲存設定檔「{profile_name}」失敗：{reason}",
+      "CreateFailed": "建立設定檔「{profile_name}」失敗：{reason}",
+      "SerializeFailed": "序列化設定檔「{profile_name}」失敗",
+      "UpdateFailed": "更新設定檔「{profile_name}」失敗：{reason}",
+      "DeleteFailed": "刪除設定檔「{profile_name}」失敗：{reason}",
+      "ProfilesDirectoryNotFound": "找不到設定檔目錄「{path}」"
+    },
+    "MetadataError": {
+      "Load": "載入模組中繼資料失敗：{reason}",
+      "Save": "儲存模組中繼資料失敗：{reason}",
+      "Serialize": "序列化模組中繼資料失敗"
+    },
+    "PreviewError": {
+      "ModNotFound": "找不到模組「{mod_name}」",
+      "ModHasErrors": "模組「{mod_name}」包含錯誤，無法預覽",
+      "ModPreviewNotFound": "找不到模組預覽工具。可至設定中點選「檢查更新」重新安裝。",
+      "PreviewFailed": "模組預覽失敗：{reason}"
+    }
+  },
+  "modErrors": {
+    "missingTextures": "您需要在模組資料夾內建立一個名為「textures」的資料夾。",
+    "missingModfile": "您需要在此模組資料夾內建立一個 .modfile 檔案。",
+    "archiveNotExtracted": "此模組是一個尚未解壓縮的壓縮檔，請在嘗試啟用前先解壓縮。",
+    "shouldBeInFolder": "此模組應放置在一個資料夾內，請建立一個與模組同名的資料夾，並將模組檔案移入其中。",
+    "missingAtlasFile": "此模組缺少圖集檔案。",
+    "unmanaged": "此模組位於遊戲資料夾中，但未由 BD2MM 管理，無法在此啟用或停用。",
+    "noDescription": "未提供描述。",
+    "unmanagedButInStaging": "此模組已在遊戲資料夾中，但非由 BD2MM 安裝，啟用後同步也不會變更它。請使用「同步並刪除非託管模組」進行替換。"
+  }
 }

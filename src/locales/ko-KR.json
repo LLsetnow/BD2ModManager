@@ -1,1655 +1,1661 @@
 {
-    "whatsNew": {
-        "title": "새로운 기능",
-        "versionLabel": "버전",
-        "changelog": "변경 사항",
-        "allReleases": "모든 릴리스",
-        "release4315": {
-            "title": "더 안전해진 모드 가져오기와 플러그인 설치",
-            "description": "모드 가져오기에 실패해도 기존 파일이 유지됩니다. 플러그인 설치 또는 삭제에 실패하면 기존 파일과 설치 기록 복구를 시도합니다.",
-            "channels": "PC2를 감지할 수 있으며 PC, PC2, GPG의 설치 경로를 더 정확하게 구분합니다.",
-            "verification": "BrownDustX를 온라인으로 직접 설치하거나 자동으로 업데이트할 때 서명과 버전을 모두 확인합니다.",
-            "interfaceChanges": "스킨 선택 화면을 개선하고 자주 쓰는 버튼, 대화 상자와 오류 메시지의 표시 방식을 통일했습니다."
-        },
-        "release4314": {
-            "title": "업데이터 및 스킨 선택 수정",
-            "description": "스킨 매핑을 꺼도 선택한 스킨을 유지하며, 게임 클라이언트 확인 및 BD2ModPreview 다운로드 안정성을 개선했습니다.",
-            "clientCheck": "설치된 유효 채널을 자동으로 선택하고 폴더 누락 오류를 구분해 안내 메시지를 표시합니다.",
-            "modPreview": "BD2ModPreview 다운로드가 Windows 시스템/PAC 프록시와 단일 스트림 폴백을 지원하며, 로컬 .exe/.zip 파일 선택 및 드래그 설치를 허용합니다."
-        },
-        "release4313": {
-            "title": "플러그인 관리",
-            "description": "모드 로더 카드에서 플러그인, 설정 화면 및 데이터 업데이트를 함께 확인합니다.",
-            "skins": "스킨 매핑 21개를 지원하며 기존 선택과 로비 애니메이션 설정을 유지합니다.",
-            "settings": "실험실 탭과 이전 버전 가져오기 메뉴를 삭제했습니다."
-        },
-        "release4312": {
-            "title": "실비아 홍련",
-            "description": "검후 실비아에 홍련 스킨을 추가했습니다. 기본 외형은 유지됩니다.",
-            "owned": "스킨 플러그인 0.1.4에서는 보유 스킨을 게임에서 관리하여 초상화에 흰 사각형이 나타나는 문제를 해결했습니다."
-        },
-        "release4311": {
-            "cacheTitle": "공유 캐시 위치 변경",
-            "cacheDescription": "게임 업데이트 설정에서 공유 캐시를 옮길 수 있습니다. 기본 위치는 게임 설치 폴더의 상위 폴더입니다. 다른 드라이브로 이동하면 복사본을 검증하고 백업을 보관합니다.",
-            "dating": "여러 부분으로 구성된 데이트 모드를 세트로 관리합니다. 스마트 활성화는 불완전한 세트를 건너뜁니다."
-        },
-        "release4310": {
-            "game24112Title": "게임 2.41.12 대응: 신규 데이트 대상 및 프레스티지 스킨 2종 추가",
-            "game24112Description": "내장 데이트 목록에 24번(엘레니르 · 섀도우 버니, 061103)을 추가하고 2.41.12 신규 프레스티지 스킨 2종(004202 → 004292, 068002 → 068092)을 보완하여 총 24개 데이트와 19개 스킨 매핑을 지원합니다.",
-            "datingAndSkinsBackfill": "기존 데이트 및 스킨 매핑 설정에 신규 내장 항목이 자동 추가되며 저장된 토글과 선택은 유지됩니다.",
-            "pluginCompat": "데이트 플러그인 v0.5.6(구형 모드 _v3/_v2 애니메이션 자동 폴백), 스킨 플러그인 v0.1.3, BrownDustX v2.41.12.1과 호환됩니다.",
-            "devLaunchAndPortable": "Windows 실행 스크립트와 포터블 빌드 설정을 개선하여 프론트엔드 리소스가 안정적으로 포함되도록 했습니다."
-        },
-        "release439": {
-            "smartEnableTitle": "캐릭터 탭에 '스마트 모두 활성화' 추가",
-            "smartEnableDescription": "필터 숨기기 왼쪽에 '스마트 모두 활성화' 버튼을 추가했습니다. 이미 활성화된 슬롯은 유지하고, 비어 있는 슬롯마다 충돌 없이 사용 가능한 모드 1개를 자동으로 활성화합니다.",
-            "skinMappingLiberta": "기본 스킨 매핑에 리베르타(온천 관리인 → 쾌락 추구자, 003802 → 003892)를 추가하고 기존 설정에 자동으로 보완되도록 했습니다.",
-            "skinEnableAll": "스킨 매핑 탭에 개수 표시와 '모두 활성화' 버튼을 추가했습니다.",
-            "multiModFilter": "캐릭터 추가 필터에 '선택할 다중 모드 슬롯이 있는 캐릭터만 표시' 옵션을 추가했습니다."
-        },
-        "release438": {
-            "pluginManagementTitle": "통합 GitHub 플러그인 설치 및 자동 업데이트",
-            "pluginManagementDescription": "BrownDustX, 데이트 상호작용, 코스튬 스킨, BD2ModPreview, BD Modder의 GitHub 설치·수동 업데이트 확인·제거 방식을 통합하고 자동 업데이트 스위치를 설정 → 업데이트에 모았습니다.",
-            "datingCleanup": "데이트 상호작용에서 더 이상 사용하지 않는 P 진입 설정을 제거하고 캐릭터 카드를 개선하며 자동 저장으로 전환했습니다.",
-            "skinModConfig": "스킨 매핑 카드를 개편하고 각 매핑 카드에서 대상 캐릭터 모드를 바로 설정할 수 있게 했습니다.",
-            "settingsAndSidebar": "모든 설정 탭의 레이아웃과 글꼴 스타일을 통일하고 사이드바 게임 실행 버튼 위에 모드 동기화/동기화 해제 버튼을 추가했습니다."
-        },
-        "release437": {
-            "modderTitle": "BD Modder로 편집",
-            "modderDescription": "모드 로더에서 BD Modder를 설치하고 사이드바에서 실행할 수 있습니다.",
-            "previewHandoff": "Mod Preview의 레이어 옆 버튼으로 현재 Spine 에셋을 BD Modder에서 열 수 있습니다. 공식 에셋은 편집용 사본으로 엽니다.",
-            "pluginStatus": "게임 플러그인 업데이트 상태와 알림을 개선했습니다."
-        },
-        "release436": {
-            "game24015Title": "BrownDust2 2.40.15 콘텐츠 및 플러그인 대응",
-            "game24015Description": "2.40.15 카탈로그(0.0.35 / 2026.12.03.1)와 신규 스킨 매핑(003604 → 003694, 067502 → 067592)을 동기화하여 내장 매핑을 16개로 확장했습니다(BD2CostumeSkins 0.1.2). 23번째 데이트 장면 illust_dating23을 추가하고, BD2PreviewInteractions를 0.5.3으로 업데이트하여 2.40.15 기본 데이트 보상 훅에 대응했습니다.",
-            "fixedSkinsTitle": "고정 내장 스킨 매핑 및 자동 동기화",
-            "fixedSkinsDescription": "BD2CostumeSkins 매핑 목록을 앱 내장 고정 데이터로 전환하여 시작, 플러그인 동기화 및 페이지 로드 시 자동 동기화하되, 전체 스위치·개별 활성화·선택된 스킨(게임 내 Skin 버튼 변경 포함)은 그대로 유지합니다. 스킨 매핑 페이지에서 임의 추가·삭제·이름 변경 컨트롤을 제거했습니다.",
-            "browndustxGithubInstall": "모드 로더에서 GitHub Releases(LLsetnow/BrownDustX)를 통해 BrownDustX를 직접 다운로드하고 설치할 수 있습니다.",
-            "datingBackfill": "캐릭터 카탈로그 로드 시 코스튬 항목의 dating_id로 누락된 최상위 dating 항목을 자동 보완합니다.",
-            "skinCardHighlight": "캐릭터 상세에서 스킨 매핑으로 이동하면 해당하는 내장 매핑 카드로 자동 스크롤하고 강조 표시합니다.",
-            "whatsNewUpdated": "앱 내 '새로운 기능' 창에 4.3.2부터 4.3.6까지의 변경 내역을 추가했습니다."
-        },
-        "release435": {
-            "removeSponsorLocks": "관리자와 미리보기 도구에서 후원 안내, 머신 ID 확인 및 활성화 제한을 제거했습니다. 데이트 상호작용은 설정된 에셋 라이브러리의 audio/dating에서 장면 JSON을 직접 불러옵니다.",
-            "modLoaderCleanup": "모드 로더의 실험적 위험 경고를 제거하고, 스킨 매핑 및 데이트 상호작용 페이지에 플러그인 상태를 표시하며 자동으로 업데이트하도록 개선했습니다.",
-            "previewUpgrade": "번들된 BD2ModPreview를 1.0.9로 업데이트했습니다."
-        },
-        "release434": {
-            "catalogSync": "시작 시 설치된 게임 버전과 일치하는 게임 에셋 카탈로그 JSON을 독립적으로 확인하고 SHA-256 검증 후 로컬 라이브러리에 저장합니다.",
-            "sharedAssetLibrary": "BD2ModPreview 1.0.8과 캐릭터·일러스트·스킬·데이트·배경 카탈로그를 공유합니다.",
-            "interactionsPlugin": "내장 BD2PreviewInteractions 플러그인을 0.5.2로 업데이트했습니다."
-        },
-        "release433": {
-            "autoUpdatePlugins": "게임이 종료된 상태에서 데이트 상호작용 및 의상 스킨 플러그인을 자동으로 설치하고 업데이트합니다.",
-            "previewSidebar": "'공식 리소스'에서 BD2ModPreview를 열 때 사이드바를 표시합니다.",
-            "modDefaults": "모드 관리의 하위 폴더 검색과 자동 동기화를 기본으로 활성화했습니다.",
-            "updaterChain": "4.3.3부터 앱 내 자동 업데이트를 지원하는 새로운 서명 업데이트 체인을 적용했습니다."
-        },
-        "release432": {
-            "skinsAndDating": "스킨 매핑 및 로컬 데이트 상호작용 관리 페이지와 내장 BepInEx 플러그인(BD2CostumeSkins, Spine 4.2 대응 BD2PreviewInteractions 0.5.1)을 통합했습니다.",
-            "officialResourcesEntry": "사이드바에 '공식 리소스'를 추가하고 모드 로더에 내장 플러그인 상태 표시를 추가했습니다.",
-            "firstLaunchSetup": "최초 실행 시 게임 폴더 및 로더 설정 안내를 추가하고 기본 에셋 라이브러리를 실행 파일 옆 asset 폴더로 지정했습니다."
-        },
-        "release430": {
-            "modShortcuts": "모드 단축키 추가: Space로 선택한 모드 활성화 또는 비활성화, Delete로 삭제, P로 모드 하나 미리보기, Ctrl+R로 모드 목록 새로고침을 할 수 있습니다.",
-            "separateNotifications": "알림 하나를 닫거나 자동으로 사라질 때 다른 알림도 함께 사라지는 문제를 수정했습니다.",
-            "gameDataNotification": "이제 데이터 또는 누락된 이미지를 다운로드한 경우에만 게임 데이터 업데이트 알림이 표시됩니다.",
-            "characterFilters": "캐릭터 필터, 정렬 순서, 보기 방식, 필터 패널 표시 상태를 기억합니다. 적용된 필터를 개별적으로 해제하거나 모두 지울 수 있습니다.",
-            "unmanagedNotice": "관리되지 않는 모드에 대한 설명과 삭제 안내를 제공하는 닫을 수 있는 알림을 추가했습니다.",
-            "previewDownloads": "이제 BD2ModPreview 다운로드를 설치 전에 검증합니다. 다운로드가 중단되어도 설치된 미리보기 프로그램은 교체되지 않습니다.",
-            "updateSettings": "업데이트 설정을 개선하여 BD2ModManager와 BD2ModPreview의 버전 및 업데이트 상태를 표시합니다.",
-            "updateChannels": "설정에서 안정 버전과 베타 버전 업데이트를 선택할 수 있습니다.",
-            "renameDisplayName": "모드 이름을 변경할 때 이름만 표시하고 스테이징 하위 폴더는 유지합니다.",
-            "stagingProtection": "동기화 중 스테이징 폴더나 내부 폴더가 삭제되지 않도록 보호 기능을 추가했습니다.",
-            "multipartDating": "여러 부분으로 나뉜 데이팅 모드의 충돌 감지를 수정했습니다.",
-            "modSizeLimit": "설치 시 100 MB를 초과하는 모드는 거부됩니다.",
-            "compareMods": "캐릭터 창에 모드를 나란히 미리 볼 수 있는 “모두 비교”를 추가했습니다.",
-            "characterTypeTabs": "캐릭터 창에 스탠딩, 컷씬, 데이팅 탭을 추가했습니다.",
-            "previewModToggle": "매니저에 연결하면 BD2ModPreview에서 직접 모드를 활성화하거나 비활성화할 수 있습니다.",
-            "autoSyncDelay": "설정에 자동 동기화 지연 시간 조절 기능을 추가했습니다.",
-            "removeMissingProfileMods": "선택한 프로필에서 존재하지 않는 모드 항목을 정리하는 “누락된 항목 제거” 버튼을 추가했습니다(이슈 #91, {'@'}SuuKomura 기여).",
-            "activeDownloads": "다운로드 진행 상황을 확인할 수 있는 진행 중인 다운로드 패널을 추가했습니다.",
-            "diskSpaceCheck": "동기화 전에 디스크 여유 공간을 확인하도록 했습니다.",
-            "modLoaderDiscord": "모드 로더 탭에 BrownDustX Discord 버튼을 추가했습니다.",
-            "notificationActions": "알림에 동작 버튼을 추가하고 알림 크기를 개선했습니다.",
-            "themeTransitions": "테마를 전환할 때 애니메이션을 추가했습니다.",
-            "managedMods": "동기화 시 매니저가 설치한 모드를 기록하고, 관리되지 않는 모드는 삭제를 선택하지 않는 한 유지합니다.",
-            "flatModFolders": "동기화된 모드는 이제 중첩된 하위 폴더 대신 BD2MM 안의 고유 폴더를 사용합니다.",
-            "syncProgress": "동기화 및 동기화 해제의 진행 상황, 알림, 오류 메시지를 개선했습니다.",
-            "syncResults": "일부 모드가 실패하거나 관리되지 않아 건너뛴 경우 동기화 결과에서 더 명확히 표시합니다.",
-            "logFilters": "로그 창에 수준 및 출처 필터, 프런트엔드 및 백엔드 로그, 복사·지우기·폴더 열기 기능을 추가했습니다.",
-            "releaseLogs": "이제 배포 버전에서도 로그 버튼을 사용할 수 있습니다.",
-            "deletionRetry": "모드 삭제 실패 시 상세 정보를 표시하고 각 모드를 개별적으로 다시 시도할 수 있습니다.",
-            "updateControls": "앱 업데이트 조작을 개선하고 업데이트 상태를 제목 표시줄로 옮겼습니다.",
-            "separateUpdateActions": "앱 업데이트를 다운로드와 설치로 나누어 실행할 수 있습니다.",
-            "groupedModErrors": "모드 오류를 하나의 태그로 묶어 표시합니다.",
-            "translatedErrors": "오류 메시지에 번역된 실패 원인을 표시합니다.",
-            "previewErrors": "모드 미리보기 실패 시 전체 오류를 표시합니다.",
-            "legacyProfiles": "이전 형식 프로필 가져오기와 관련 오류 메시지를 개선했습니다.",
-            "startupSettings": "앱이 나타나기 전에 저장된 설정을 불러옵니다.",
-            "modalLayouts": "모달과 확인 대화 상자의 배치를 개선했습니다.",
-            "notificationVisibility": "알림이 더 오래 표시되고 빈 공간의 클릭을 막지 않도록 개선했습니다.",
-            "folderMenuIcons": "폴더 메뉴 동작에 아이콘을 추가했습니다.",
-            "renamedProfileMods": "모드 이름을 바꾼 뒤 프로필이 갱신되지 않는 문제를 수정했습니다.",
-            "checkboxToggle": "체크박스가 가끔 두 번 전환되는 문제를 수정했습니다.",
-            "nestedDirectories": "스테이징 폴더와 게임 모드 폴더가 겹치는 경로를 허용하던 문제를 수정했습니다.",
-            "sourceLinks": "모드 내부의 심볼릭 링크와 정션이 동기화 또는 설치 중 문제를 일으키는 현상을 수정했습니다.",
-            "discoveryFailures": "모드 검색에 실패하거나 게임 모드 폴더를 읽을 수 없어도 동기화가 계속되는 문제를 수정했습니다.",
-            "partialCopies": "교체 실패 후 불완전한 모드 복사본이 남는 문제를 수정했습니다.",
-            "replacementRemoval": "기존 모드 폴더를 삭제하지 못해도 새 폴더를 설치하던 문제를 수정했습니다.",
-            "syncDeadlock": "동기화 필요 여부를 확인할 때 교착 상태가 발생하는 문제를 수정했습니다.",
-            "syncListeners": "작업 시작 시 동기화 이벤트가 가끔 누락되는 문제를 수정했습니다.",
-            "pendingAutoSync": "수동 동기화 또는 동기화 해제 후 대기 중인 자동 동기화가 실행되는 문제를 수정했습니다.",
-            "syncCloseProtection": "동기화 중 앱을 닫거나 업데이트를 설치할 수 있던 문제를 수정했습니다.",
-            "responsiveUpdates": "BD2ModPreview 또는 제작자 정보 업데이트 중 앱이 응답하지 않는 문제를 수정했습니다.",
-            "repeatedUpdateChecks": "업데이트 확인 중 업데이트 버튼을 반복해서 누를 수 있던 문제를 수정했습니다.",
-            "failedUpdateIndicator": "앱 업데이트 실패 후 제목 표시줄에 빈 표시가 남는 문제를 수정했습니다.",
-            "frontendRequests": "배포 버전에서 GitHub와 제 API로 보내는 요청을 수정했습니다.",
-            "characterAssets": "누락된 캐릭터 스킬 이미지와 잘못된 스탠딩 및 컷신 제공 여부를 수정했습니다.",
-            "standingPreviews": "Nekyndalia와 Tyr의 스탠딩 미리보기를 수정했습니다.",
-            "contributorTooltip": "기여자 툴팁 위치를 수정했습니다.",
-            "sidebarHeader": "사이드바 헤더가 줄어드는 문제를 수정했습니다.",
-            "scrollbarCorner": "스크롤바 모서리가 하얗게 표시되는 문제를 수정했습니다.",
-            "modLoaderName": "BrownDustX 탭 이름을 “모드 로더”로 변경했습니다.",
-            "removedDiscovery": "모드 찾기 기능을 제거했습니다.",
-            "syncTitle": "모드 동기화 개선",
-            "syncDescription": "이제 동기화는 BD2ModManager가 설치한 모드를 기록하고 추가, 교체 또는 제거가 필요한지 확인합니다. 변경되지 않은 모드는 그대로 유지됩니다.",
-            "syncManagedTitle": "관리되는 모드",
-            "syncManaged": "설치되어 있고 관리자의 매니페스트에 기록된 모드입니다. 예를 들어 관리되는 모드를 비활성화하면 다음 동기화에서 게임에 설치된 복사본이 제거됩니다. 스테이징 파일은 그대로 남습니다.",
-            "syncUnmanagedTitle": "관리되지 않는 모드",
-            "syncUnmanaged": "게임 폴더에 있지만 매니페스트에는 기록되지 않은 모드입니다. 일반 동기화는 이 모드를 변경하지 않습니다. 수동으로 설치했거나 매니페스트를 삭제한 경우 발생할 수 있습니다.",
-            "syncReinstallTitle": "동기화 및 관리되지 않는 모드 제거",
-            "syncReinstall": "“동기화 및 관리되지 않는 모드 제거”는 관리자가 찾은 관리되지 않는 모드를 제거합니다. 활성화된 정상 스테이징 모드의 대상 위치에 관리되지 않는 복사본이 있으면 제거 후 다시 설치하고 매니페스트에 추가합니다. 활성화된 스테이징 복사본이 없는 관리되지 않는 모드는 제거되므로, 유지할 파일은 이 옵션을 사용하기 전에 보관하세요.",
-            "syncFoldersTitle": "설치 폴더 이름",
-            "syncFolders": "설치 폴더는 이제 스테이징 하위 폴더 구조를 복제하는 대신 BD2MM 안에서 ModName_123abc 같은 이름을 사용합니다. 모드 정리와 편집은 계속 스테이징에서 하세요. 설치된 폴더의 이름을 바꿀 필요는 없습니다.",
-            "previewTitle": "모드를 나란히 비교",
-            "previewDescription": "같은 캐릭터의 여러 모드를 열어 BD2ModPreview에서 비교할 수 있습니다."
-        }
+  "whatsNew": {
+    "title": "새로운 기능",
+    "versionLabel": "버전",
+    "changelog": "변경 사항",
+    "allReleases": "모든 릴리스",
+    "release4316": {
+      "title": "게임 2.42.10 카탈로그 및 연동 플러그인 업데이트",
+      "description": "게임 2.42.10 캐릭터 카탈로그와 기본 스킨 매핑을 동기화하고 최신 플러그인 및 프리뷰어에 맞췄습니다.",
+      "catalogAndSkins": "내장 캐릭터 카탈로그를 v0.0.37(2.42.10 신규 코스튬 및 네브리스 데이트 업데이트)로 갱신하고 기본 스킨 매핑 22건 검증을 동기화했습니다.",
+      "pluginsAndPreview": "BrownDustX 2.42.10, BD2PreviewInteractions 0.5.9, BD2CostumeSkins 0.2.3, BD2ModPreview 1.0.21과 함께 동작합니다."
     },
-    "common": {
-        "pageUnavailable": "아직 사용할 수 없는 페이지입니다.",
+    "release4315": {
+      "title": "더 안전해진 모드 가져오기와 플러그인 설치",
+      "description": "모드 가져오기에 실패해도 기존 파일이 유지됩니다. 플러그인 설치 또는 삭제에 실패하면 기존 파일과 설치 기록 복구를 시도합니다.",
+      "channels": "PC2를 감지할 수 있으며 PC, PC2, GPG의 설치 경로를 더 정확하게 구분합니다.",
+      "verification": "BrownDustX를 온라인으로 직접 설치하거나 자동으로 업데이트할 때 서명과 버전을 모두 확인합니다.",
+      "interfaceChanges": "스킨 선택 화면을 개선하고 자주 쓰는 버튼, 대화 상자와 오류 메시지의 표시 방식을 통일했습니다."
+    },
+    "release4314": {
+      "title": "업데이터 및 스킨 선택 수정",
+      "description": "스킨 매핑을 꺼도 선택한 스킨을 유지하며, 게임 클라이언트 확인 및 BD2ModPreview 다운로드 안정성을 개선했습니다.",
+      "clientCheck": "설치된 유효 채널을 자동으로 선택하고 폴더 누락 오류를 구분해 안내 메시지를 표시합니다.",
+      "modPreview": "BD2ModPreview 다운로드가 Windows 시스템/PAC 프록시와 단일 스트림 폴백을 지원하며, 로컬 .exe/.zip 파일 선택 및 드래그 설치를 허용합니다."
+    },
+    "release4313": {
+      "title": "플러그인 관리",
+      "description": "모드 로더 카드에서 플러그인, 설정 화면 및 데이터 업데이트를 함께 확인합니다.",
+      "skins": "스킨 매핑 21개를 지원하며 기존 선택과 로비 애니메이션 설정을 유지합니다.",
+      "settings": "실험실 탭과 이전 버전 가져오기 메뉴를 삭제했습니다."
+    },
+    "release4312": {
+      "title": "실비아 홍련",
+      "description": "검후 실비아에 홍련 스킨을 추가했습니다. 기본 외형은 유지됩니다.",
+      "owned": "스킨 플러그인 0.1.4에서는 보유 스킨을 게임에서 관리하여 초상화에 흰 사각형이 나타나는 문제를 해결했습니다."
+    },
+    "release4311": {
+      "cacheTitle": "공유 캐시 위치 변경",
+      "cacheDescription": "게임 업데이트 설정에서 공유 캐시를 옮길 수 있습니다. 기본 위치는 게임 설치 폴더의 상위 폴더입니다. 다른 드라이브로 이동하면 복사본을 검증하고 백업을 보관합니다.",
+      "dating": "여러 부분으로 구성된 데이트 모드를 세트로 관리합니다. 스마트 활성화는 불완전한 세트를 건너뜁니다."
+    },
+    "release4310": {
+      "game24112Title": "게임 2.41.12 대응: 신규 데이트 대상 및 프레스티지 스킨 2종 추가",
+      "game24112Description": "내장 데이트 목록에 24번(엘레니르 · 섀도우 버니, 061103)을 추가하고 2.41.12 신규 프레스티지 스킨 2종(004202 → 004292, 068002 → 068092)을 보완하여 총 24개 데이트와 19개 스킨 매핑을 지원합니다.",
+      "datingAndSkinsBackfill": "기존 데이트 및 스킨 매핑 설정에 신규 내장 항목이 자동 추가되며 저장된 토글과 선택은 유지됩니다.",
+      "pluginCompat": "데이트 플러그인 v0.5.6(구형 모드 _v3/_v2 애니메이션 자동 폴백), 스킨 플러그인 v0.1.3, BrownDustX v2.41.12.1과 호환됩니다.",
+      "devLaunchAndPortable": "Windows 실행 스크립트와 포터블 빌드 설정을 개선하여 프론트엔드 리소스가 안정적으로 포함되도록 했습니다."
+    },
+    "release439": {
+      "smartEnableTitle": "캐릭터 탭에 '스마트 모두 활성화' 추가",
+      "smartEnableDescription": "필터 숨기기 왼쪽에 '스마트 모두 활성화' 버튼을 추가했습니다. 이미 활성화된 슬롯은 유지하고, 비어 있는 슬롯마다 충돌 없이 사용 가능한 모드 1개를 자동으로 활성화합니다.",
+      "skinMappingLiberta": "기본 스킨 매핑에 리베르타(온천 관리인 → 쾌락 추구자, 003802 → 003892)를 추가하고 기존 설정에 자동으로 보완되도록 했습니다.",
+      "skinEnableAll": "스킨 매핑 탭에 개수 표시와 '모두 활성화' 버튼을 추가했습니다.",
+      "multiModFilter": "캐릭터 추가 필터에 '선택할 다중 모드 슬롯이 있는 캐릭터만 표시' 옵션을 추가했습니다."
+    },
+    "release438": {
+      "pluginManagementTitle": "통합 GitHub 플러그인 설치 및 자동 업데이트",
+      "pluginManagementDescription": "BrownDustX, 데이트 상호작용, 코스튬 스킨, BD2ModPreview, BD Modder의 GitHub 설치·수동 업데이트 확인·제거 방식을 통합하고 자동 업데이트 스위치를 설정 → 업데이트에 모았습니다.",
+      "datingCleanup": "데이트 상호작용에서 더 이상 사용하지 않는 P 진입 설정을 제거하고 캐릭터 카드를 개선하며 자동 저장으로 전환했습니다.",
+      "skinModConfig": "스킨 매핑 카드를 개편하고 각 매핑 카드에서 대상 캐릭터 모드를 바로 설정할 수 있게 했습니다.",
+      "settingsAndSidebar": "모든 설정 탭의 레이아웃과 글꼴 스타일을 통일하고 사이드바 게임 실행 버튼 위에 모드 동기화/동기화 해제 버튼을 추가했습니다."
+    },
+    "release437": {
+      "modderTitle": "BD Modder로 편집",
+      "modderDescription": "모드 로더에서 BD Modder를 설치하고 사이드바에서 실행할 수 있습니다.",
+      "previewHandoff": "Mod Preview의 레이어 옆 버튼으로 현재 Spine 에셋을 BD Modder에서 열 수 있습니다. 공식 에셋은 편집용 사본으로 엽니다.",
+      "pluginStatus": "게임 플러그인 업데이트 상태와 알림을 개선했습니다."
+    },
+    "release436": {
+      "game24015Title": "BrownDust2 2.40.15 콘텐츠 및 플러그인 대응",
+      "game24015Description": "2.40.15 카탈로그(0.0.35 / 2026.12.03.1)와 신규 스킨 매핑(003604 → 003694, 067502 → 067592)을 동기화하여 내장 매핑을 16개로 확장했습니다(BD2CostumeSkins 0.1.2). 23번째 데이트 장면 illust_dating23을 추가하고, BD2PreviewInteractions를 0.5.3으로 업데이트하여 2.40.15 기본 데이트 보상 훅에 대응했습니다.",
+      "fixedSkinsTitle": "고정 내장 스킨 매핑 및 자동 동기화",
+      "fixedSkinsDescription": "BD2CostumeSkins 매핑 목록을 앱 내장 고정 데이터로 전환하여 시작, 플러그인 동기화 및 페이지 로드 시 자동 동기화하되, 전체 스위치·개별 활성화·선택된 스킨(게임 내 Skin 버튼 변경 포함)은 그대로 유지합니다. 스킨 매핑 페이지에서 임의 추가·삭제·이름 변경 컨트롤을 제거했습니다.",
+      "browndustxGithubInstall": "모드 로더에서 GitHub Releases(LLsetnow/BrownDustX)를 통해 BrownDustX를 직접 다운로드하고 설치할 수 있습니다.",
+      "datingBackfill": "캐릭터 카탈로그 로드 시 코스튬 항목의 dating_id로 누락된 최상위 dating 항목을 자동 보완합니다.",
+      "skinCardHighlight": "캐릭터 상세에서 스킨 매핑으로 이동하면 해당하는 내장 매핑 카드로 자동 스크롤하고 강조 표시합니다.",
+      "whatsNewUpdated": "앱 내 '새로운 기능' 창에 4.3.2부터 4.3.6까지의 변경 내역을 추가했습니다."
+    },
+    "release435": {
+      "removeSponsorLocks": "관리자와 미리보기 도구에서 후원 안내, 머신 ID 확인 및 활성화 제한을 제거했습니다. 데이트 상호작용은 설정된 에셋 라이브러리의 audio/dating에서 장면 JSON을 직접 불러옵니다.",
+      "modLoaderCleanup": "모드 로더의 실험적 위험 경고를 제거하고, 스킨 매핑 및 데이트 상호작용 페이지에 플러그인 상태를 표시하며 자동으로 업데이트하도록 개선했습니다.",
+      "previewUpgrade": "번들된 BD2ModPreview를 1.0.9로 업데이트했습니다."
+    },
+    "release434": {
+      "catalogSync": "시작 시 설치된 게임 버전과 일치하는 게임 에셋 카탈로그 JSON을 독립적으로 확인하고 SHA-256 검증 후 로컬 라이브러리에 저장합니다.",
+      "sharedAssetLibrary": "BD2ModPreview 1.0.8과 캐릭터·일러스트·스킬·데이트·배경 카탈로그를 공유합니다.",
+      "interactionsPlugin": "내장 BD2PreviewInteractions 플러그인을 0.5.2로 업데이트했습니다."
+    },
+    "release433": {
+      "autoUpdatePlugins": "게임이 종료된 상태에서 데이트 상호작용 및 의상 스킨 플러그인을 자동으로 설치하고 업데이트합니다.",
+      "previewSidebar": "'공식 리소스'에서 BD2ModPreview를 열 때 사이드바를 표시합니다.",
+      "modDefaults": "모드 관리의 하위 폴더 검색과 자동 동기화를 기본으로 활성화했습니다.",
+      "updaterChain": "4.3.3부터 앱 내 자동 업데이트를 지원하는 새로운 서명 업데이트 체인을 적용했습니다."
+    },
+    "release432": {
+      "skinsAndDating": "스킨 매핑 및 로컬 데이트 상호작용 관리 페이지와 내장 BepInEx 플러그인(BD2CostumeSkins, Spine 4.2 대응 BD2PreviewInteractions 0.5.1)을 통합했습니다.",
+      "officialResourcesEntry": "사이드바에 '공식 리소스'를 추가하고 모드 로더에 내장 플러그인 상태 표시를 추가했습니다.",
+      "firstLaunchSetup": "최초 실행 시 게임 폴더 및 로더 설정 안내를 추가하고 기본 에셋 라이브러리를 실행 파일 옆 asset 폴더로 지정했습니다."
+    },
+    "release430": {
+      "modShortcuts": "모드 단축키 추가: Space로 선택한 모드 활성화 또는 비활성화, Delete로 삭제, P로 모드 하나 미리보기, Ctrl+R로 모드 목록 새로고침을 할 수 있습니다.",
+      "separateNotifications": "알림 하나를 닫거나 자동으로 사라질 때 다른 알림도 함께 사라지는 문제를 수정했습니다.",
+      "gameDataNotification": "이제 데이터 또는 누락된 이미지를 다운로드한 경우에만 게임 데이터 업데이트 알림이 표시됩니다.",
+      "characterFilters": "캐릭터 필터, 정렬 순서, 보기 방식, 필터 패널 표시 상태를 기억합니다. 적용된 필터를 개별적으로 해제하거나 모두 지울 수 있습니다.",
+      "unmanagedNotice": "관리되지 않는 모드에 대한 설명과 삭제 안내를 제공하는 닫을 수 있는 알림을 추가했습니다.",
+      "previewDownloads": "이제 BD2ModPreview 다운로드를 설치 전에 검증합니다. 다운로드가 중단되어도 설치된 미리보기 프로그램은 교체되지 않습니다.",
+      "updateSettings": "업데이트 설정을 개선하여 BD2ModManager와 BD2ModPreview의 버전 및 업데이트 상태를 표시합니다.",
+      "updateChannels": "설정에서 안정 버전과 베타 버전 업데이트를 선택할 수 있습니다.",
+      "renameDisplayName": "모드 이름을 변경할 때 이름만 표시하고 스테이징 하위 폴더는 유지합니다.",
+      "stagingProtection": "동기화 중 스테이징 폴더나 내부 폴더가 삭제되지 않도록 보호 기능을 추가했습니다.",
+      "multipartDating": "여러 부분으로 나뉜 데이팅 모드의 충돌 감지를 수정했습니다.",
+      "modSizeLimit": "설치 시 100 MB를 초과하는 모드는 거부됩니다.",
+      "compareMods": "캐릭터 창에 모드를 나란히 미리 볼 수 있는 “모두 비교”를 추가했습니다.",
+      "characterTypeTabs": "캐릭터 창에 스탠딩, 컷씬, 데이팅 탭을 추가했습니다.",
+      "previewModToggle": "매니저에 연결하면 BD2ModPreview에서 직접 모드를 활성화하거나 비활성화할 수 있습니다.",
+      "autoSyncDelay": "설정에 자동 동기화 지연 시간 조절 기능을 추가했습니다.",
+      "removeMissingProfileMods": "선택한 프로필에서 존재하지 않는 모드 항목을 정리하는 “누락된 항목 제거” 버튼을 추가했습니다(이슈 #91, {'@'}SuuKomura 기여).",
+      "activeDownloads": "다운로드 진행 상황을 확인할 수 있는 진행 중인 다운로드 패널을 추가했습니다.",
+      "diskSpaceCheck": "동기화 전에 디스크 여유 공간을 확인하도록 했습니다.",
+      "modLoaderDiscord": "모드 로더 탭에 BrownDustX Discord 버튼을 추가했습니다.",
+      "notificationActions": "알림에 동작 버튼을 추가하고 알림 크기를 개선했습니다.",
+      "themeTransitions": "테마를 전환할 때 애니메이션을 추가했습니다.",
+      "managedMods": "동기화 시 매니저가 설치한 모드를 기록하고, 관리되지 않는 모드는 삭제를 선택하지 않는 한 유지합니다.",
+      "flatModFolders": "동기화된 모드는 이제 중첩된 하위 폴더 대신 BD2MM 안의 고유 폴더를 사용합니다.",
+      "syncProgress": "동기화 및 동기화 해제의 진행 상황, 알림, 오류 메시지를 개선했습니다.",
+      "syncResults": "일부 모드가 실패하거나 관리되지 않아 건너뛴 경우 동기화 결과에서 더 명확히 표시합니다.",
+      "logFilters": "로그 창에 수준 및 출처 필터, 프런트엔드 및 백엔드 로그, 복사·지우기·폴더 열기 기능을 추가했습니다.",
+      "releaseLogs": "이제 배포 버전에서도 로그 버튼을 사용할 수 있습니다.",
+      "deletionRetry": "모드 삭제 실패 시 상세 정보를 표시하고 각 모드를 개별적으로 다시 시도할 수 있습니다.",
+      "updateControls": "앱 업데이트 조작을 개선하고 업데이트 상태를 제목 표시줄로 옮겼습니다.",
+      "separateUpdateActions": "앱 업데이트를 다운로드와 설치로 나누어 실행할 수 있습니다.",
+      "groupedModErrors": "모드 오류를 하나의 태그로 묶어 표시합니다.",
+      "translatedErrors": "오류 메시지에 번역된 실패 원인을 표시합니다.",
+      "previewErrors": "모드 미리보기 실패 시 전체 오류를 표시합니다.",
+      "legacyProfiles": "이전 형식 프로필 가져오기와 관련 오류 메시지를 개선했습니다.",
+      "startupSettings": "앱이 나타나기 전에 저장된 설정을 불러옵니다.",
+      "modalLayouts": "모달과 확인 대화 상자의 배치를 개선했습니다.",
+      "notificationVisibility": "알림이 더 오래 표시되고 빈 공간의 클릭을 막지 않도록 개선했습니다.",
+      "folderMenuIcons": "폴더 메뉴 동작에 아이콘을 추가했습니다.",
+      "renamedProfileMods": "모드 이름을 바꾼 뒤 프로필이 갱신되지 않는 문제를 수정했습니다.",
+      "checkboxToggle": "체크박스가 가끔 두 번 전환되는 문제를 수정했습니다.",
+      "nestedDirectories": "스테이징 폴더와 게임 모드 폴더가 겹치는 경로를 허용하던 문제를 수정했습니다.",
+      "sourceLinks": "모드 내부의 심볼릭 링크와 정션이 동기화 또는 설치 중 문제를 일으키는 현상을 수정했습니다.",
+      "discoveryFailures": "모드 검색에 실패하거나 게임 모드 폴더를 읽을 수 없어도 동기화가 계속되는 문제를 수정했습니다.",
+      "partialCopies": "교체 실패 후 불완전한 모드 복사본이 남는 문제를 수정했습니다.",
+      "replacementRemoval": "기존 모드 폴더를 삭제하지 못해도 새 폴더를 설치하던 문제를 수정했습니다.",
+      "syncDeadlock": "동기화 필요 여부를 확인할 때 교착 상태가 발생하는 문제를 수정했습니다.",
+      "syncListeners": "작업 시작 시 동기화 이벤트가 가끔 누락되는 문제를 수정했습니다.",
+      "pendingAutoSync": "수동 동기화 또는 동기화 해제 후 대기 중인 자동 동기화가 실행되는 문제를 수정했습니다.",
+      "syncCloseProtection": "동기화 중 앱을 닫거나 업데이트를 설치할 수 있던 문제를 수정했습니다.",
+      "responsiveUpdates": "BD2ModPreview 또는 제작자 정보 업데이트 중 앱이 응답하지 않는 문제를 수정했습니다.",
+      "repeatedUpdateChecks": "업데이트 확인 중 업데이트 버튼을 반복해서 누를 수 있던 문제를 수정했습니다.",
+      "failedUpdateIndicator": "앱 업데이트 실패 후 제목 표시줄에 빈 표시가 남는 문제를 수정했습니다.",
+      "frontendRequests": "배포 버전에서 GitHub와 제 API로 보내는 요청을 수정했습니다.",
+      "characterAssets": "누락된 캐릭터 스킬 이미지와 잘못된 스탠딩 및 컷신 제공 여부를 수정했습니다.",
+      "standingPreviews": "Nekyndalia와 Tyr의 스탠딩 미리보기를 수정했습니다.",
+      "contributorTooltip": "기여자 툴팁 위치를 수정했습니다.",
+      "sidebarHeader": "사이드바 헤더가 줄어드는 문제를 수정했습니다.",
+      "scrollbarCorner": "스크롤바 모서리가 하얗게 표시되는 문제를 수정했습니다.",
+      "modLoaderName": "BrownDustX 탭 이름을 “모드 로더”로 변경했습니다.",
+      "removedDiscovery": "모드 찾기 기능을 제거했습니다.",
+      "syncTitle": "모드 동기화 개선",
+      "syncDescription": "이제 동기화는 BD2ModManager가 설치한 모드를 기록하고 추가, 교체 또는 제거가 필요한지 확인합니다. 변경되지 않은 모드는 그대로 유지됩니다.",
+      "syncManagedTitle": "관리되는 모드",
+      "syncManaged": "설치되어 있고 관리자의 매니페스트에 기록된 모드입니다. 예를 들어 관리되는 모드를 비활성화하면 다음 동기화에서 게임에 설치된 복사본이 제거됩니다. 스테이징 파일은 그대로 남습니다.",
+      "syncUnmanagedTitle": "관리되지 않는 모드",
+      "syncUnmanaged": "게임 폴더에 있지만 매니페스트에는 기록되지 않은 모드입니다. 일반 동기화는 이 모드를 변경하지 않습니다. 수동으로 설치했거나 매니페스트를 삭제한 경우 발생할 수 있습니다.",
+      "syncReinstallTitle": "동기화 및 관리되지 않는 모드 제거",
+      "syncReinstall": "“동기화 및 관리되지 않는 모드 제거”는 관리자가 찾은 관리되지 않는 모드를 제거합니다. 활성화된 정상 스테이징 모드의 대상 위치에 관리되지 않는 복사본이 있으면 제거 후 다시 설치하고 매니페스트에 추가합니다. 활성화된 스테이징 복사본이 없는 관리되지 않는 모드는 제거되므로, 유지할 파일은 이 옵션을 사용하기 전에 보관하세요.",
+      "syncFoldersTitle": "설치 폴더 이름",
+      "syncFolders": "설치 폴더는 이제 스테이징 하위 폴더 구조를 복제하는 대신 BD2MM 안에서 ModName_123abc 같은 이름을 사용합니다. 모드 정리와 편집은 계속 스테이징에서 하세요. 설치된 폴더의 이름을 바꿀 필요는 없습니다.",
+      "previewTitle": "모드를 나란히 비교",
+      "previewDescription": "같은 캐릭터의 여러 모드를 열어 BD2ModPreview에서 비교할 수 있습니다."
+    }
+  },
+  "common": {
+    "pageUnavailable": "아직 사용할 수 없는 페이지입니다.",
+    "actions": {
+      "clearInput": "입력 지우기",
+      "more": "추가 작업",
+      "openFolder": "폴더 열기",
+      "gridView": "그리드 보기",
+      "listView": "목록 보기",
+      "refreshMods": "모드 새로고침",
+      "cancel": "취소",
+      "close": "닫기",
+      "refresh": "새로고침",
+      "continue": "계속",
+      "browse": "찾아보기",
+      "save": "저장",
+      "delete": "삭제",
+      "add": "추가",
+      "enableAll": "모두 활성화",
+      "disableAll": "모두 비활성화",
+      "saveSettings": "설정 저장",
+      "rescan": "다시 검색",
+      "choose": "{label} 선택"
+    },
+    "modTypes": {
+      "cutscene": "컷씬",
+      "standing": "스탠딩",
+      "scene": "씬",
+      "dating": "데이팅",
+      "npc": "NPC",
+      "minigame": "미니게임"
+    },
+    "messages": {
+      "selectEmptyState": "여기에는 아무것도 없습니다..."
+    },
+    "error": "오류",
+    "status": {
+      "enabled": "활성화됨",
+      "disabled": "비활성화됨",
+      "saving": "저장 중…",
+      "autoSaved": "자동 저장됨"
+    },
+    "plugin": {
+      "current": "현재 버전 설치됨",
+      "gameRunning": "플러그인을 설치하거나 업데이트하려면 게임을 종료하세요.",
+      "updateAvailable": "업데이트 가능",
+      "notInstalled": "설치되지 않음"
+    },
+    "editableSelect": {
+      "placeholder": "{label} ID / 이름을 입력하거나 목록에서 선택",
+      "empty": "일치하는 항목이 없습니다. 목록의 ID 또는 이름을 입력하세요."
+    },
+    "seconds": "초"
+  },
+  "app": {
+    "confirmations": {
+      "exit": {
+        "title": "모드 매니저를 종료하시겠습니까?",
+        "message": "동기화되지 않은 모드가 있습니다. 이 모드들은 게임에 적용되지 않습니다. 정말 종료하시겠습니까?",
         "actions": {
-            "clearInput": "입력 지우기",
-            "more": "추가 작업",
-            "openFolder": "폴더 열기",
-            "gridView": "그리드 보기",
-            "listView": "목록 보기",
-            "refreshMods": "모드 새로고침",
-            "cancel": "취소",
-            "close": "닫기",
-            "refresh": "새로고침",
-            "continue": "계속",
-            "browse": "찾아보기",
-            "save": "저장",
-            "delete": "삭제",
-            "add": "추가",
-            "enableAll": "모두 활성화",
-            "disableAll": "모두 비활성화",
-            "saveSettings": "설정 저장",
-            "rescan": "다시 검색",
-            "choose": "{label} 선택"
-        },
-        "modTypes": {
-            "cutscene": "컷씬",
-            "standing": "스탠딩",
-            "scene": "씬",
-            "dating": "데이팅",
-            "npc": "NPC",
-            "minigame": "미니게임"
-        },
-        "messages": {
-            "selectEmptyState": "여기에는 아무것도 없습니다..."
-        },
-        "error": "오류",
-        "status": {
-            "enabled": "활성화됨",
-            "disabled": "비활성화됨",
-            "saving": "저장 중…",
-            "autoSaved": "자동 저장됨"
-        },
-        "plugin": {
-            "current": "현재 버전 설치됨",
-            "gameRunning": "플러그인을 설치하거나 업데이트하려면 게임을 종료하세요.",
-            "updateAvailable": "업데이트 가능",
-            "notInstalled": "설치되지 않음"
-        },
-        "editableSelect": {
-            "placeholder": "{label} ID / 이름을 입력하거나 목록에서 선택",
-            "empty": "일치하는 항목이 없습니다. 목록의 ID 또는 이름을 입력하세요."
-        },
-        "seconds": "초"
-    },
-    "app": {
-        "confirmations": {
-            "exit": {
-                "title": "모드 매니저를 종료하시겠습니까?",
-                "message": "동기화되지 않은 모드가 있습니다. 이 모드들은 게임에 적용되지 않습니다. 정말 종료하시겠습니까?",
-                "actions": {
-                    "exit": "종료"
-                }
-            }
-        },
-        "notifications": {
-            "brownDustXOutdated": {
-                "title": "BrownDustX 버전 오래됨",
-                "message": "BrownDustX가 최신 버전이 아닙니다. 업데이트하기 전까지 모드가 작동하지 않습니다."
-            },
-            "logs": {
-                "cleared": {
-                    "title": "로그를 지웠습니다"
-                },
-                "copied": {
-                    "title": "로그를 클립보드에 복사했습니다"
-                }
-            },
-            "appUpdate": {
-                "downloadFailed": {
-                    "title": "업데이트 다운로드 실패"
-                },
-                "checkFailed": {
-                    "title": "업데이트 확인 실패",
-                    "message": "업데이트를 확인할 수 없습니다: {error}"
-                },
-                "installFailed": {
-                    "title": "업데이트 실패",
-                    "message": "업데이트를 설치할 수 없습니다. GitHub에서 직접 다운로드해 주세요."
-                },
-                "noUpdateAvailable": {
-                    "title": "사용 가능한 업데이트 없음",
-                    "message": "다운로드할 수 있는 업데이트가 없습니다."
-                }
-            },
-            "modPreviewUpdate": {
-                "retry": "다시 시도",
-                "updated": {
-                    "title": "BD2ModPreview v{version} 업데이트 완료"
-                },
-                "failed": {
-                    "title": "BD2ModPreview 업데이트 실패"
-                },
-                "noUpdateAvailable": {
-                    "title": "BD2ModPreview가 최신 버전입니다"
-                }
-            },
-            "gameDataUpdate": {
-                "updated": {
-                    "title": "게임 데이터 업데이트 완료"
-                },
-                "failed": {
-                    "title": "게임 데이터 업데이트 실패"
-                }
-            }
-        },
-        "modals": {
-            "confirmation": {
-                "rememberChoice": "다시 표시하지 않기"
-            },
-            "logs": {
-                "title": "애플리케이션 로그",
-                "noLogs": "사용 가능한 로그가 없습니다.",
-                "levels": {
-                    "debug": "디버그",
-                    "success": "성공",
-                    "info": "정보",
-                    "warning": "경고",
-                    "error": "오류"
-                },
-                "sources": {
-                    "frontend": "프런트엔드",
-                    "backend": "백엔드"
-                },
-                "actions": {
-                    "clear": "모든 로그 지우기",
-                    "goToFirst": "첫 번째 로그로 이동",
-                    "goToLast": "최신 로그로 이동",
-                    "copyAll": "모든 로그를 클립보드에 복사",
-                    "openFolder": "로그 폴더 열기"
-                }
-            },
-            "welcome": {
-                "setup": {
-                    "title": "초기 설정 · 1/2",
-                    "description": "게임 폴더를 확인한 뒤 모드 프레임워크와 플러그인을 설치합니다.",
-                    "next": "프레임워크와 플러그인 설정"
-                },
-                "title": "BD2ModManager에 오신 것을 환영합니다!",
-                "subtitle": "처음 앱을 실행하신 것 같습니다. 지금 게임 디렉토리를 설정하거나, 나중에 설정에서 변경할 수 있습니다.",
-                "chips": {
-                    "github": "GitHub 방문",
-                    "discord": "BrownDustX Discord"
-                },
-                "selectGameDirectory": {
-                    "title": "게임 디렉토리",
-                    "description": "'BrownDust II.exe'가 있는 폴더를 선택해 주세요.",
-                    "placeholders": {
-                        "gamePath": "브라운더스트 II 게임 디렉토리 경로"
-                    },
-                    "labels": {
-                        "foundPaths": "찾은 경로:"
-                    },
-                    "validPath": "게임 디렉토리가 설정되었습니다.",
-                    "errors": {
-                        "invalidGameExecutable": "선택한 파일은 브라운더스트 II 실행 파일이 아닙니다.",
-                        "invalidDirectory": "선택한 디렉토리에 유효한 브라운더스트 II 설치가 없습니다.",
-                        "unknownError": "알 수 없는 오류가 발생했습니다: {error}"
-                    }
-                }
-            },
-            "updateAvailable": {
-                "title": "업데이트 가능",
-                "subtitle": "새 버전 v{version}이 출시되었습니다.",
-                "changelogLabel": "새로운 점",
-                "skipLabel": "다시 표시하지 않기",
-                "actions": {
-                    "downloadUpdate": "업데이트 다운로드",
-                    "later": "나중에",
-                    "goToReleases": "릴리즈 페이지로"
-                }
-            }
+          "exit": "종료"
         }
+      }
     },
-    "titlebar": {
-        "activeDownloads": {
-            "characterAssets": "캐릭터 리소스",
-            "title": "다운로드",
-            "empty": "진행 중인 다운로드 없음"
+    "notifications": {
+      "brownDustXOutdated": {
+        "title": "BrownDustX 버전 오래됨",
+        "message": "BrownDustX가 최신 버전이 아닙니다. 업데이트하기 전까지 모드가 작동하지 않습니다."
+      },
+      "logs": {
+        "cleared": {
+          "title": "로그를 지웠습니다"
         },
-        "appUpdate": {
-            "checking": "업데이트 확인 중...",
-            "available": "업데이트 가능: v{version}",
-            "downloaded": "v{version} 준비 완료! 클릭하여 업데이트 적용",
-            "updating": "v{version}(으)로 업데이트 중…"
+        "copied": {
+          "title": "로그를 클립보드에 복사했습니다"
+        }
+      },
+      "appUpdate": {
+        "downloadFailed": {
+          "title": "업데이트 다운로드 실패"
         },
-        "sync": {
-            "applying": "적용 중: {modName}",
-            "syncSuccess": "모드 동기화 완료",
-            "unsyncSuccess": "모드가 성공적으로 제거되었습니다"
+        "checkFailed": {
+          "title": "업데이트 확인 실패",
+          "message": "업데이트를 확인할 수 없습니다: {error}"
+        },
+        "installFailed": {
+          "title": "업데이트 실패",
+          "message": "업데이트를 설치할 수 없습니다. GitHub에서 직접 다운로드해 주세요."
+        },
+        "noUpdateAvailable": {
+          "title": "사용 가능한 업데이트 없음",
+          "message": "다운로드할 수 있는 업데이트가 없습니다."
+        }
+      },
+      "modPreviewUpdate": {
+        "retry": "다시 시도",
+        "updated": {
+          "title": "BD2ModPreview v{version} 업데이트 완료"
+        },
+        "failed": {
+          "title": "BD2ModPreview 업데이트 실패"
+        },
+        "noUpdateAvailable": {
+          "title": "BD2ModPreview가 최신 버전입니다"
+        }
+      },
+      "gameDataUpdate": {
+        "updated": {
+          "title": "게임 데이터 업데이트 완료"
+        },
+        "failed": {
+          "title": "게임 데이터 업데이트 실패"
+        }
+      }
+    },
+    "modals": {
+      "confirmation": {
+        "rememberChoice": "다시 표시하지 않기"
+      },
+      "logs": {
+        "title": "애플리케이션 로그",
+        "noLogs": "사용 가능한 로그가 없습니다.",
+        "levels": {
+          "debug": "디버그",
+          "success": "성공",
+          "info": "정보",
+          "warning": "경고",
+          "error": "오류"
+        },
+        "sources": {
+          "frontend": "프런트엔드",
+          "backend": "백엔드"
         },
         "actions": {
-            "minimize": "최소화",
-            "maximize": "최대화",
-            "restore": "창 복원",
-            "github": "GitHub",
-            "logs": "로그"
+          "clear": "모든 로그 지우기",
+          "goToFirst": "첫 번째 로그로 이동",
+          "goToLast": "최신 로그로 이동",
+          "copyAll": "모든 로그를 클립보드에 복사",
+          "openFolder": "로그 폴더 열기"
         }
-    },
-    "sidebar": {
-        "sections": {
-            "navigation": "탐색",
-            "settings": "설정",
-            "currentProfile": "현재 프로필",
-            "currentProfilePlaceholder": "프로필 선택"
-        },
-        "tabs": {
-            "officialResources": "공식 리소스",
-            "mods": "모드",
-            "characters": "캐릭터",
-            "profiles": "프로필",
-            "modLoader": "모드 로더",
-            "settings": "설정",
-            "interactions": "데이트 상호작용",
-            "skins": "스킨 매핑"
-        },
-        "notifications": {
-            "launchGame": {
-                "success": {
-                    "title": "게임 실행됨"
-                },
-                "error": {
-                    "title": "게임 실행 실패",
-                    "message": "게임을 실행할 수 없습니다."
-                }
-            }
-        },
-        "confirmations": {
-            "unsyncedMods": {
-                "title": "동기화되지 않은 모드 감지됨",
-                "message": "동기화되지 않은 모드가 있습니다. 이 모드들은 게임에 적용되지 않습니다. 그래도 게임을 실행하시겠습니까?",
-                "actions": {
-                    "launchAnyway": "그래도 실행"
-                }
-            }
-        },
-        "actions": {
-            "launchGame": "게임 실행",
-            "launchGameWithoutMods": "실행 (바닐라)"
-        },
-        "gameVersion": "게임 v{version}"
-    },
-    "modsTab": {
-        "emptyTitle": "표시할 모드가 없습니다",
-        "emptyHint": "모드를 추가하거나 필터를 조정하세요.",
-        "unmanagedNotice": {
-            "message": "관리되지 않는 모드가 있습니다",
-            "title": "관리되지 않는 모드",
-            "meaningTitle": "무슨 뜻인가요?",
-            "meaning": "게임 폴더에 있지만 BD2MM이 관리하지 않는 모드입니다. 일반 동기화에서는 변경하지 않습니다.",
-            "backupTitle": "먼저 백업하세요",
-            "backup": "삭제하기 전에 보관할 미관리 모드를 백업하는 것을 권장합니다.",
-            "insideTitle": "BD2MM 폴더 내부",
-            "inside": "동기화 메뉴에서 ‘동기화 및 미관리 모드 제거’를 선택하세요. BD2MM 내부의 미관리 모드를 제거합니다. 스테이징에 있는 활성화된 정상 모드는 다시 설치되어 관리 대상이 됩니다.",
-            "outsideTitle": "BD2MM 폴더 외부",
-            "outside": "이 옵션은 BD2MM 외부의 모드를 제거하지 않습니다. 게임 모드 폴더에서 직접 제거하세요."
-        },
-        "title": "모드",
-        "subtitle": "{totalModsCount}개 중 {enabledModsCount}개 모드 활성화됨",
-        "actions": {
-            "addMod": "모드 추가",
-            "installFromZip": "ZIP에서 설치",
-            "installFromFolder": "폴더에서 설치",
-            "openModsFolder": "모드 폴더 열기",
-            "syncMods": "모드 동기화",
-            "unsyncMods": "모드 동기화 해제",
-            "syncModsAndRemoveUnmanaged": "동기화 및 관리되지 않는 모드 제거",
-            "unsyncModsAndRemoveUnmanaged": "동기화 해제 및 관리되지 않는 모드 제거",
-            "openGameFolder": "게임 폴더 열기",
-            "openGameModsFolder": "게임 Mod 폴더 열기"
-        },
-        "modLoader": {
-            "status": {
-                "installed": "BrownDustX v{version}",
-                "installedButOutdated": "BrownDustX v{version} (오래된 버전)",
-                "gameNotFound": "게임 디렉토리가 설정되지 않음",
-                "notInstalled": "BrownDustX 미설치"
-            },
-            "navigation": "모드 로더로 이동"
-        },
-        "header": {
-            "searchPlaceholder": "모드, 캐릭터, 제작자 검색...",
-            "actions": {
-                "filters": "필터"
-            },
-            "advancedFilters": {
-                "title": "고급 필터",
-                "actions": {
-                    "onlyEnabledMods": "활성화된 모드만 표시",
-                    "onlyDisabledMods": "비활성화된 모드만 표시",
-                    "onlyConflictsMods": "충돌 모드만 표시",
-                    "onlyErrorsMods": "오류 모드만 표시",
-                    "hideErrorsMods": "오류 모드 숨기기"
-                }
-            }
-        },
-        "modlist": {
-            "header": {
-                "modName": "모드 이름",
-                "modType": "모드 유형",
-                "character": "캐릭터",
-                "author": "제작자"
-            },
-            "contextMenu": {
-                "refreshMods": "모드 새로고침",
-                "selectMods": "모드 선택",
-                "selectAllMods": "모든 모드 선택",
-                "selectEnabledMods": "활성화된 모드 선택",
-                "selectDisabledMods": "비활성화된 모드 선택",
-                "deselectMods": "선택 해제",
-                "enableMod": "모드 활성화",
-                "enableSelectedMods": "선택한 모드 활성화",
-                "disableMod": "모드 비활성화",
-                "disableSelectedMods": "선택한 모드 비활성화",
-                "changeModAuthor": "모드 제작자 변경",
-                "changeSelectedModsAuthor": "선택한 모드 제작자 변경",
-                "renameMod": "모드 이름 변경",
-                "deleteMod": "모드 삭제",
-                "deleteSelectedMods": "선택한 모드 삭제",
-                "openModFolder": "모드 폴더 열기",
-                "previewMod": "모드 미리보기",
-                "previewModShortcut": "더블클릭",
-                "migrateModId": "복사 후 캐릭터 ID 변경…"
-            },
-            "partBadge": "파트 {index}/{total}"
-        },
-        "confirmations": {
-            "syncMods": {
-                "title": "모드를 동기화하시겠습니까?",
-                "titleWithConflicts": "충돌이 있는 모드 동기화",
-                "message": "게임 폴더의 모드가 덮어쓰여집니다. 이 작업은 되돌릴 수 없습니다.",
-                "messageWithConflicts": "일부 모드가 서로 충돌합니다. 충돌이 해결되기 전까지 게임이 실행되지 않을 수 있습니다.",
-                "actions": {
-                    "sync": "동기화",
-                    "syncAnyway": "그래도 동기화",
-                    "syncAndRemoveUnmanaged": "동기화 및 관리되지 않는 모드 삭제"
-                },
-                "messageWithRemoveUnmanaged": "게임 폴더의 모드를 동기화하고 BD2MM 내의 관리되지 않는 모드를 삭제합니다. 이 작업은 되돌릴 수 없습니다."
-            },
-            "unsyncMods": {
-                "title": "모드 동기화를 해제하시겠습니까?",
-                "message": "게임 폴더에서 모든 모드가 제거됩니다. 이 작업은 되돌릴 수 없습니다.",
-                "actions": {
-                    "unsync": "동기화 해제"
-                }
-            },
-            "deleteMod": {
-                "title": "모드를 삭제하시겠습니까? | 모드 {count}개를 삭제하시겠습니까?",
-                "message": "모드 \"{modName}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다. | 선택한 {count}개의 모드를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
-                "actions": {
-                    "delete": "삭제"
-                }
-            }
-        },
-        "notifications": {
-            "syncMods": {
-                "skippedUnmanaged": {
-                    "title": "일부 모드를 건너뛰었습니다",
-                    "message": "관리되지 않는 모드 {count}개는 변경되지 않았습니다. 교체하거나 삭제하려면 “{action}”를 선택하세요."
-                },
-                "completedWithErrors": {
-                    "title": "동기화가 완료되었지만 오류가 있습니다",
-                    "message": "모드 {total}개 중 {synced}개를 동기화했습니다. 동기화 상세 정보에서 실패한 모드를 확인하세요.",
-                    "details": "상세 정보 보기"
-                },
-                "success": {
-                    "title": "모드 동기화 완료",
-                    "message": "모드가 게임 폴더와 성공적으로 동기화되었습니다.",
-                    "details": "자세히 보기"
-                },
-                "error": {
-                    "title": "동기화 실패"
-                },
-                "noChanges": {
-                    "title": "모드 동기화",
-                    "message": "동기화 과정에서 변경된 사항이 없습니다."
-                }
-            },
-            "unsyncMods": {
-                "skippedUnmanaged": {
-                    "title": "일부 모드를 건너뛰었습니다",
-                    "message": "관리되지 않는 모드 {count}개는 변경되지 않았습니다. 삭제하려면 “{action}”를 선택하세요.",
-                    "action": "동기화 해제 및 관리되지 않는 모드 삭제"
-                },
-                "completedWithErrors": {
-                    "title": "동기화 해제가 오류와 함께 완료되었습니다",
-                    "message": "모드 {total}개 중 {synced}개를 삭제했습니다. 실패한 모드는 동기화 상세 정보에서 확인하세요.",
-                    "details": "상세 정보 보기"
-                },
-                "noChanges": {
-                    "title": "모드 동기화 해제",
-                    "message": "동기화를 해제할 관리 중인 모드가 없습니다."
-                },
-                "success": {
-                    "title": "모드 동기화 해제 완료",
-                    "message": "모드가 게임 폴더에서 성공적으로 제거되었습니다."
-                },
-                "error": {
-                    "title": "동기화 해제 실패"
-                }
-            },
-            "renameMod": {
-                "success": {
-                    "title": "모드 이름 변경 완료",
-                    "message": "'{oldName}'의 이름이 '{newName}'(으)로 변경되었습니다."
-                },
-                "error": {
-                    "title": "모드 이름 변경 실패"
-                }
-            },
-            "installMod": {
-                "success": {
-                    "title": "모드 설치 완료",
-                    "message": "모드 '{modName}'이(가) 성공적으로 설치되었습니다."
-                },
-                "error": {
-                    "title": "\"{modName}\" 모드를 설치할 수 없습니다"
-                }
-            },
-            "deleteMod": {
-                "success": {
-                    "title": "모드 삭제 완료 | 모드 삭제 완료",
-                    "message": "모드 '{modName}'이(가) 삭제되었습니다. | 모드 {count}개가 삭제되었습니다."
-                },
-                "error": {
-                    "title": "모드 삭제 실패 | 일부 모드를 삭제할 수 없습니다",
-                    "message": "\"{modName}\"을(를) 삭제할 수 없습니다: {error} | {totalCount}개 중 {deletedCount}개 모드를 삭제했습니다.",
-                    "unexpectedMessage": "모드를 삭제하는 중 예기치 않은 오류가 발생했습니다. 자세한 내용은 로그를 확인하세요.",
-                    "actions": {
-                        "viewDetails": "자세히 보기"
-                    }
-                }
-            },
-            "autoSync": {
-                "error": {
-                    "title": "자동 동기화 실패"
-                }
-            },
-            "previewMod": {
-                "error": {
-                    "title": "모드 미리보기 불가"
-                }
-            },
-            "openModFolder": {
-                "error": {
-                    "notFound": {
-                        "title": "모드 폴더를 찾을 수 없음",
-                        "message": "모드 '{modName}'의 폴더를 찾을 수 없습니다."
-                    },
-                    "notDirectory": {
-                        "title": "모드 경로가 디렉토리가 아님",
-                        "message": "모드 '{modName}'의 경로가 디렉토리가 아닙니다."
-                    }
-                }
-            },
-            "openStagingModsFolder": {
-                "error": {
-                    "notSet": {
-                        "title": "스테이징 디렉토리가 설정되지 않음",
-                        "message": "스테이징 디렉토리가 설정되지 않았습니다."
-                    },
-                    "notFound": {
-                        "title": "스테이징 디렉토리를 찾을 수 없음",
-                        "message": "'{stagingDir}'에서 스테이징 디렉토리를 찾을 수 없습니다. 설정을 확인해 주세요."
-                    }
-                }
-            },
-            "openGameFolder": {
-                "error": {
-                    "notSet": {
-                        "title": "게임 디렉토리가 설정되지 않음",
-                        "message": "게임 디렉토리가 설정되지 않았습니다. 설정을 확인해 주세요."
-                    },
-                    "notFound": {
-                        "title": "게임 디렉토리를 찾을 수 없음",
-                        "message": "'{gameDirectory}'에서 게임 디렉토리를 찾을 수 없습니다. 설정을 확인해 주세요."
-                    },
-                    "notDirectory": {
-                        "title": "게임 경로가 디렉토리가 아님",
-                        "message": "게임 경로 '{gameDirectory}'는 디렉토리가 아닙니다."
-                    }
-                }
-            },
-            "openGameModsFolder": {
-                "error": {
-                    "gameDirectoryNotSet": {
-                        "title": "게임 디렉토리가 설정되지 않음",
-                        "message": "게임 디렉토리가 설정되지 않았습니다. 설정을 확인해 주세요."
-                    },
-                    "notFound": {
-                        "title": "게임 모드 디렉토리를 찾을 수 없음",
-                        "message": "'{gameModsDirectory}'에서 게임 모드 디렉토리를 찾을 수 없습니다."
-                    },
-                    "notDirectory": {
-                        "title": "게임 모드 경로가 디렉토리가 아님",
-                        "message": "게임 모드 경로 '{gameModsDirectory}'는 디렉토리가 아닙니다."
-                    }
-                }
-            },
-            "migrateModId": {
-                "success": {
-                    "title": "ID 변경 사본 생성 완료",
-                    "message": "캐릭터 ID {targetId}용 “{modName}”을 생성했습니다. 원본 모드는 변경되지 않았습니다."
-                },
-                "error": {
-                    "title": "ID 변경 사본 생성 실패"
-                }
-            }
-        },
-        "modals": {
-            "modsDeleteFailed": {
-                "title": "일부 모드를 삭제하지 못했습니다",
-                "subtitle": "모드 {count}개를 삭제하지 못했습니다.",
-                "actions": {
-                    "retry": "재시도"
-                }
-            },
-            "sync": {
-                "titles": {
-                    "syncing": "모드 동기화 중...",
-                    "completed": "동기화 완료",
-                    "failed": "동기화 실패",
-                    "idle": "모드 동기화",
-                    "removing": "모드 제거 중...",
-                    "removed": "모드 제거됨",
-                    "failedToRemove": "모드 제거 실패",
-                    "idleToRemove": "모드 제거",
-                    "waitingForAction": "작업 대기 중"
-                },
-                "actions": {
-                    "close": "닫기"
-                },
-                "log": {
-                    "title": "동기화 로그",
-                    "waitingToStart": "동기화 시작 대기 중...",
-                    "mods": "개 모드"
-                },
-                "status": {
-                    "synced": "동기화됨",
-                    "upToDate": "최신 상태",
-                    "removed": "제거됨",
-                    "failed": "실패"
-                }
-            },
-            "changeModAuthor": {
-                "title": "모드 제작자 변경",
-                "description": "모드 \"{modName}\"의 새 제작자 이름을 입력하세요.",
-                "descriptionMultiple": "선택한 모드의 새 제작자 이름을 입력하세요.",
-                "placeholder": "새 제작자 이름 입력",
-                "labels": {
-                    "modName": "모드 이름",
-                    "newAuthor": "새 제작자 이름"
-                }
-            },
-            "changeModName": {
-                "title": "모드 이름 변경",
-                "description": "모드 \"{modName}\"의 새 이름을 입력하세요.",
-                "labels": {
-                    "modName": "모드 이름"
-                }
-            },
-            "conflicts": {
-                "title": "충돌하는 모드",
-                "subtitle": "{count}명의 캐릭터에 활성화된 모드가 둘 이상 있습니다.",
-                "searchPlaceholder": "캐릭터 검색...",
-                "noResults": "캐릭터를 찾을 수 없습니다.",
-                "empty": "활성화된 충돌 모드가 없습니다.",
-                "sceneLabel": "씬 {id}",
-                "hint": "모드를 클릭하면 그 모드만 유지합니다. 여러 개를 유지하려면 체크박스나 Ctrl+클릭을 사용하세요.",
-                "apply": "변경 사항 적용 | 변경 사항 {count}개 적용 | 변경 사항 {count}개 적용",
-                "applyAndSync": "적용 후 동기화"
-            },
-            "migrateModId": {
-                "title": "모드 복사 및 캐릭터 ID 변경",
-                "description": "“{modName}”의 사본을 생성합니다. 원본 모드와 파일은 변경되지 않습니다.",
-                "resourceType": "리소스 유형",
-                "sourceId": "원본 ID",
-                "targetId": "대상 ID",
-                "targetIdPlaceholder": "6자리 캐릭터 ID 입력",
-                "copyNote": "사본은 같은 분류에 생성됩니다. 텍스처 파일명은 유지되며 atlas에 기록된 이름으로 불러옵니다.",
-                "invalidTargetId": "원본과 다른 6자리 숫자 ID를 입력하세요.",
-                "createCopy": "사본 생성"
-            }
-        }
-    },
-    "charactersTab": {
-        "title": "캐릭터",
-        "subtitle": "{totalModsCount}개 중 {enabledModsCount}개 모드 활성화됨",
-        "charactersNotFound": "캐릭터를 찾을 수 없습니다.",
-        "filters": {
-            "show": "필터 표시",
-            "hide": "필터 숨기기",
-            "noActiveFilters": "적용된 필터 없음",
-            "removeFilter": "필터 제거: {filter}",
-            "clearAll": "모두 지우기",
-            "noResults": "이 필터에 맞는 캐릭터가 없습니다.",
-            "clear": "필터 지우기",
-            "activeSearch": "검색: {query}",
-            "clearWithCount": "필터 지우기 ({count})",
-            "title": "필터",
-            "searchPlaceholder": "캐릭터 검색...",
-            "sortBy": {
-                "title": "정렬 기준",
-                "options": {
-                    "nameAsc": "이름 (가-힣)",
-                    "nameDesc": "이름 (힣-가)",
-                    "releaseAsc": "출시일 (최신순)",
-                    "releaseDesc": "출시일 (오래된순)",
-                    "modsAsc": "모드 수 (적은순)",
-                    "modsDesc": "모드 수 (많은순)"
-                }
-            },
-            "modStatus": {
-                "title": "모드 상태",
-                "hasCutscene": "컷씬 모드 있음",
-                "hasStanding": "스탠딩 모드 있음",
-                "hasDating": "데이팅 모드 있음",
-                "options": {
-                    "any": "전체",
-                    "enabled": "활성화됨",
-                    "disabled": "비활성화됨"
-                }
-            },
-            "extraFilters": {
-                "title": "추가 필터",
-                "hideMenCharacters": "남성 캐릭터 숨기기",
-                "hideWomenCharacters": "여성 캐릭터 숨기기",
-                "onlyCharactersWithMods": "모드가 있는 캐릭터만 표시",
-                "onlyCharactersWithoutMods": "모드가 없는 캐릭터만 표시",
-                "onlyUnselectedMultiModSlots": "선택할 다중 모드 슬롯이 있는 캐릭터만 표시",
-                "onlyCollabCharacters": "콜라보 캐릭터만 표시"
-            },
-            "releasePeriod": {
-                "title": "출시 기간",
-                "options": {
-                    "all": "전체 기간",
-                    "lastWeek": "최근 1주일",
-                    "lastTwoWeeks": "최근 2주일",
-                    "lastMonth": "최근 1개월",
-                    "lastThreeMonths": "최근 3개월",
-                    "lastSixMonths": "최근 6개월",
-                    "lastYear": "최근 1년"
-                }
-            }
-        },
-        "actions": {
-            "smartEnableAll": "스마트 모두 활성화",
-            "addMod": "모드 추가",
-            "installFromZip": "ZIP에서 설치",
-            "installFromFolder": "폴더에서 설치"
-        },
-        "notifications": {
-            "smartEnable": {
-                "title": "스마트 모두 활성화",
-                "errorTitle": "스마트 모두 활성화 실패",
-                "enabled": "{enabled}개 모드를 활성화했습니다.",
-                "enabledWithAutoPicked": "{enabled}개 모드를 활성화했습니다(이 중 {autoPicked}개 다중 모드 슬롯은 첫 번째 모드를 자동 선택했으며 필요 시 직접 변경할 수 있습니다).",
-                "nothingToEnable": "현재 목록의 모든 사용 가능한 슬롯이 이미 활성화되어 있습니다."
-            }
-        },
-        "tags": {
-            "new": "신규",
-            "collab": "콜라보",
-            "modsCount": "{count} 개 모드 | {count} 개 모드"
-        },
-        "modTypes": {
-            "cutscene": "컷씬",
-            "standing": "스탠딩",
-            "dating": "데이팅",
-            "states": {
-                "enabled": "활성화됨",
-                "disabled": "비활성화됨"
-            }
-        },
-        "characterModal": {
-            "enabledMods": "활성화된 모드",
-            "totalMods": "전체 모드",
-            "noModsFound": {
-                "title": "모드 없음",
-                "description": "모드 탭에서 이 캐릭터의 모드를 설치하세요."
-            },
-            "discoverModsDescription": "이 캐릭터의 모든 사용 가능한 모드를 탐색할 수 있습니다. 참고: 최신 모드가 포함되지 않을 수 있습니다. 최근 업데이트: {latestUpdate}",
-            "modsTab": "내 모드",
-            "discoverModsTab": "모드 탐색",
-            "paidMod": "유료",
-            "freeMod": "무료",
-            "noIndexModsFound": {
-                "title": "모드 없음",
-                "description": "이 캐릭터에 대한 인덱스에 사용 가능한 모드가 없습니다."
-            },
-            "compareAll": "모두 비교",
-            "previewMod": "모드 미리보기",
-            "deleteFromLibrary": "모드 라이브러리에서 원본 파일 삭제",
-            "manageSkins": "스킨 매핑 관리",
-            "partsCount": "{count}개 파트",
-            "partialEnabled": "일부 활성화",
-            "expandParts": "파트 보기",
-            "collapseParts": "파트 접기"
-        }
-    },
-    "profilesTab": {
-        "title": "프로필",
-        "subtitle": "모드 프로필을 관리하여 다양한 모드 설정으로 쉽게 전환하세요.",
-        "defaultProfile": "기본 프로필",
-        "emptyDescription": "설명이 없습니다.",
-        "activeProfile": "사용 중인 프로필",
-        "enabledMods": "{count} 개 활성화된 모드 | {count} 개 활성화된 모드",
-        "noModsEnabled": "활성화된 모드가 없습니다.",
-        "noProfileSelected": "프로필이 선택되지 않았습니다. 상세 정보를 보려면 프로필을 선택해 주세요.",
-        "actions": {
-            "cleanMissingMods": "없는 모드 제거",
-            "createProfile": "프로필 생성",
-            "editProfile": "프로필 편집",
-            "deleteProfile": "프로필 삭제",
-            "setAsCurrent": "현재 프로필로 설정",
-            "refreshProfiles": "프로필 새로고침"
-        },
-        "notifications": {
-            "cleanMissingMods": {
-                "success": {
-                    "title": "프로필 정리 완료",
-                    "message": "“{profileName}”에 누락된 모드가 없습니다. | “{profileName}”에서 누락된 모드 {count}개를 제거했습니다. | “{profileName}”에서 누락된 모드 {count}개를 제거했습니다."
-                },
-                "error": {
-                    "title": "프로필 정리 실패"
-                }
-            },
-            "createProfile": {
-                "success": {
-                    "title": "프로필 생성 완료",
-                    "message": "프로필 \"{profileName}\"이(가) 성공적으로 생성되었습니다."
-                },
-                "error": {
-                    "title": "프로필 생성 실패",
-                    "message": "프로필 \"{profileName}\" 생성 중 오류가 발생했습니다."
-                }
-            },
-            "updateProfile": {
-                "success": {
-                    "title": "프로필 업데이트 완료",
-                    "message": "프로필 \"{profileName}\"이(가) 성공적으로 업데이트되었습니다."
-                },
-                "error": {
-                    "title": "프로필 업데이트 실패",
-                    "message": "프로필 \"{profileName}\" 업데이트 중 오류가 발생했습니다."
-                }
-            },
-            "deleteProfile": {
-                "success": {
-                    "title": "프로필 삭제 완료",
-                    "message": "프로필 \"{profileName}\"이(가) 성공적으로 삭제되었습니다."
-                },
-                "error": {
-                    "title": "프로필 삭제 실패",
-                    "message": "프로필 \"{profileName}\" 삭제 중 오류가 발생했습니다."
-                }
-            },
-            "switchProfile": {
-                "error": {
-                    "title": "프로필 전환 실패",
-                    "message": "프로필 \"{profileName}\"(으)로 전환하는 중 오류가 발생했습니다."
-                }
-            }
-        },
-        "confirmations": {
-            "deleteProfile": {
-                "title": "프로필을 삭제하시겠습니까?",
-                "message": "프로필 \"{profileName}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
-                "actions": {
-                    "deleteProfile": "프로필 삭제"
-                }
-            }
-        },
-        "modals": {
-            "createProfile": {
-                "title": "새 프로필 생성",
-                "description": "새 프로필의 이름과 선택적 설명을 입력하세요.",
-                "nameField": {
-                    "label": "프로필 이름",
-                    "placeholder": "프로필 이름 입력"
-                },
-                "descriptionField": {
-                    "label": "프로필 설명 (선택)",
-                    "placeholder": "프로필 설명 입력"
-                },
-                "templateField": {
-                    "label": "템플릿 프로필 (선택)",
-                    "placeholder": "템플릿 프로필 선택"
-                },
-                "actions": {
-                    "createProfile": "프로필 생성"
-                }
-            },
-            "editProfile": {
-                "title": "프로필 편집",
-                "nameField": {
-                    "label": "프로필 이름",
-                    "placeholder": "프로필 이름 입력"
-                },
-                "descriptionField": {
-                    "label": "프로필 설명 (선택)",
-                    "placeholder": "프로필 설명 입력"
-                },
-                "actions": {
-                    "saveChanges": "변경사항 저장"
-                },
-                "description": "프로필 이름과 설명을 편집합니다."
-            }
-        }
-    },
-    "modLoaderTab": {
-        "pageUpdate": {
-            "checking": "업데이트 확인 중…",
-            "updated": "업데이트했습니다. 설정을 다시 열면 적용됩니다.",
-            "current": "최신 버전입니다.",
-            "unavailable": "업데이트를 가져오거나 검증할 수 없어 현재 버전을 유지합니다.",
-            "page": "페이지 · {result}",
-            "mappings": "스킨 매핑 · {result}",
-            "missing": "업데이트 패키지가 없어 현재 버전을 유지합니다.",
-            "network": "요청 실패. 잠시 후 다시 시도하세요.",
-            "unsigned": "서명이 없어 설치하지 않았습니다.",
-            "invalid": "서명이 유효하지 않아 설치하지 않았습니다."
-        },
+      },
+      "welcome": {
         "setup": {
-            "title": "초기 설정 · 2/2",
-            "description": "BepInEx를 먼저 설치한 뒤 BrownDustX와 Configuration Manager를 설치하세요. 도구에서 필수 항목인 BD2ModPreview를 다운로드하세요. 데이트와 스킨 플러그인은 선택 사항입니다.",
-            "progress": "필수 구성 요소 4개 중 {count}개 설치됨",
-            "back": "게임 폴더로 돌아가기",
-            "finish": "설정 완료"
+          "title": "초기 설정 · 1/2",
+          "description": "게임 폴더를 확인한 뒤 모드 프레임워크와 플러그인을 설치합니다.",
+          "next": "프레임워크와 플러그인 설정"
         },
-        "title": "모드 로더",
-        "subtitle": "BepInEx, BrownDustX 및 Configuration Manager를 설치하고 관리합니다.",
-        "status": {
-            "unavailable": "상태 확인 실패",
-            "installed": "설치됨",
-            "installedButOutdated": "설치됨 (오래된 버전)",
-            "waitingForGameExit": "게임 종료 대기 중",
-            "newPluginBuild": "새 빌드 사용 가능",
-            "pluginVersionAvailable": "v{version}(으)로 업데이트 가능",
-            "notInstalled": "미설치",
-            "bepinexMissing": "BepInEx가 없습니다."
+        "title": "BD2ModManager에 오신 것을 환영합니다!",
+        "subtitle": "처음 앱을 실행하신 것 같습니다. 지금 게임 디렉토리를 설정하거나, 나중에 설정에서 변경할 수 있습니다.",
+        "chips": {
+          "github": "GitHub 방문",
+          "discord": "BrownDustX Discord"
         },
-        "labels": {
-            "costumeSkins": "의상 스킨 교체",
-            "bundledVersion": "포함 버전 v{version}",
-            "gameDirectory": "게임 디렉토리: ",
-            "frameworkAndPlugins": "게임 프레임워크",
-            "pluginManager": "플러그인 관리",
-            "tools": "도구",
-            "logs": "로그"
+        "selectGameDirectory": {
+          "title": "게임 디렉토리",
+          "description": "'BrownDust II.exe'가 있는 폴더를 선택해 주세요.",
+          "placeholders": {
+            "gamePath": "브라운더스트 II 게임 디렉토리 경로"
+          },
+          "labels": {
+            "foundPaths": "찾은 경로:"
+          },
+          "validPath": "게임 디렉토리가 설정되었습니다.",
+          "errors": {
+            "invalidGameExecutable": "선택한 파일은 브라운더스트 II 실행 파일이 아닙니다.",
+            "invalidDirectory": "선택한 디렉토리에 유효한 브라운더스트 II 설치가 없습니다.",
+            "unknownError": "알 수 없는 오류가 발생했습니다: {error}"
+          }
+        }
+      },
+      "updateAvailable": {
+        "title": "업데이트 가능",
+        "subtitle": "새 버전 v{version}이 출시되었습니다.",
+        "changelogLabel": "새로운 점",
+        "skipLabel": "다시 표시하지 않기",
+        "actions": {
+          "downloadUpdate": "업데이트 다운로드",
+          "later": "나중에",
+          "goToReleases": "릴리즈 페이지로"
+        }
+      }
+    }
+  },
+  "titlebar": {
+    "activeDownloads": {
+      "characterAssets": "캐릭터 리소스",
+      "title": "다운로드",
+      "empty": "진행 중인 다운로드 없음"
+    },
+    "appUpdate": {
+      "checking": "업데이트 확인 중...",
+      "available": "업데이트 가능: v{version}",
+      "downloaded": "v{version} 준비 완료! 클릭하여 업데이트 적용",
+      "updating": "v{version}(으)로 업데이트 중…"
+    },
+    "sync": {
+      "applying": "적용 중: {modName}",
+      "syncSuccess": "모드 동기화 완료",
+      "unsyncSuccess": "모드가 성공적으로 제거되었습니다"
+    },
+    "actions": {
+      "minimize": "최소화",
+      "maximize": "최대화",
+      "restore": "창 복원",
+      "github": "GitHub",
+      "logs": "로그"
+    }
+  },
+  "sidebar": {
+    "sections": {
+      "navigation": "탐색",
+      "settings": "설정",
+      "currentProfile": "현재 프로필",
+      "currentProfilePlaceholder": "프로필 선택"
+    },
+    "tabs": {
+      "officialResources": "공식 리소스",
+      "mods": "모드",
+      "characters": "캐릭터",
+      "profiles": "프로필",
+      "modLoader": "모드 로더",
+      "settings": "설정",
+      "interactions": "데이트 상호작용",
+      "skins": "스킨 매핑"
+    },
+    "notifications": {
+      "launchGame": {
+        "success": {
+          "title": "게임 실행됨"
         },
-        "descriptions": {
-            "modder": "Spine 텍스처와 파츠를 편집합니다. Mod Preview에서 현재 리소스를 열 수 있습니다.",
-            "modPreview": "모드 미리보기와 공식 리소스 탐색에 필요합니다.",
-            "datingInteractions": "게임에 표시되는 공식 데이트 항목을 관리합니다.",
-            "costumeSkins": "설정한 스킨 매핑에 따라 게임 내 의상 외형을 교체합니다.",
-            "bepinex": "BepInEx는 모딩 프레임워크입니다. BrownDustX가 정상 작동하려면 필요합니다.",
-            "browndustx": "BrownDustX는 BepInEx 플러그인으로, 다양한 편의 기능을 추가하고 브라운더스트 II에서 모드를 사용할 수 있게 해줍니다.",
-            "configurationManager": "Configuration Manager는 BepInEx 플러그인으로, 게임 내에서 BrownDustX 설정을 변경할 수 있게 해줍니다."
+        "error": {
+          "title": "게임 실행 실패",
+          "message": "게임을 실행할 수 없습니다."
+        }
+      }
+    },
+    "confirmations": {
+      "unsyncedMods": {
+        "title": "동기화되지 않은 모드 감지됨",
+        "message": "동기화되지 않은 모드가 있습니다. 이 모드들은 게임에 적용되지 않습니다. 그래도 게임을 실행하시겠습니까?",
+        "actions": {
+          "launchAnyway": "그래도 실행"
+        }
+      }
+    },
+    "actions": {
+      "launchGame": "게임 실행",
+      "launchGameWithoutMods": "실행 (바닐라)"
+    },
+    "gameVersion": "게임 v{version}"
+  },
+  "modsTab": {
+    "emptyTitle": "표시할 모드가 없습니다",
+    "emptyHint": "모드를 추가하거나 필터를 조정하세요.",
+    "unmanagedNotice": {
+      "message": "관리되지 않는 모드가 있습니다",
+      "title": "관리되지 않는 모드",
+      "meaningTitle": "무슨 뜻인가요?",
+      "meaning": "게임 폴더에 있지만 BD2MM이 관리하지 않는 모드입니다. 일반 동기화에서는 변경하지 않습니다.",
+      "backupTitle": "먼저 백업하세요",
+      "backup": "삭제하기 전에 보관할 미관리 모드를 백업하는 것을 권장합니다.",
+      "insideTitle": "BD2MM 폴더 내부",
+      "inside": "동기화 메뉴에서 ‘동기화 및 미관리 모드 제거’를 선택하세요. BD2MM 내부의 미관리 모드를 제거합니다. 스테이징에 있는 활성화된 정상 모드는 다시 설치되어 관리 대상이 됩니다.",
+      "outsideTitle": "BD2MM 폴더 외부",
+      "outside": "이 옵션은 BD2MM 외부의 모드를 제거하지 않습니다. 게임 모드 폴더에서 직접 제거하세요."
+    },
+    "title": "모드",
+    "subtitle": "{totalModsCount}개 중 {enabledModsCount}개 모드 활성화됨",
+    "actions": {
+      "addMod": "모드 추가",
+      "installFromZip": "ZIP에서 설치",
+      "installFromFolder": "폴더에서 설치",
+      "openModsFolder": "모드 폴더 열기",
+      "syncMods": "모드 동기화",
+      "unsyncMods": "모드 동기화 해제",
+      "syncModsAndRemoveUnmanaged": "동기화 및 관리되지 않는 모드 제거",
+      "unsyncModsAndRemoveUnmanaged": "동기화 해제 및 관리되지 않는 모드 제거",
+      "openGameFolder": "게임 폴더 열기",
+      "openGameModsFolder": "게임 Mod 폴더 열기"
+    },
+    "modLoader": {
+      "status": {
+        "installed": "BrownDustX v{version}",
+        "installedButOutdated": "BrownDustX v{version} (오래된 버전)",
+        "gameNotFound": "게임 디렉토리가 설정되지 않음",
+        "notInstalled": "BrownDustX 미설치"
+      },
+      "navigation": "모드 로더로 이동"
+    },
+    "header": {
+      "searchPlaceholder": "모드, 캐릭터, 제작자 검색...",
+      "actions": {
+        "filters": "필터"
+      },
+      "advancedFilters": {
+        "title": "고급 필터",
+        "actions": {
+          "onlyEnabledMods": "활성화된 모드만 표시",
+          "onlyDisabledMods": "비활성화된 모드만 표시",
+          "onlyConflictsMods": "충돌 모드만 표시",
+          "onlyErrorsMods": "오류 모드만 표시",
+          "hideErrorsMods": "오류 모드 숨기기"
+        }
+      }
+    },
+    "modlist": {
+      "header": {
+        "modName": "모드 이름",
+        "modType": "모드 유형",
+        "character": "캐릭터",
+        "author": "제작자"
+      },
+      "contextMenu": {
+        "refreshMods": "모드 새로고침",
+        "selectMods": "모드 선택",
+        "selectAllMods": "모든 모드 선택",
+        "selectEnabledMods": "활성화된 모드 선택",
+        "selectDisabledMods": "비활성화된 모드 선택",
+        "deselectMods": "선택 해제",
+        "enableMod": "모드 활성화",
+        "enableSelectedMods": "선택한 모드 활성화",
+        "disableMod": "모드 비활성화",
+        "disableSelectedMods": "선택한 모드 비활성화",
+        "changeModAuthor": "모드 제작자 변경",
+        "changeSelectedModsAuthor": "선택한 모드 제작자 변경",
+        "renameMod": "모드 이름 변경",
+        "deleteMod": "모드 삭제",
+        "deleteSelectedMods": "선택한 모드 삭제",
+        "openModFolder": "모드 폴더 열기",
+        "previewMod": "모드 미리보기",
+        "previewModShortcut": "더블클릭",
+        "migrateModId": "복사 후 캐릭터 ID 변경…"
+      },
+      "partBadge": "파트 {index}/{total}"
+    },
+    "confirmations": {
+      "syncMods": {
+        "title": "모드를 동기화하시겠습니까?",
+        "titleWithConflicts": "충돌이 있는 모드 동기화",
+        "message": "게임 폴더의 모드가 덮어쓰여집니다. 이 작업은 되돌릴 수 없습니다.",
+        "messageWithConflicts": "일부 모드가 서로 충돌합니다. 충돌이 해결되기 전까지 게임이 실행되지 않을 수 있습니다.",
+        "actions": {
+          "sync": "동기화",
+          "syncAnyway": "그래도 동기화",
+          "syncAndRemoveUnmanaged": "동기화 및 관리되지 않는 모드 삭제"
         },
-        "messages": {
-            "bepinexMissing": "BrownDustX를 실행하려면 BepInEx가 필요합니다. BepInEx를 먼저 설치해 주세요.",
-            "configurationManagerMissing": "Configuration Manager가 설치되지 않았습니다. 게임 내에서 BrownDustX 설정을 변경할 수 없습니다.",
-            "brownDustXMissing": "BrownDustX가 설치되지 않았습니다. 설치하지 않으면 모드가 로드되지 않습니다.",
-            "noLogsYet": "아직 로그가 없습니다.",
-            "dragAndDrop": "BepInEx 또는 BrownDustX 압축 파일을 여기에 드래그 앤 드롭하여 설치할 수도 있습니다",
-            "gameDirectoryNotSet": "게임 디렉토리가 설정되지 않았습니다. BrownDustX를 설치하려면 설정에서 지정해 주세요."
+        "messageWithRemoveUnmanaged": "게임 폴더의 모드를 동기화하고 BD2MM 내의 관리되지 않는 모드를 삭제합니다. 이 작업은 되돌릴 수 없습니다."
+      },
+      "unsyncMods": {
+        "title": "모드 동기화를 해제하시겠습니까?",
+        "message": "게임 폴더에서 모든 모드가 제거됩니다. 이 작업은 되돌릴 수 없습니다.",
+        "actions": {
+          "unsync": "동기화 해제"
+        }
+      },
+      "deleteMod": {
+        "title": "모드를 삭제하시겠습니까? | 모드 {count}개를 삭제하시겠습니까?",
+        "message": "모드 \"{modName}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다. | 선택한 {count}개의 모드를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+        "actions": {
+          "delete": "삭제"
+        }
+      }
+    },
+    "notifications": {
+      "syncMods": {
+        "skippedUnmanaged": {
+          "title": "일부 모드를 건너뛰었습니다",
+          "message": "관리되지 않는 모드 {count}개는 변경되지 않았습니다. 교체하거나 삭제하려면 “{action}”를 선택하세요."
+        },
+        "completedWithErrors": {
+          "title": "동기화가 완료되었지만 오류가 있습니다",
+          "message": "모드 {total}개 중 {synced}개를 동기화했습니다. 동기화 상세 정보에서 실패한 모드를 확인하세요.",
+          "details": "상세 정보 보기"
+        },
+        "success": {
+          "title": "모드 동기화 완료",
+          "message": "모드가 게임 폴더와 성공적으로 동기화되었습니다.",
+          "details": "자세히 보기"
+        },
+        "error": {
+          "title": "동기화 실패"
+        },
+        "noChanges": {
+          "title": "모드 동기화",
+          "message": "동기화 과정에서 변경된 사항이 없습니다."
+        }
+      },
+      "unsyncMods": {
+        "skippedUnmanaged": {
+          "title": "일부 모드를 건너뛰었습니다",
+          "message": "관리되지 않는 모드 {count}개는 변경되지 않았습니다. 삭제하려면 “{action}”를 선택하세요.",
+          "action": "동기화 해제 및 관리되지 않는 모드 삭제"
+        },
+        "completedWithErrors": {
+          "title": "동기화 해제가 오류와 함께 완료되었습니다",
+          "message": "모드 {total}개 중 {synced}개를 삭제했습니다. 실패한 모드는 동기화 상세 정보에서 확인하세요.",
+          "details": "상세 정보 보기"
+        },
+        "noChanges": {
+          "title": "모드 동기화 해제",
+          "message": "동기화를 해제할 관리 중인 모드가 없습니다."
+        },
+        "success": {
+          "title": "모드 동기화 해제 완료",
+          "message": "모드가 게임 폴더에서 성공적으로 제거되었습니다."
+        },
+        "error": {
+          "title": "동기화 해제 실패"
+        }
+      },
+      "renameMod": {
+        "success": {
+          "title": "모드 이름 변경 완료",
+          "message": "'{oldName}'의 이름이 '{newName}'(으)로 변경되었습니다."
+        },
+        "error": {
+          "title": "모드 이름 변경 실패"
+        }
+      },
+      "installMod": {
+        "success": {
+          "title": "모드 설치 완료",
+          "message": "모드 '{modName}'이(가) 성공적으로 설치되었습니다."
+        },
+        "error": {
+          "title": "\"{modName}\" 모드를 설치할 수 없습니다"
+        }
+      },
+      "deleteMod": {
+        "success": {
+          "title": "모드 삭제 완료 | 모드 삭제 완료",
+          "message": "모드 '{modName}'이(가) 삭제되었습니다. | 모드 {count}개가 삭제되었습니다."
+        },
+        "error": {
+          "title": "모드 삭제 실패 | 일부 모드를 삭제할 수 없습니다",
+          "message": "\"{modName}\"을(를) 삭제할 수 없습니다: {error} | {totalCount}개 중 {deletedCount}개 모드를 삭제했습니다.",
+          "unexpectedMessage": "모드를 삭제하는 중 예기치 않은 오류가 발생했습니다. 자세한 내용은 로그를 확인하세요.",
+          "actions": {
+            "viewDetails": "자세히 보기"
+          }
+        }
+      },
+      "autoSync": {
+        "error": {
+          "title": "자동 동기화 실패"
+        }
+      },
+      "previewMod": {
+        "error": {
+          "title": "모드 미리보기 불가"
+        }
+      },
+      "openModFolder": {
+        "error": {
+          "notFound": {
+            "title": "모드 폴더를 찾을 수 없음",
+            "message": "모드 '{modName}'의 폴더를 찾을 수 없습니다."
+          },
+          "notDirectory": {
+            "title": "모드 경로가 디렉토리가 아님",
+            "message": "모드 '{modName}'의 경로가 디렉토리가 아닙니다."
+          }
+        }
+      },
+      "openStagingModsFolder": {
+        "error": {
+          "notSet": {
+            "title": "스테이징 디렉토리가 설정되지 않음",
+            "message": "스테이징 디렉토리가 설정되지 않았습니다."
+          },
+          "notFound": {
+            "title": "스테이징 디렉토리를 찾을 수 없음",
+            "message": "'{stagingDir}'에서 스테이징 디렉토리를 찾을 수 없습니다. 설정을 확인해 주세요."
+          }
+        }
+      },
+      "openGameFolder": {
+        "error": {
+          "notSet": {
+            "title": "게임 디렉토리가 설정되지 않음",
+            "message": "게임 디렉토리가 설정되지 않았습니다. 설정을 확인해 주세요."
+          },
+          "notFound": {
+            "title": "게임 디렉토리를 찾을 수 없음",
+            "message": "'{gameDirectory}'에서 게임 디렉토리를 찾을 수 없습니다. 설정을 확인해 주세요."
+          },
+          "notDirectory": {
+            "title": "게임 경로가 디렉토리가 아님",
+            "message": "게임 경로 '{gameDirectory}'는 디렉토리가 아닙니다."
+          }
+        }
+      },
+      "openGameModsFolder": {
+        "error": {
+          "gameDirectoryNotSet": {
+            "title": "게임 디렉토리가 설정되지 않음",
+            "message": "게임 디렉토리가 설정되지 않았습니다. 설정을 확인해 주세요."
+          },
+          "notFound": {
+            "title": "게임 모드 디렉토리를 찾을 수 없음",
+            "message": "'{gameModsDirectory}'에서 게임 모드 디렉토리를 찾을 수 없습니다."
+          },
+          "notDirectory": {
+            "title": "게임 모드 경로가 디렉토리가 아님",
+            "message": "게임 모드 경로 '{gameModsDirectory}'는 디렉토리가 아닙니다."
+          }
+        }
+      },
+      "migrateModId": {
+        "success": {
+          "title": "ID 변경 사본 생성 완료",
+          "message": "캐릭터 ID {targetId}용 “{modName}”을 생성했습니다. 원본 모드는 변경되지 않았습니다."
+        },
+        "error": {
+          "title": "ID 변경 사본 생성 실패"
+        }
+      }
+    },
+    "modals": {
+      "modsDeleteFailed": {
+        "title": "일부 모드를 삭제하지 못했습니다",
+        "subtitle": "모드 {count}개를 삭제하지 못했습니다.",
+        "actions": {
+          "retry": "재시도"
+        }
+      },
+      "sync": {
+        "titles": {
+          "syncing": "모드 동기화 중...",
+          "completed": "동기화 완료",
+          "failed": "동기화 실패",
+          "idle": "모드 동기화",
+          "removing": "모드 제거 중...",
+          "removed": "모드 제거됨",
+          "failedToRemove": "모드 제거 실패",
+          "idleToRemove": "모드 제거",
+          "waitingForAction": "작업 대기 중"
         },
         "actions": {
-            "manage": "관리",
-            "installFromGithub": "GitHub에서 설치",
-            "selectFile": "파일 선택",
-            "remove": "제거"
+          "close": "닫기"
         },
-        "confirmations": {
-            "removeBepInEx": {
-                "title": "BepInEx를 제거하시겠습니까?",
-                "message": "BepInEx를 제거하시겠습니까? 게임 디렉토리에서 모든 BepInEx 파일이 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
-                "actions": {
-                    "confirm": "BepInEx 제거"
-                }
-            },
-            "removeBrownDustX": {
-                "title": "BrownDustX를 제거하시겠습니까?",
-                "message": "BrownDustX를 제거하시겠습니까? 게임 디렉토리에서 모든 BrownDustX 파일과 모드가 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
-                "actions": {
-                    "confirm": "BrownDustX 제거"
-                }
-            },
-            "removeTool": {
-                "developerMode": "GitHub 버전을 관리하려면 설정 → 고급에서 이 도구의 개발자 모드를 끄세요.",
-                "title": "{name}을(를) 제거하시겠습니까?",
-                "message": "도구의 설정과 파일은 유지됩니다. GitHub에서 다시 설치할 수 있습니다.",
-                "failed": "{name}을(를) 제거하지 못했습니다. 실행 중인 경우 종료한 뒤 다시 시도하세요."
-            },
-            "removeDatingInteractions": {
-                "title": "데이트 상호작용 플러그인을 제거하시겠습니까?",
-                "message": "플러그인 파일만 삭제하고 설정은 유지합니다. 계속하시겠습니까?",
-                "actions": {
-                    "confirm": "플러그인 제거"
-                }
-            },
-            "removeCostumeSkins": {
-                "title": "의상 스킨 플러그인을 제거하시겠습니까?",
-                "message": "플러그인 파일만 삭제하고 설정은 유지합니다. 계속하시겠습니까?",
-                "actions": {
-                    "confirm": "플러그인 제거"
-                }
-            },
-            "removeConfigManager": {
-                "title": "Configuration Manager를 제거하시겠습니까?",
-                "message": "Configuration Manager를 제거하시겠습니까? 게임 디렉터리 내 모든 Configuration Manager 파일이 삭제되며, 이 작업은 되돌릴 수 없습니다.",
-                "actions": {
-                    "confirm": "Configuration Manager 제거"
-                }
-            }
+        "log": {
+          "title": "동기화 로그",
+          "waitingToStart": "동기화 시작 대기 중...",
+          "mods": "개 모드"
         },
-        "modals": {
-            "installFromGithub": {
-                "title": "GitHub에서 설치",
-                "loading": "GitHub에서 릴리스를 불러오는 중...",
-                "failedToLoadVersions": "버전을 불러오지 못했습니다",
-                "bepinexTitle": "BepInEx 설치",
-                "browndustxTitle": "BrownDustX 설치",
-                "configManagerTitle": "Configuration Manager 설치",
-                "badges": {
-                    "recommended": "권장"
-                },
-                "options": {
-                    "enableOtherVersions": "위험을 감수하고 다른 버전을 설치하겠습니다"
-                },
-                "enableOtherVersionsWarning": "다른 버전은 BrownDustX와 호환성 문제를 일으킬 수 있습니다. 문제가 발생하면 신고하기 전에 권장 버전으로 다시 전환해 주세요.",
-                "actions": {
-                    "install": "설치",
-                    "retry": "재시도",
-                    "openReleasesPage": "GitHub Releases 열기"
-                }
-            }
-        },
-        "errors": {
-            "directoryChanged": "게임 폴더가 변경되어 이전 수정 사항을 저장하지 않았습니다.",
-            "rollbackIncomplete": "일부 파일을 복원하지 못했습니다. 백업 위치 및 오류 정보 — {details}",
-            "versionMismatch": "파일 버전이 설치 기록 또는 선택한 버전과 일치하지 않아 작업을 취소했습니다.",
-            "missingManifest": "설치 기록이 없어 제거를 취소했습니다.",
-            "gamePathNotSet": "게임 경로가 설정되지 않았습니다.",
-            "bepinexNotInstalled": "BepInEx가 설치되어 있지 않습니다. 먼저 BepInEx를 설치해 주세요.",
-            "invalidArchive": "잘못된 압축 파일입니다.",
-            "alreadyInstalled": "이미 설치되어 있습니다.",
-            "archiveNotFound": "압축 파일을 찾을 수 없습니다: {error}",
-            "extractionFailed": "압축 해제에 실패했습니다: {error}",
-            "downloadFailed": "다운로드에 실패했습니다: {error}",
-            "unknown": "알 수 없는 오류가 발생했습니다: {error}."
-        },
-        "logs": {
-            "versionInstalled": "{scope} 버전 {version}이(가) 설치되어 있습니다.",
-            "notInstalled": "{scope}이(가) 설치되어 있지 않습니다.",
-            "fetchError": "{scope} 상태를 가져오는 중 오류가 발생했습니다: {error}.",
-            "installingFromArchive": "압축 파일에서 {scope} 설치를 시작합니다: {path}",
-            "installingFromUrl": "URL에서 {scope} 설치를 시작합니다: {url}",
-            "installedSuccess": "{scope} 설치가 완료되었습니다.",
-            "installError": "{scope} 설치 중 오류가 발생했습니다: {error}",
-            "gameDirectorySet": "게임 디렉터리가 {path}(으)로 설정되었습니다. 설치 상태를 다시 확인하는 중...",
-            "gameDirectoryUnset": "게임 디렉터리가 설정되지 않았습니다. 설치를 관리하려면 게임 디렉터리를 설정해 주세요.",
-            "unsupportedFile": "지원되지 않는 파일 형식이 드롭되었습니다: {path}",
-            "unknownArchiveType": "압축 파일 종류를 확인할 수 없습니다: {path}. 파일 이름에 'BepInEx', 'BrownDustX', 'ConfigManager' 중 하나를 포함하도록 이름을 변경해 주세요.",
-            "uninstalling": "{scope}을(를) 제거하는 중...",
-            "uninstalledSuccess": "{scope} 제거가 완료되었습니다.",
-            "uninstallError": "{scope} 제거 중 오류: {error}"
-        },
-        "fileDialog": {
-            "archiveFilter": "압축 파일",
-            "modPreviewFilter": "실행 파일 또는 압축 파일",
-            "bepinexTitle": "BepInEx 압축 파일 선택",
-            "browndustxTitle": "BrownDustX 압축 파일 선택",
-            "configManagerTitle": "Configuration Manager 압축 파일 선택",
-            "modPreviewTitle": "BD2ModPreview 실행 파일 또는 압축 파일 선택"
-        },
-        "canRemoveReasons": {
-            "VersionMismatch": "BD2ModManager 외부에서 설치됨",
-            "PluginsInstalled": "다른 플러그인을 먼저 제거하세요",
-            "NotInstalled": "설치되어 있지 않습니다."
+        "status": {
+          "synced": "동기화됨",
+          "upToDate": "최신 상태",
+          "removed": "제거됨",
+          "failed": "실패"
         }
+      },
+      "changeModAuthor": {
+        "title": "모드 제작자 변경",
+        "description": "모드 \"{modName}\"의 새 제작자 이름을 입력하세요.",
+        "descriptionMultiple": "선택한 모드의 새 제작자 이름을 입력하세요.",
+        "placeholder": "새 제작자 이름 입력",
+        "labels": {
+          "modName": "모드 이름",
+          "newAuthor": "새 제작자 이름"
+        }
+      },
+      "changeModName": {
+        "title": "모드 이름 변경",
+        "description": "모드 \"{modName}\"의 새 이름을 입력하세요.",
+        "labels": {
+          "modName": "모드 이름"
+        }
+      },
+      "conflicts": {
+        "title": "충돌하는 모드",
+        "subtitle": "{count}명의 캐릭터에 활성화된 모드가 둘 이상 있습니다.",
+        "searchPlaceholder": "캐릭터 검색...",
+        "noResults": "캐릭터를 찾을 수 없습니다.",
+        "empty": "활성화된 충돌 모드가 없습니다.",
+        "sceneLabel": "씬 {id}",
+        "hint": "모드를 클릭하면 그 모드만 유지합니다. 여러 개를 유지하려면 체크박스나 Ctrl+클릭을 사용하세요.",
+        "apply": "변경 사항 적용 | 변경 사항 {count}개 적용 | 변경 사항 {count}개 적용",
+        "applyAndSync": "적용 후 동기화"
+      },
+      "migrateModId": {
+        "title": "모드 복사 및 캐릭터 ID 변경",
+        "description": "“{modName}”의 사본을 생성합니다. 원본 모드와 파일은 변경되지 않습니다.",
+        "resourceType": "리소스 유형",
+        "sourceId": "원본 ID",
+        "targetId": "대상 ID",
+        "targetIdPlaceholder": "6자리 캐릭터 ID 입력",
+        "copyNote": "사본은 같은 분류에 생성됩니다. 텍스처 파일명은 유지되며 atlas에 기록된 이름으로 불러옵니다.",
+        "invalidTargetId": "원본과 다른 6자리 숫자 ID를 입력하세요.",
+        "createCopy": "사본 생성"
+      }
+    }
+  },
+  "charactersTab": {
+    "title": "캐릭터",
+    "subtitle": "{totalModsCount}개 중 {enabledModsCount}개 모드 활성화됨",
+    "charactersNotFound": "캐릭터를 찾을 수 없습니다.",
+    "filters": {
+      "show": "필터 표시",
+      "hide": "필터 숨기기",
+      "noActiveFilters": "적용된 필터 없음",
+      "removeFilter": "필터 제거: {filter}",
+      "clearAll": "모두 지우기",
+      "noResults": "이 필터에 맞는 캐릭터가 없습니다.",
+      "clear": "필터 지우기",
+      "activeSearch": "검색: {query}",
+      "clearWithCount": "필터 지우기 ({count})",
+      "title": "필터",
+      "searchPlaceholder": "캐릭터 검색...",
+      "sortBy": {
+        "title": "정렬 기준",
+        "options": {
+          "nameAsc": "이름 (가-힣)",
+          "nameDesc": "이름 (힣-가)",
+          "releaseAsc": "출시일 (최신순)",
+          "releaseDesc": "출시일 (오래된순)",
+          "modsAsc": "모드 수 (적은순)",
+          "modsDesc": "모드 수 (많은순)"
+        }
+      },
+      "modStatus": {
+        "title": "모드 상태",
+        "hasCutscene": "컷씬 모드 있음",
+        "hasStanding": "스탠딩 모드 있음",
+        "hasDating": "데이팅 모드 있음",
+        "options": {
+          "any": "전체",
+          "enabled": "활성화됨",
+          "disabled": "비활성화됨"
+        }
+      },
+      "extraFilters": {
+        "title": "추가 필터",
+        "hideMenCharacters": "남성 캐릭터 숨기기",
+        "hideWomenCharacters": "여성 캐릭터 숨기기",
+        "onlyCharactersWithMods": "모드가 있는 캐릭터만 표시",
+        "onlyCharactersWithoutMods": "모드가 없는 캐릭터만 표시",
+        "onlyUnselectedMultiModSlots": "선택할 다중 모드 슬롯이 있는 캐릭터만 표시",
+        "onlyCollabCharacters": "콜라보 캐릭터만 표시"
+      },
+      "releasePeriod": {
+        "title": "출시 기간",
+        "options": {
+          "all": "전체 기간",
+          "lastWeek": "최근 1주일",
+          "lastTwoWeeks": "최근 2주일",
+          "lastMonth": "최근 1개월",
+          "lastThreeMonths": "최근 3개월",
+          "lastSixMonths": "최근 6개월",
+          "lastYear": "최근 1년"
+        }
+      }
     },
-    "settingsTab": {
-        "general": {
-            "label": "일반",
-            "notifications": {
-                "stagingDirectoryUpdated": {
-                    "title": "모드 보관 폴더 업데이트 완료",
-                    "message": "모드 보관 폴더가 {path}(으)로 변경되었습니다."
-                },
-                "invalidGameDirectory": {
-                    "title": "잘못된 게임 폴더",
-                    "message": "선택한 게임 폴더 {path}이(가) 올바르지 않습니다."
-                },
-                "gameDirectoryUpdated": {
-                    "title": "게임 폴더 업데이트 완료",
-                    "message": "게임 폴더가 {path}(으)로 변경되었습니다."
-                },
-                "invalidStagingDirectory": {
-                    "title": "잘못된 스테이징 폴더",
-                    "message": "BrownDustX/mods와 별도의 폴더를 선택하세요. 어느 폴더도 다른 폴더를 포함할 수 없습니다."
-                }
-            },
-            "sections": {
-                "application": {
-                    "title": "애플리케이션",
-                    "theme": {
-                        "label": "테마",
-                        "placeholder": "테마 선택",
-                        "unknownAuthor": "알 수 없음",
-                        "actions": {
-                            "new": "새로 만들기",
-                            "create": "테마 만들기",
-                            "edit": "\"{name}\" 편집",
-                            "delete": "\"{name}\" 삭제",
-                            "openFolder": "테마 폴더 열기"
-                        },
-                        "deleteConfirmation": {
-                            "title": "테마 삭제",
-                            "message": "\"{themeName}\" 테마를 삭제할까요? 파일이 삭제되며 되돌릴 수 없습니다."
-                        },
-                        "editor": {
-                            "createTitle": "테마 만들기",
-                            "editTitle": "테마 편집",
-                            "name": "이름",
-                            "namePlaceholder": "내 테마",
-                            "author": "작성자 (선택)",
-                            "authorPlaceholder": "이름 입력",
-                            "reset": "초기화",
-                            "background": "배경",
-                            "groups": {
-                                "surfaces": "표면",
-                                "texts": "텍스트",
-                                "borders": "테두리",
-                                "states": "상호작용",
-                                "accent": "강조색",
-                                "mods": "모드 유형",
-                                "statuses": "상태",
-                                "changelogs": "변경 내역"
-                            },
-                            "errors": {
-                                "empty": "이름을 입력하세요.",
-                                "invalidChar": "이름에 \"{char}\"를 사용할 수 없습니다.",
-                                "controlChar": "이름에 제어 문자를 사용할 수 없습니다.",
-                                "reserved": "\"{name}\"은(는) Windows에서 예약된 이름입니다.",
-                                "trailing": "이름은 점이나 공백으로 끝날 수 없습니다.",
-                                "tooLong": "200자 이하로 입력하세요.",
-                                "taken": "같은 이름의 테마가 이미 있습니다."
-                            }
-                        },
-                        "notifications": {
-                            "created": "\"{name}\" 테마를 만들었습니다",
-                            "updated": "\"{name}\" 테마를 업데이트했습니다",
-                            "deleted": "\"{name}\" 테마를 삭제했습니다",
-                            "createFailed": "테마를 만들지 못했습니다",
-                            "updateFailed": "테마를 업데이트하지 못했습니다",
-                            "deleteFailed": "테마를 삭제하지 못했습니다"
-                        }
-                    },
-                    "language": {
-                        "label": "언어",
-                        "placeholder": "언어 선택"
-                    },
-                    "forceEnglishNames": {
-                        "label": "영문 캐릭터 이름 사용",
-                        "description": "선택한 언어와 관계없이 캐릭터 이름을 항상 영어로 표시합니다."
-                    }
-                },
-                "directories": {
-                    "title": "디렉토리",
-                    "gameDirectory": {
-                        "label": "게임 디렉토리",
-                        "placeholder": "게임 디렉토리 선택"
-                    },
-                    "modsDirectory": {
-                        "label": "모드 스테이징 디렉토리",
-                        "placeholder": "동기화 전 모드를 저장할 디렉토리 선택"
-                    },
-                    "assetLibraryDirectory": {
-                        "label": "아트 에셋 라이브러리 디렉토리",
-                        "description": "데이트 설정, 오디오 및 미리보기 에셋을 필요할 때 저장소에서 이 위치로 다운로드합니다."
-                    }
-                },
-                "modManagement": {
-                    "title": "모드 관리",
-                    "searchRecursively": {
-                        "label": "모드 재귀 검색",
-                        "description": "모드 스테이징 디렉토리의 하위 폴더에서도 모드를 검색합니다."
-                    },
-                    "autoSyncMods": {
-                        "label": "모드 자동 동기화",
-                        "description": "모드를 활성화하거나 비활성화할 때 게임 폴더에 자동으로 동기화합니다.",
-                        "delay": {
-                            "label": "자동 동기화 대기 시간",
-                            "description": "모드를 자동으로 동기화하기 전까지 기다리는 시간입니다."
-                        }
-                    },
-                    "syncMethod": {
-                        "label": "동기화 방식",
-                        "description": "모드를 게임 폴더에 설치하는 방식입니다.",
-                        "options": {
-                            "copy": "복사",
-                            "symlink": "심볼릭 링크 (관리자 권한 필요)"
-                        }
-                    }
-                }
-            }
+    "actions": {
+      "smartEnableAll": "스마트 모두 활성화",
+      "addMod": "모드 추가",
+      "installFromZip": "ZIP에서 설치",
+      "installFromFolder": "폴더에서 설치"
+    },
+    "notifications": {
+      "smartEnable": {
+        "title": "스마트 모두 활성화",
+        "errorTitle": "스마트 모두 활성화 실패",
+        "enabled": "{enabled}개 모드를 활성화했습니다.",
+        "enabledWithAutoPicked": "{enabled}개 모드를 활성화했습니다(이 중 {autoPicked}개 다중 모드 슬롯은 첫 번째 모드를 자동 선택했으며 필요 시 직접 변경할 수 있습니다).",
+        "nothingToEnable": "현재 목록의 모든 사용 가능한 슬롯이 이미 활성화되어 있습니다."
+      }
+    },
+    "tags": {
+      "new": "신규",
+      "collab": "콜라보",
+      "modsCount": "{count} 개 모드 | {count} 개 모드"
+    },
+    "modTypes": {
+      "cutscene": "컷씬",
+      "standing": "스탠딩",
+      "dating": "데이팅",
+      "states": {
+        "enabled": "활성화됨",
+        "disabled": "비활성화됨"
+      }
+    },
+    "characterModal": {
+      "enabledMods": "활성화된 모드",
+      "totalMods": "전체 모드",
+      "noModsFound": {
+        "title": "모드 없음",
+        "description": "모드 탭에서 이 캐릭터의 모드를 설치하세요."
+      },
+      "discoverModsDescription": "이 캐릭터의 모든 사용 가능한 모드를 탐색할 수 있습니다. 참고: 최신 모드가 포함되지 않을 수 있습니다. 최근 업데이트: {latestUpdate}",
+      "modsTab": "내 모드",
+      "discoverModsTab": "모드 탐색",
+      "paidMod": "유료",
+      "freeMod": "무료",
+      "noIndexModsFound": {
+        "title": "모드 없음",
+        "description": "이 캐릭터에 대한 인덱스에 사용 가능한 모드가 없습니다."
+      },
+      "compareAll": "모두 비교",
+      "previewMod": "모드 미리보기",
+      "deleteFromLibrary": "모드 라이브러리에서 원본 파일 삭제",
+      "manageSkins": "스킨 매핑 관리",
+      "partsCount": "{count}개 파트",
+      "partialEnabled": "일부 활성화",
+      "expandParts": "파트 보기",
+      "collapseParts": "파트 접기"
+    }
+  },
+  "profilesTab": {
+    "title": "프로필",
+    "subtitle": "모드 프로필을 관리하여 다양한 모드 설정으로 쉽게 전환하세요.",
+    "defaultProfile": "기본 프로필",
+    "emptyDescription": "설명이 없습니다.",
+    "activeProfile": "사용 중인 프로필",
+    "enabledMods": "{count} 개 활성화된 모드 | {count} 개 활성화된 모드",
+    "noModsEnabled": "활성화된 모드가 없습니다.",
+    "noProfileSelected": "프로필이 선택되지 않았습니다. 상세 정보를 보려면 프로필을 선택해 주세요.",
+    "actions": {
+      "cleanMissingMods": "없는 모드 제거",
+      "createProfile": "프로필 생성",
+      "editProfile": "프로필 편집",
+      "deleteProfile": "프로필 삭제",
+      "setAsCurrent": "현재 프로필로 설정",
+      "refreshProfiles": "프로필 새로고침"
+    },
+    "notifications": {
+      "cleanMissingMods": {
+        "success": {
+          "title": "프로필 정리 완료",
+          "message": "“{profileName}”에 누락된 모드가 없습니다. | “{profileName}”에서 누락된 모드 {count}개를 제거했습니다. | “{profileName}”에서 누락된 모드 {count}개를 제거했습니다."
         },
-        "interface": {
-            "label": "인터페이스",
-            "sections": {
-                "columns": {
-                    "title": "모드 목록 열",
-                    "visibleColumns": {
-                        "label": "표시할 열",
-                        "description": "모드 목록에 표시할 열을 선택하세요.",
-                        "options": {
-                            "modName": "모드 이름",
-                            "character": "캐릭터",
-                            "modType": "모드 유형",
-                            "author": "제작자"
-                        }
-                    }
-                },
-                "modNameColumn": {
-                    "label": "모드 이름 열",
-                    "description": "하위 폴더 포함 여부에 따라 모드 이름을 표시합니다.",
-                    "options": {
-                        "short": "모드 이름",
-                        "full": "모드 이름 (하위 폴더 포함)"
-                    }
-                },
-                "characterColumn": {
-                    "label": "캐릭터 열",
-                    "description": "캐릭터 아이콘, 이름 또는 둘 다 표시합니다.",
-                    "options": {
-                        "full": "아이콘과 이름",
-                        "iconOnly": "아이콘만",
-                        "nameOnly": "이름만"
-                    }
-                },
-                "modTypeColumn": {
-                    "label": "모드 유형 열",
-                    "description": "모드 유형 아이콘, 레이블 또는 둘 다 표시합니다.",
-                    "options": {
-                        "full": "레이블과 아이콘",
-                        "iconOnly": "아이콘만",
-                        "labelOnly": "레이블만"
-                    },
-                    "enableColors": {
-                        "label": "모드 유형 색상 활성화",
-                        "description": "모드 유형별로 색상을 적용합니다 (스탠딩, 컷씬, 데이팅 등)."
-                    }
-                }
-            }
-        },
-        "updates": {
-            "label": "업데이트",
-            "automaticComponents": {
-                "title": "구성 요소 자동 업데이트",
-                "description": "설치된 구성 요소만 자동으로 확인하고 업데이트합니다.",
-                "updateFailed": "업데이트를 확인하거나 설치하지 못했습니다. 자세한 내용은 로그를 확인하세요."
-            },
-            "sections": {
-                "updates": {
-                    "title": "애플리케이션 업데이트",
-                    "autoCheckForUpdates": {
-                        "label": "자동 업데이트 확인",
-                        "description": "시작 시 애플리케이션 업데이트를 자동으로 확인합니다."
-                    },
-                    "autoUpdateModPreview": {
-                        "label": "모드 미리보기 자동 업데이트",
-                        "description": "애플리케이션 시작 시 BD2ModPreview 업데이트를 자동으로 확인하고, 새 버전이 있으면 업데이트합니다."
-                    },
-                    "updateChannel": {
-                        "label": "업데이트 채널",
-                        "placeholder": "업데이트 채널 선택",
-                        "options": {
-                            "stable": {
-                                "label": "안정 버전",
-                                "description": "안정 버전만 받습니다."
-                            },
-                            "beta": {
-                                "label": "베타 버전",
-                                "description": "베타 버전으로 새로운 기능을 미리 사용해 보세요. 오류가 있거나 일부 기능이 작동하지 않을 수 있습니다."
-                            }
-                        }
-                    },
-                    "status": {
-                        "updateAvailable": "업데이트 v{version}을(를) 사용할 수 있습니다."
-                    },
-                    "actions": {
-                        "checkForUpdates": "업데이트 확인",
-                        "checkingForUpdates": "업데이트 확인 중...",
-                        "update": "업데이트"
-                    }
-                }
-            },
-            "version": "v{version}",
-            "unknown": "알 수 없음",
-            "downloadAndInstall": "다운로드 및 설치",
-            "status": {
-                "upToDate": "최신 버전",
-                "checking": "업데이트 확인 중…",
-                "downloading": "다운로드 중…",
-                "downloadProgress": "다운로드 중 {percent}%",
-                "installing": "설치 중…"
-            },
-            "gameUpdater": {
-                "title": "게임 클라이언트 및 리소스 업데이트",
-                "description": "공식 전체 패키지로 자동 백업 후 클라이언트를 업데이트하고 Unity 리소스 번들을 공유 캐시에 미리 다운로드합니다.",
-                "updateBadge": "업데이트",
-                "gameRunningWarning": "클라이언트 업데이트나 리소스 다운로드 전에 브라운더스트 2와 런처를 종료해 주세요.",
-                "cancelling": "취소 중...",
-                "channels": {
-                    "pc": "독립 PC 버전 (10000002)",
-                    "pc2": "독립 PC 버전 (10000003)",
-                    "gpg": "Google Play 버전 (10000001)"
-                },
-                "voices": {
-                    "auto": "자동 (게임 설정 따름)",
-                    "jp": "일본어 음성 (jp)",
-                    "kr": "한국어 음성 (kr)",
-                    "all": "전체 음성 (일본어 + 한국어)"
-                },
-                "options": {
-                    "channel": "채널",
-                    "voice": "음성 언어",
-                    "jobs": "동시 다운로드 수"
-                },
-                "client": {
-                    "title": "브라운더스트 2 클라이언트",
-                    "notChecked": "업데이트 확인을 눌러 설치된 빌드를 확인하세요.",
-                    "upToDate": "최신 상태입니다 (빌드 {build})",
-                    "updateAvailable": "공식 빌드 {build} 사용 가능 ({size})",
-                    "downloadingDetail": "패키지 다운로드 중: {downloaded} / {total} ({speed})",
-                    "verifying": "패키지 아카이브 및 로컬 파일 검증 중...",
-                    "applying": "원본 파일 백업 및 업데이트 적용 중...",
-                    "updateAction": "클라이언트 업데이트",
-                    "backupLocation": "백업 위치: {path}"
-                },
-                "resources": {
-                    "title": "인게임 리소스 사전 다운로드",
-                    "notChecked": "업데이트 확인 시 누락된 Unity 번들을 집계합니다.",
-                    "upToDate": "전체 {cached}/{total} 번들 캐시됨",
-                    "missingSummary": "누락 {missing}/{total} 번들 ({size})",
-                    "needsGameRefresh": "게임을 실행해 다운로드 확인 화면에서 카탈로그를 갱신한 뒤 종료하고 다시 확인하세요.",
-                    "downloadingDetail": "{completed}/{total} 번들 다운로드 중 · {downloaded} / {totalSize} ({speed})",
-                    "verifying": "캐시된 번들 검증 중 (MD5)...",
-                    "downloadAction": "리소스 다운로드",
-                    "verifyAction": "캐시 검증",
-                    "pick": "캐시 폴더 선택",
-                    "resetPath": "기본 폴더 사용",
-                    "defaultPath": "기본 위치: {path}",
-                    "move": "공유 캐시를 이동할까요?\n{path}\n게임은 드라이브 루트의 정션을 사용합니다. 다른 드라이브로 옮기면 백업이 남습니다. 완료될 때까지 게임을 실행하거나 관리자를 닫지 마세요.",
-                    "moving": "설정 중입니다. 관리자를 닫지 마세요.",
-                    "backup": "기존 캐시 백업: {path}",
-                    "invalid": "게임 및 캐시 경로를 확인하고 유효한 로컬 폴더를 선택하세요.",
-                    "busy": "게임과 런처를 닫고 업데이트가 끝날 때까지 기다리세요.",
-                    "occupied": "대상에 파일이 있습니다. 빈 폴더를 선택하세요.",
-                    "io": "이동 실패. 권한, 여유 공간 및 정션 지원을 확인하세요.",
-                    "rollback": "복원 실패. 게임 시작 전에 캐시와 백업을 확인하세요.",
-                    "cacheDir": "공유 캐시: {path}"
-                },
-                "notifications": {
-                    "clientUpdatedTitle": "게임 클라이언트 업데이트 완료",
-                    "clientUpdatedMessage": "v{version} ({build}) 버전으로 업데이트되었습니다.",
-                    "resourcesUpdatedTitle": "게임 리소스 검증 완료",
-                    "resourcesUpdatedMessage": "총 {total}개 번들이 공유 캐시에 준비되었습니다."
-                },
-                "errors": {
-                    "missingRegistry": "{channel}({ssn}) 채널의 BrownDust II 런처 레지스트리 항목을 찾을 수 없습니다. 공식 런처를 한 번 실행하거나 설치된 채널로 전환해 주세요.",
-                    "missingDirectory": "{channel}({ssn}) 채널의 설치 폴더가 존재하지 않습니다: {path}. 공식 런처를 실행해 경로를 복구하거나 설치된 채널로 전환해 주세요.",
-                    "incompleteInstallation": "설치가 완전하지 않습니다 ({path}에 {file} 없음).",
-                    "channelMismatch": "선택한 채널이 레지스트리 설치 경로와 일치하지 않습니다: {path}. 채널을 전환해 보세요.",
-                    "serviceMismatch": "launcher.settings 채널 설정이 일치하지 않습니다 (예상: {expected}, 실제: {actual}).",
-                    "packageMismatch": "{path}의 버전 패키지가 일치하지 않습니다 (예상: {expected}만).",
-                    "closeGameFirst": "먼저 게임과 공식 런처를 종료해 주세요: {processes}"
-                }
-            }
-        },
-        "advanced": {
-            "label": "고급",
-            "sections": {
-                "debugMode": {
-                    "title": "디버그 모드",
-                    "enable": {
-                        "label": "디버그 모드 활성화",
-                        "description": "특정 플러그인을 개발자 모드로 전환하여 exe 대신 로컬 소스 저장소에서 실행할 수 있습니다. 비활성화하면 저장된 경로를 유지한 채 일반 exe 실행으로 돌아갑니다."
-                    },
-                    "pluginToggleLabel": "{plugin} 개발자 모드",
-                    "plugins": {
-                        "modPreview": {
-                            "description": "BD2ModPreview.exe 대신 Tauri 개발 모드로 소스에서 실행합니다.",
-                            "repoHint": "package.json 및 src-tauri/tauri.conf.json이 있는 BD2ModPreview 저장소 루트를 선택하세요."
-                        },
-                        "modder": {
-                            "description": "BDModder.exe 대신 Electron 소스에서 실행합니다.",
-                            "repoHint": "package.json 및 scripts/launch.cjs가 있는 BD Modder 저장소 루트를 선택하세요."
-                        }
-                    },
-                    "repoPath": {
-                        "label": "저장소 경로",
-                        "placeholder": "로컬 소스 저장소 폴더 선택",
-                        "clear": "저장소 경로 지우기"
-                    },
-                    "status": {
-                        "missingRepo": "개발자 모드가 활성화되었습니다. 먼저 저장소 경로를 설정하세요.",
-                        "invalidRepo": "선택한 경로는 유효한 {plugin} 저장소가 아닙니다.",
-                        "ready": "저장소 경로가 유효합니다. 개발자 모드(비 exe)로 실행됩니다."
-                    },
-                    "notifications": {
-                        "invalidRepo": {
-                            "title": "유효하지 않은 저장소 경로",
-                            "message": "선택한 폴더는 유효한 {plugin} 저장소가 아닙니다: {path}"
-                        },
-                        "repoUpdated": {
-                            "title": "저장소 경로 업데이트됨",
-                            "message": "{plugin} 개발자 저장소가 설정되었습니다: {path}"
-                        }
-                    }
-                }
-            }
+        "error": {
+          "title": "프로필 정리 실패"
         }
+      },
+      "createProfile": {
+        "success": {
+          "title": "프로필 생성 완료",
+          "message": "프로필 \"{profileName}\"이(가) 성공적으로 생성되었습니다."
+        },
+        "error": {
+          "title": "프로필 생성 실패",
+          "message": "프로필 \"{profileName}\" 생성 중 오류가 발생했습니다."
+        }
+      },
+      "updateProfile": {
+        "success": {
+          "title": "프로필 업데이트 완료",
+          "message": "프로필 \"{profileName}\"이(가) 성공적으로 업데이트되었습니다."
+        },
+        "error": {
+          "title": "프로필 업데이트 실패",
+          "message": "프로필 \"{profileName}\" 업데이트 중 오류가 발생했습니다."
+        }
+      },
+      "deleteProfile": {
+        "success": {
+          "title": "프로필 삭제 완료",
+          "message": "프로필 \"{profileName}\"이(가) 성공적으로 삭제되었습니다."
+        },
+        "error": {
+          "title": "프로필 삭제 실패",
+          "message": "프로필 \"{profileName}\" 삭제 중 오류가 발생했습니다."
+        }
+      },
+      "switchProfile": {
+        "error": {
+          "title": "프로필 전환 실패",
+          "message": "프로필 \"{profileName}\"(으)로 전환하는 중 오류가 발생했습니다."
+        }
+      }
+    },
+    "confirmations": {
+      "deleteProfile": {
+        "title": "프로필을 삭제하시겠습니까?",
+        "message": "프로필 \"{profileName}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+        "actions": {
+          "deleteProfile": "프로필 삭제"
+        }
+      }
+    },
+    "modals": {
+      "createProfile": {
+        "title": "새 프로필 생성",
+        "description": "새 프로필의 이름과 선택적 설명을 입력하세요.",
+        "nameField": {
+          "label": "프로필 이름",
+          "placeholder": "프로필 이름 입력"
+        },
+        "descriptionField": {
+          "label": "프로필 설명 (선택)",
+          "placeholder": "프로필 설명 입력"
+        },
+        "templateField": {
+          "label": "템플릿 프로필 (선택)",
+          "placeholder": "템플릿 프로필 선택"
+        },
+        "actions": {
+          "createProfile": "프로필 생성"
+        }
+      },
+      "editProfile": {
+        "title": "프로필 편집",
+        "nameField": {
+          "label": "프로필 이름",
+          "placeholder": "프로필 이름 입력"
+        },
+        "descriptionField": {
+          "label": "프로필 설명 (선택)",
+          "placeholder": "프로필 설명 입력"
+        },
+        "actions": {
+          "saveChanges": "변경사항 저장"
+        },
+        "description": "프로필 이름과 설명을 편집합니다."
+      }
+    }
+  },
+  "modLoaderTab": {
+    "pageUpdate": {
+      "checking": "업데이트 확인 중…",
+      "updated": "업데이트했습니다. 설정을 다시 열면 적용됩니다.",
+      "current": "최신 버전입니다.",
+      "unavailable": "업데이트를 가져오거나 검증할 수 없어 현재 버전을 유지합니다.",
+      "page": "페이지 · {result}",
+      "mappings": "스킨 매핑 · {result}",
+      "missing": "업데이트 패키지가 없어 현재 버전을 유지합니다.",
+      "network": "요청 실패. 잠시 후 다시 시도하세요.",
+      "unsigned": "서명이 없어 설치하지 않았습니다.",
+      "invalid": "서명이 유효하지 않아 설치하지 않았습니다."
+    },
+    "setup": {
+      "title": "초기 설정 · 2/2",
+      "description": "BepInEx를 먼저 설치한 뒤 BrownDustX와 Configuration Manager를 설치하세요. 도구에서 필수 항목인 BD2ModPreview를 다운로드하세요. 데이트와 스킨 플러그인은 선택 사항입니다.",
+      "progress": "필수 구성 요소 4개 중 {count}개 설치됨",
+      "back": "게임 폴더로 돌아가기",
+      "finish": "설정 완료"
+    },
+    "title": "모드 로더",
+    "subtitle": "BepInEx, BrownDustX 및 Configuration Manager를 설치하고 관리합니다.",
+    "status": {
+      "unavailable": "상태 확인 실패",
+      "installed": "설치됨",
+      "installedButOutdated": "설치됨 (오래된 버전)",
+      "waitingForGameExit": "게임 종료 대기 중",
+      "newPluginBuild": "새 빌드 사용 가능",
+      "pluginVersionAvailable": "v{version}(으)로 업데이트 가능",
+      "notInstalled": "미설치",
+      "bepinexMissing": "BepInEx가 없습니다."
+    },
+    "labels": {
+      "costumeSkins": "의상 스킨 교체",
+      "bundledVersion": "포함 버전 v{version}",
+      "gameDirectory": "게임 디렉토리: ",
+      "frameworkAndPlugins": "게임 프레임워크",
+      "pluginManager": "플러그인 관리",
+      "tools": "도구",
+      "logs": "로그"
+    },
+    "descriptions": {
+      "modder": "Spine 텍스처와 파츠를 편집합니다. Mod Preview에서 현재 리소스를 열 수 있습니다.",
+      "modPreview": "모드 미리보기와 공식 리소스 탐색에 필요합니다.",
+      "datingInteractions": "게임에 표시되는 공식 데이트 항목을 관리합니다.",
+      "costumeSkins": "설정한 스킨 매핑에 따라 게임 내 의상 외형을 교체합니다.",
+      "bepinex": "BepInEx는 모딩 프레임워크입니다. BrownDustX가 정상 작동하려면 필요합니다.",
+      "browndustx": "BrownDustX는 BepInEx 플러그인으로, 다양한 편의 기능을 추가하고 브라운더스트 II에서 모드를 사용할 수 있게 해줍니다.",
+      "configurationManager": "Configuration Manager는 BepInEx 플러그인으로, 게임 내에서 BrownDustX 설정을 변경할 수 있게 해줍니다."
+    },
+    "messages": {
+      "bepinexMissing": "BrownDustX를 실행하려면 BepInEx가 필요합니다. BepInEx를 먼저 설치해 주세요.",
+      "configurationManagerMissing": "Configuration Manager가 설치되지 않았습니다. 게임 내에서 BrownDustX 설정을 변경할 수 없습니다.",
+      "brownDustXMissing": "BrownDustX가 설치되지 않았습니다. 설치하지 않으면 모드가 로드되지 않습니다.",
+      "noLogsYet": "아직 로그가 없습니다.",
+      "dragAndDrop": "BepInEx 또는 BrownDustX 압축 파일을 여기에 드래그 앤 드롭하여 설치할 수도 있습니다",
+      "gameDirectoryNotSet": "게임 디렉토리가 설정되지 않았습니다. BrownDustX를 설치하려면 설정에서 지정해 주세요."
+    },
+    "actions": {
+      "manage": "관리",
+      "installFromGithub": "GitHub에서 설치",
+      "selectFile": "파일 선택",
+      "remove": "제거"
+    },
+    "confirmations": {
+      "removeBepInEx": {
+        "title": "BepInEx를 제거하시겠습니까?",
+        "message": "BepInEx를 제거하시겠습니까? 게임 디렉토리에서 모든 BepInEx 파일이 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+        "actions": {
+          "confirm": "BepInEx 제거"
+        }
+      },
+      "removeBrownDustX": {
+        "title": "BrownDustX를 제거하시겠습니까?",
+        "message": "BrownDustX를 제거하시겠습니까? 게임 디렉토리에서 모든 BrownDustX 파일과 모드가 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+        "actions": {
+          "confirm": "BrownDustX 제거"
+        }
+      },
+      "removeTool": {
+        "developerMode": "GitHub 버전을 관리하려면 설정 → 고급에서 이 도구의 개발자 모드를 끄세요.",
+        "title": "{name}을(를) 제거하시겠습니까?",
+        "message": "도구의 설정과 파일은 유지됩니다. GitHub에서 다시 설치할 수 있습니다.",
+        "failed": "{name}을(를) 제거하지 못했습니다. 실행 중인 경우 종료한 뒤 다시 시도하세요."
+      },
+      "removeDatingInteractions": {
+        "title": "데이트 상호작용 플러그인을 제거하시겠습니까?",
+        "message": "플러그인 파일만 삭제하고 설정은 유지합니다. 계속하시겠습니까?",
+        "actions": {
+          "confirm": "플러그인 제거"
+        }
+      },
+      "removeCostumeSkins": {
+        "title": "의상 스킨 플러그인을 제거하시겠습니까?",
+        "message": "플러그인 파일만 삭제하고 설정은 유지합니다. 계속하시겠습니까?",
+        "actions": {
+          "confirm": "플러그인 제거"
+        }
+      },
+      "removeConfigManager": {
+        "title": "Configuration Manager를 제거하시겠습니까?",
+        "message": "Configuration Manager를 제거하시겠습니까? 게임 디렉터리 내 모든 Configuration Manager 파일이 삭제되며, 이 작업은 되돌릴 수 없습니다.",
+        "actions": {
+          "confirm": "Configuration Manager 제거"
+        }
+      }
+    },
+    "modals": {
+      "installFromGithub": {
+        "title": "GitHub에서 설치",
+        "loading": "GitHub에서 릴리스를 불러오는 중...",
+        "failedToLoadVersions": "버전을 불러오지 못했습니다",
+        "bepinexTitle": "BepInEx 설치",
+        "browndustxTitle": "BrownDustX 설치",
+        "configManagerTitle": "Configuration Manager 설치",
+        "badges": {
+          "recommended": "권장"
+        },
+        "options": {
+          "enableOtherVersions": "위험을 감수하고 다른 버전을 설치하겠습니다"
+        },
+        "enableOtherVersionsWarning": "다른 버전은 BrownDustX와 호환성 문제를 일으킬 수 있습니다. 문제가 발생하면 신고하기 전에 권장 버전으로 다시 전환해 주세요.",
+        "actions": {
+          "install": "설치",
+          "retry": "재시도",
+          "openReleasesPage": "GitHub Releases 열기"
+        }
+      }
     },
     "errors": {
-        "ModPreviewUpdateError": {
-            "InstallFailed": "다운로드한 업데이트를 설치하지 못했습니다. BD2ModPreview가 열려 있다면 닫은 후 다시 시도하세요. {reason}",
-            "CheckFailed": "Mod Preview 업데이트 확인에 실패했습니다. {reason}",
-            "ReleaseFileNotFound": "릴리스에 BD2ModPreview.exe가 없습니다.",
-            "InstallationPathNotFound": "Mod Preview 설치 경로를 찾을 수 없습니다.",
-            "InvalidExecutable": "선택한 파일은 유효한 BD2ModPreview.exe 또는 이를 포함한 압축 파일이 아닙니다.",
-            "DownloadFailed": "Mod Preview 다운로드에 실패했습니다. {reason}",
-            "SaveFailed": "Mod Preview를 \"{path}\"에 저장하지 못했습니다. {reason}"
-        },
-        "ModInstallError": {
-            "ModTooBig": "이 모드는 크기 제한인 100 MB를 초과합니다.",
-            "ModContainsSymlink": "이 모드에는 심볼릭 링크 또는 정션이 포함되어 있습니다: “{path}”. 설치하기 전에 실제 파일로 교체해 주세요.",
-            "ModAlreadyExists": "같은 이름의 모드가 이미 있습니다.",
-            "PathNotFound": "선택한 모드 경로를 찾을 수 없습니다.",
-            "InvalidName": "선택한 경로의 모드 이름이 잘못되었습니다.",
-            "UnsupportedFormat": "지원하지 않는 압축 형식입니다. .zip, .rar, .7z만 지원합니다.",
-            "InvalidArchive": "압축 파일이 손상되었거나 읽을 수 없습니다.",
-            "MissingModFile": "유효한 모드가 아닙니다(.modfile 없음).",
-            "MultipleModsFound": "여러 .modfile 파일이 발견되었습니다. 모드가 하나만 있는지 확인하세요.",
-            "NotAMod": "선택한 파일 또는 폴더는 유효한 BrownDustX 모드가 아닙니다."
-        },
-        "ModSyncError": {
-            "ManifestCorrupt": "동기화 매니페스트가 손상되었습니다. {reason}",
-            "ManifestSaveFailed": "동기화 매니페스트를 저장하지 못했습니다. {reason}",
-            "NoAvailableDiskSpace": "디스크 공간이 부족합니다.",
-            "SymlinkAdminRequired": "심볼릭 링크를 만들려면 관리자 권한이 필요합니다.",
-            "CopyFailed": "모드를 복사하지 못했습니다. {reason}",
-            "SymlinkFailed": "심볼릭 링크를 만들지 못했습니다. {reason}",
-            "RemovalFailed": "동기화된 모드를 삭제하지 못했습니다. {reason}",
-            "DirectoryCreationFailed": "필요한 폴더를 만들지 못했습니다. {reason}",
-            "DirectoriesNested": "모드 보관 폴더와 게임 모드 폴더가 겹칩니다. 동기화하기 전에 별도의 폴더를 선택하세요.",
-            "DestinationContainsSymlink": "대상 경로에 심볼릭 링크 또는 정션이 있습니다: “{path}”. 동기화하기 전에 일반 폴더로 바꾸세요.",
-            "ModContainsSymlink": "이 모드에는 심볼릭 링크 또는 정션이 포함되어 있습니다: “{path}”. 동기화하기 전에 실제 파일로 교체해 주세요."
-        },
-        "ThemesError": {
-            "AlreadyExists": "\"{theme_name}\" 테마가 이미 있습니다.",
-            "NotFound": "\"{theme_name}\" 테마를 찾을 수 없습니다.",
-            "InvalidName": "잘못된 테마 이름 \"{theme_name}\" ({reason})",
-            "Json": "테마 파일이 올바른 JSON이 아닙니다 ({line}행, {column}열)."
-        },
-        "MigrateError": {
-            "title": "마이그레이션 실패",
-            "IoError": "I/O 오류: {reason}",
-            "ProfileImportError": "프로필 가져오기에 실패했습니다: {reason}",
-            "ProfileDeleteError": "이전 프로필 삭제에 실패했습니다: {reason}",
-            "ModsImportError": "이전 버전 모드 제작자 정보 가져오기 실패: {reason}",
-            "ModsParseError": "이전 Mod 파싱에 실패했습니다: {reason}",
-            "ModsDeleteError": "이전 Mod 파일 삭제에 실패했습니다: {reason}",
-            "ModsRefreshError": "가져오기 후 Mod 새로고침에 실패했습니다: {reason}"
-        },
-        "syncFailed": "모드 동기화 실패",
-        "unsyncFailed": "모드 동기화 해제 실패",
-        "modAlreadyExists": "동일한 이름의 모드가 이미 존재합니다.",
-        "multipleModsFound": "여러 모드가 발견되었습니다. 하나의 모드만 있는지 확인해 주세요.",
-        "modPreviewContainsErrors": "이 모드에 오류가 있어 미리보기를 할 수 없습니다.",
-        "gameDirectoryNotSet": "게임 디렉토리가 설정되지 않았습니다. 설정에서 지정해 주세요.",
-        "stagingDirectoryNotSet": "모드 스테이징 디렉토리가 설정되지 않았습니다. 설정에서 지정해 주세요.",
-        "syncMethodInvalid": "잘못된 동기화 방식: {method}",
-        "symlinkAdminRequired": "심볼릭 링크를 생성하려면 관리자 권한이 필요합니다.",
-        "modPathNotFound": "모드 경로를 찾을 수 없습니다: {path}",
-        "copyFailed": "모드 파일 복사 실패: {error}",
-        "symlinkFailed": "심볼릭 링크 생성 실패: {error}",
-        "hardlinkFailed": "하드 링크 생성 실패: {error}",
-        "directoryCreationFailed": "디렉토리 생성 실패: {error}",
-        "removalFailed": "파일 또는 디렉토리 제거 실패: {error}",
-        "unknownError": "알 수 없는 오류가 발생했습니다: {error}",
-        "modInstallFailed": {
-            "title": "모드 설치 실패"
-        },
-        "invalidMod": "선택한 파일 또는 폴더가 유효한 BrownDustX 모드가 아닙니다.",
-        "invalidFormat": "지원되지 않는 모드 형식입니다. 유효한 모드 파일 또는 폴더를 선택해 주세요.",
-        "unsupportedFormat": "지원되지 않는 파일 형식입니다. 유효한 모드 파일 또는 폴더를 선택해 주세요.",
-        "AppError": {
-            "GameDirectoryNotSet": "게임 폴더가 설정되지 않았습니다. 설정에서 지정하세요.",
-            "SyncMethodInvalid": "잘못된 동기화 방식: {method}",
-            "GameRunning": "게임이 이미 실행 중입니다.",
-            "Unknown": "예기치 않은 오류가 발생했습니다. 자세한 내용은 로그를 확인하세요."
-        },
-        "Io": {
-            "NotFound": "파일 또는 폴더가 없습니다.",
-            "PermissionDenied": "접근이 거부되었습니다.",
-            "AlreadyExists": "파일 또는 폴더가 이미 있습니다.",
-            "DirectoryNotEmpty": "폴더가 비어 있지 않습니다.",
-            "NotADirectory": "폴더가 필요하지만 파일이 발견되었습니다.",
-            "IsADirectory": "파일이 필요하지만 폴더가 발견되었습니다.",
-            "InvalidInput": "이 작업에 대한 입력이 잘못되었습니다.",
-            "InvalidData": "파일에 잘못된 데이터가 포함되어 있습니다.",
-            "TimedOut": "작업 시간이 초과되었습니다.",
-            "WriteZero": "디스크에 데이터를 쓰지 못했습니다.",
-            "UnexpectedEof": "파일이 예기치 않게 끝났습니다. 파일이 손상되었을 수 있습니다.",
-            "OutOfMemory": "메모리가 부족합니다.",
-            "StorageFull": "디스크 공간이 부족합니다."
-        },
-        "ModDeleteError": {
-            "ModNotFound": "모드를 찾을 수 없습니다",
-            "PathNotFound": "경로가 없거나 삭제되었습니다"
-        },
-        "ModRenameError": {
-            "ModNotFound": "“{mod_name}” 모드를 찾을 수 없습니다",
-            "PathNotFound": "경로가 없거나 삭제되었습니다",
-            "InvalidName": "잘못된 모드 이름 “{name}” ({reason})",
-            "ModAlreadyExists": "“{mod_name}” 모드가 이미 있습니다"
-        },
-        "ModIdMigrationError": {
-            "ModNotFound": "원본 모드를 찾을 수 없습니다: {mod_name}",
-            "InvalidTargetId": "대상 ID는 정확히 6자리 숫자여야 합니다.",
-            "UnsupportedModType": "일러스트 및 컷신 모드만 ID를 변경할 수 있습니다.",
-            "SameId": "대상 ID가 원본 ID와 같습니다.",
-            "InvalidModfile": "모드 폴더에는 리소스 ID와 일치하는 .modfile이 정확히 하나 있어야 합니다.",
-            "DestinationAlreadyExists": "대상 사본 또는 리소스 파일이 이미 있습니다: {path}",
-            "ModContainsSymlink": "모드에 심볼릭 링크 또는 정션 “{path}”이 포함되어 있습니다. 실제 파일로 먼저 교체하세요."
-        },
-        "ProfileError": {
-            "ProfileNotFound": "“{profile_id}” 프로필을 찾을 수 없습니다",
-            "ProfileAlreadyExists": "“{profile_name}” 프로필이 이미 있습니다",
-            "InvalidName": "잘못된 프로필 이름 “{profile_name}” ({reason})",
-            "AlreadyActive": "“{profile_name}” 프로필이 이미 활성화되어 있습니다",
-            "CannotDeleteActive": "활성 프로필 “{profile_name}”은 삭제할 수 없습니다",
-            "CannotDeleteDefault": "기본 프로필은 삭제할 수 없습니다",
-            "NoActiveProfile": "활성 프로필이 설정되지 않았습니다",
-            "LoadFailed": "프로필 불러오기 실패: {reason}",
-            "SaveFailed": "“{profile_name}” 프로필 저장 실패: {reason}",
-            "CreateFailed": "“{profile_name}” 프로필 생성 실패: {reason}",
-            "SerializeFailed": "“{profile_name}” 프로필 직렬화 실패",
-            "UpdateFailed": "“{profile_name}” 프로필 업데이트 실패: {reason}",
-            "DeleteFailed": "“{profile_name}” 프로필 삭제 실패: {reason}",
-            "ProfilesDirectoryNotFound": "프로필 폴더 “{path}”을 찾을 수 없습니다"
-        },
-        "MetadataError": {
-            "Load": "모드 메타데이터 불러오기 실패: {reason}",
-            "Save": "모드 메타데이터 저장 실패: {reason}",
-            "Serialize": "모드 메타데이터 직렬화 실패"
-        },
-        "PreviewError": {
-            "ModNotFound": "“{mod_name}” 모드를 찾을 수 없습니다",
-            "ModHasErrors": "“{mod_name}” 모드에 오류가 있어 미리 볼 수 없습니다",
-            "ModPreviewNotFound": "모드 미리보기 도구를 찾을 수 없습니다. 설정의 “업데이트 확인”에서 다시 설치할 수 있습니다.",
-            "PreviewFailed": "모드 미리보기 실패: {reason}"
-        }
+      "directoryChanged": "게임 폴더가 변경되어 이전 수정 사항을 저장하지 않았습니다.",
+      "rollbackIncomplete": "일부 파일을 복원하지 못했습니다. 백업 위치 및 오류 정보 — {details}",
+      "versionMismatch": "파일 버전이 설치 기록 또는 선택한 버전과 일치하지 않아 작업을 취소했습니다.",
+      "missingManifest": "설치 기록이 없어 제거를 취소했습니다.",
+      "gamePathNotSet": "게임 경로가 설정되지 않았습니다.",
+      "bepinexNotInstalled": "BepInEx가 설치되어 있지 않습니다. 먼저 BepInEx를 설치해 주세요.",
+      "invalidArchive": "잘못된 압축 파일입니다.",
+      "alreadyInstalled": "이미 설치되어 있습니다.",
+      "archiveNotFound": "압축 파일을 찾을 수 없습니다: {error}",
+      "extractionFailed": "압축 해제에 실패했습니다: {error}",
+      "downloadFailed": "다운로드에 실패했습니다: {error}",
+      "unknown": "알 수 없는 오류가 발생했습니다: {error}."
     },
-    "modErrors": {
-        "missingTextures": "모드 폴더 안에 'textures'라는 이름의 폴더를 만들어야 합니다.",
-        "missingModfile": "이 모드 폴더 안에 .modfile을 만들어야 합니다.",
-        "archiveNotExtracted": "이 모드는 아직 압축이 해제되지 않은 압축 파일입니다. 활성화하기 전에 압축을 해제해 주세요.",
-        "shouldBeInFolder": "이 모드는 폴더 안에 있어야 합니다. 모드와 같은 이름의 폴더를 만들고 모드 파일을 그 안으로 이동해 주세요.",
-        "missingAtlasFile": "이 모드에 아틀라스 파일이 없습니다.",
-        "unmanaged": "이 모드는 게임 폴더에 있지만 BD2MM에서 관리하지 않습니다. 여기서는 활성화하거나 비활성화할 수 없습니다.",
-        "noDescription": "설명이 없습니다.",
-        "unmanagedButInStaging": "이 모드는 게임 폴더에 있지만 BD2MM으로 설치되지 않아 활성화 후 동기화해도 변경되지 않습니다. “동기화 및 관리되지 않는 모드 삭제”로 교체하세요."
+    "logs": {
+      "versionInstalled": "{scope} 버전 {version}이(가) 설치되어 있습니다.",
+      "notInstalled": "{scope}이(가) 설치되어 있지 않습니다.",
+      "fetchError": "{scope} 상태를 가져오는 중 오류가 발생했습니다: {error}.",
+      "installingFromArchive": "압축 파일에서 {scope} 설치를 시작합니다: {path}",
+      "installingFromUrl": "URL에서 {scope} 설치를 시작합니다: {url}",
+      "installedSuccess": "{scope} 설치가 완료되었습니다.",
+      "installError": "{scope} 설치 중 오류가 발생했습니다: {error}",
+      "gameDirectorySet": "게임 디렉터리가 {path}(으)로 설정되었습니다. 설치 상태를 다시 확인하는 중...",
+      "gameDirectoryUnset": "게임 디렉터리가 설정되지 않았습니다. 설치를 관리하려면 게임 디렉터리를 설정해 주세요.",
+      "unsupportedFile": "지원되지 않는 파일 형식이 드롭되었습니다: {path}",
+      "unknownArchiveType": "압축 파일 종류를 확인할 수 없습니다: {path}. 파일 이름에 'BepInEx', 'BrownDustX', 'ConfigManager' 중 하나를 포함하도록 이름을 변경해 주세요.",
+      "uninstalling": "{scope}을(를) 제거하는 중...",
+      "uninstalledSuccess": "{scope} 제거가 완료되었습니다.",
+      "uninstallError": "{scope} 제거 중 오류: {error}"
+    },
+    "fileDialog": {
+      "archiveFilter": "압축 파일",
+      "modPreviewFilter": "실행 파일 또는 압축 파일",
+      "bepinexTitle": "BepInEx 압축 파일 선택",
+      "browndustxTitle": "BrownDustX 압축 파일 선택",
+      "configManagerTitle": "Configuration Manager 압축 파일 선택",
+      "modPreviewTitle": "BD2ModPreview 실행 파일 또는 압축 파일 선택"
+    },
+    "canRemoveReasons": {
+      "VersionMismatch": "BD2ModManager 외부에서 설치됨",
+      "PluginsInstalled": "다른 플러그인을 먼저 제거하세요",
+      "NotInstalled": "설치되어 있지 않습니다."
     }
+  },
+  "settingsTab": {
+    "general": {
+      "label": "일반",
+      "notifications": {
+        "stagingDirectoryUpdated": {
+          "title": "모드 보관 폴더 업데이트 완료",
+          "message": "모드 보관 폴더가 {path}(으)로 변경되었습니다."
+        },
+        "invalidGameDirectory": {
+          "title": "잘못된 게임 폴더",
+          "message": "선택한 게임 폴더 {path}이(가) 올바르지 않습니다."
+        },
+        "gameDirectoryUpdated": {
+          "title": "게임 폴더 업데이트 완료",
+          "message": "게임 폴더가 {path}(으)로 변경되었습니다."
+        },
+        "invalidStagingDirectory": {
+          "title": "잘못된 스테이징 폴더",
+          "message": "BrownDustX/mods와 별도의 폴더를 선택하세요. 어느 폴더도 다른 폴더를 포함할 수 없습니다."
+        }
+      },
+      "sections": {
+        "application": {
+          "title": "애플리케이션",
+          "theme": {
+            "label": "테마",
+            "placeholder": "테마 선택",
+            "unknownAuthor": "알 수 없음",
+            "actions": {
+              "new": "새로 만들기",
+              "create": "테마 만들기",
+              "edit": "\"{name}\" 편집",
+              "delete": "\"{name}\" 삭제",
+              "openFolder": "테마 폴더 열기"
+            },
+            "deleteConfirmation": {
+              "title": "테마 삭제",
+              "message": "\"{themeName}\" 테마를 삭제할까요? 파일이 삭제되며 되돌릴 수 없습니다."
+            },
+            "editor": {
+              "createTitle": "테마 만들기",
+              "editTitle": "테마 편집",
+              "name": "이름",
+              "namePlaceholder": "내 테마",
+              "author": "작성자 (선택)",
+              "authorPlaceholder": "이름 입력",
+              "reset": "초기화",
+              "background": "배경",
+              "groups": {
+                "surfaces": "표면",
+                "texts": "텍스트",
+                "borders": "테두리",
+                "states": "상호작용",
+                "accent": "강조색",
+                "mods": "모드 유형",
+                "statuses": "상태",
+                "changelogs": "변경 내역"
+              },
+              "errors": {
+                "empty": "이름을 입력하세요.",
+                "invalidChar": "이름에 \"{char}\"를 사용할 수 없습니다.",
+                "controlChar": "이름에 제어 문자를 사용할 수 없습니다.",
+                "reserved": "\"{name}\"은(는) Windows에서 예약된 이름입니다.",
+                "trailing": "이름은 점이나 공백으로 끝날 수 없습니다.",
+                "tooLong": "200자 이하로 입력하세요.",
+                "taken": "같은 이름의 테마가 이미 있습니다."
+              }
+            },
+            "notifications": {
+              "created": "\"{name}\" 테마를 만들었습니다",
+              "updated": "\"{name}\" 테마를 업데이트했습니다",
+              "deleted": "\"{name}\" 테마를 삭제했습니다",
+              "createFailed": "테마를 만들지 못했습니다",
+              "updateFailed": "테마를 업데이트하지 못했습니다",
+              "deleteFailed": "테마를 삭제하지 못했습니다"
+            }
+          },
+          "language": {
+            "label": "언어",
+            "placeholder": "언어 선택"
+          },
+          "forceEnglishNames": {
+            "label": "영문 캐릭터 이름 사용",
+            "description": "선택한 언어와 관계없이 캐릭터 이름을 항상 영어로 표시합니다."
+          }
+        },
+        "directories": {
+          "title": "디렉토리",
+          "gameDirectory": {
+            "label": "게임 디렉토리",
+            "placeholder": "게임 디렉토리 선택"
+          },
+          "modsDirectory": {
+            "label": "모드 스테이징 디렉토리",
+            "placeholder": "동기화 전 모드를 저장할 디렉토리 선택"
+          },
+          "assetLibraryDirectory": {
+            "label": "아트 에셋 라이브러리 디렉토리",
+            "description": "데이트 설정, 오디오 및 미리보기 에셋을 필요할 때 저장소에서 이 위치로 다운로드합니다."
+          }
+        },
+        "modManagement": {
+          "title": "모드 관리",
+          "searchRecursively": {
+            "label": "모드 재귀 검색",
+            "description": "모드 스테이징 디렉토리의 하위 폴더에서도 모드를 검색합니다."
+          },
+          "autoSyncMods": {
+            "label": "모드 자동 동기화",
+            "description": "모드를 활성화하거나 비활성화할 때 게임 폴더에 자동으로 동기화합니다.",
+            "delay": {
+              "label": "자동 동기화 대기 시간",
+              "description": "모드를 자동으로 동기화하기 전까지 기다리는 시간입니다."
+            }
+          },
+          "syncMethod": {
+            "label": "동기화 방식",
+            "description": "모드를 게임 폴더에 설치하는 방식입니다.",
+            "options": {
+              "copy": "복사",
+              "symlink": "심볼릭 링크 (관리자 권한 필요)"
+            }
+          }
+        }
+      }
+    },
+    "interface": {
+      "label": "인터페이스",
+      "sections": {
+        "columns": {
+          "title": "모드 목록 열",
+          "visibleColumns": {
+            "label": "표시할 열",
+            "description": "모드 목록에 표시할 열을 선택하세요.",
+            "options": {
+              "modName": "모드 이름",
+              "character": "캐릭터",
+              "modType": "모드 유형",
+              "author": "제작자"
+            }
+          }
+        },
+        "modNameColumn": {
+          "label": "모드 이름 열",
+          "description": "하위 폴더 포함 여부에 따라 모드 이름을 표시합니다.",
+          "options": {
+            "short": "모드 이름",
+            "full": "모드 이름 (하위 폴더 포함)"
+          }
+        },
+        "characterColumn": {
+          "label": "캐릭터 열",
+          "description": "캐릭터 아이콘, 이름 또는 둘 다 표시합니다.",
+          "options": {
+            "full": "아이콘과 이름",
+            "iconOnly": "아이콘만",
+            "nameOnly": "이름만"
+          }
+        },
+        "modTypeColumn": {
+          "label": "모드 유형 열",
+          "description": "모드 유형 아이콘, 레이블 또는 둘 다 표시합니다.",
+          "options": {
+            "full": "레이블과 아이콘",
+            "iconOnly": "아이콘만",
+            "labelOnly": "레이블만"
+          },
+          "enableColors": {
+            "label": "모드 유형 색상 활성화",
+            "description": "모드 유형별로 색상을 적용합니다 (스탠딩, 컷씬, 데이팅 등)."
+          }
+        }
+      }
+    },
+    "updates": {
+      "label": "업데이트",
+      "automaticComponents": {
+        "title": "구성 요소 자동 업데이트",
+        "description": "설치된 구성 요소만 자동으로 확인하고 업데이트합니다.",
+        "updateFailed": "업데이트를 확인하거나 설치하지 못했습니다. 자세한 내용은 로그를 확인하세요."
+      },
+      "sections": {
+        "updates": {
+          "title": "애플리케이션 업데이트",
+          "autoCheckForUpdates": {
+            "label": "자동 업데이트 확인",
+            "description": "시작 시 애플리케이션 업데이트를 자동으로 확인합니다."
+          },
+          "autoUpdateModPreview": {
+            "label": "모드 미리보기 자동 업데이트",
+            "description": "애플리케이션 시작 시 BD2ModPreview 업데이트를 자동으로 확인하고, 새 버전이 있으면 업데이트합니다."
+          },
+          "updateChannel": {
+            "label": "업데이트 채널",
+            "placeholder": "업데이트 채널 선택",
+            "options": {
+              "stable": {
+                "label": "안정 버전",
+                "description": "안정 버전만 받습니다."
+              },
+              "beta": {
+                "label": "베타 버전",
+                "description": "베타 버전으로 새로운 기능을 미리 사용해 보세요. 오류가 있거나 일부 기능이 작동하지 않을 수 있습니다."
+              }
+            }
+          },
+          "status": {
+            "updateAvailable": "업데이트 v{version}을(를) 사용할 수 있습니다."
+          },
+          "actions": {
+            "checkForUpdates": "업데이트 확인",
+            "checkingForUpdates": "업데이트 확인 중...",
+            "update": "업데이트"
+          }
+        }
+      },
+      "version": "v{version}",
+      "unknown": "알 수 없음",
+      "downloadAndInstall": "다운로드 및 설치",
+      "status": {
+        "upToDate": "최신 버전",
+        "checking": "업데이트 확인 중…",
+        "downloading": "다운로드 중…",
+        "downloadProgress": "다운로드 중 {percent}%",
+        "installing": "설치 중…"
+      },
+      "gameUpdater": {
+        "title": "게임 클라이언트 및 리소스 업데이트",
+        "description": "공식 전체 패키지로 자동 백업 후 클라이언트를 업데이트하고 Unity 리소스 번들을 공유 캐시에 미리 다운로드합니다.",
+        "updateBadge": "업데이트",
+        "gameRunningWarning": "클라이언트 업데이트나 리소스 다운로드 전에 브라운더스트 2와 런처를 종료해 주세요.",
+        "cancelling": "취소 중...",
+        "channels": {
+          "pc": "독립 PC 버전 (10000002)",
+          "pc2": "독립 PC 버전 (10000003)",
+          "gpg": "Google Play 버전 (10000001)"
+        },
+        "voices": {
+          "auto": "자동 (게임 설정 따름)",
+          "jp": "일본어 음성 (jp)",
+          "kr": "한국어 음성 (kr)",
+          "all": "전체 음성 (일본어 + 한국어)"
+        },
+        "options": {
+          "channel": "채널",
+          "voice": "음성 언어",
+          "jobs": "동시 다운로드 수"
+        },
+        "client": {
+          "title": "브라운더스트 2 클라이언트",
+          "notChecked": "업데이트 확인을 눌러 설치된 빌드를 확인하세요.",
+          "upToDate": "최신 상태입니다 (빌드 {build})",
+          "updateAvailable": "공식 빌드 {build} 사용 가능 ({size})",
+          "downloadingDetail": "패키지 다운로드 중: {downloaded} / {total} ({speed})",
+          "verifying": "패키지 아카이브 및 로컬 파일 검증 중...",
+          "applying": "원본 파일 백업 및 업데이트 적용 중...",
+          "updateAction": "클라이언트 업데이트",
+          "backupLocation": "백업 위치: {path}"
+        },
+        "resources": {
+          "title": "인게임 리소스 사전 다운로드",
+          "notChecked": "업데이트 확인 시 누락된 Unity 번들을 집계합니다.",
+          "upToDate": "전체 {cached}/{total} 번들 캐시됨",
+          "missingSummary": "누락 {missing}/{total} 번들 ({size})",
+          "needsGameRefresh": "게임을 실행해 다운로드 확인 화면에서 카탈로그를 갱신한 뒤 종료하고 다시 확인하세요.",
+          "downloadingDetail": "{completed}/{total} 번들 다운로드 중 · {downloaded} / {totalSize} ({speed})",
+          "verifying": "캐시된 번들 검증 중 (MD5)...",
+          "downloadAction": "리소스 다운로드",
+          "verifyAction": "캐시 검증",
+          "pick": "캐시 폴더 선택",
+          "resetPath": "기본 폴더 사용",
+          "defaultPath": "기본 위치: {path}",
+          "move": "공유 캐시를 이동할까요?\n{path}\n게임은 드라이브 루트의 정션을 사용합니다. 다른 드라이브로 옮기면 백업이 남습니다. 완료될 때까지 게임을 실행하거나 관리자를 닫지 마세요.",
+          "moving": "설정 중입니다. 관리자를 닫지 마세요.",
+          "backup": "기존 캐시 백업: {path}",
+          "invalid": "게임 및 캐시 경로를 확인하고 유효한 로컬 폴더를 선택하세요.",
+          "busy": "게임과 런처를 닫고 업데이트가 끝날 때까지 기다리세요.",
+          "occupied": "대상에 파일이 있습니다. 빈 폴더를 선택하세요.",
+          "io": "이동 실패. 권한, 여유 공간 및 정션 지원을 확인하세요.",
+          "rollback": "복원 실패. 게임 시작 전에 캐시와 백업을 확인하세요.",
+          "cacheDir": "공유 캐시: {path}"
+        },
+        "notifications": {
+          "clientUpdatedTitle": "게임 클라이언트 업데이트 완료",
+          "clientUpdatedMessage": "v{version} ({build}) 버전으로 업데이트되었습니다.",
+          "resourcesUpdatedTitle": "게임 리소스 검증 완료",
+          "resourcesUpdatedMessage": "총 {total}개 번들이 공유 캐시에 준비되었습니다."
+        },
+        "errors": {
+          "missingRegistry": "{channel}({ssn}) 채널의 BrownDust II 런처 레지스트리 항목을 찾을 수 없습니다. 공식 런처를 한 번 실행하거나 설치된 채널로 전환해 주세요.",
+          "missingDirectory": "{channel}({ssn}) 채널의 설치 폴더가 존재하지 않습니다: {path}. 공식 런처를 실행해 경로를 복구하거나 설치된 채널로 전환해 주세요.",
+          "incompleteInstallation": "설치가 완전하지 않습니다 ({path}에 {file} 없음).",
+          "channelMismatch": "선택한 채널이 레지스트리 설치 경로와 일치하지 않습니다: {path}. 채널을 전환해 보세요.",
+          "serviceMismatch": "launcher.settings 채널 설정이 일치하지 않습니다 (예상: {expected}, 실제: {actual}).",
+          "packageMismatch": "{path}의 버전 패키지가 일치하지 않습니다 (예상: {expected}만).",
+          "closeGameFirst": "먼저 게임과 공식 런처를 종료해 주세요: {processes}"
+        }
+      }
+    },
+    "advanced": {
+      "label": "고급",
+      "sections": {
+        "debugMode": {
+          "title": "디버그 모드",
+          "enable": {
+            "label": "디버그 모드 활성화",
+            "description": "특정 플러그인을 개발자 모드로 전환하여 exe 대신 로컬 소스 저장소에서 실행할 수 있습니다. 비활성화하면 저장된 경로를 유지한 채 일반 exe 실행으로 돌아갑니다."
+          },
+          "pluginToggleLabel": "{plugin} 개발자 모드",
+          "plugins": {
+            "modPreview": {
+              "description": "BD2ModPreview.exe 대신 Tauri 개발 모드로 소스에서 실행합니다.",
+              "repoHint": "package.json 및 src-tauri/tauri.conf.json이 있는 BD2ModPreview 저장소 루트를 선택하세요."
+            },
+            "modder": {
+              "description": "BDModder.exe 대신 Electron 소스에서 실행합니다.",
+              "repoHint": "package.json 및 scripts/launch.cjs가 있는 BD Modder 저장소 루트를 선택하세요."
+            }
+          },
+          "repoPath": {
+            "label": "저장소 경로",
+            "placeholder": "로컬 소스 저장소 폴더 선택",
+            "clear": "저장소 경로 지우기"
+          },
+          "status": {
+            "missingRepo": "개발자 모드가 활성화되었습니다. 먼저 저장소 경로를 설정하세요.",
+            "invalidRepo": "선택한 경로는 유효한 {plugin} 저장소가 아닙니다.",
+            "ready": "저장소 경로가 유효합니다. 개발자 모드(비 exe)로 실행됩니다."
+          },
+          "notifications": {
+            "invalidRepo": {
+              "title": "유효하지 않은 저장소 경로",
+              "message": "선택한 폴더는 유효한 {plugin} 저장소가 아닙니다: {path}"
+            },
+            "repoUpdated": {
+              "title": "저장소 경로 업데이트됨",
+              "message": "{plugin} 개발자 저장소가 설정되었습니다: {path}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "ModPreviewUpdateError": {
+      "InstallFailed": "다운로드한 업데이트를 설치하지 못했습니다. BD2ModPreview가 열려 있다면 닫은 후 다시 시도하세요. {reason}",
+      "CheckFailed": "Mod Preview 업데이트 확인에 실패했습니다. {reason}",
+      "ReleaseFileNotFound": "릴리스에 BD2ModPreview.exe가 없습니다.",
+      "InstallationPathNotFound": "Mod Preview 설치 경로를 찾을 수 없습니다.",
+      "InvalidExecutable": "선택한 파일은 유효한 BD2ModPreview.exe 또는 이를 포함한 압축 파일이 아닙니다.",
+      "DownloadFailed": "Mod Preview 다운로드에 실패했습니다. {reason}",
+      "SaveFailed": "Mod Preview를 \"{path}\"에 저장하지 못했습니다. {reason}"
+    },
+    "ModInstallError": {
+      "ModTooBig": "이 모드는 크기 제한인 100 MB를 초과합니다.",
+      "ModContainsSymlink": "이 모드에는 심볼릭 링크 또는 정션이 포함되어 있습니다: “{path}”. 설치하기 전에 실제 파일로 교체해 주세요.",
+      "ModAlreadyExists": "같은 이름의 모드가 이미 있습니다.",
+      "PathNotFound": "선택한 모드 경로를 찾을 수 없습니다.",
+      "InvalidName": "선택한 경로의 모드 이름이 잘못되었습니다.",
+      "UnsupportedFormat": "지원하지 않는 압축 형식입니다. .zip, .rar, .7z만 지원합니다.",
+      "InvalidArchive": "압축 파일이 손상되었거나 읽을 수 없습니다.",
+      "MissingModFile": "유효한 모드가 아닙니다(.modfile 없음).",
+      "MultipleModsFound": "여러 .modfile 파일이 발견되었습니다. 모드가 하나만 있는지 확인하세요.",
+      "NotAMod": "선택한 파일 또는 폴더는 유효한 BrownDustX 모드가 아닙니다."
+    },
+    "ModSyncError": {
+      "ManifestCorrupt": "동기화 매니페스트가 손상되었습니다. {reason}",
+      "ManifestSaveFailed": "동기화 매니페스트를 저장하지 못했습니다. {reason}",
+      "NoAvailableDiskSpace": "디스크 공간이 부족합니다.",
+      "SymlinkAdminRequired": "심볼릭 링크를 만들려면 관리자 권한이 필요합니다.",
+      "CopyFailed": "모드를 복사하지 못했습니다. {reason}",
+      "SymlinkFailed": "심볼릭 링크를 만들지 못했습니다. {reason}",
+      "RemovalFailed": "동기화된 모드를 삭제하지 못했습니다. {reason}",
+      "DirectoryCreationFailed": "필요한 폴더를 만들지 못했습니다. {reason}",
+      "DirectoriesNested": "모드 보관 폴더와 게임 모드 폴더가 겹칩니다. 동기화하기 전에 별도의 폴더를 선택하세요.",
+      "DestinationContainsSymlink": "대상 경로에 심볼릭 링크 또는 정션이 있습니다: “{path}”. 동기화하기 전에 일반 폴더로 바꾸세요.",
+      "ModContainsSymlink": "이 모드에는 심볼릭 링크 또는 정션이 포함되어 있습니다: “{path}”. 동기화하기 전에 실제 파일로 교체해 주세요."
+    },
+    "ThemesError": {
+      "AlreadyExists": "\"{theme_name}\" 테마가 이미 있습니다.",
+      "NotFound": "\"{theme_name}\" 테마를 찾을 수 없습니다.",
+      "InvalidName": "잘못된 테마 이름 \"{theme_name}\" ({reason})",
+      "Json": "테마 파일이 올바른 JSON이 아닙니다 ({line}행, {column}열)."
+    },
+    "MigrateError": {
+      "title": "마이그레이션 실패",
+      "IoError": "I/O 오류: {reason}",
+      "ProfileImportError": "프로필 가져오기에 실패했습니다: {reason}",
+      "ProfileDeleteError": "이전 프로필 삭제에 실패했습니다: {reason}",
+      "ModsImportError": "이전 버전 모드 제작자 정보 가져오기 실패: {reason}",
+      "ModsParseError": "이전 Mod 파싱에 실패했습니다: {reason}",
+      "ModsDeleteError": "이전 Mod 파일 삭제에 실패했습니다: {reason}",
+      "ModsRefreshError": "가져오기 후 Mod 새로고침에 실패했습니다: {reason}"
+    },
+    "syncFailed": "모드 동기화 실패",
+    "unsyncFailed": "모드 동기화 해제 실패",
+    "modAlreadyExists": "동일한 이름의 모드가 이미 존재합니다.",
+    "multipleModsFound": "여러 모드가 발견되었습니다. 하나의 모드만 있는지 확인해 주세요.",
+    "modPreviewContainsErrors": "이 모드에 오류가 있어 미리보기를 할 수 없습니다.",
+    "gameDirectoryNotSet": "게임 디렉토리가 설정되지 않았습니다. 설정에서 지정해 주세요.",
+    "stagingDirectoryNotSet": "모드 스테이징 디렉토리가 설정되지 않았습니다. 설정에서 지정해 주세요.",
+    "syncMethodInvalid": "잘못된 동기화 방식: {method}",
+    "symlinkAdminRequired": "심볼릭 링크를 생성하려면 관리자 권한이 필요합니다.",
+    "modPathNotFound": "모드 경로를 찾을 수 없습니다: {path}",
+    "copyFailed": "모드 파일 복사 실패: {error}",
+    "symlinkFailed": "심볼릭 링크 생성 실패: {error}",
+    "hardlinkFailed": "하드 링크 생성 실패: {error}",
+    "directoryCreationFailed": "디렉토리 생성 실패: {error}",
+    "removalFailed": "파일 또는 디렉토리 제거 실패: {error}",
+    "unknownError": "알 수 없는 오류가 발생했습니다: {error}",
+    "modInstallFailed": {
+      "title": "모드 설치 실패"
+    },
+    "invalidMod": "선택한 파일 또는 폴더가 유효한 BrownDustX 모드가 아닙니다.",
+    "invalidFormat": "지원되지 않는 모드 형식입니다. 유효한 모드 파일 또는 폴더를 선택해 주세요.",
+    "unsupportedFormat": "지원되지 않는 파일 형식입니다. 유효한 모드 파일 또는 폴더를 선택해 주세요.",
+    "AppError": {
+      "GameDirectoryNotSet": "게임 폴더가 설정되지 않았습니다. 설정에서 지정하세요.",
+      "SyncMethodInvalid": "잘못된 동기화 방식: {method}",
+      "GameRunning": "게임이 이미 실행 중입니다.",
+      "Unknown": "예기치 않은 오류가 발생했습니다. 자세한 내용은 로그를 확인하세요."
+    },
+    "Io": {
+      "NotFound": "파일 또는 폴더가 없습니다.",
+      "PermissionDenied": "접근이 거부되었습니다.",
+      "AlreadyExists": "파일 또는 폴더가 이미 있습니다.",
+      "DirectoryNotEmpty": "폴더가 비어 있지 않습니다.",
+      "NotADirectory": "폴더가 필요하지만 파일이 발견되었습니다.",
+      "IsADirectory": "파일이 필요하지만 폴더가 발견되었습니다.",
+      "InvalidInput": "이 작업에 대한 입력이 잘못되었습니다.",
+      "InvalidData": "파일에 잘못된 데이터가 포함되어 있습니다.",
+      "TimedOut": "작업 시간이 초과되었습니다.",
+      "WriteZero": "디스크에 데이터를 쓰지 못했습니다.",
+      "UnexpectedEof": "파일이 예기치 않게 끝났습니다. 파일이 손상되었을 수 있습니다.",
+      "OutOfMemory": "메모리가 부족합니다.",
+      "StorageFull": "디스크 공간이 부족합니다."
+    },
+    "ModDeleteError": {
+      "ModNotFound": "모드를 찾을 수 없습니다",
+      "PathNotFound": "경로가 없거나 삭제되었습니다"
+    },
+    "ModRenameError": {
+      "ModNotFound": "“{mod_name}” 모드를 찾을 수 없습니다",
+      "PathNotFound": "경로가 없거나 삭제되었습니다",
+      "InvalidName": "잘못된 모드 이름 “{name}” ({reason})",
+      "ModAlreadyExists": "“{mod_name}” 모드가 이미 있습니다"
+    },
+    "ModIdMigrationError": {
+      "ModNotFound": "원본 모드를 찾을 수 없습니다: {mod_name}",
+      "InvalidTargetId": "대상 ID는 정확히 6자리 숫자여야 합니다.",
+      "UnsupportedModType": "일러스트 및 컷신 모드만 ID를 변경할 수 있습니다.",
+      "SameId": "대상 ID가 원본 ID와 같습니다.",
+      "InvalidModfile": "모드 폴더에는 리소스 ID와 일치하는 .modfile이 정확히 하나 있어야 합니다.",
+      "DestinationAlreadyExists": "대상 사본 또는 리소스 파일이 이미 있습니다: {path}",
+      "ModContainsSymlink": "모드에 심볼릭 링크 또는 정션 “{path}”이 포함되어 있습니다. 실제 파일로 먼저 교체하세요."
+    },
+    "ProfileError": {
+      "ProfileNotFound": "“{profile_id}” 프로필을 찾을 수 없습니다",
+      "ProfileAlreadyExists": "“{profile_name}” 프로필이 이미 있습니다",
+      "InvalidName": "잘못된 프로필 이름 “{profile_name}” ({reason})",
+      "AlreadyActive": "“{profile_name}” 프로필이 이미 활성화되어 있습니다",
+      "CannotDeleteActive": "활성 프로필 “{profile_name}”은 삭제할 수 없습니다",
+      "CannotDeleteDefault": "기본 프로필은 삭제할 수 없습니다",
+      "NoActiveProfile": "활성 프로필이 설정되지 않았습니다",
+      "LoadFailed": "프로필 불러오기 실패: {reason}",
+      "SaveFailed": "“{profile_name}” 프로필 저장 실패: {reason}",
+      "CreateFailed": "“{profile_name}” 프로필 생성 실패: {reason}",
+      "SerializeFailed": "“{profile_name}” 프로필 직렬화 실패",
+      "UpdateFailed": "“{profile_name}” 프로필 업데이트 실패: {reason}",
+      "DeleteFailed": "“{profile_name}” 프로필 삭제 실패: {reason}",
+      "ProfilesDirectoryNotFound": "프로필 폴더 “{path}”을 찾을 수 없습니다"
+    },
+    "MetadataError": {
+      "Load": "모드 메타데이터 불러오기 실패: {reason}",
+      "Save": "모드 메타데이터 저장 실패: {reason}",
+      "Serialize": "모드 메타데이터 직렬화 실패"
+    },
+    "PreviewError": {
+      "ModNotFound": "“{mod_name}” 모드를 찾을 수 없습니다",
+      "ModHasErrors": "“{mod_name}” 모드에 오류가 있어 미리 볼 수 없습니다",
+      "ModPreviewNotFound": "모드 미리보기 도구를 찾을 수 없습니다. 설정의 “업데이트 확인”에서 다시 설치할 수 있습니다.",
+      "PreviewFailed": "모드 미리보기 실패: {reason}"
+    }
+  },
+  "modErrors": {
+    "missingTextures": "모드 폴더 안에 'textures'라는 이름의 폴더를 만들어야 합니다.",
+    "missingModfile": "이 모드 폴더 안에 .modfile을 만들어야 합니다.",
+    "archiveNotExtracted": "이 모드는 아직 압축이 해제되지 않은 압축 파일입니다. 활성화하기 전에 압축을 해제해 주세요.",
+    "shouldBeInFolder": "이 모드는 폴더 안에 있어야 합니다. 모드와 같은 이름의 폴더를 만들고 모드 파일을 그 안으로 이동해 주세요.",
+    "missingAtlasFile": "이 모드에 아틀라스 파일이 없습니다.",
+    "unmanaged": "이 모드는 게임 폴더에 있지만 BD2MM에서 관리하지 않습니다. 여기서는 활성화하거나 비활성화할 수 없습니다.",
+    "noDescription": "설명이 없습니다.",
+    "unmanagedButInStaging": "이 모드는 게임 폴더에 있지만 BD2MM으로 설치되지 않아 활성화 후 동기화해도 변경되지 않습니다. “동기화 및 관리되지 않는 모드 삭제”로 교체하세요."
+  }
 }
