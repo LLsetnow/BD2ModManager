@@ -1,1655 +1,1661 @@
 {
-    "whatsNew": {
-        "title": "更新内容",
-        "versionLabel": "版本",
-        "changelog": "更新日志",
-        "allReleases": "所有版本",
-        "release4315": {
-            "title": "Mod 导入与插件安装更可靠",
-            "description": "导入失败时保留已有文件。插件安装或卸载失败时，管理器会尝试恢复原文件和安装记录。",
-            "channels": "新增 PC2 渠道识别，改进 PC、PC2 和 GPG 的安装路径匹配。",
-            "verification": "手动在线安装和自动更新 BrownDustX 时都会校验签名和版本。",
-            "interfaceChanges": "更新皮肤外观选择页，统一常用按钮、弹窗和错误提示。"
-        },
-        "release4314": {
-            "title": "更新器与皮肤选择修复",
-            "description": "停用皮肤映射时保留已选择的皮肤外观，并改进游戏客户端更新校验与 BD2ModPreview 下载兼容性。",
-            "clientCheck": "客户端更新会自动匹配本地实际已安装的渠道，区分安装目录缺失与缺少主程序，并显示中文错误指引。",
-            "modPreview": "BD2ModPreview 支持读取 Windows 系统/PAC 代理并增加下载回退链路，同时开放本地 .exe/.zip 选择及拖拽安装兜底。"
-        },
-        "release4313": {
-            "title": "插件管理",
-            "description": "在模组加载器的插件卡片中统一检查插件程序、设置页面和数据更新。",
-            "skins": "皮肤映射支持 21 组服装，保留已有选择和大厅动画开关。",
-            "settings": "移除设置中的「实验性功能」和旧版导入入口。"
-        },
-        "release4312": {
-            "title": "席比雅·红莲",
-            "description": "在「剑后」的皮肤映射中新增「红莲」，默认保留原版外观。",
-            "owned": "搭配皮肤插件 0.1.4，已拥有的皮肤由游戏管理，修复头像白块。"
-        },
-        "release4311": {
-            "cacheTitle": "自定义共享缓存位置",
-            "cacheDescription": "可在游戏更新设置中迁移共享缓存，默认放在游戏安装目录的上一级。跨盘迁移会校验副本并保留备份。",
-            "dating": "支持将多部件约会 Mod 配套管理，智能启用会跳过不完整的组合。"
-        },
-        "release4310": {
-            "game24112Title": "适配游戏 2.41.12：新增约会对象与两套尊享皮肤映射",
-            "game24112Description": "内置约会互动清单新增 24 号约会对象（艾尼尔 · 暗影兔女郎，061103），内置皮肤映射补全 2.41.12 新增的两套尊享皮肤（004202 → 004292、068002 → 068092），累计覆盖 24 个约会入口与 19 组皮肤映射。",
-            "datingAndSkinsBackfill": "已有配置的约会与皮肤映射列表会自动回填新增内置条目，不覆盖已保存的开关与选择。",
-            "pluginCompat": "配套支持约会互动插件 v0.5.6（旧版约会 Mod 缺少 _v3/_v2 动画自动回退）、皮肤插件 v0.1.3 与 BrownDustX v2.41.12.1。",
-            "devLaunchAndPortable": "优化 Windows 启动脚本与便携版构建配置，直接调用本地 Vite/Tauri CLI 并确保便携版内置前端资源。"
-        },
-        "release439": {
-            "smartEnableTitle": "角色页新增「智能全开」",
-            "smartEnableDescription": "在角色页「隐藏筛选」左侧新增「智能全开」按钮，自动保留已启用插槽，为每个空闲插槽自动开启 1 个可用模组（多候选插槽默认选用首个，避免冲突）。",
-            "skinMappingLiberta": "内置皮肤映射补全黎维塔 · 温泉管理员 → 享乐主义者（003802 → 003892），并自动向已有配置回填新增内置映射。",
-            "skinEnableAll": "皮肤映射页面新增列表计数与「全部开启」按钮，参考约会互动页风格，一键开启全部映射。",
-            "multiModFilter": "角色页额外筛选新增「仅显示待选多模组角色」，方便快速定位需要手动挑选的角色。"
-        },
-        "release438": {
-            "pluginManagementTitle": "统一的 GitHub 插件安装与组件自动更新",
-            "pluginManagementDescription": "BrownDustX、约会互动、皮肤替换、BD2ModPreview 和 BD Modder 现已统一支持从 GitHub 安装、手动检查更新与一键移除，所有组件自动更新开关集中到「设置 → 更新」。",
-            "datingCleanup": "移除约会互动中已废弃的 P 入口开关与旧设置页，优化角色卡片样式，并将约会设置改为自动保存。",
-            "skinModConfig": "重构皮肤映射卡片样式，支持直接在映射卡片内为目标角色配置模组。",
-            "settingsAndSidebar": "统一所有设置页面的布局、字体与间距，并在左侧栏「启动游戏」上方新增「同步模组」和「取消同步」快捷按钮。"
-        },
-        "release437": {
-            "modderTitle": "使用 BD Modder 编辑素材",
-            "modderDescription": "在「模组加载器」下载 BD Modder，安装后可从左侧导航启动。",
-            "previewHandoff": "点击 Mod Preview 图层旁的按钮，即可用 BD Modder 打开当前 Spine 素材。官方素材会先创建可编辑副本。",
-            "pluginStatus": "改进游戏插件的更新状态和反馈。"
-        },
-        "release436": {
-            "game24015Title": "BrownDust2 2.40.15 内容与插件适配",
-            "game24015Description": "同步 2.40.15（目录 0.0.35 / 2026.12.03.1）新增服装与默认皮肤映射（奥利维耶 · 魔法冬日 003604 → 003694、卢班希亚 · 逾矩圣诞 067502 → 067592），内置皮肤映射更新至 16 条（BD2CostumeSkins 0.1.2）；新增第 23 个约会互动场景 illust_dating23，并将 BD2PreviewInteractions 升级至 0.5.3 以适配 2.40.15 原生约会奖励钩子。",
-            "fixedSkinsTitle": "固定内置皮肤映射与自动同步",
-            "fixedSkinsDescription": "BD2CostumeSkins 的映射清单改为应用级固定内容，启动、同步插件及打开皮肤页时会自动同步最新内置映射，同时保留用户的总开关、单项启停与当前皮肤选择（含游戏内 Skin 按钮切换结果）；皮肤映射页移除自由添加、删除和改名控件。",
-            "browndustxGithubInstall": "模组加载器支持直接从 GitHub Releases（LLsetnow/BrownDustX）下载并安装 BrownDustX。",
-            "datingBackfill": "角色目录加载支持按服装行 dating_id 自动回填顶层 dating 缺失项。",
-            "skinCardHighlight": "从角色详情点击「管理皮肤映射」跳转后，自动滚动并高亮对应内置映射卡片。",
-            "whatsNewUpdated": "补全并更新应用内「更新内容」弹窗，记录 4.3.2 至 4.3.6 的变更日志。"
-        },
-        "release435": {
-            "removeSponsorLocks": "移除管理器及配套预览器的赞助提示、机器码识别与激活码校验，约会互动直接从已配置素材库的 audio/dating 读取场景配置。",
-            "modLoaderCleanup": "移除模组加载器的实验性与风险提示；皮肤映射与约会互动页显示插件状态并由管理器自动更新。",
-            "previewUpgrade": "配套 BD2ModPreview 升级至 1.0.9。"
-        },
-        "release434": {
-            "catalogSync": "启动时独立检查与已安装游戏版本匹配的游戏资产目录 JSON，校验 SHA-256 后写入本地素材库。",
-            "sharedAssetLibrary": "与 BD2ModPreview 1.0.8 共用素材库中的角色、立绘、技能、约会与背景配置。",
-            "interactionsPlugin": "内置约会互动插件 BD2PreviewInteractions 升级至 0.5.2。"
-        },
-        "release433": {
-            "autoUpdatePlugins": "约会互动与皮肤替换插件支持在游戏关闭时自动安装与更新。",
-            "previewSidebar": "从「官方资源」打开 BD2ModPreview 时默认显示侧边栏。",
-            "modDefaults": "模组管理的递归搜索与自动同步默认开启。",
-            "updaterChain": "启用新的自动更新签名链，4.3.3 及之后版本支持应用内自动更新。"
-        },
-        "release432": {
-            "skinsAndDating": "集成皮肤映射与本地约会互动管理页面及内置 BepInEx 插件（BD2CostumeSkins 与 BD2PreviewInteractions 0.5.1，适配 Spine 4.2）。",
-            "officialResourcesEntry": "左侧导航新增「官方资源」入口，模组加载器展示内置插件状态与管理入口。",
-            "firstLaunchSetup": "首次启动引导配置游戏目录与加载器，默认简体中文界面与程序同目录 asset 素材库。"
-        },
-        "release430": {
-            "modShortcuts": "新增模组快捷键：空格启用或禁用选中的模组，Delete 删除所选模组，P 预览单个模组，Ctrl+R 刷新模组列表。",
-            "separateNotifications": "修复关闭一条通知或等待其自动消失时，其他通知也一同消失的问题。",
-            "gameDataNotification": "现在仅在下载了数据或缺失图片后显示游戏数据更新通知。",
-            "characterFilters": "记住角色筛选、排序、视图模式和筛选面板的显示状态。可单独移除当前筛选或全部清除。",
-            "unmanagedNotice": "新增可关闭的未管理模组提示，说明其含义及移除方法。",
-            "previewDownloads": "BD2ModPreview 下载现在会在安装前进行验证，下载中断不会替换已安装的预览器。",
-            "updateSettings": "重新设计更新设置，显示 BD2ModManager 和 BD2ModPreview 的版本及更新状态。",
-            "updateChannels": "可在设置中选择稳定版或测试版更新。",
-            "renameDisplayName": "重命名模组时只显示模组名称，并保留其暂存子文件夹。",
-            "stagingProtection": "新增保护，防止同步删除暂存目录或其中的文件夹。",
-            "multipartDating": "修复分为多个部分的约会模组的冲突检测。",
-            "modSizeLimit": "安装时会拒绝超过 100 MB 的模组。",
-            "compareMods": "在角色窗口中新增“全部比较”，可并排预览模组。",
-            "characterTypeTabs": "在角色窗口中新增立绘、过场动画和约会标签页。",
-            "previewModToggle": "连接管理器后，可直接在 BD2ModPreview 中启用或禁用模组。",
-            "autoSyncDelay": "在设置中新增可调节的自动同步延迟。",
-            "removeMissingProfileMods": "新增“移除缺失项”按钮，用于清理所选配置中已不存在的模组记录（问题 #91，由 {'@'}SuuKomura 贡献）。",
-            "activeDownloads": "新增正在下载面板，可查看下载进度。",
-            "diskSpaceCheck": "同步前新增可用磁盘空间检查。",
-            "modLoaderDiscord": "在模组加载器标签页中新增 BrownDustX 的 Discord 按钮。",
-            "notificationActions": "为通知新增操作按钮，并优化通知大小。",
-            "themeTransitions": "切换主题时新增过渡动画。",
-            "managedMods": "同步现在会记录由管理器安装的模组，并保留未管理的模组，除非您选择将其移除。",
-            "flatModFolders": "同步的模组现在使用 BD2MM 内的独立文件夹，不再使用嵌套子文件夹。",
-            "syncProgress": "改进同步和取消同步的进度、通知及错误消息。",
-            "syncResults": "同步结果现在会更清楚地说明哪些模组失败，或因未受管理而被跳过。",
-            "logFilters": "改进日志窗口，新增级别和来源筛选、前端和后端日志，以及复制、清空和打开文件夹操作。",
-            "releaseLogs": "正式发布的版本现在也提供日志按钮。",
-            "deletionRetry": "模组删除失败时现在会显示详情，并允许逐个重试。",
-            "updateControls": "改进应用更新控件，并将更新状态移至标题栏。",
-            "separateUpdateActions": "应用更新现在提供独立的下载和安装操作。",
-            "groupedModErrors": "模组错误现在合并显示在一个标签中。",
-            "translatedErrors": "错误消息现在会显示翻译后的失败原因。",
-            "previewErrors": "模组预览失败时现在会显示完整错误。",
-            "legacyProfiles": "改进旧版配置的导入及相关错误消息。",
-            "startupSettings": "保存的设置现在会在应用显示前加载。",
-            "modalLayouts": "改进弹窗和确认对话框的布局。",
-            "notificationVisibility": "通知显示时间更长，且不再阻挡空白区域的点击。",
-            "folderMenuIcons": "为文件夹菜单操作添加图标。",
-            "renamedProfileMods": "修复重命名模组后配置未更新的问题。",
-            "checkboxToggle": "修复复选框有时切换两次的问题。",
-            "nestedDirectories": "修复允许暂存目录与游戏模组目录重叠的问题。",
-            "sourceLinks": "修复模组内的符号链接和目录联接在同步或安装时引发的问题。",
-            "discoveryFailures": "修复模组扫描失败或无法读取游戏模组目录后仍继续同步的问题。",
-            "partialCopies": "修复替换失败后残留不完整模组副本的问题。",
-            "replacementRemoval": "修复旧模组文件夹删除失败后仍安装新文件夹的问题。",
-            "syncDeadlock": "修复检查是否需要同步时发生死锁的问题。",
-            "syncListeners": "修复开始操作时偶尔遗漏同步事件的问题。",
-            "pendingAutoSync": "修复手动同步或取消同步后仍执行待处理的自动同步的问题。",
-            "syncCloseProtection": "修复同步期间仍可关闭应用或安装更新的问题。",
-            "responsiveUpdates": "修复更新 BD2ModPreview 或作者信息时应用无响应的问题。",
-            "repeatedUpdateChecks": "修复检查更新时可重复点击更新按钮的问题。",
-            "failedUpdateIndicator": "修复应用更新失败后标题栏留下空白指示器的问题。",
-            "frontendRequests": "修复正式发布版本中对 GitHub 和我的 API 的请求。",
-            "characterAssets": "修复缺失的角色技能图片，以及立绘和过场动画可用状态不正确的问题。",
-            "standingPreviews": "修复 Nekyndalia 和 Tyr 的立绘预览。",
-            "contributorTooltip": "修复贡献者提示框的位置。",
-            "sidebarHeader": "修复侧栏标题区域缩小的问题。",
-            "scrollbarCorner": "修复滚动条角落显示为白色的问题。",
-            "modLoaderName": "将 BrownDustX 标签页重命名为“模组加载器”。",
-            "removedDiscovery": "移除发现模组功能。",
-            "syncTitle": "改进模组同步",
-            "syncDescription": "同步现在会记录由 BD2ModManager 安装的模组，并检查哪些需要添加、替换或移除。未发生变化的模组将保持原样。",
-            "syncManagedTitle": "受管理的模组",
-            "syncManaged": "已安装且记录在管理器清单中的模组。例如，禁用受管理的模组后，下次同步会移除游戏中的安装副本，但暂存目录中的文件会保留。",
-            "syncUnmanagedTitle": "未受管理的模组",
-            "syncUnmanaged": "游戏文件夹中未记录在清单中的模组。普通同步不会修改它们。手动安装模组或删除清单后，都可能出现这种情况。",
-            "syncReinstallTitle": "同步并移除未受管理的模组",
-            "syncReinstall": "“同步并移除未受管理的模组”会移除管理器找到的未受管理模组。如果已启用且有效的暂存模组在目标位置有未受管理的副本，该副本会被移除并重新安装，然后加入清单。没有已启用暂存副本的未受管理模组会被移除，使用此选项前请保存需要保留的文件。",
-            "syncFoldersTitle": "安装文件夹名称",
-            "syncFolders": "安装文件夹现在在 BD2MM 内使用 ModName_123abc 这样的名称，不再重建暂存目录的子文件夹结构。继续在暂存目录中整理和编辑模组即可，无需重命名安装文件夹。",
-            "previewTitle": "并排比较模组",
-            "previewDescription": "打开同一角色的多个模组，在 BD2ModPreview 中进行比较。"
-        }
+  "whatsNew": {
+    "title": "更新内容",
+    "versionLabel": "版本",
+    "changelog": "更新日志",
+    "allReleases": "所有版本",
+    "release4316": {
+      "title": "适配游戏 2.42.10 目录与配套插件",
+      "description": "同步游戏 2.42.10 角色目录与默认皮肤映射，并配套新版插件与预览器。",
+      "catalogAndSkins": "内置离线角色目录升级至 v0.0.37（含 2.42.10 新增服装与内布利斯约会更新），同步 22 项默认皮肤映射校验。",
+      "pluginsAndPreview": "配套 BrownDustX 2.42.10、BD2PreviewInteractions 0.5.9、BD2CostumeSkins 0.2.3 与 BD2ModPreview 1.0.21。"
     },
-    "common": {
-        "pageUnavailable": "此页面暂未开放。",
+    "release4315": {
+      "title": "Mod 导入与插件安装更可靠",
+      "description": "导入失败时保留已有文件。插件安装或卸载失败时，管理器会尝试恢复原文件和安装记录。",
+      "channels": "新增 PC2 渠道识别，改进 PC、PC2 和 GPG 的安装路径匹配。",
+      "verification": "手动在线安装和自动更新 BrownDustX 时都会校验签名和版本。",
+      "interfaceChanges": "更新皮肤外观选择页，统一常用按钮、弹窗和错误提示。"
+    },
+    "release4314": {
+      "title": "更新器与皮肤选择修复",
+      "description": "停用皮肤映射时保留已选择的皮肤外观，并改进游戏客户端更新校验与 BD2ModPreview 下载兼容性。",
+      "clientCheck": "客户端更新会自动匹配本地实际已安装的渠道，区分安装目录缺失与缺少主程序，并显示中文错误指引。",
+      "modPreview": "BD2ModPreview 支持读取 Windows 系统/PAC 代理并增加下载回退链路，同时开放本地 .exe/.zip 选择及拖拽安装兜底。"
+    },
+    "release4313": {
+      "title": "插件管理",
+      "description": "在模组加载器的插件卡片中统一检查插件程序、设置页面和数据更新。",
+      "skins": "皮肤映射支持 21 组服装，保留已有选择和大厅动画开关。",
+      "settings": "移除设置中的「实验性功能」和旧版导入入口。"
+    },
+    "release4312": {
+      "title": "席比雅·红莲",
+      "description": "在「剑后」的皮肤映射中新增「红莲」，默认保留原版外观。",
+      "owned": "搭配皮肤插件 0.1.4，已拥有的皮肤由游戏管理，修复头像白块。"
+    },
+    "release4311": {
+      "cacheTitle": "自定义共享缓存位置",
+      "cacheDescription": "可在游戏更新设置中迁移共享缓存，默认放在游戏安装目录的上一级。跨盘迁移会校验副本并保留备份。",
+      "dating": "支持将多部件约会 Mod 配套管理，智能启用会跳过不完整的组合。"
+    },
+    "release4310": {
+      "game24112Title": "适配游戏 2.41.12：新增约会对象与两套尊享皮肤映射",
+      "game24112Description": "内置约会互动清单新增 24 号约会对象（艾尼尔 · 暗影兔女郎，061103），内置皮肤映射补全 2.41.12 新增的两套尊享皮肤（004202 → 004292、068002 → 068092），累计覆盖 24 个约会入口与 19 组皮肤映射。",
+      "datingAndSkinsBackfill": "已有配置的约会与皮肤映射列表会自动回填新增内置条目，不覆盖已保存的开关与选择。",
+      "pluginCompat": "配套支持约会互动插件 v0.5.6（旧版约会 Mod 缺少 _v3/_v2 动画自动回退）、皮肤插件 v0.1.3 与 BrownDustX v2.41.12.1。",
+      "devLaunchAndPortable": "优化 Windows 启动脚本与便携版构建配置，直接调用本地 Vite/Tauri CLI 并确保便携版内置前端资源。"
+    },
+    "release439": {
+      "smartEnableTitle": "角色页新增「智能全开」",
+      "smartEnableDescription": "在角色页「隐藏筛选」左侧新增「智能全开」按钮，自动保留已启用插槽，为每个空闲插槽自动开启 1 个可用模组（多候选插槽默认选用首个，避免冲突）。",
+      "skinMappingLiberta": "内置皮肤映射补全黎维塔 · 温泉管理员 → 享乐主义者（003802 → 003892），并自动向已有配置回填新增内置映射。",
+      "skinEnableAll": "皮肤映射页面新增列表计数与「全部开启」按钮，参考约会互动页风格，一键开启全部映射。",
+      "multiModFilter": "角色页额外筛选新增「仅显示待选多模组角色」，方便快速定位需要手动挑选的角色。"
+    },
+    "release438": {
+      "pluginManagementTitle": "统一的 GitHub 插件安装与组件自动更新",
+      "pluginManagementDescription": "BrownDustX、约会互动、皮肤替换、BD2ModPreview 和 BD Modder 现已统一支持从 GitHub 安装、手动检查更新与一键移除，所有组件自动更新开关集中到「设置 → 更新」。",
+      "datingCleanup": "移除约会互动中已废弃的 P 入口开关与旧设置页，优化角色卡片样式，并将约会设置改为自动保存。",
+      "skinModConfig": "重构皮肤映射卡片样式，支持直接在映射卡片内为目标角色配置模组。",
+      "settingsAndSidebar": "统一所有设置页面的布局、字体与间距，并在左侧栏「启动游戏」上方新增「同步模组」和「取消同步」快捷按钮。"
+    },
+    "release437": {
+      "modderTitle": "使用 BD Modder 编辑素材",
+      "modderDescription": "在「模组加载器」下载 BD Modder，安装后可从左侧导航启动。",
+      "previewHandoff": "点击 Mod Preview 图层旁的按钮，即可用 BD Modder 打开当前 Spine 素材。官方素材会先创建可编辑副本。",
+      "pluginStatus": "改进游戏插件的更新状态和反馈。"
+    },
+    "release436": {
+      "game24015Title": "BrownDust2 2.40.15 内容与插件适配",
+      "game24015Description": "同步 2.40.15（目录 0.0.35 / 2026.12.03.1）新增服装与默认皮肤映射（奥利维耶 · 魔法冬日 003604 → 003694、卢班希亚 · 逾矩圣诞 067502 → 067592），内置皮肤映射更新至 16 条（BD2CostumeSkins 0.1.2）；新增第 23 个约会互动场景 illust_dating23，并将 BD2PreviewInteractions 升级至 0.5.3 以适配 2.40.15 原生约会奖励钩子。",
+      "fixedSkinsTitle": "固定内置皮肤映射与自动同步",
+      "fixedSkinsDescription": "BD2CostumeSkins 的映射清单改为应用级固定内容，启动、同步插件及打开皮肤页时会自动同步最新内置映射，同时保留用户的总开关、单项启停与当前皮肤选择（含游戏内 Skin 按钮切换结果）；皮肤映射页移除自由添加、删除和改名控件。",
+      "browndustxGithubInstall": "模组加载器支持直接从 GitHub Releases（LLsetnow/BrownDustX）下载并安装 BrownDustX。",
+      "datingBackfill": "角色目录加载支持按服装行 dating_id 自动回填顶层 dating 缺失项。",
+      "skinCardHighlight": "从角色详情点击「管理皮肤映射」跳转后，自动滚动并高亮对应内置映射卡片。",
+      "whatsNewUpdated": "补全并更新应用内「更新内容」弹窗，记录 4.3.2 至 4.3.6 的变更日志。"
+    },
+    "release435": {
+      "removeSponsorLocks": "移除管理器及配套预览器的赞助提示、机器码识别与激活码校验，约会互动直接从已配置素材库的 audio/dating 读取场景配置。",
+      "modLoaderCleanup": "移除模组加载器的实验性与风险提示；皮肤映射与约会互动页显示插件状态并由管理器自动更新。",
+      "previewUpgrade": "配套 BD2ModPreview 升级至 1.0.9。"
+    },
+    "release434": {
+      "catalogSync": "启动时独立检查与已安装游戏版本匹配的游戏资产目录 JSON，校验 SHA-256 后写入本地素材库。",
+      "sharedAssetLibrary": "与 BD2ModPreview 1.0.8 共用素材库中的角色、立绘、技能、约会与背景配置。",
+      "interactionsPlugin": "内置约会互动插件 BD2PreviewInteractions 升级至 0.5.2。"
+    },
+    "release433": {
+      "autoUpdatePlugins": "约会互动与皮肤替换插件支持在游戏关闭时自动安装与更新。",
+      "previewSidebar": "从「官方资源」打开 BD2ModPreview 时默认显示侧边栏。",
+      "modDefaults": "模组管理的递归搜索与自动同步默认开启。",
+      "updaterChain": "启用新的自动更新签名链，4.3.3 及之后版本支持应用内自动更新。"
+    },
+    "release432": {
+      "skinsAndDating": "集成皮肤映射与本地约会互动管理页面及内置 BepInEx 插件（BD2CostumeSkins 与 BD2PreviewInteractions 0.5.1，适配 Spine 4.2）。",
+      "officialResourcesEntry": "左侧导航新增「官方资源」入口，模组加载器展示内置插件状态与管理入口。",
+      "firstLaunchSetup": "首次启动引导配置游戏目录与加载器，默认简体中文界面与程序同目录 asset 素材库。"
+    },
+    "release430": {
+      "modShortcuts": "新增模组快捷键：空格启用或禁用选中的模组，Delete 删除所选模组，P 预览单个模组，Ctrl+R 刷新模组列表。",
+      "separateNotifications": "修复关闭一条通知或等待其自动消失时，其他通知也一同消失的问题。",
+      "gameDataNotification": "现在仅在下载了数据或缺失图片后显示游戏数据更新通知。",
+      "characterFilters": "记住角色筛选、排序、视图模式和筛选面板的显示状态。可单独移除当前筛选或全部清除。",
+      "unmanagedNotice": "新增可关闭的未管理模组提示，说明其含义及移除方法。",
+      "previewDownloads": "BD2ModPreview 下载现在会在安装前进行验证，下载中断不会替换已安装的预览器。",
+      "updateSettings": "重新设计更新设置，显示 BD2ModManager 和 BD2ModPreview 的版本及更新状态。",
+      "updateChannels": "可在设置中选择稳定版或测试版更新。",
+      "renameDisplayName": "重命名模组时只显示模组名称，并保留其暂存子文件夹。",
+      "stagingProtection": "新增保护，防止同步删除暂存目录或其中的文件夹。",
+      "multipartDating": "修复分为多个部分的约会模组的冲突检测。",
+      "modSizeLimit": "安装时会拒绝超过 100 MB 的模组。",
+      "compareMods": "在角色窗口中新增“全部比较”，可并排预览模组。",
+      "characterTypeTabs": "在角色窗口中新增立绘、过场动画和约会标签页。",
+      "previewModToggle": "连接管理器后，可直接在 BD2ModPreview 中启用或禁用模组。",
+      "autoSyncDelay": "在设置中新增可调节的自动同步延迟。",
+      "removeMissingProfileMods": "新增“移除缺失项”按钮，用于清理所选配置中已不存在的模组记录（问题 #91，由 {'@'}SuuKomura 贡献）。",
+      "activeDownloads": "新增正在下载面板，可查看下载进度。",
+      "diskSpaceCheck": "同步前新增可用磁盘空间检查。",
+      "modLoaderDiscord": "在模组加载器标签页中新增 BrownDustX 的 Discord 按钮。",
+      "notificationActions": "为通知新增操作按钮，并优化通知大小。",
+      "themeTransitions": "切换主题时新增过渡动画。",
+      "managedMods": "同步现在会记录由管理器安装的模组，并保留未管理的模组，除非您选择将其移除。",
+      "flatModFolders": "同步的模组现在使用 BD2MM 内的独立文件夹，不再使用嵌套子文件夹。",
+      "syncProgress": "改进同步和取消同步的进度、通知及错误消息。",
+      "syncResults": "同步结果现在会更清楚地说明哪些模组失败，或因未受管理而被跳过。",
+      "logFilters": "改进日志窗口，新增级别和来源筛选、前端和后端日志，以及复制、清空和打开文件夹操作。",
+      "releaseLogs": "正式发布的版本现在也提供日志按钮。",
+      "deletionRetry": "模组删除失败时现在会显示详情，并允许逐个重试。",
+      "updateControls": "改进应用更新控件，并将更新状态移至标题栏。",
+      "separateUpdateActions": "应用更新现在提供独立的下载和安装操作。",
+      "groupedModErrors": "模组错误现在合并显示在一个标签中。",
+      "translatedErrors": "错误消息现在会显示翻译后的失败原因。",
+      "previewErrors": "模组预览失败时现在会显示完整错误。",
+      "legacyProfiles": "改进旧版配置的导入及相关错误消息。",
+      "startupSettings": "保存的设置现在会在应用显示前加载。",
+      "modalLayouts": "改进弹窗和确认对话框的布局。",
+      "notificationVisibility": "通知显示时间更长，且不再阻挡空白区域的点击。",
+      "folderMenuIcons": "为文件夹菜单操作添加图标。",
+      "renamedProfileMods": "修复重命名模组后配置未更新的问题。",
+      "checkboxToggle": "修复复选框有时切换两次的问题。",
+      "nestedDirectories": "修复允许暂存目录与游戏模组目录重叠的问题。",
+      "sourceLinks": "修复模组内的符号链接和目录联接在同步或安装时引发的问题。",
+      "discoveryFailures": "修复模组扫描失败或无法读取游戏模组目录后仍继续同步的问题。",
+      "partialCopies": "修复替换失败后残留不完整模组副本的问题。",
+      "replacementRemoval": "修复旧模组文件夹删除失败后仍安装新文件夹的问题。",
+      "syncDeadlock": "修复检查是否需要同步时发生死锁的问题。",
+      "syncListeners": "修复开始操作时偶尔遗漏同步事件的问题。",
+      "pendingAutoSync": "修复手动同步或取消同步后仍执行待处理的自动同步的问题。",
+      "syncCloseProtection": "修复同步期间仍可关闭应用或安装更新的问题。",
+      "responsiveUpdates": "修复更新 BD2ModPreview 或作者信息时应用无响应的问题。",
+      "repeatedUpdateChecks": "修复检查更新时可重复点击更新按钮的问题。",
+      "failedUpdateIndicator": "修复应用更新失败后标题栏留下空白指示器的问题。",
+      "frontendRequests": "修复正式发布版本中对 GitHub 和我的 API 的请求。",
+      "characterAssets": "修复缺失的角色技能图片，以及立绘和过场动画可用状态不正确的问题。",
+      "standingPreviews": "修复 Nekyndalia 和 Tyr 的立绘预览。",
+      "contributorTooltip": "修复贡献者提示框的位置。",
+      "sidebarHeader": "修复侧栏标题区域缩小的问题。",
+      "scrollbarCorner": "修复滚动条角落显示为白色的问题。",
+      "modLoaderName": "将 BrownDustX 标签页重命名为“模组加载器”。",
+      "removedDiscovery": "移除发现模组功能。",
+      "syncTitle": "改进模组同步",
+      "syncDescription": "同步现在会记录由 BD2ModManager 安装的模组，并检查哪些需要添加、替换或移除。未发生变化的模组将保持原样。",
+      "syncManagedTitle": "受管理的模组",
+      "syncManaged": "已安装且记录在管理器清单中的模组。例如，禁用受管理的模组后，下次同步会移除游戏中的安装副本，但暂存目录中的文件会保留。",
+      "syncUnmanagedTitle": "未受管理的模组",
+      "syncUnmanaged": "游戏文件夹中未记录在清单中的模组。普通同步不会修改它们。手动安装模组或删除清单后，都可能出现这种情况。",
+      "syncReinstallTitle": "同步并移除未受管理的模组",
+      "syncReinstall": "“同步并移除未受管理的模组”会移除管理器找到的未受管理模组。如果已启用且有效的暂存模组在目标位置有未受管理的副本，该副本会被移除并重新安装，然后加入清单。没有已启用暂存副本的未受管理模组会被移除，使用此选项前请保存需要保留的文件。",
+      "syncFoldersTitle": "安装文件夹名称",
+      "syncFolders": "安装文件夹现在在 BD2MM 内使用 ModName_123abc 这样的名称，不再重建暂存目录的子文件夹结构。继续在暂存目录中整理和编辑模组即可，无需重命名安装文件夹。",
+      "previewTitle": "并排比较模组",
+      "previewDescription": "打开同一角色的多个模组，在 BD2ModPreview 中进行比较。"
+    }
+  },
+  "common": {
+    "pageUnavailable": "此页面暂未开放。",
+    "actions": {
+      "clearInput": "清空输入",
+      "more": "更多操作",
+      "openFolder": "打开文件夹",
+      "gridView": "网格视图",
+      "listView": "列表视图",
+      "refreshMods": "刷新模组",
+      "cancel": "取消",
+      "close": "关闭",
+      "refresh": "刷新",
+      "continue": "继续",
+      "browse": "浏览",
+      "save": "保存",
+      "delete": "删除",
+      "add": "添加",
+      "enableAll": "全部开启",
+      "disableAll": "全部关闭",
+      "saveSettings": "保存设置",
+      "rescan": "重新扫描",
+      "choose": "选择{label}"
+    },
+    "modTypes": {
+      "cutscene": "过场动画",
+      "standing": "立绘",
+      "scene": "场景",
+      "dating": "约会",
+      "npc": "NPC",
+      "minigame": "小游戏"
+    },
+    "messages": {
+      "selectEmptyState": "这里什么都没有..."
+    },
+    "error": "错误",
+    "status": {
+      "enabled": "已开启",
+      "disabled": "已关闭",
+      "saving": "正在保存…",
+      "autoSaved": "已自动保存"
+    },
+    "plugin": {
+      "current": "已安装当前版本",
+      "gameRunning": "请退出游戏后再安装或更新插件。",
+      "updateAvailable": "可更新至当前版本",
+      "notInstalled": "尚未安装"
+    },
+    "editableSelect": {
+      "placeholder": "输入{label} ID / 名称，或从列表选择",
+      "empty": "未找到匹配项，请输入列表中的 ID 或名称。"
+    },
+    "seconds": "秒"
+  },
+  "app": {
+    "confirmations": {
+      "exit": {
+        "title": "退出模组管理器？",
+        "message": "您有未同步的模组，这些模组将不会应用到游戏中。确定要退出吗？",
         "actions": {
-            "clearInput": "清空输入",
-            "more": "更多操作",
-            "openFolder": "打开文件夹",
-            "gridView": "网格视图",
-            "listView": "列表视图",
-            "refreshMods": "刷新模组",
-            "cancel": "取消",
-            "close": "关闭",
-            "refresh": "刷新",
-            "continue": "继续",
-            "browse": "浏览",
-            "save": "保存",
-            "delete": "删除",
-            "add": "添加",
-            "enableAll": "全部开启",
-            "disableAll": "全部关闭",
-            "saveSettings": "保存设置",
-            "rescan": "重新扫描",
-            "choose": "选择{label}"
-        },
-        "modTypes": {
-            "cutscene": "过场动画",
-            "standing": "立绘",
-            "scene": "场景",
-            "dating": "约会",
-            "npc": "NPC",
-            "minigame": "小游戏"
-        },
-        "messages": {
-            "selectEmptyState": "这里什么都没有..."
-        },
-        "error": "错误",
-        "status": {
-            "enabled": "已开启",
-            "disabled": "已关闭",
-            "saving": "正在保存…",
-            "autoSaved": "已自动保存"
-        },
-        "plugin": {
-            "current": "已安装当前版本",
-            "gameRunning": "请退出游戏后再安装或更新插件。",
-            "updateAvailable": "可更新至当前版本",
-            "notInstalled": "尚未安装"
-        },
-        "editableSelect": {
-            "placeholder": "输入{label} ID / 名称，或从列表选择",
-            "empty": "未找到匹配项，请输入列表中的 ID 或名称。"
-        },
-        "seconds": "秒"
-    },
-    "app": {
-        "confirmations": {
-            "exit": {
-                "title": "退出模组管理器？",
-                "message": "您有未同步的模组，这些模组将不会应用到游戏中。确定要退出吗？",
-                "actions": {
-                    "exit": "退出"
-                }
-            }
-        },
-        "notifications": {
-            "brownDustXOutdated": {
-                "title": "BrownDustX 版本过旧",
-                "message": "BrownDustX 版本已过时。模组将无法使用，请先更新。"
-            },
-            "logs": {
-                "cleared": {
-                    "title": "日志已清除"
-                },
-                "copied": {
-                    "title": "日志已复制到剪贴板"
-                }
-            },
-            "appUpdate": {
-                "downloadFailed": {
-                    "title": "更新下载失败"
-                },
-                "checkFailed": {
-                    "title": "检查更新失败",
-                    "message": "无法检查更新：{error}"
-                },
-                "installFailed": {
-                    "title": "更新失败",
-                    "message": "无法安装更新。请尝试从 GitHub 手动下载。"
-                },
-                "noUpdateAvailable": {
-                    "title": "没有可用更新",
-                    "message": "没有可供下载的更新。"
-                }
-            },
-            "modPreviewUpdate": {
-                "retry": "重试",
-                "updated": {
-                    "title": "BD2ModPreview v{version} 已更新"
-                },
-                "failed": {
-                    "title": "BD2ModPreview 更新失败"
-                },
-                "noUpdateAvailable": {
-                    "title": "BD2ModPreview 已是最新版本"
-                }
-            },
-            "gameDataUpdate": {
-                "updated": {
-                    "title": "游戏数据已更新"
-                },
-                "failed": {
-                    "title": "游戏数据更新失败"
-                }
-            }
-        },
-        "modals": {
-            "confirmation": {
-                "rememberChoice": "不再显示"
-            },
-            "logs": {
-                "title": "应用程序日志",
-                "noLogs": "暂无日志。",
-                "levels": {
-                    "debug": "调试",
-                    "success": "成功",
-                    "info": "信息",
-                    "warning": "警告",
-                    "error": "错误"
-                },
-                "sources": {
-                    "frontend": "前端",
-                    "backend": "后端"
-                },
-                "actions": {
-                    "clear": "清除所有日志",
-                    "goToFirst": "跳转到第一条日志",
-                    "goToLast": "跳转到最新日志",
-                    "copyAll": "将所有日志复制到剪贴板",
-                    "openFolder": "打开日志文件夹"
-                }
-            },
-            "welcome": {
-                "setup": {
-                    "title": "首次设置 · 1/2",
-                    "description": "先确认游戏目录，再安装模组框架与插件。",
-                    "next": "设置框架与插件"
-                },
-                "title": "欢迎使用 BD2ModManager！",
-                "subtitle": "看起来这是您第一次启动应用。您可以现在设置游戏目录，或跳过并稍后在设置中完成。",
-                "chips": {
-                    "github": "访问我们的 GitHub",
-                    "discord": "BrownDustX Discord"
-                },
-                "selectGameDirectory": {
-                    "title": "游戏目录",
-                    "description": "请选择包含\"BrownDust II.exe\"的文件夹。",
-                    "placeholders": {
-                        "gamePath": "《棕尘2》游戏目录路径"
-                    },
-                    "labels": {
-                        "foundPaths": "已找到路径："
-                    },
-                    "validPath": "游戏目录设置成功。",
-                    "errors": {
-                        "invalidGameExecutable": "所选文件不是《棕尘2》的可执行文件。",
-                        "invalidDirectory": "所选目录中未找到有效的《棕尘2》安装。",
-                        "unknownError": "发生未知错误：{error}"
-                    }
-                }
-            },
-            "updateAvailable": {
-                "title": "有可用更新",
-                "subtitle": "新版本 v{version} 已发布。",
-                "changelogLabel": "更新内容",
-                "skipLabel": "不再提示",
-                "actions": {
-                    "downloadUpdate": "下载更新",
-                    "later": "稍后",
-                    "goToReleases": "前往发布页"
-                }
-            }
+          "exit": "退出"
         }
+      }
     },
-    "titlebar": {
-        "activeDownloads": {
-            "characterAssets": "角色资源",
-            "title": "下载",
-            "empty": "没有正在进行的下载"
+    "notifications": {
+      "brownDustXOutdated": {
+        "title": "BrownDustX 版本过旧",
+        "message": "BrownDustX 版本已过时。模组将无法使用，请先更新。"
+      },
+      "logs": {
+        "cleared": {
+          "title": "日志已清除"
         },
-        "appUpdate": {
-            "checking": "正在检查更新...",
-            "available": "发现新版本：v{version}",
-            "downloaded": "v{version} 已就绪！点击以应用更新",
-            "updating": "正在更新至 v{version}…"
+        "copied": {
+          "title": "日志已复制到剪贴板"
+        }
+      },
+      "appUpdate": {
+        "downloadFailed": {
+          "title": "更新下载失败"
         },
-        "sync": {
-            "applying": "正在应用：{modName}",
-            "syncSuccess": "模组同步成功",
-            "unsyncSuccess": "模组已成功移除"
+        "checkFailed": {
+          "title": "检查更新失败",
+          "message": "无法检查更新：{error}"
+        },
+        "installFailed": {
+          "title": "更新失败",
+          "message": "无法安装更新。请尝试从 GitHub 手动下载。"
+        },
+        "noUpdateAvailable": {
+          "title": "没有可用更新",
+          "message": "没有可供下载的更新。"
+        }
+      },
+      "modPreviewUpdate": {
+        "retry": "重试",
+        "updated": {
+          "title": "BD2ModPreview v{version} 已更新"
+        },
+        "failed": {
+          "title": "BD2ModPreview 更新失败"
+        },
+        "noUpdateAvailable": {
+          "title": "BD2ModPreview 已是最新版本"
+        }
+      },
+      "gameDataUpdate": {
+        "updated": {
+          "title": "游戏数据已更新"
+        },
+        "failed": {
+          "title": "游戏数据更新失败"
+        }
+      }
+    },
+    "modals": {
+      "confirmation": {
+        "rememberChoice": "不再显示"
+      },
+      "logs": {
+        "title": "应用程序日志",
+        "noLogs": "暂无日志。",
+        "levels": {
+          "debug": "调试",
+          "success": "成功",
+          "info": "信息",
+          "warning": "警告",
+          "error": "错误"
+        },
+        "sources": {
+          "frontend": "前端",
+          "backend": "后端"
         },
         "actions": {
-            "minimize": "最小化",
-            "maximize": "最大化",
-            "restore": "还原窗口",
-            "github": "GitHub",
-            "logs": "日志"
+          "clear": "清除所有日志",
+          "goToFirst": "跳转到第一条日志",
+          "goToLast": "跳转到最新日志",
+          "copyAll": "将所有日志复制到剪贴板",
+          "openFolder": "打开日志文件夹"
         }
-    },
-    "sidebar": {
-        "sections": {
-            "navigation": "导航",
-            "settings": "设置",
-            "currentProfile": "当前配置文件",
-            "currentProfilePlaceholder": "选择配置文件"
-        },
-        "tabs": {
-            "officialResources": "官方资源",
-            "mods": "模组",
-            "characters": "角色",
-            "profiles": "配置文件",
-            "modLoader": "模组加载器",
-            "settings": "设置",
-            "interactions": "约会互动",
-            "skins": "皮肤映射"
-        },
-        "notifications": {
-            "launchGame": {
-                "success": {
-                    "title": "游戏已启动"
-                },
-                "error": {
-                    "title": "游戏启动失败",
-                    "message": "无法启动游戏。"
-                }
-            }
-        },
-        "confirmations": {
-            "unsyncedMods": {
-                "title": "检测到未同步的模组",
-                "message": "您有未同步的模组，这些模组将不会应用到游戏中。是否仍要启动游戏？",
-                "actions": {
-                    "launchAnyway": "仍然启动"
-                }
-            }
-        },
-        "actions": {
-            "launchGame": "启动游戏",
-            "launchGameWithoutMods": "启动（原版）"
-        },
-        "gameVersion": "游戏 v{version}"
-    },
-    "modsTab": {
-        "emptyTitle": "没有可显示的模组",
-        "emptyHint": "请添加模组，或调整筛选条件。",
-        "unmanagedNotice": {
-            "message": "存在未托管的模组",
-            "title": "未托管的模组",
-            "meaningTitle": "这是什么意思？",
-            "meaning": "这些模组位于游戏文件夹中，但不受 BD2MM 管理。普通同步不会更改它们。",
-            "backupTitle": "请先备份",
-            "backup": "建议在移除前备份您想保留的未托管模组。",
-            "insideTitle": "BD2MM 文件夹内",
-            "inside": "在同步菜单中选择“同步并移除未托管模组”。这会移除 BD2MM 内的未托管模组。暂存文件夹中已启用且有效的副本会重新安装，并成为托管模组。",
-            "outsideTitle": "BD2MM 文件夹外",
-            "outside": "此选项不会移除 BD2MM 外的模组。请从游戏模组文件夹中手动移除它们。"
-        },
-        "title": "模组",
-        "subtitle": "已启用 {enabledModsCount} / {totalModsCount} 个模组",
-        "actions": {
-            "addMod": "添加模组",
-            "installFromZip": "从 ZIP 安装",
-            "installFromFolder": "从文件夹安装",
-            "openModsFolder": "打开模组文件夹",
-            "syncMods": "同步模组",
-            "unsyncMods": "取消同步",
-            "syncModsAndRemoveUnmanaged": "同步并移除未管理的模组",
-            "unsyncModsAndRemoveUnmanaged": "取消同步并移除未管理的模组",
-            "openGameFolder": "打开游戏文件夹",
-            "openGameModsFolder": "打开游戏 Mod 文件夹"
-        },
-        "modLoader": {
-            "status": {
-                "installed": "BrownDustX v{version}",
-                "installedButOutdated": "BrownDustX v{version}（版本过旧）",
-                "gameNotFound": "未设置游戏目录",
-                "notInstalled": "BrownDustX 未安装"
-            },
-            "navigation": "前往模组加载器"
-        },
-        "header": {
-            "searchPlaceholder": "搜索模组、角色、作者...",
-            "actions": {
-                "filters": "筛选"
-            },
-            "advancedFilters": {
-                "title": "高级筛选",
-                "actions": {
-                    "onlyEnabledMods": "仅显示已启用模组",
-                    "onlyDisabledMods": "仅显示已禁用模组",
-                    "onlyConflictsMods": "仅显示有冲突的模组",
-                    "onlyErrorsMods": "仅显示有错误的模组",
-                    "hideErrorsMods": "隐藏错误模组"
-                }
-            }
-        },
-        "modlist": {
-            "header": {
-                "modName": "模组名称",
-                "modType": "模组类型",
-                "character": "角色",
-                "author": "作者"
-            },
-            "contextMenu": {
-                "refreshMods": "刷新模组",
-                "selectMods": "选择模组",
-                "selectAllMods": "全选模组",
-                "selectEnabledMods": "选择已启用的模组",
-                "selectDisabledMods": "选择已禁用的模组",
-                "deselectMods": "取消选择",
-                "enableMod": "启用模组",
-                "enableSelectedMods": "启用所选模组",
-                "disableMod": "禁用模组",
-                "disableSelectedMods": "禁用所选模组",
-                "changeModAuthor": "更改模组作者",
-                "changeSelectedModsAuthor": "更改所选模组作者",
-                "renameMod": "重命名模组",
-                "migrateModId": "复制并迁移角色 ID…",
-                "deleteMod": "删除模组",
-                "deleteSelectedMods": "删除所选模组",
-                "openModFolder": "打开模组文件夹",
-                "previewMod": "预览模组",
-                "previewModShortcut": "双击"
-            },
-            "partBadge": "部件 {index}/{total}"
-        },
-        "confirmations": {
-            "syncMods": {
-                "title": "同步模组？",
-                "titleWithConflicts": "同步存在冲突的模组",
-                "message": "此操作将覆盖游戏文件夹中的模组，且无法撤销。",
-                "messageWithConflicts": "部分模组之间存在冲突，解决冲突前游戏可能无法正常启动。",
-                "actions": {
-                    "sync": "同步",
-                    "syncAnyway": "仍然同步",
-                    "syncAndRemoveUnmanaged": "同步并删除未托管模组"
-                },
-                "messageWithRemoveUnmanaged": "将同步游戏文件夹中的模组，并删除 BD2MM 内的未托管模组。此操作无法撤销。"
-            },
-            "unsyncMods": {
-                "title": "取消同步？",
-                "message": "此操作将从游戏文件夹中移除所有模组，且无法撤销。",
-                "actions": {
-                    "unsync": "取消同步"
-                }
-            },
-            "deleteMod": {
-                "title": "删除模组？ | 删除 {count} 个模组？",
-                "message": "确定要删除模组\"{modName}\"吗？此操作无法撤销。 | 确定要删除这 {count} 个模组吗？此操作无法撤销。",
-                "actions": {
-                    "delete": "删除"
-                }
-            }
-        },
-        "notifications": {
-            "syncMods": {
-                "skippedUnmanaged": {
-                    "title": "已跳过部分模组",
-                    "message": "{count} 个未受管理的模组保持不变。请选择“{action}”以替换或移除它们。"
-                },
-                "completedWithErrors": {
-                    "title": "同步已完成，但存在错误",
-                    "message": "已同步 {synced}/{total} 个模组。打开同步详情以查看哪些模组失败。",
-                    "details": "查看详情"
-                },
-                "success": {
-                    "title": "模组已同步",
-                    "message": "您的模组已成功同步到游戏文件夹。",
-                    "details": "查看详情"
-                },
-                "error": {
-                    "title": "同步失败"
-                },
-                "noChanges": {
-                    "title": "同步模组",
-                    "message": "同步过程中没有进行任何更改。"
-                }
-            },
-            "unsyncMods": {
-                "skippedUnmanaged": {
-                    "title": "部分模组已跳过",
-                    "message": "{count} 个未托管模组保持不变。选择“{action}”以删除它们。",
-                    "action": "取消同步并删除未托管模组"
-                },
-                "completedWithErrors": {
-                    "title": "取消同步已完成，但出现错误",
-                    "message": "已删除 {total} 个模组中的 {synced} 个。打开同步详情查看失败的模组。",
-                    "details": "查看详情"
-                },
-                "noChanges": {
-                    "title": "取消模组同步",
-                    "message": "没有可取消同步的托管模组。"
-                },
-                "success": {
-                    "title": "已取消同步",
-                    "message": "您的模组已成功从游戏文件夹中移除。"
-                },
-                "error": {
-                    "title": "取消同步失败"
-                }
-            },
-            "renameMod": {
-                "success": {
-                    "title": "模组已重命名",
-                    "message": "'{oldName}' 已重命名为 '{newName}'。"
-                },
-                "error": {
-                    "title": "重命名模组失败"
-                }
-            },
-            "migrateModId": {
-                "success": {
-                    "title": "已创建迁移副本",
-                    "message": "已创建“{modName}”，目标角色 ID 为 {targetId}；原模组保持不变。"
-                },
-                "error": {
-                    "title": "创建迁移副本失败"
-                }
-            },
-            "installMod": {
-                "success": {
-                    "title": "模组已安装",
-                    "message": "模组 '{modName}' 已成功安装。"
-                },
-                "error": {
-                    "title": "无法安装“{modName}”"
-                }
-            },
-            "deleteMod": {
-                "success": {
-                    "title": "模组删除成功 | 模组删除成功",
-                    "message": "模组 '{modName}' 已成功删除。 | 已成功删除 {count} 个模组。"
-                },
-                "error": {
-                    "title": "模组删除失败 | 部分模组无法删除",
-                    "message": "无法删除“{modName}”：{error} | 已删除 {deletedCount}/{totalCount} 个模组。",
-                    "unexpectedMessage": "删除模组时发生意外错误。请查看日志了解详情。",
-                    "actions": {
-                        "viewDetails": "查看详情"
-                    }
-                }
-            },
-            "autoSync": {
-                "error": {
-                    "title": "自动同步失败"
-                }
-            },
-            "previewMod": {
-                "error": {
-                    "title": "无法预览模组"
-                }
-            },
-            "openModFolder": {
-                "error": {
-                    "notFound": {
-                        "title": "未找到模组文件夹",
-                        "message": "未找到 '{modName}' 的模组文件夹。"
-                    },
-                    "notDirectory": {
-                        "title": "模组路径不是目录",
-                        "message": "'{modName}' 的模组路径不是一个目录。"
-                    }
-                }
-            },
-            "openStagingModsFolder": {
-                "error": {
-                    "notSet": {
-                        "title": "未设置暂存目录",
-                        "message": "暂存目录未设置。"
-                    },
-                    "notFound": {
-                        "title": "未找到暂存目录",
-                        "message": "在 '{stagingDir}' 处未找到暂存目录，请检查设置。"
-                    }
-                }
-            },
-            "openGameFolder": {
-                "error": {
-                    "notSet": {
-                        "title": "未设置游戏目录",
-                        "message": "游戏目录未设置，请检查设置。"
-                    },
-                    "notFound": {
-                        "title": "未找到游戏目录",
-                        "message": "在 '{gameDirectory}' 处未找到游戏目录，请检查设置。"
-                    },
-                    "notDirectory": {
-                        "title": "游戏路径不是目录",
-                        "message": "游戏路径 '{gameDirectory}' 不是一个目录。"
-                    }
-                }
-            },
-            "openGameModsFolder": {
-                "error": {
-                    "gameDirectoryNotSet": {
-                        "title": "未设置游戏目录",
-                        "message": "游戏目录未设置，请检查设置。"
-                    },
-                    "notFound": {
-                        "title": "未找到游戏模组目录",
-                        "message": "在 '{gameModsDirectory}' 处未找到游戏模组目录。"
-                    },
-                    "notDirectory": {
-                        "title": "游戏模组路径不是目录",
-                        "message": "游戏模组路径 '{gameModsDirectory}' 不是一个目录。"
-                    }
-                }
-            }
-        },
-        "modals": {
-            "modsDeleteFailed": {
-                "title": "部分模组删除失败",
-                "subtitle": "有 {count} 个模组无法删除。",
-                "actions": {
-                    "retry": "重试"
-                }
-            },
-            "sync": {
-                "titles": {
-                    "syncing": "正在同步模组...",
-                    "completed": "同步完成",
-                    "failed": "同步失败",
-                    "idle": "同步模组",
-                    "removing": "正在移除模组...",
-                    "removed": "模组已移除",
-                    "failedToRemove": "移除模组失败",
-                    "idleToRemove": "移除模组",
-                    "waitingForAction": "等待操作"
-                },
-                "actions": {
-                    "close": "关闭"
-                },
-                "log": {
-                    "title": "同步日志",
-                    "waitingToStart": "等待同步开始...",
-                    "mods": "个模组"
-                },
-                "status": {
-                    "synced": "已同步",
-                    "upToDate": "已是最新",
-                    "removed": "已移除",
-                    "failed": "失败"
-                }
-            },
-            "changeModAuthor": {
-                "title": "更改模组作者",
-                "description": "为模组\"{modName}\"输入新的作者名称。",
-                "descriptionMultiple": "为所选模组输入新的作者名称。",
-                "placeholder": "输入新的作者名称",
-                "labels": {
-                    "modName": "模组名称",
-                    "newAuthor": "新作者名称"
-                }
-            },
-            "changeModName": {
-                "title": "重命名模组",
-                "description": "为模组\"{modName}\"输入新名称。",
-                "labels": {
-                    "modName": "模组名称"
-                }
-            },
-            "conflicts": {
-                "title": "冲突的模组",
-                "subtitle": "{count} 个角色启用了多个模组。",
-                "searchPlaceholder": "搜索角色...",
-                "noResults": "未找到角色。",
-                "empty": "没有启用的冲突模组。",
-                "sceneLabel": "场景 {id}",
-                "hint": "点击模组仅保留该模组。使用复选框或 Ctrl+点击可保留多个。",
-                "apply": "应用更改 | 应用 {count} 项更改 | 应用 {count} 项更改",
-                "applyAndSync": "应用并同步"
-            },
-            "migrateModId": {
-                "title": "复制模组并迁移角色 ID",
-                "description": "从“{modName}”创建副本。原模组和文件不会被修改。",
-                "resourceType": "资源类型",
-                "sourceId": "来源 ID",
-                "targetId": "目标 ID",
-                "targetIdPlaceholder": "输入 6 位角色 ID",
-                "copyNote": "将在相同分类下创建副本。贴图文件名保持原样，并按 atlas 中的页面名加载。",
-                "invalidTargetId": "请输入与来源不同的 6 位数字 ID。",
-                "createCopy": "创建副本"
-            }
-        }
-    },
-    "charactersTab": {
-        "title": "角色",
-        "subtitle": "已启用 {enabledModsCount} / {totalModsCount} 个模组",
-        "charactersNotFound": "未找到角色。",
-        "filters": {
-            "show": "显示筛选",
-            "hide": "隐藏筛选",
-            "noActiveFilters": "未启用筛选",
-            "removeFilter": "移除筛选：{filter}",
-            "clearAll": "清除全部",
-            "noResults": "没有符合这些筛选条件的角色。",
-            "clear": "清除筛选",
-            "activeSearch": "搜索：{query}",
-            "clearWithCount": "清除筛选（{count}）",
-            "title": "筛选",
-            "searchPlaceholder": "搜索角色...",
-            "sortBy": {
-                "title": "排序方式",
-                "options": {
-                    "nameAsc": "名称（A-Z）",
-                    "nameDesc": "名称（Z-A）",
-                    "releaseAsc": "发布日期（最新）",
-                    "releaseDesc": "发布日期（最早）",
-                    "modsAsc": "模组数量（最少）",
-                    "modsDesc": "模组数量（最多）"
-                }
-            },
-            "modStatus": {
-                "title": "模组状态",
-                "hasCutscene": "拥有过场动画模组",
-                "hasStanding": "拥有立绘模组",
-                "hasDating": "拥有约会模组",
-                "options": {
-                    "any": "全部",
-                    "enabled": "已启用",
-                    "disabled": "已禁用"
-                }
-            },
-            "extraFilters": {
-                "title": "额外筛选",
-                "hideMenCharacters": "隐藏男性角色",
-                "hideWomenCharacters": "隐藏女性角色",
-                "onlyCharactersWithMods": "仅显示有模组的角色",
-                "onlyCharactersWithoutMods": "仅显示无模组的角色",
-                "onlyUnselectedMultiModSlots": "仅显示待选多模组角色",
-                "onlyCollabCharacters": "仅显示联动角色"
-            },
-            "releasePeriod": {
-                "title": "发布时间段",
-                "options": {
-                    "all": "全部时间",
-                    "lastWeek": "最近一周",
-                    "lastTwoWeeks": "最近两周",
-                    "lastMonth": "最近一个月",
-                    "lastThreeMonths": "最近三个月",
-                    "lastSixMonths": "最近六个月",
-                    "lastYear": "最近一年"
-                }
-            }
-        },
-        "actions": {
-            "smartEnableAll": "智能全开",
-            "addMod": "添加模组",
-            "installFromZip": "从 ZIP 安装",
-            "installFromFolder": "从文件夹安装"
-        },
-        "notifications": {
-            "smartEnable": {
-                "title": "智能全开",
-                "errorTitle": "智能全开失败",
-                "enabled": "已智能开启 {enabled} 个模组。",
-                "enabledWithAutoPicked": "已智能开启 {enabled} 个模组（其中 {autoPicked} 个来自多候选插槽，默认选用首个，可按需手动切换）。",
-                "nothingToEnable": "当前列表所有可用插槽均已开启。"
-            }
-        },
-        "tags": {
-            "new": "新",
-            "collab": "联动",
-            "modsCount": "{count} 个模组 | {count} 个模组"
-        },
-        "modTypes": {
-            "cutscene": "过场动画",
-            "standing": "立绘",
-            "dating": "约会",
-            "states": {
-                "enabled": "已启用",
-                "disabled": "已禁用"
-            }
-        },
-        "characterModal": {
-            "enabledMods": "已启用的模组",
-            "totalMods": "模组总数",
-            "noModsFound": {
-                "title": "未找到模组",
-                "description": "请前往模组选项卡为该角色安装模组。"
-            },
-            "discoverModsDescription": "在这里你可以浏览该角色所有可用的模组。注意：列表可能不包含最新的模组。最后更新：{latestUpdate}",
-            "modsTab": "我的模组",
-            "discoverModsTab": "发现模组",
-            "paidMod": "付费",
-            "freeMod": "免费",
-            "noIndexModsFound": {
-                "title": "未找到模组",
-                "description": "该角色在索引中没有可用的模组。"
-            },
-            "compareAll": "比较全部",
-            "previewMod": "预览模组",
-            "deleteFromLibrary": "删除库中的源文件",
-            "manageSkins": "管理皮肤映射",
-            "partsCount": "{count} 个部件",
-            "partialEnabled": "部分启用",
-            "expandParts": "展开部件",
-            "collapseParts": "收起部件"
-        }
-    },
-    "profilesTab": {
-        "title": "配置文件",
-        "subtitle": "管理您的模组配置文件，轻松切换不同的模组组合。",
-        "defaultProfile": "默认配置文件",
-        "emptyDescription": "暂无描述。",
-        "activeProfile": "当前使用中",
-        "enabledMods": "{count} 个已启用的模组 | {count} 个已启用的模组",
-        "noModsEnabled": "未启用任何模组。",
-        "noProfileSelected": "未选择配置文件，请选择一个以查看详情。",
-        "actions": {
-            "cleanMissingMods": "移除缺失项",
-            "createProfile": "创建配置文件",
-            "editProfile": "编辑配置文件",
-            "deleteProfile": "删除配置文件",
-            "setAsCurrent": "设为当前",
-            "refreshProfiles": "刷新配置文件"
-        },
-        "notifications": {
-            "cleanMissingMods": {
-                "success": {
-                    "title": "配置清理完成",
-                    "message": "“{profileName}”中没有缺失的模组。 | 已从“{profileName}”中移除 {count} 个缺失的模组记录。 | 已从“{profileName}”中移除 {count} 个缺失的模组记录。"
-                },
-                "error": {
-                    "title": "配置清理失败"
-                }
-            },
-            "createProfile": {
-                "success": {
-                    "title": "配置文件已创建",
-                    "message": "配置文件\"{profileName}\"已成功创建。"
-                },
-                "error": {
-                    "title": "创建配置文件失败",
-                    "message": "创建配置文件“{profileName}”时发生错误。"
-                }
-            },
-            "updateProfile": {
-                "success": {
-                    "title": "配置文件已更新",
-                    "message": "配置文件\"{profileName}\"已成功更新。"
-                },
-                "error": {
-                    "title": "更新配置文件失败",
-                    "message": "更新配置文件“{profileName}”时发生错误。"
-                }
-            },
-            "deleteProfile": {
-                "success": {
-                    "title": "配置文件已删除",
-                    "message": "配置文件\"{profileName}\"已成功删除。"
-                },
-                "error": {
-                    "title": "删除配置文件失败",
-                    "message": "删除配置文件“{profileName}”时发生错误。"
-                }
-            },
-            "switchProfile": {
-                "error": {
-                    "title": "切换配置文件失败",
-                    "message": "切换到配置文件“{profileName}”时发生错误。"
-                }
-            }
-        },
-        "confirmations": {
-            "deleteProfile": {
-                "title": "删除配置文件？",
-                "message": "确定要删除配置文件\"{profileName}\"吗？此操作无法撤销。",
-                "actions": {
-                    "deleteProfile": "删除配置文件"
-                }
-            }
-        },
-        "modals": {
-            "createProfile": {
-                "title": "创建新配置文件",
-                "description": "为您的新配置文件输入名称和可选描述。",
-                "nameField": {
-                    "label": "配置文件名称",
-                    "placeholder": "输入配置文件名称"
-                },
-                "descriptionField": {
-                    "label": "配置文件描述（可选）",
-                    "placeholder": "输入配置文件描述"
-                },
-                "templateField": {
-                    "label": "模板配置文件（可选）",
-                    "placeholder": "选择一个模板配置文件"
-                },
-                "actions": {
-                    "createProfile": "创建配置文件"
-                }
-            },
-            "editProfile": {
-                "title": "编辑配置文件",
-                "nameField": {
-                    "label": "配置文件名称",
-                    "placeholder": "输入配置文件名称"
-                },
-                "descriptionField": {
-                    "label": "配置文件描述（可选）",
-                    "placeholder": "输入配置文件描述"
-                },
-                "actions": {
-                    "saveChanges": "保存更改"
-                },
-                "description": "编辑配置文件的名称和描述。"
-            }
-        }
-    },
-    "modLoaderTab": {
-        "pageUpdate": {
-            "checking": "正在检查页面与数据…",
-            "updated": "已更新，重新进入设置页后生效。",
-            "current": "已是最新版本。",
-            "unavailable": "暂时无法获取或验证更新，继续使用现有版本。",
-            "page": "页面 · {result}",
-            "mappings": "皮肤映射表 · {result}",
-            "missing": "未找到线上更新包，继续使用当前版本。",
-            "network": "网络请求失败，请稍后重试。",
-            "unsigned": "更新包缺少签名，未安装。",
-            "invalid": "签名验证失败，未安装。"
-        },
+      },
+      "welcome": {
         "setup": {
-            "title": "首次设置 · 2/2",
-            "description": "先安装 BepInEx，再安装 BrownDustX 和 Configuration Manager。BD2ModPreview 为必装工具，请在「工具」中下载。约会和皮肤插件可按需安装。",
-            "progress": "已安装 {count}/4 个必装组件",
-            "back": "返回游戏目录",
-            "finish": "完成设置"
+          "title": "首次设置 · 1/2",
+          "description": "先确认游戏目录，再安装模组框架与插件。",
+          "next": "设置框架与插件"
         },
-        "title": "模组加载器",
-        "subtitle": "安装并管理 BepInEx、BrownDustX 和 Configuration Manager。",
-        "status": {
-            "unavailable": "读取状态失败",
-            "installed": "已安装",
-            "installedButOutdated": "已安装（版本过旧）",
-            "waitingForGameExit": "等待退出游戏",
-            "newPluginBuild": "有新构建可用",
-            "pluginVersionAvailable": "可更新至 v{version}",
-            "notInstalled": "未安装",
-            "bepinexMissing": "BepInEx 缺失。"
+        "title": "欢迎使用 BD2ModManager！",
+        "subtitle": "看起来这是您第一次启动应用。您可以现在设置游戏目录，或跳过并稍后在设置中完成。",
+        "chips": {
+          "github": "访问我们的 GitHub",
+          "discord": "BrownDustX Discord"
         },
-        "labels": {
-            "costumeSkins": "皮肤替换",
-            "bundledVersion": "随附 v{version}",
-            "gameDirectory": "游戏目录：",
-            "frameworkAndPlugins": "游戏框架",
-            "pluginManager": "插件管理",
-            "tools": "工具",
-            "logs": "日志"
+        "selectGameDirectory": {
+          "title": "游戏目录",
+          "description": "请选择包含\"BrownDust II.exe\"的文件夹。",
+          "placeholders": {
+            "gamePath": "《棕尘2》游戏目录路径"
+          },
+          "labels": {
+            "foundPaths": "已找到路径："
+          },
+          "validPath": "游戏目录设置成功。",
+          "errors": {
+            "invalidGameExecutable": "所选文件不是《棕尘2》的可执行文件。",
+            "invalidDirectory": "所选目录中未找到有效的《棕尘2》安装。",
+            "unknownError": "发生未知错误：{error}"
+          }
+        }
+      },
+      "updateAvailable": {
+        "title": "有可用更新",
+        "subtitle": "新版本 v{version} 已发布。",
+        "changelogLabel": "更新内容",
+        "skipLabel": "不再提示",
+        "actions": {
+          "downloadUpdate": "下载更新",
+          "later": "稍后",
+          "goToReleases": "前往发布页"
+        }
+      }
+    }
+  },
+  "titlebar": {
+    "activeDownloads": {
+      "characterAssets": "角色资源",
+      "title": "下载",
+      "empty": "没有正在进行的下载"
+    },
+    "appUpdate": {
+      "checking": "正在检查更新...",
+      "available": "发现新版本：v{version}",
+      "downloaded": "v{version} 已就绪！点击以应用更新",
+      "updating": "正在更新至 v{version}…"
+    },
+    "sync": {
+      "applying": "正在应用：{modName}",
+      "syncSuccess": "模组同步成功",
+      "unsyncSuccess": "模组已成功移除"
+    },
+    "actions": {
+      "minimize": "最小化",
+      "maximize": "最大化",
+      "restore": "还原窗口",
+      "github": "GitHub",
+      "logs": "日志"
+    }
+  },
+  "sidebar": {
+    "sections": {
+      "navigation": "导航",
+      "settings": "设置",
+      "currentProfile": "当前配置文件",
+      "currentProfilePlaceholder": "选择配置文件"
+    },
+    "tabs": {
+      "officialResources": "官方资源",
+      "mods": "模组",
+      "characters": "角色",
+      "profiles": "配置文件",
+      "modLoader": "模组加载器",
+      "settings": "设置",
+      "interactions": "约会互动",
+      "skins": "皮肤映射"
+    },
+    "notifications": {
+      "launchGame": {
+        "success": {
+          "title": "游戏已启动"
         },
-        "descriptions": {
-            "modPreview": "预览模组和浏览官方资源所需的工具。",
-            "modder": "编辑 Spine 贴图和部件，可从 Mod Preview 打开当前素材。",
-            "datingInteractions": "管理游戏中的官方原生约会入口。",
-            "costumeSkins": "在游戏中按映射替换角色服装的外观。",
-            "bepinex": "BepInEx 是一个模组框架，BrownDustX 正常运行需要它。",
-            "browndustx": "BrownDustX 是 BepInEx 的插件，为《棕尘2》提供多项品质改善功能并支持模组加载。",
-            "configurationManager": "Configuration Manager 是 BepInEx 的插件，允许您在游戏内配置 BrownDustX 设置。"
+        "error": {
+          "title": "游戏启动失败",
+          "message": "无法启动游戏。"
+        }
+      }
+    },
+    "confirmations": {
+      "unsyncedMods": {
+        "title": "检测到未同步的模组",
+        "message": "您有未同步的模组，这些模组将不会应用到游戏中。是否仍要启动游戏？",
+        "actions": {
+          "launchAnyway": "仍然启动"
+        }
+      }
+    },
+    "actions": {
+      "launchGame": "启动游戏",
+      "launchGameWithoutMods": "启动（原版）"
+    },
+    "gameVersion": "游戏 v{version}"
+  },
+  "modsTab": {
+    "emptyTitle": "没有可显示的模组",
+    "emptyHint": "请添加模组，或调整筛选条件。",
+    "unmanagedNotice": {
+      "message": "存在未托管的模组",
+      "title": "未托管的模组",
+      "meaningTitle": "这是什么意思？",
+      "meaning": "这些模组位于游戏文件夹中，但不受 BD2MM 管理。普通同步不会更改它们。",
+      "backupTitle": "请先备份",
+      "backup": "建议在移除前备份您想保留的未托管模组。",
+      "insideTitle": "BD2MM 文件夹内",
+      "inside": "在同步菜单中选择“同步并移除未托管模组”。这会移除 BD2MM 内的未托管模组。暂存文件夹中已启用且有效的副本会重新安装，并成为托管模组。",
+      "outsideTitle": "BD2MM 文件夹外",
+      "outside": "此选项不会移除 BD2MM 外的模组。请从游戏模组文件夹中手动移除它们。"
+    },
+    "title": "模组",
+    "subtitle": "已启用 {enabledModsCount} / {totalModsCount} 个模组",
+    "actions": {
+      "addMod": "添加模组",
+      "installFromZip": "从 ZIP 安装",
+      "installFromFolder": "从文件夹安装",
+      "openModsFolder": "打开模组文件夹",
+      "syncMods": "同步模组",
+      "unsyncMods": "取消同步",
+      "syncModsAndRemoveUnmanaged": "同步并移除未管理的模组",
+      "unsyncModsAndRemoveUnmanaged": "取消同步并移除未管理的模组",
+      "openGameFolder": "打开游戏文件夹",
+      "openGameModsFolder": "打开游戏 Mod 文件夹"
+    },
+    "modLoader": {
+      "status": {
+        "installed": "BrownDustX v{version}",
+        "installedButOutdated": "BrownDustX v{version}（版本过旧）",
+        "gameNotFound": "未设置游戏目录",
+        "notInstalled": "BrownDustX 未安装"
+      },
+      "navigation": "前往模组加载器"
+    },
+    "header": {
+      "searchPlaceholder": "搜索模组、角色、作者...",
+      "actions": {
+        "filters": "筛选"
+      },
+      "advancedFilters": {
+        "title": "高级筛选",
+        "actions": {
+          "onlyEnabledMods": "仅显示已启用模组",
+          "onlyDisabledMods": "仅显示已禁用模组",
+          "onlyConflictsMods": "仅显示有冲突的模组",
+          "onlyErrorsMods": "仅显示有错误的模组",
+          "hideErrorsMods": "隐藏错误模组"
+        }
+      }
+    },
+    "modlist": {
+      "header": {
+        "modName": "模组名称",
+        "modType": "模组类型",
+        "character": "角色",
+        "author": "作者"
+      },
+      "contextMenu": {
+        "refreshMods": "刷新模组",
+        "selectMods": "选择模组",
+        "selectAllMods": "全选模组",
+        "selectEnabledMods": "选择已启用的模组",
+        "selectDisabledMods": "选择已禁用的模组",
+        "deselectMods": "取消选择",
+        "enableMod": "启用模组",
+        "enableSelectedMods": "启用所选模组",
+        "disableMod": "禁用模组",
+        "disableSelectedMods": "禁用所选模组",
+        "changeModAuthor": "更改模组作者",
+        "changeSelectedModsAuthor": "更改所选模组作者",
+        "renameMod": "重命名模组",
+        "migrateModId": "复制并迁移角色 ID…",
+        "deleteMod": "删除模组",
+        "deleteSelectedMods": "删除所选模组",
+        "openModFolder": "打开模组文件夹",
+        "previewMod": "预览模组",
+        "previewModShortcut": "双击"
+      },
+      "partBadge": "部件 {index}/{total}"
+    },
+    "confirmations": {
+      "syncMods": {
+        "title": "同步模组？",
+        "titleWithConflicts": "同步存在冲突的模组",
+        "message": "此操作将覆盖游戏文件夹中的模组，且无法撤销。",
+        "messageWithConflicts": "部分模组之间存在冲突，解决冲突前游戏可能无法正常启动。",
+        "actions": {
+          "sync": "同步",
+          "syncAnyway": "仍然同步",
+          "syncAndRemoveUnmanaged": "同步并删除未托管模组"
         },
-        "messages": {
-            "bepinexMissing": "运行 BrownDustX 需要 BepInEx，请先安装 BepInEx。",
-            "configurationManagerMissing": "Configuration Manager 未安装，您将无法在游戏内配置 BrownDustX 设置。",
-            "brownDustXMissing": "BrownDustX 未安装，模组将无法加载。",
-            "noLogsYet": "暂无日志。",
-            "dragAndDrop": "您也可以将 BepInEx 或 BrownDustX 压缩包拖放至此处进行安装",
-            "gameDirectoryNotSet": "未设置游戏目录，请在设置中配置后再安装 BrownDustX。"
+        "messageWithRemoveUnmanaged": "将同步游戏文件夹中的模组，并删除 BD2MM 内的未托管模组。此操作无法撤销。"
+      },
+      "unsyncMods": {
+        "title": "取消同步？",
+        "message": "此操作将从游戏文件夹中移除所有模组，且无法撤销。",
+        "actions": {
+          "unsync": "取消同步"
+        }
+      },
+      "deleteMod": {
+        "title": "删除模组？ | 删除 {count} 个模组？",
+        "message": "确定要删除模组\"{modName}\"吗？此操作无法撤销。 | 确定要删除这 {count} 个模组吗？此操作无法撤销。",
+        "actions": {
+          "delete": "删除"
+        }
+      }
+    },
+    "notifications": {
+      "syncMods": {
+        "skippedUnmanaged": {
+          "title": "已跳过部分模组",
+          "message": "{count} 个未受管理的模组保持不变。请选择“{action}”以替换或移除它们。"
+        },
+        "completedWithErrors": {
+          "title": "同步已完成，但存在错误",
+          "message": "已同步 {synced}/{total} 个模组。打开同步详情以查看哪些模组失败。",
+          "details": "查看详情"
+        },
+        "success": {
+          "title": "模组已同步",
+          "message": "您的模组已成功同步到游戏文件夹。",
+          "details": "查看详情"
+        },
+        "error": {
+          "title": "同步失败"
+        },
+        "noChanges": {
+          "title": "同步模组",
+          "message": "同步过程中没有进行任何更改。"
+        }
+      },
+      "unsyncMods": {
+        "skippedUnmanaged": {
+          "title": "部分模组已跳过",
+          "message": "{count} 个未托管模组保持不变。选择“{action}”以删除它们。",
+          "action": "取消同步并删除未托管模组"
+        },
+        "completedWithErrors": {
+          "title": "取消同步已完成，但出现错误",
+          "message": "已删除 {total} 个模组中的 {synced} 个。打开同步详情查看失败的模组。",
+          "details": "查看详情"
+        },
+        "noChanges": {
+          "title": "取消模组同步",
+          "message": "没有可取消同步的托管模组。"
+        },
+        "success": {
+          "title": "已取消同步",
+          "message": "您的模组已成功从游戏文件夹中移除。"
+        },
+        "error": {
+          "title": "取消同步失败"
+        }
+      },
+      "renameMod": {
+        "success": {
+          "title": "模组已重命名",
+          "message": "'{oldName}' 已重命名为 '{newName}'。"
+        },
+        "error": {
+          "title": "重命名模组失败"
+        }
+      },
+      "migrateModId": {
+        "success": {
+          "title": "已创建迁移副本",
+          "message": "已创建“{modName}”，目标角色 ID 为 {targetId}；原模组保持不变。"
+        },
+        "error": {
+          "title": "创建迁移副本失败"
+        }
+      },
+      "installMod": {
+        "success": {
+          "title": "模组已安装",
+          "message": "模组 '{modName}' 已成功安装。"
+        },
+        "error": {
+          "title": "无法安装“{modName}”"
+        }
+      },
+      "deleteMod": {
+        "success": {
+          "title": "模组删除成功 | 模组删除成功",
+          "message": "模组 '{modName}' 已成功删除。 | 已成功删除 {count} 个模组。"
+        },
+        "error": {
+          "title": "模组删除失败 | 部分模组无法删除",
+          "message": "无法删除“{modName}”：{error} | 已删除 {deletedCount}/{totalCount} 个模组。",
+          "unexpectedMessage": "删除模组时发生意外错误。请查看日志了解详情。",
+          "actions": {
+            "viewDetails": "查看详情"
+          }
+        }
+      },
+      "autoSync": {
+        "error": {
+          "title": "自动同步失败"
+        }
+      },
+      "previewMod": {
+        "error": {
+          "title": "无法预览模组"
+        }
+      },
+      "openModFolder": {
+        "error": {
+          "notFound": {
+            "title": "未找到模组文件夹",
+            "message": "未找到 '{modName}' 的模组文件夹。"
+          },
+          "notDirectory": {
+            "title": "模组路径不是目录",
+            "message": "'{modName}' 的模组路径不是一个目录。"
+          }
+        }
+      },
+      "openStagingModsFolder": {
+        "error": {
+          "notSet": {
+            "title": "未设置暂存目录",
+            "message": "暂存目录未设置。"
+          },
+          "notFound": {
+            "title": "未找到暂存目录",
+            "message": "在 '{stagingDir}' 处未找到暂存目录，请检查设置。"
+          }
+        }
+      },
+      "openGameFolder": {
+        "error": {
+          "notSet": {
+            "title": "未设置游戏目录",
+            "message": "游戏目录未设置，请检查设置。"
+          },
+          "notFound": {
+            "title": "未找到游戏目录",
+            "message": "在 '{gameDirectory}' 处未找到游戏目录，请检查设置。"
+          },
+          "notDirectory": {
+            "title": "游戏路径不是目录",
+            "message": "游戏路径 '{gameDirectory}' 不是一个目录。"
+          }
+        }
+      },
+      "openGameModsFolder": {
+        "error": {
+          "gameDirectoryNotSet": {
+            "title": "未设置游戏目录",
+            "message": "游戏目录未设置，请检查设置。"
+          },
+          "notFound": {
+            "title": "未找到游戏模组目录",
+            "message": "在 '{gameModsDirectory}' 处未找到游戏模组目录。"
+          },
+          "notDirectory": {
+            "title": "游戏模组路径不是目录",
+            "message": "游戏模组路径 '{gameModsDirectory}' 不是一个目录。"
+          }
+        }
+      }
+    },
+    "modals": {
+      "modsDeleteFailed": {
+        "title": "部分模组删除失败",
+        "subtitle": "有 {count} 个模组无法删除。",
+        "actions": {
+          "retry": "重试"
+        }
+      },
+      "sync": {
+        "titles": {
+          "syncing": "正在同步模组...",
+          "completed": "同步完成",
+          "failed": "同步失败",
+          "idle": "同步模组",
+          "removing": "正在移除模组...",
+          "removed": "模组已移除",
+          "failedToRemove": "移除模组失败",
+          "idleToRemove": "移除模组",
+          "waitingForAction": "等待操作"
         },
         "actions": {
-            "manage": "管理",
-            "installFromGithub": "从 GitHub 安装",
-            "selectFile": "选择文件",
-            "remove": "移除"
+          "close": "关闭"
         },
-        "confirmations": {
-            "removeBepInEx": {
-                "title": "移除 BepInEx？",
-                "message": "确定要移除 BepInEx 吗？这将从您的游戏目录中删除所有 BepInEx 文件，且无法撤销。",
-                "actions": {
-                    "confirm": "移除 BepInEx"
-                }
-            },
-            "removeBrownDustX": {
-                "title": "移除 BrownDustX？",
-                "message": "确定要移除 BrownDustX 吗？这将从您的游戏目录中删除所有 BrownDustX 文件及全部模组，且无法撤销。",
-                "actions": {
-                    "confirm": "移除 BrownDustX"
-                }
-            },
-            "removeTool": {
-                "developerMode": "请在「设置 → 高级」关闭此工具的开发者模式，再管理 GitHub 版本。",
-                "title": "移除 {name}？",
-                "message": "移除程序会保留工具设置和文件。之后可从 GitHub 重新安装。",
-                "failed": "无法移除 {name}。如果工具正在运行，请关闭后重试。"
-            },
-            "removeDatingInteractions": {
-                "title": "移除约会互动插件？",
-                "message": "确定要移除约会互动插件吗？这只会删除插件文件，保留现有设置。",
-                "actions": {
-                    "confirm": "移除插件"
-                }
-            },
-            "removeCostumeSkins": {
-                "title": "移除皮肤替换插件？",
-                "message": "确定要移除皮肤替换插件吗？这只会删除插件文件，保留现有设置。",
-                "actions": {
-                    "confirm": "移除插件"
-                }
-            },
-            "removeConfigManager": {
-                "title": "移除 Configuration Manager？",
-                "message": "确定要移除 Configuration Manager 吗？此操作将删除游戏目录中所有 Configuration Manager 文件，且无法撤销。",
-                "actions": {
-                    "confirm": "移除 Configuration Manager"
-                }
-            }
+        "log": {
+          "title": "同步日志",
+          "waitingToStart": "等待同步开始...",
+          "mods": "个模组"
         },
-        "modals": {
-            "installFromGithub": {
-                "title": "从 GitHub 安装",
-                "loading": "正在从 GitHub 加载发行版本...",
-                "failedToLoadVersions": "加载版本失败",
-                "bepinexTitle": "安装 BepInEx",
-                "browndustxTitle": "安装 BrownDustX",
-                "configManagerTitle": "安装 Configuration Manager",
-                "badges": {
-                    "recommended": "推荐"
-                },
-                "options": {
-                    "enableOtherVersions": "我接受风险，想要安装其他版本"
-                },
-                "enableOtherVersionsWarning": "其他版本可能与 BrownDustX 产生兼容性问题。如遇到问题，请在反馈前切换回推荐版本。",
-                "actions": {
-                    "install": "安装",
-                    "retry": "重试",
-                    "openReleasesPage": "打开 GitHub Releases"
-                }
-            }
-        },
-        "errors": {
-            "directoryChanged": "游戏目录已切换，未保存之前的修改。",
-            "rollbackIncomplete": "部分文件未能还原。备份位置和错误详情为 {details}",
-            "versionMismatch": "文件版本与安装记录或所选版本不符，操作已取消。",
-            "missingManifest": "找不到安装记录，已取消卸载。",
-            "gamePathNotSet": "尚未设置游戏路径。",
-            "bepinexNotInstalled": "尚未安装 BepInEx，请先安装 BepInEx。",
-            "invalidArchive": "无效的压缩包文件。",
-            "alreadyInstalled": "已安装。",
-            "archiveNotFound": "未找到压缩包：{error}",
-            "extractionFailed": "解压失败：{error}",
-            "downloadFailed": "下载失败：{error}",
-            "unknown": "发生未知错误：{error}。"
-        },
-        "logs": {
-            "versionInstalled": "{scope} 版本 {version} 已安装。",
-            "notInstalled": "{scope} 尚未安装。",
-            "fetchError": "获取 {scope} 状态时出错：{error}。",
-            "installingFromArchive": "开始从压缩包安装 {scope}：{path}",
-            "installingFromUrl": "开始从 URL 安装 {scope}：{url}",
-            "installedSuccess": "{scope} 安装成功。",
-            "installError": "安装 {scope} 时出错：{error}",
-            "gameDirectorySet": "游戏目录已设置为 {path}。正在重新检查安装情况...",
-            "gameDirectoryUnset": "游戏目录未设置。请设置游戏目录以管理安装项。",
-            "unsupportedFile": "拖入了不支持的文件类型：{path}",
-            "unknownArchiveType": "无法确定该文件的压缩包类型：{path}。请将文件重命名，使其包含“BepInEx”、“BrownDustX”或“ConfigManager”字样。",
-            "uninstalling": "正在卸载 {scope}...",
-            "uninstalledSuccess": "{scope} 卸载成功。",
-            "uninstallError": "卸载 {scope} 时出错：{error}"
-        },
-        "fileDialog": {
-            "archiveFilter": "压缩包文件",
-            "modPreviewFilter": "可执行文件或压缩包",
-            "bepinexTitle": "选择 BepInEx 压缩包文件",
-            "browndustxTitle": "选择 BrownDustX 压缩包文件",
-            "configManagerTitle": "选择 Configuration Manager 压缩包文件",
-            "modPreviewTitle": "选择 BD2ModPreview 可执行文件或压缩包"
-        },
-        "canRemoveReasons": {
-            "VersionMismatch": "在 BD2ModManager 之外安装",
-            "PluginsInstalled": "请先移除其他插件",
-            "NotInstalled": "尚未安装。"
+        "status": {
+          "synced": "已同步",
+          "upToDate": "已是最新",
+          "removed": "已移除",
+          "failed": "失败"
         }
+      },
+      "changeModAuthor": {
+        "title": "更改模组作者",
+        "description": "为模组\"{modName}\"输入新的作者名称。",
+        "descriptionMultiple": "为所选模组输入新的作者名称。",
+        "placeholder": "输入新的作者名称",
+        "labels": {
+          "modName": "模组名称",
+          "newAuthor": "新作者名称"
+        }
+      },
+      "changeModName": {
+        "title": "重命名模组",
+        "description": "为模组\"{modName}\"输入新名称。",
+        "labels": {
+          "modName": "模组名称"
+        }
+      },
+      "conflicts": {
+        "title": "冲突的模组",
+        "subtitle": "{count} 个角色启用了多个模组。",
+        "searchPlaceholder": "搜索角色...",
+        "noResults": "未找到角色。",
+        "empty": "没有启用的冲突模组。",
+        "sceneLabel": "场景 {id}",
+        "hint": "点击模组仅保留该模组。使用复选框或 Ctrl+点击可保留多个。",
+        "apply": "应用更改 | 应用 {count} 项更改 | 应用 {count} 项更改",
+        "applyAndSync": "应用并同步"
+      },
+      "migrateModId": {
+        "title": "复制模组并迁移角色 ID",
+        "description": "从“{modName}”创建副本。原模组和文件不会被修改。",
+        "resourceType": "资源类型",
+        "sourceId": "来源 ID",
+        "targetId": "目标 ID",
+        "targetIdPlaceholder": "输入 6 位角色 ID",
+        "copyNote": "将在相同分类下创建副本。贴图文件名保持原样，并按 atlas 中的页面名加载。",
+        "invalidTargetId": "请输入与来源不同的 6 位数字 ID。",
+        "createCopy": "创建副本"
+      }
+    }
+  },
+  "charactersTab": {
+    "title": "角色",
+    "subtitle": "已启用 {enabledModsCount} / {totalModsCount} 个模组",
+    "charactersNotFound": "未找到角色。",
+    "filters": {
+      "show": "显示筛选",
+      "hide": "隐藏筛选",
+      "noActiveFilters": "未启用筛选",
+      "removeFilter": "移除筛选：{filter}",
+      "clearAll": "清除全部",
+      "noResults": "没有符合这些筛选条件的角色。",
+      "clear": "清除筛选",
+      "activeSearch": "搜索：{query}",
+      "clearWithCount": "清除筛选（{count}）",
+      "title": "筛选",
+      "searchPlaceholder": "搜索角色...",
+      "sortBy": {
+        "title": "排序方式",
+        "options": {
+          "nameAsc": "名称（A-Z）",
+          "nameDesc": "名称（Z-A）",
+          "releaseAsc": "发布日期（最新）",
+          "releaseDesc": "发布日期（最早）",
+          "modsAsc": "模组数量（最少）",
+          "modsDesc": "模组数量（最多）"
+        }
+      },
+      "modStatus": {
+        "title": "模组状态",
+        "hasCutscene": "拥有过场动画模组",
+        "hasStanding": "拥有立绘模组",
+        "hasDating": "拥有约会模组",
+        "options": {
+          "any": "全部",
+          "enabled": "已启用",
+          "disabled": "已禁用"
+        }
+      },
+      "extraFilters": {
+        "title": "额外筛选",
+        "hideMenCharacters": "隐藏男性角色",
+        "hideWomenCharacters": "隐藏女性角色",
+        "onlyCharactersWithMods": "仅显示有模组的角色",
+        "onlyCharactersWithoutMods": "仅显示无模组的角色",
+        "onlyUnselectedMultiModSlots": "仅显示待选多模组角色",
+        "onlyCollabCharacters": "仅显示联动角色"
+      },
+      "releasePeriod": {
+        "title": "发布时间段",
+        "options": {
+          "all": "全部时间",
+          "lastWeek": "最近一周",
+          "lastTwoWeeks": "最近两周",
+          "lastMonth": "最近一个月",
+          "lastThreeMonths": "最近三个月",
+          "lastSixMonths": "最近六个月",
+          "lastYear": "最近一年"
+        }
+      }
     },
-    "settingsTab": {
-        "general": {
-            "label": "常规",
-            "notifications": {
-                "stagingDirectoryUpdated": {
-                    "title": "模组暂存目录已更新",
-                    "message": "模组暂存目录已更新为 {path}。"
-                },
-                "invalidGameDirectory": {
-                    "title": "游戏目录无效",
-                    "message": "所选游戏目录 {path} 无效。"
-                },
-                "gameDirectoryUpdated": {
-                    "title": "游戏目录已更新",
-                    "message": "游戏目录已更新为 {path}。"
-                },
-                "invalidStagingDirectory": {
-                    "title": "暂存文件夹无效",
-                    "message": "请选择与 BrownDustX/mods 分开的文件夹，两者不能互相包含。"
-                }
-            },
-            "sections": {
-                "application": {
-                    "title": "应用程序",
-                    "theme": {
-                        "label": "主题",
-                        "placeholder": "选择主题",
-                        "unknownAuthor": "未知",
-                        "actions": {
-                            "new": "新建",
-                            "create": "创建主题",
-                            "edit": "编辑“{name}”",
-                            "delete": "删除“{name}”",
-                            "openFolder": "打开主题文件夹"
-                        },
-                        "deleteConfirmation": {
-                            "title": "删除主题",
-                            "message": "删除“{themeName}”？其文件将被移除，且无法撤销。"
-                        },
-                        "editor": {
-                            "createTitle": "创建主题",
-                            "editTitle": "编辑主题",
-                            "name": "名称",
-                            "namePlaceholder": "我的主题",
-                            "author": "作者（可选）",
-                            "authorPlaceholder": "你的名字",
-                            "reset": "重置",
-                            "background": "背景",
-                            "groups": {
-                                "surfaces": "表面",
-                                "texts": "文本",
-                                "borders": "边框",
-                                "states": "交互状态",
-                                "accent": "强调色",
-                                "mods": "Mod 类型",
-                                "statuses": "状态",
-                                "changelogs": "更新日志"
-                            },
-                            "errors": {
-                                "empty": "请输入名称。",
-                                "invalidChar": "名称不能包含“{char}”。",
-                                "controlChar": "名称不能包含控制字符。",
-                                "reserved": "“{name}”是 Windows 保留名称。",
-                                "trailing": "名称不能以句点或空格结尾。",
-                                "tooLong": "请使用 200 个字符以内。",
-                                "taken": "已存在同名主题。"
-                            }
-                        },
-                        "notifications": {
-                            "created": "已创建主题“{name}”",
-                            "updated": "已更新主题“{name}”",
-                            "deleted": "已删除主题“{name}”",
-                            "createFailed": "无法创建主题",
-                            "updateFailed": "无法更新主题",
-                            "deleteFailed": "无法删除主题"
-                        }
-                    },
-                    "language": {
-                        "label": "语言",
-                        "placeholder": "选择语言"
-                    },
-                    "forceEnglishNames": {
-                        "label": "使用英文角色名称",
-                        "description": "无论选择何种语言，始终以英文显示角色名称。"
-                    }
-                },
-                "directories": {
-                    "title": "目录",
-                    "gameDirectory": {
-                        "label": "游戏目录",
-                        "placeholder": "选择您的游戏目录"
-                    },
-                    "modsDirectory": {
-                        "label": "暂存模组目录",
-                        "placeholder": "选择同步前用于存放模组的目录"
-                    },
-                    "assetLibraryDirectory": {
-                        "label": "美术素材库目录",
-                        "description": "约会配置、音频和预览素材会从仓库按需下载到此目录。"
-                    }
-                },
-                "modManagement": {
-                    "title": "模组管理",
-                    "searchRecursively": {
-                        "label": "递归搜索模组",
-                        "description": "启用此选项以在暂存模组目录的子目录中搜索模组。"
-                    },
-                    "autoSyncMods": {
-                        "label": "自动同步模组",
-                        "description": "启用此选项后，启用或禁用模组时将自动同步到游戏文件夹。",
-                        "delay": {
-                            "label": "自动同步延迟",
-                            "description": "自动同步模组前的等待时间。"
-                        }
-                    },
-                    "syncMethod": {
-                        "label": "同步方式",
-                        "description": "模组安装到游戏文件夹的方式。",
-                        "options": {
-                            "copy": "复制",
-                            "symlink": "符号链接（需管理员权限）"
-                        }
-                    }
-                }
-            }
+    "actions": {
+      "smartEnableAll": "智能全开",
+      "addMod": "添加模组",
+      "installFromZip": "从 ZIP 安装",
+      "installFromFolder": "从文件夹安装"
+    },
+    "notifications": {
+      "smartEnable": {
+        "title": "智能全开",
+        "errorTitle": "智能全开失败",
+        "enabled": "已智能开启 {enabled} 个模组。",
+        "enabledWithAutoPicked": "已智能开启 {enabled} 个模组（其中 {autoPicked} 个来自多候选插槽，默认选用首个，可按需手动切换）。",
+        "nothingToEnable": "当前列表所有可用插槽均已开启。"
+      }
+    },
+    "tags": {
+      "new": "新",
+      "collab": "联动",
+      "modsCount": "{count} 个模组 | {count} 个模组"
+    },
+    "modTypes": {
+      "cutscene": "过场动画",
+      "standing": "立绘",
+      "dating": "约会",
+      "states": {
+        "enabled": "已启用",
+        "disabled": "已禁用"
+      }
+    },
+    "characterModal": {
+      "enabledMods": "已启用的模组",
+      "totalMods": "模组总数",
+      "noModsFound": {
+        "title": "未找到模组",
+        "description": "请前往模组选项卡为该角色安装模组。"
+      },
+      "discoverModsDescription": "在这里你可以浏览该角色所有可用的模组。注意：列表可能不包含最新的模组。最后更新：{latestUpdate}",
+      "modsTab": "我的模组",
+      "discoverModsTab": "发现模组",
+      "paidMod": "付费",
+      "freeMod": "免费",
+      "noIndexModsFound": {
+        "title": "未找到模组",
+        "description": "该角色在索引中没有可用的模组。"
+      },
+      "compareAll": "比较全部",
+      "previewMod": "预览模组",
+      "deleteFromLibrary": "删除库中的源文件",
+      "manageSkins": "管理皮肤映射",
+      "partsCount": "{count} 个部件",
+      "partialEnabled": "部分启用",
+      "expandParts": "展开部件",
+      "collapseParts": "收起部件"
+    }
+  },
+  "profilesTab": {
+    "title": "配置文件",
+    "subtitle": "管理您的模组配置文件，轻松切换不同的模组组合。",
+    "defaultProfile": "默认配置文件",
+    "emptyDescription": "暂无描述。",
+    "activeProfile": "当前使用中",
+    "enabledMods": "{count} 个已启用的模组 | {count} 个已启用的模组",
+    "noModsEnabled": "未启用任何模组。",
+    "noProfileSelected": "未选择配置文件，请选择一个以查看详情。",
+    "actions": {
+      "cleanMissingMods": "移除缺失项",
+      "createProfile": "创建配置文件",
+      "editProfile": "编辑配置文件",
+      "deleteProfile": "删除配置文件",
+      "setAsCurrent": "设为当前",
+      "refreshProfiles": "刷新配置文件"
+    },
+    "notifications": {
+      "cleanMissingMods": {
+        "success": {
+          "title": "配置清理完成",
+          "message": "“{profileName}”中没有缺失的模组。 | 已从“{profileName}”中移除 {count} 个缺失的模组记录。 | 已从“{profileName}”中移除 {count} 个缺失的模组记录。"
         },
-        "interface": {
-            "label": "界面",
-            "sections": {
-                "columns": {
-                    "title": "模组列表列",
-                    "visibleColumns": {
-                        "label": "显示的列",
-                        "description": "选择模组列表中显示哪些列。",
-                        "options": {
-                            "modName": "模组名称",
-                            "character": "角色",
-                            "modType": "模组类型",
-                            "author": "作者"
-                        }
-                    }
-                },
-                "modNameColumn": {
-                    "label": "模组名称列",
-                    "description": "显示模组名称时是否包含子文件夹路径。",
-                    "options": {
-                        "short": "模组名称",
-                        "full": "含子文件夹的模组名称"
-                    }
-                },
-                "characterColumn": {
-                    "label": "角色列",
-                    "description": "显示角色图标、名称或两者兼有。",
-                    "options": {
-                        "full": "图标和名称",
-                        "iconOnly": "仅图标",
-                        "nameOnly": "仅名称"
-                    }
-                },
-                "modTypeColumn": {
-                    "label": "模组类型列",
-                    "description": "显示模组类型图标、标签或两者兼有。",
-                    "options": {
-                        "full": "标签和图标",
-                        "iconOnly": "仅图标",
-                        "labelOnly": "仅标签"
-                    },
-                    "enableColors": {
-                        "label": "为模组类型启用颜色",
-                        "description": "为每种模组类型（立绘、过场动画、约会等）应用对应颜色。"
-                    }
-                }
-            }
-        },
-        "updates": {
-            "label": "更新",
-            "automaticComponents": {
-                "title": "组件自动更新",
-                "description": "只自动检查和更新已安装的组件。",
-                "updateFailed": "无法检查或安装更新。请查看日志了解详情。"
-            },
-            "sections": {
-                "updates": {
-                    "title": "应用程序更新",
-                    "autoCheckForUpdates": {
-                        "label": "自动检查更新",
-                        "description": "启用此选项后，应用程序启动时将自动检查更新。"
-                    },
-                    "autoUpdateModPreview": {
-                        "label": "自动更新模组预览",
-                        "description": "启用此选项后，应用程序启动时将自动检查 BD2ModPreview 的更新，并在有新版本时自动更新。"
-                    },
-                    "updateChannel": {
-                        "label": "更新渠道",
-                        "placeholder": "选择更新渠道",
-                        "options": {
-                            "stable": {
-                                "label": "稳定版",
-                                "description": "仅接收稳定版更新。"
-                            },
-                            "beta": {
-                                "label": "测试版",
-                                "description": "通过测试版提前体验新功能。这些版本可能存在错误，或导致部分功能无法正常使用。"
-                            }
-                        }
-                    },
-                    "status": {
-                        "updateAvailable": "更新 v{version} 可用。"
-                    },
-                    "actions": {
-                        "checkForUpdates": "检查更新",
-                        "checkingForUpdates": "正在检查更新...",
-                        "update": "更新"
-                    }
-                }
-            },
-            "version": "v{version}",
-            "unknown": "未知",
-            "downloadAndInstall": "下载并安装",
-            "status": {
-                "upToDate": "已是最新版本",
-                "checking": "正在检查更新…",
-                "downloading": "正在下载…",
-                "downloadProgress": "正在下载 {percent}%",
-                "installing": "正在安装…"
-            },
-            "gameUpdater": {
-                "title": "游戏客户端与资源更新",
-                "description": "通过官方完整包自动备份更新客户端，并将 Unity 游戏资源预下载并校验至共享缓存。",
-                "updateBadge": "可更新",
-                "gameRunningWarning": "检测到游戏或启动器正在运行，请先关闭后再更新客户端或预下载资源。",
-                "cancelling": "正在取消...",
-                "channels": {
-                    "pc": "独立 PC 版 (10000002)",
-                    "pc2": "独立 PC 版 (10000003)",
-                    "gpg": "Google Play 版 (10000001)"
-                },
-                "voices": {
-                    "auto": "自动（跟随游戏设置）",
-                    "jp": "日语配音 (jp)",
-                    "kr": "韩语配音 (kr)",
-                    "all": "全部配音（日语 + 韩语）"
-                },
-                "options": {
-                    "channel": "安装渠道",
-                    "voice": "配音语言",
-                    "jobs": "下载并发数"
-                },
-                "client": {
-                    "title": "棕色尘埃 2 客户端",
-                    "notChecked": "点击检查更新以核对本机版本与官方补丁。",
-                    "upToDate": "已是最新官方补丁 ({build})",
-                    "updateAvailable": "发现新官方补丁 {build}（约 {size}）",
-                    "downloadingDetail": "正在下载完整包：{downloaded} / {total}（{speed}）",
-                    "verifying": "正在校验两层压缩包与本地官方文件...",
-                    "applying": "正在备份原文件并应用客户端更新...",
-                    "updateAction": "更新客户端",
-                    "backupLocation": "本次备份位于：{path}"
-                },
-                "resources": {
-                    "title": "游戏内资源预下载",
-                    "notChecked": "检查更新后将统计当前目录缺失的 Unity 资源包。",
-                    "upToDate": "共享缓存已就绪（{cached}/{total} 包）",
-                    "missingSummary": "缺少 {missing}/{total} 包（约 {size}）",
-                    "needsGameRefresh": "请先启动游戏进入下载确认页刷新资源目录，再关闭游戏后重新检查。",
-                    "downloadingDetail": "正在下载 {completed}/{total} 包 · {downloaded} / {totalSize}（{speed}）",
-                    "verifying": "正在校验共享缓存文件（MD5）...",
-                    "downloadAction": "补齐资源",
-                    "verifyAction": "校验缓存",
-                    "pick": "选择缓存目录",
-                    "resetPath": "使用默认目录",
-                    "defaultPath": "默认位置：{path}",
-                    "move": "将共享缓存迁移到以下位置？\n{path}\n游戏仍通过盘符根目录的联接访问缓存。跨盘复制会保留备份。完成前请勿启动游戏或关闭管理器。",
-                    "moving": "正在设置缓存目录，请勿关闭管理器。",
-                    "backup": "旧缓存备份：{path}",
-                    "invalid": "请检查游戏安装路径和缓存目录，选择本地磁盘上的有效文件夹。",
-                    "busy": "请关闭游戏和启动器，并等待更新结束。",
-                    "occupied": "目标目录有文件，请选择其他空目录。",
-                    "io": "迁移失败，请检查权限、磁盘空间和目录联接支持。",
-                    "rollback": "恢复原路径失败，请先检查缓存和备份，再启动游戏。",
-                    "cacheDir": "共享缓存：{path}"
-                },
-                "notifications": {
-                    "clientUpdatedTitle": "游戏客户端已更新",
-                    "clientUpdatedMessage": "已更新至 v{version}（{build}）。",
-                    "resourcesUpdatedTitle": "游戏资源校验通过",
-                    "resourcesUpdatedMessage": "共 {total} 个资源包已全部就绪。"
-                },
-                "errors": {
-                    "missingRegistry": "未找到 {channel}（{ssn}）渠道的 BrownDust II 启动器注册表项。请先运行一次官方启动器，或切换到你实际安装的渠道。",
-                    "missingDirectory": "{channel}（{ssn}）渠道指向的游戏安装目录不存在：{path}。请运行官方启动器修复路径，或切换到你实际安装的渠道。",
-                    "incompleteInstallation": "游戏安装不完整，在 {path} 缺少 {file}。",
-                    "channelMismatch": "当前所选渠道与游戏注册表安装目录不匹配：{path}，请尝试切换渠道。",
-                    "serviceMismatch": "launcher.settings 中的渠道配置不匹配：期望 {expected}，实际为 {actual}。",
-                    "packageMismatch": "{path} 中的版本包不匹配：期望仅为 {expected}。",
-                    "closeGameFirst": "请先关闭游戏和官方启动器：{processes}"
-                }
-            }
-        },
-        "advanced": {
-            "label": "高级",
-            "sections": {
-                "debugMode": {
-                    "title": "Debug 模式",
-                    "enable": {
-                        "label": "启用 Debug 模式",
-                        "description": "允许为指定插件启用开发者模式，以本地源码仓库方式启动（非 exe 启动）。关闭后将恢复正常 exe 启动，已保存的仓库路径会保留。"
-                    },
-                    "pluginToggleLabel": "{plugin} 开发者模式",
-                    "plugins": {
-                        "modPreview": {
-                            "description": "通过 Tauri 源码开发模式启动 BD2ModPreview，而非已打包的 BD2ModPreview.exe。",
-                            "repoHint": "请选择包含 package.json 与 src-tauri/tauri.conf.json 的 BD2ModPreview 仓库根目录。"
-                        },
-                        "modder": {
-                            "description": "通过 Electron 源码方式启动 BD Modder，而非已打包的 BDModder.exe。",
-                            "repoHint": "请选择包含 package.json 与 scripts/launch.cjs 的 BD Modder 仓库根目录。"
-                        }
-                    },
-                    "repoPath": {
-                        "label": "仓库路径",
-                        "placeholder": "选择本地源码仓库根目录",
-                        "clear": "清除仓库路径"
-                    },
-                    "status": {
-                        "missingRepo": "已启用开发者模式，请先配置对应的仓库路径。",
-                        "invalidRepo": "当前路径不是有效的 {plugin} 仓库目录，请重新选择。",
-                        "ready": "仓库路径有效，启动时将使用源码开发者模式（非 exe）。"
-                    },
-                    "notifications": {
-                        "invalidRepo": {
-                            "title": "仓库路径无效",
-                            "message": "所选目录不是有效的 {plugin} 源码仓库：{path}"
-                        },
-                        "repoUpdated": {
-                            "title": "仓库路径已更新",
-                            "message": "{plugin} 开发者模式仓库已设置为：{path}"
-                        }
-                    }
-                }
-            }
+        "error": {
+          "title": "配置清理失败"
         }
+      },
+      "createProfile": {
+        "success": {
+          "title": "配置文件已创建",
+          "message": "配置文件\"{profileName}\"已成功创建。"
+        },
+        "error": {
+          "title": "创建配置文件失败",
+          "message": "创建配置文件“{profileName}”时发生错误。"
+        }
+      },
+      "updateProfile": {
+        "success": {
+          "title": "配置文件已更新",
+          "message": "配置文件\"{profileName}\"已成功更新。"
+        },
+        "error": {
+          "title": "更新配置文件失败",
+          "message": "更新配置文件“{profileName}”时发生错误。"
+        }
+      },
+      "deleteProfile": {
+        "success": {
+          "title": "配置文件已删除",
+          "message": "配置文件\"{profileName}\"已成功删除。"
+        },
+        "error": {
+          "title": "删除配置文件失败",
+          "message": "删除配置文件“{profileName}”时发生错误。"
+        }
+      },
+      "switchProfile": {
+        "error": {
+          "title": "切换配置文件失败",
+          "message": "切换到配置文件“{profileName}”时发生错误。"
+        }
+      }
+    },
+    "confirmations": {
+      "deleteProfile": {
+        "title": "删除配置文件？",
+        "message": "确定要删除配置文件\"{profileName}\"吗？此操作无法撤销。",
+        "actions": {
+          "deleteProfile": "删除配置文件"
+        }
+      }
+    },
+    "modals": {
+      "createProfile": {
+        "title": "创建新配置文件",
+        "description": "为您的新配置文件输入名称和可选描述。",
+        "nameField": {
+          "label": "配置文件名称",
+          "placeholder": "输入配置文件名称"
+        },
+        "descriptionField": {
+          "label": "配置文件描述（可选）",
+          "placeholder": "输入配置文件描述"
+        },
+        "templateField": {
+          "label": "模板配置文件（可选）",
+          "placeholder": "选择一个模板配置文件"
+        },
+        "actions": {
+          "createProfile": "创建配置文件"
+        }
+      },
+      "editProfile": {
+        "title": "编辑配置文件",
+        "nameField": {
+          "label": "配置文件名称",
+          "placeholder": "输入配置文件名称"
+        },
+        "descriptionField": {
+          "label": "配置文件描述（可选）",
+          "placeholder": "输入配置文件描述"
+        },
+        "actions": {
+          "saveChanges": "保存更改"
+        },
+        "description": "编辑配置文件的名称和描述。"
+      }
+    }
+  },
+  "modLoaderTab": {
+    "pageUpdate": {
+      "checking": "正在检查页面与数据…",
+      "updated": "已更新，重新进入设置页后生效。",
+      "current": "已是最新版本。",
+      "unavailable": "暂时无法获取或验证更新，继续使用现有版本。",
+      "page": "页面 · {result}",
+      "mappings": "皮肤映射表 · {result}",
+      "missing": "未找到线上更新包，继续使用当前版本。",
+      "network": "网络请求失败，请稍后重试。",
+      "unsigned": "更新包缺少签名，未安装。",
+      "invalid": "签名验证失败，未安装。"
+    },
+    "setup": {
+      "title": "首次设置 · 2/2",
+      "description": "先安装 BepInEx，再安装 BrownDustX 和 Configuration Manager。BD2ModPreview 为必装工具，请在「工具」中下载。约会和皮肤插件可按需安装。",
+      "progress": "已安装 {count}/4 个必装组件",
+      "back": "返回游戏目录",
+      "finish": "完成设置"
+    },
+    "title": "模组加载器",
+    "subtitle": "安装并管理 BepInEx、BrownDustX 和 Configuration Manager。",
+    "status": {
+      "unavailable": "读取状态失败",
+      "installed": "已安装",
+      "installedButOutdated": "已安装（版本过旧）",
+      "waitingForGameExit": "等待退出游戏",
+      "newPluginBuild": "有新构建可用",
+      "pluginVersionAvailable": "可更新至 v{version}",
+      "notInstalled": "未安装",
+      "bepinexMissing": "BepInEx 缺失。"
+    },
+    "labels": {
+      "costumeSkins": "皮肤替换",
+      "bundledVersion": "随附 v{version}",
+      "gameDirectory": "游戏目录：",
+      "frameworkAndPlugins": "游戏框架",
+      "pluginManager": "插件管理",
+      "tools": "工具",
+      "logs": "日志"
+    },
+    "descriptions": {
+      "modPreview": "预览模组和浏览官方资源所需的工具。",
+      "modder": "编辑 Spine 贴图和部件，可从 Mod Preview 打开当前素材。",
+      "datingInteractions": "管理游戏中的官方原生约会入口。",
+      "costumeSkins": "在游戏中按映射替换角色服装的外观。",
+      "bepinex": "BepInEx 是一个模组框架，BrownDustX 正常运行需要它。",
+      "browndustx": "BrownDustX 是 BepInEx 的插件，为《棕尘2》提供多项品质改善功能并支持模组加载。",
+      "configurationManager": "Configuration Manager 是 BepInEx 的插件，允许您在游戏内配置 BrownDustX 设置。"
+    },
+    "messages": {
+      "bepinexMissing": "运行 BrownDustX 需要 BepInEx，请先安装 BepInEx。",
+      "configurationManagerMissing": "Configuration Manager 未安装，您将无法在游戏内配置 BrownDustX 设置。",
+      "brownDustXMissing": "BrownDustX 未安装，模组将无法加载。",
+      "noLogsYet": "暂无日志。",
+      "dragAndDrop": "您也可以将 BepInEx 或 BrownDustX 压缩包拖放至此处进行安装",
+      "gameDirectoryNotSet": "未设置游戏目录，请在设置中配置后再安装 BrownDustX。"
+    },
+    "actions": {
+      "manage": "管理",
+      "installFromGithub": "从 GitHub 安装",
+      "selectFile": "选择文件",
+      "remove": "移除"
+    },
+    "confirmations": {
+      "removeBepInEx": {
+        "title": "移除 BepInEx？",
+        "message": "确定要移除 BepInEx 吗？这将从您的游戏目录中删除所有 BepInEx 文件，且无法撤销。",
+        "actions": {
+          "confirm": "移除 BepInEx"
+        }
+      },
+      "removeBrownDustX": {
+        "title": "移除 BrownDustX？",
+        "message": "确定要移除 BrownDustX 吗？这将从您的游戏目录中删除所有 BrownDustX 文件及全部模组，且无法撤销。",
+        "actions": {
+          "confirm": "移除 BrownDustX"
+        }
+      },
+      "removeTool": {
+        "developerMode": "请在「设置 → 高级」关闭此工具的开发者模式，再管理 GitHub 版本。",
+        "title": "移除 {name}？",
+        "message": "移除程序会保留工具设置和文件。之后可从 GitHub 重新安装。",
+        "failed": "无法移除 {name}。如果工具正在运行，请关闭后重试。"
+      },
+      "removeDatingInteractions": {
+        "title": "移除约会互动插件？",
+        "message": "确定要移除约会互动插件吗？这只会删除插件文件，保留现有设置。",
+        "actions": {
+          "confirm": "移除插件"
+        }
+      },
+      "removeCostumeSkins": {
+        "title": "移除皮肤替换插件？",
+        "message": "确定要移除皮肤替换插件吗？这只会删除插件文件，保留现有设置。",
+        "actions": {
+          "confirm": "移除插件"
+        }
+      },
+      "removeConfigManager": {
+        "title": "移除 Configuration Manager？",
+        "message": "确定要移除 Configuration Manager 吗？此操作将删除游戏目录中所有 Configuration Manager 文件，且无法撤销。",
+        "actions": {
+          "confirm": "移除 Configuration Manager"
+        }
+      }
+    },
+    "modals": {
+      "installFromGithub": {
+        "title": "从 GitHub 安装",
+        "loading": "正在从 GitHub 加载发行版本...",
+        "failedToLoadVersions": "加载版本失败",
+        "bepinexTitle": "安装 BepInEx",
+        "browndustxTitle": "安装 BrownDustX",
+        "configManagerTitle": "安装 Configuration Manager",
+        "badges": {
+          "recommended": "推荐"
+        },
+        "options": {
+          "enableOtherVersions": "我接受风险，想要安装其他版本"
+        },
+        "enableOtherVersionsWarning": "其他版本可能与 BrownDustX 产生兼容性问题。如遇到问题，请在反馈前切换回推荐版本。",
+        "actions": {
+          "install": "安装",
+          "retry": "重试",
+          "openReleasesPage": "打开 GitHub Releases"
+        }
+      }
     },
     "errors": {
-        "ModPreviewUpdateError": {
-            "InstallFailed": "无法安装已下载的更新。如果 BD2ModPreview 已打开，请关闭后重试。{reason}",
-            "CheckFailed": "检查 Mod Preview 更新失败。{reason}",
-            "ReleaseFileNotFound": "此版本不包含 BD2ModPreview.exe。",
-            "InstallationPathNotFound": "找不到 Mod Preview 安装路径。",
-            "InvalidExecutable": "所选文件不是有效的 BD2ModPreview.exe 或不包含它的压缩包。",
-            "DownloadFailed": "下载 Mod Preview 失败。{reason}",
-            "SaveFailed": "无法将 Mod Preview 保存到“{path}”。{reason}"
-        },
-        "ModIdMigrationError": {
-            "ModNotFound": "未找到来源模组：{mod_name}",
-            "InvalidTargetId": "目标 ID 必须是 6 位数字。",
-            "UnsupportedModType": "此操作只支持立绘和技能动画模组。",
-            "SameId": "目标 ID 与来源 ID 相同。",
-            "InvalidModfile": "模组目录必须包含且仅包含一个与当前资源 ID 匹配的 .modfile。",
-            "DestinationAlreadyExists": "目标副本或资源文件已存在：{path}",
-            "ModContainsSymlink": "模组包含符号链接或目录联接：“{path}”。请先将其替换为实际文件。"
-        },
-        "ModInstallError": {
-            "ModTooBig": "此模组超过了 100 MB 的大小限制。",
-            "ModContainsSymlink": "此模组包含符号链接或目录联接：“{path}”。请先将其替换为实际文件，再进行安装。",
-            "ModAlreadyExists": "同名模组已存在。",
-            "PathNotFound": "未找到所选模组路径。",
-            "InvalidName": "所选路径没有有效的模组名称。",
-            "UnsupportedFormat": "不支持此压缩格式，仅支持 .zip、.rar 和 .7z。",
-            "InvalidArchive": "压缩包已损坏或无法读取。",
-            "MissingModFile": "不是有效模组：未找到 .modfile。",
-            "MultipleModsFound": "找到多个 .modfile 文件，请确保只有一个模组。",
-            "NotAMod": "所选文件或文件夹不是有效的 BrownDustX 模组。"
-        },
-        "ModSyncError": {
-            "ManifestCorrupt": "同步清单已损坏。{reason}",
-            "ManifestSaveFailed": "无法保存同步清单。{reason}",
-            "NoAvailableDiskSpace": "磁盘空间不足。",
-            "SymlinkAdminRequired": "创建符号链接需要管理员权限。",
-            "CopyFailed": "无法复制模组。{reason}",
-            "SymlinkFailed": "无法创建符号链接。{reason}",
-            "RemovalFailed": "无法删除已同步的模组。{reason}",
-            "DirectoryCreationFailed": "无法创建所需文件夹。{reason}",
-            "DirectoriesNested": "暂存文件夹与游戏模组文件夹存在包含关系。同步前请选择互不包含的文件夹。",
-            "DestinationContainsSymlink": "目标路径包含符号链接或目录联接：“{path}”。同步前请将其替换为普通文件夹。",
-            "ModContainsSymlink": "此模组包含符号链接或目录联接：“{path}”。请先将其替换为实际文件，再进行同步。"
-        },
-        "ThemesError": {
-            "AlreadyExists": "名为“{theme_name}”的主题已存在。",
-            "NotFound": "未找到主题“{theme_name}”。",
-            "InvalidName": "无效的主题名称“{theme_name}”（{reason}）",
-            "Json": "主题文件不是有效的 JSON（第 {line} 行，第 {column} 列）。"
-        },
-        "MigrateError": {
-            "title": "迁移失败",
-            "IoError": "I/O 错误：{reason}",
-            "ProfileImportError": "导入配置文件失败：{reason}",
-            "ProfileDeleteError": "删除旧版配置文件失败：{reason}",
-            "ModsImportError": "导入旧版模组作者失败：{reason}",
-            "ModsParseError": "解析旧版 Mod 失败：{reason}",
-            "ModsDeleteError": "删除旧版 Mod 文件失败：{reason}",
-            "ModsRefreshError": "导入后刷新 Mod 失败：{reason}"
-        },
-        "syncFailed": "模组同步失败",
-        "unsyncFailed": "取消模组同步失败",
-        "modAlreadyExists": "同名模组已存在。",
-        "multipleModsFound": "找到多个模组，请确保只有一个模组存在。",
-        "modPreviewContainsErrors": "此模组包含错误，无法预览。",
-        "gameDirectoryNotSet": "未设置游戏目录，请在设置中配置。",
-        "stagingDirectoryNotSet": "未设置暂存模组目录，请在设置中配置。",
-        "syncMethodInvalid": "无效的同步方式：{method}",
-        "symlinkAdminRequired": "创建符号链接需要管理员权限。",
-        "modPathNotFound": "未找到模组路径：{path}",
-        "copyFailed": "复制模组文件失败：{error}",
-        "symlinkFailed": "创建符号链接失败：{error}",
-        "hardlinkFailed": "创建硬链接失败：{error}",
-        "directoryCreationFailed": "创建目录失败：{error}",
-        "removalFailed": "删除文件或目录失败：{error}",
-        "unknownError": "发生未知错误：{error}",
-        "modInstallFailed": {
-            "title": "模组安装失败"
-        },
-        "invalidMod": "所选文件或文件夹不是有效的 BrownDustX 模组。",
-        "invalidFormat": "不支持的模组格式，请选择有效的模组文件或文件夹。",
-        "unsupportedFormat": "不支持的文件格式，请选择有效的模组文件或文件夹。",
-        "AppError": {
-            "GameDirectoryNotSet": "未设置游戏目录，请在设置中配置。",
-            "SyncMethodInvalid": "无效的同步方式：{method}",
-            "GameRunning": "游戏已在运行。",
-            "Unknown": "发生意外错误，请查看日志了解详情。"
-        },
-        "Io": {
-            "NotFound": "文件或文件夹不存在。",
-            "PermissionDenied": "访问被拒绝。",
-            "AlreadyExists": "文件或文件夹已存在。",
-            "DirectoryNotEmpty": "目录不为空。",
-            "NotADirectory": "需要文件夹，但找到的是文件。",
-            "IsADirectory": "需要文件，但找到的是文件夹。",
-            "InvalidInput": "此操作的输入无效。",
-            "InvalidData": "文件包含无效数据。",
-            "TimedOut": "操作超时。",
-            "WriteZero": "无法将数据写入磁盘。",
-            "UnexpectedEof": "文件意外结束，可能已损坏。",
-            "OutOfMemory": "内存不足。",
-            "StorageFull": "磁盘空间不足。"
-        },
-        "ModDeleteError": {
-            "ModNotFound": "未找到模组",
-            "PathNotFound": "路径不存在或已被删除"
-        },
-        "ModRenameError": {
-            "ModNotFound": "未找到模组“{mod_name}”",
-            "PathNotFound": "路径不存在或已被删除",
-            "InvalidName": "无效的模组名称“{name}”（{reason}）",
-            "ModAlreadyExists": "名为“{mod_name}”的模组已存在"
-        },
-        "ProfileError": {
-            "ProfileNotFound": "未找到配置“{profile_id}”",
-            "ProfileAlreadyExists": "名为“{profile_name}”的配置已存在",
-            "InvalidName": "无效的配置名称“{profile_name}”（{reason}）",
-            "AlreadyActive": "配置“{profile_name}”已启用",
-            "CannotDeleteActive": "无法删除当前启用的配置“{profile_name}”",
-            "CannotDeleteDefault": "无法删除默认配置",
-            "NoActiveProfile": "未设置启用的配置",
-            "LoadFailed": "加载配置失败：{reason}",
-            "SaveFailed": "保存配置“{profile_name}”失败：{reason}",
-            "CreateFailed": "创建配置“{profile_name}”失败：{reason}",
-            "SerializeFailed": "序列化配置“{profile_name}”失败",
-            "UpdateFailed": "更新配置“{profile_name}”失败：{reason}",
-            "DeleteFailed": "删除配置“{profile_name}”失败：{reason}",
-            "ProfilesDirectoryNotFound": "未找到配置目录“{path}”"
-        },
-        "MetadataError": {
-            "Load": "加载模组元数据失败：{reason}",
-            "Save": "保存模组元数据失败：{reason}",
-            "Serialize": "序列化模组元数据失败"
-        },
-        "PreviewError": {
-            "ModNotFound": "未找到模组“{mod_name}”",
-            "ModHasErrors": "模组“{mod_name}”包含错误，无法预览",
-            "ModPreviewNotFound": "未找到模组预览工具。可在设置中点击“检查更新”重新安装。",
-            "PreviewFailed": "模组预览失败：{reason}"
-        }
+      "directoryChanged": "游戏目录已切换，未保存之前的修改。",
+      "rollbackIncomplete": "部分文件未能还原。备份位置和错误详情为 {details}",
+      "versionMismatch": "文件版本与安装记录或所选版本不符，操作已取消。",
+      "missingManifest": "找不到安装记录，已取消卸载。",
+      "gamePathNotSet": "尚未设置游戏路径。",
+      "bepinexNotInstalled": "尚未安装 BepInEx，请先安装 BepInEx。",
+      "invalidArchive": "无效的压缩包文件。",
+      "alreadyInstalled": "已安装。",
+      "archiveNotFound": "未找到压缩包：{error}",
+      "extractionFailed": "解压失败：{error}",
+      "downloadFailed": "下载失败：{error}",
+      "unknown": "发生未知错误：{error}。"
     },
-    "modErrors": {
-        "missingTextures": "需要在模组文件夹内创建名为\"textures\"的子文件夹。",
-        "missingModfile": "需要在此模组文件夹内创建一个 .modfile 文件。",
-        "archiveNotExtracted": "此模组是尚未解压的压缩文件，请先解压再尝试启用。",
-        "shouldBeInFolder": "此模组应放置在文件夹中，请创建一个与模组同名的文件夹并将模组文件移入其中。",
-        "missingAtlasFile": "此模组缺少图集文件。",
-        "unmanaged": "此模组位于游戏文件夹中，但未由 BD2MM 管理，无法在此启用或禁用。",
-        "noDescription": "暂无描述。",
-        "unmanagedButInStaging": "此模组已在游戏文件夹中，但未由 BD2MM 安装，启用后同步也不会修改它。请使用“同步并删除未托管模组”进行替换。"
+    "logs": {
+      "versionInstalled": "{scope} 版本 {version} 已安装。",
+      "notInstalled": "{scope} 尚未安装。",
+      "fetchError": "获取 {scope} 状态时出错：{error}。",
+      "installingFromArchive": "开始从压缩包安装 {scope}：{path}",
+      "installingFromUrl": "开始从 URL 安装 {scope}：{url}",
+      "installedSuccess": "{scope} 安装成功。",
+      "installError": "安装 {scope} 时出错：{error}",
+      "gameDirectorySet": "游戏目录已设置为 {path}。正在重新检查安装情况...",
+      "gameDirectoryUnset": "游戏目录未设置。请设置游戏目录以管理安装项。",
+      "unsupportedFile": "拖入了不支持的文件类型：{path}",
+      "unknownArchiveType": "无法确定该文件的压缩包类型：{path}。请将文件重命名，使其包含“BepInEx”、“BrownDustX”或“ConfigManager”字样。",
+      "uninstalling": "正在卸载 {scope}...",
+      "uninstalledSuccess": "{scope} 卸载成功。",
+      "uninstallError": "卸载 {scope} 时出错：{error}"
+    },
+    "fileDialog": {
+      "archiveFilter": "压缩包文件",
+      "modPreviewFilter": "可执行文件或压缩包",
+      "bepinexTitle": "选择 BepInEx 压缩包文件",
+      "browndustxTitle": "选择 BrownDustX 压缩包文件",
+      "configManagerTitle": "选择 Configuration Manager 压缩包文件",
+      "modPreviewTitle": "选择 BD2ModPreview 可执行文件或压缩包"
+    },
+    "canRemoveReasons": {
+      "VersionMismatch": "在 BD2ModManager 之外安装",
+      "PluginsInstalled": "请先移除其他插件",
+      "NotInstalled": "尚未安装。"
     }
+  },
+  "settingsTab": {
+    "general": {
+      "label": "常规",
+      "notifications": {
+        "stagingDirectoryUpdated": {
+          "title": "模组暂存目录已更新",
+          "message": "模组暂存目录已更新为 {path}。"
+        },
+        "invalidGameDirectory": {
+          "title": "游戏目录无效",
+          "message": "所选游戏目录 {path} 无效。"
+        },
+        "gameDirectoryUpdated": {
+          "title": "游戏目录已更新",
+          "message": "游戏目录已更新为 {path}。"
+        },
+        "invalidStagingDirectory": {
+          "title": "暂存文件夹无效",
+          "message": "请选择与 BrownDustX/mods 分开的文件夹，两者不能互相包含。"
+        }
+      },
+      "sections": {
+        "application": {
+          "title": "应用程序",
+          "theme": {
+            "label": "主题",
+            "placeholder": "选择主题",
+            "unknownAuthor": "未知",
+            "actions": {
+              "new": "新建",
+              "create": "创建主题",
+              "edit": "编辑“{name}”",
+              "delete": "删除“{name}”",
+              "openFolder": "打开主题文件夹"
+            },
+            "deleteConfirmation": {
+              "title": "删除主题",
+              "message": "删除“{themeName}”？其文件将被移除，且无法撤销。"
+            },
+            "editor": {
+              "createTitle": "创建主题",
+              "editTitle": "编辑主题",
+              "name": "名称",
+              "namePlaceholder": "我的主题",
+              "author": "作者（可选）",
+              "authorPlaceholder": "你的名字",
+              "reset": "重置",
+              "background": "背景",
+              "groups": {
+                "surfaces": "表面",
+                "texts": "文本",
+                "borders": "边框",
+                "states": "交互状态",
+                "accent": "强调色",
+                "mods": "Mod 类型",
+                "statuses": "状态",
+                "changelogs": "更新日志"
+              },
+              "errors": {
+                "empty": "请输入名称。",
+                "invalidChar": "名称不能包含“{char}”。",
+                "controlChar": "名称不能包含控制字符。",
+                "reserved": "“{name}”是 Windows 保留名称。",
+                "trailing": "名称不能以句点或空格结尾。",
+                "tooLong": "请使用 200 个字符以内。",
+                "taken": "已存在同名主题。"
+              }
+            },
+            "notifications": {
+              "created": "已创建主题“{name}”",
+              "updated": "已更新主题“{name}”",
+              "deleted": "已删除主题“{name}”",
+              "createFailed": "无法创建主题",
+              "updateFailed": "无法更新主题",
+              "deleteFailed": "无法删除主题"
+            }
+          },
+          "language": {
+            "label": "语言",
+            "placeholder": "选择语言"
+          },
+          "forceEnglishNames": {
+            "label": "使用英文角色名称",
+            "description": "无论选择何种语言，始终以英文显示角色名称。"
+          }
+        },
+        "directories": {
+          "title": "目录",
+          "gameDirectory": {
+            "label": "游戏目录",
+            "placeholder": "选择您的游戏目录"
+          },
+          "modsDirectory": {
+            "label": "暂存模组目录",
+            "placeholder": "选择同步前用于存放模组的目录"
+          },
+          "assetLibraryDirectory": {
+            "label": "美术素材库目录",
+            "description": "约会配置、音频和预览素材会从仓库按需下载到此目录。"
+          }
+        },
+        "modManagement": {
+          "title": "模组管理",
+          "searchRecursively": {
+            "label": "递归搜索模组",
+            "description": "启用此选项以在暂存模组目录的子目录中搜索模组。"
+          },
+          "autoSyncMods": {
+            "label": "自动同步模组",
+            "description": "启用此选项后，启用或禁用模组时将自动同步到游戏文件夹。",
+            "delay": {
+              "label": "自动同步延迟",
+              "description": "自动同步模组前的等待时间。"
+            }
+          },
+          "syncMethod": {
+            "label": "同步方式",
+            "description": "模组安装到游戏文件夹的方式。",
+            "options": {
+              "copy": "复制",
+              "symlink": "符号链接（需管理员权限）"
+            }
+          }
+        }
+      }
+    },
+    "interface": {
+      "label": "界面",
+      "sections": {
+        "columns": {
+          "title": "模组列表列",
+          "visibleColumns": {
+            "label": "显示的列",
+            "description": "选择模组列表中显示哪些列。",
+            "options": {
+              "modName": "模组名称",
+              "character": "角色",
+              "modType": "模组类型",
+              "author": "作者"
+            }
+          }
+        },
+        "modNameColumn": {
+          "label": "模组名称列",
+          "description": "显示模组名称时是否包含子文件夹路径。",
+          "options": {
+            "short": "模组名称",
+            "full": "含子文件夹的模组名称"
+          }
+        },
+        "characterColumn": {
+          "label": "角色列",
+          "description": "显示角色图标、名称或两者兼有。",
+          "options": {
+            "full": "图标和名称",
+            "iconOnly": "仅图标",
+            "nameOnly": "仅名称"
+          }
+        },
+        "modTypeColumn": {
+          "label": "模组类型列",
+          "description": "显示模组类型图标、标签或两者兼有。",
+          "options": {
+            "full": "标签和图标",
+            "iconOnly": "仅图标",
+            "labelOnly": "仅标签"
+          },
+          "enableColors": {
+            "label": "为模组类型启用颜色",
+            "description": "为每种模组类型（立绘、过场动画、约会等）应用对应颜色。"
+          }
+        }
+      }
+    },
+    "updates": {
+      "label": "更新",
+      "automaticComponents": {
+        "title": "组件自动更新",
+        "description": "只自动检查和更新已安装的组件。",
+        "updateFailed": "无法检查或安装更新。请查看日志了解详情。"
+      },
+      "sections": {
+        "updates": {
+          "title": "应用程序更新",
+          "autoCheckForUpdates": {
+            "label": "自动检查更新",
+            "description": "启用此选项后，应用程序启动时将自动检查更新。"
+          },
+          "autoUpdateModPreview": {
+            "label": "自动更新模组预览",
+            "description": "启用此选项后，应用程序启动时将自动检查 BD2ModPreview 的更新，并在有新版本时自动更新。"
+          },
+          "updateChannel": {
+            "label": "更新渠道",
+            "placeholder": "选择更新渠道",
+            "options": {
+              "stable": {
+                "label": "稳定版",
+                "description": "仅接收稳定版更新。"
+              },
+              "beta": {
+                "label": "测试版",
+                "description": "通过测试版提前体验新功能。这些版本可能存在错误，或导致部分功能无法正常使用。"
+              }
+            }
+          },
+          "status": {
+            "updateAvailable": "更新 v{version} 可用。"
+          },
+          "actions": {
+            "checkForUpdates": "检查更新",
+            "checkingForUpdates": "正在检查更新...",
+            "update": "更新"
+          }
+        }
+      },
+      "version": "v{version}",
+      "unknown": "未知",
+      "downloadAndInstall": "下载并安装",
+      "status": {
+        "upToDate": "已是最新版本",
+        "checking": "正在检查更新…",
+        "downloading": "正在下载…",
+        "downloadProgress": "正在下载 {percent}%",
+        "installing": "正在安装…"
+      },
+      "gameUpdater": {
+        "title": "游戏客户端与资源更新",
+        "description": "通过官方完整包自动备份更新客户端，并将 Unity 游戏资源预下载并校验至共享缓存。",
+        "updateBadge": "可更新",
+        "gameRunningWarning": "检测到游戏或启动器正在运行，请先关闭后再更新客户端或预下载资源。",
+        "cancelling": "正在取消...",
+        "channels": {
+          "pc": "独立 PC 版 (10000002)",
+          "pc2": "独立 PC 版 (10000003)",
+          "gpg": "Google Play 版 (10000001)"
+        },
+        "voices": {
+          "auto": "自动（跟随游戏设置）",
+          "jp": "日语配音 (jp)",
+          "kr": "韩语配音 (kr)",
+          "all": "全部配音（日语 + 韩语）"
+        },
+        "options": {
+          "channel": "安装渠道",
+          "voice": "配音语言",
+          "jobs": "下载并发数"
+        },
+        "client": {
+          "title": "棕色尘埃 2 客户端",
+          "notChecked": "点击检查更新以核对本机版本与官方补丁。",
+          "upToDate": "已是最新官方补丁 ({build})",
+          "updateAvailable": "发现新官方补丁 {build}（约 {size}）",
+          "downloadingDetail": "正在下载完整包：{downloaded} / {total}（{speed}）",
+          "verifying": "正在校验两层压缩包与本地官方文件...",
+          "applying": "正在备份原文件并应用客户端更新...",
+          "updateAction": "更新客户端",
+          "backupLocation": "本次备份位于：{path}"
+        },
+        "resources": {
+          "title": "游戏内资源预下载",
+          "notChecked": "检查更新后将统计当前目录缺失的 Unity 资源包。",
+          "upToDate": "共享缓存已就绪（{cached}/{total} 包）",
+          "missingSummary": "缺少 {missing}/{total} 包（约 {size}）",
+          "needsGameRefresh": "请先启动游戏进入下载确认页刷新资源目录，再关闭游戏后重新检查。",
+          "downloadingDetail": "正在下载 {completed}/{total} 包 · {downloaded} / {totalSize}（{speed}）",
+          "verifying": "正在校验共享缓存文件（MD5）...",
+          "downloadAction": "补齐资源",
+          "verifyAction": "校验缓存",
+          "pick": "选择缓存目录",
+          "resetPath": "使用默认目录",
+          "defaultPath": "默认位置：{path}",
+          "move": "将共享缓存迁移到以下位置？\n{path}\n游戏仍通过盘符根目录的联接访问缓存。跨盘复制会保留备份。完成前请勿启动游戏或关闭管理器。",
+          "moving": "正在设置缓存目录，请勿关闭管理器。",
+          "backup": "旧缓存备份：{path}",
+          "invalid": "请检查游戏安装路径和缓存目录，选择本地磁盘上的有效文件夹。",
+          "busy": "请关闭游戏和启动器，并等待更新结束。",
+          "occupied": "目标目录有文件，请选择其他空目录。",
+          "io": "迁移失败，请检查权限、磁盘空间和目录联接支持。",
+          "rollback": "恢复原路径失败，请先检查缓存和备份，再启动游戏。",
+          "cacheDir": "共享缓存：{path}"
+        },
+        "notifications": {
+          "clientUpdatedTitle": "游戏客户端已更新",
+          "clientUpdatedMessage": "已更新至 v{version}（{build}）。",
+          "resourcesUpdatedTitle": "游戏资源校验通过",
+          "resourcesUpdatedMessage": "共 {total} 个资源包已全部就绪。"
+        },
+        "errors": {
+          "missingRegistry": "未找到 {channel}（{ssn}）渠道的 BrownDust II 启动器注册表项。请先运行一次官方启动器，或切换到你实际安装的渠道。",
+          "missingDirectory": "{channel}（{ssn}）渠道指向的游戏安装目录不存在：{path}。请运行官方启动器修复路径，或切换到你实际安装的渠道。",
+          "incompleteInstallation": "游戏安装不完整，在 {path} 缺少 {file}。",
+          "channelMismatch": "当前所选渠道与游戏注册表安装目录不匹配：{path}，请尝试切换渠道。",
+          "serviceMismatch": "launcher.settings 中的渠道配置不匹配：期望 {expected}，实际为 {actual}。",
+          "packageMismatch": "{path} 中的版本包不匹配：期望仅为 {expected}。",
+          "closeGameFirst": "请先关闭游戏和官方启动器：{processes}"
+        }
+      }
+    },
+    "advanced": {
+      "label": "高级",
+      "sections": {
+        "debugMode": {
+          "title": "Debug 模式",
+          "enable": {
+            "label": "启用 Debug 模式",
+            "description": "允许为指定插件启用开发者模式，以本地源码仓库方式启动（非 exe 启动）。关闭后将恢复正常 exe 启动，已保存的仓库路径会保留。"
+          },
+          "pluginToggleLabel": "{plugin} 开发者模式",
+          "plugins": {
+            "modPreview": {
+              "description": "通过 Tauri 源码开发模式启动 BD2ModPreview，而非已打包的 BD2ModPreview.exe。",
+              "repoHint": "请选择包含 package.json 与 src-tauri/tauri.conf.json 的 BD2ModPreview 仓库根目录。"
+            },
+            "modder": {
+              "description": "通过 Electron 源码方式启动 BD Modder，而非已打包的 BDModder.exe。",
+              "repoHint": "请选择包含 package.json 与 scripts/launch.cjs 的 BD Modder 仓库根目录。"
+            }
+          },
+          "repoPath": {
+            "label": "仓库路径",
+            "placeholder": "选择本地源码仓库根目录",
+            "clear": "清除仓库路径"
+          },
+          "status": {
+            "missingRepo": "已启用开发者模式，请先配置对应的仓库路径。",
+            "invalidRepo": "当前路径不是有效的 {plugin} 仓库目录，请重新选择。",
+            "ready": "仓库路径有效，启动时将使用源码开发者模式（非 exe）。"
+          },
+          "notifications": {
+            "invalidRepo": {
+              "title": "仓库路径无效",
+              "message": "所选目录不是有效的 {plugin} 源码仓库：{path}"
+            },
+            "repoUpdated": {
+              "title": "仓库路径已更新",
+              "message": "{plugin} 开发者模式仓库已设置为：{path}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "ModPreviewUpdateError": {
+      "InstallFailed": "无法安装已下载的更新。如果 BD2ModPreview 已打开，请关闭后重试。{reason}",
+      "CheckFailed": "检查 Mod Preview 更新失败。{reason}",
+      "ReleaseFileNotFound": "此版本不包含 BD2ModPreview.exe。",
+      "InstallationPathNotFound": "找不到 Mod Preview 安装路径。",
+      "InvalidExecutable": "所选文件不是有效的 BD2ModPreview.exe 或不包含它的压缩包。",
+      "DownloadFailed": "下载 Mod Preview 失败。{reason}",
+      "SaveFailed": "无法将 Mod Preview 保存到“{path}”。{reason}"
+    },
+    "ModIdMigrationError": {
+      "ModNotFound": "未找到来源模组：{mod_name}",
+      "InvalidTargetId": "目标 ID 必须是 6 位数字。",
+      "UnsupportedModType": "此操作只支持立绘和技能动画模组。",
+      "SameId": "目标 ID 与来源 ID 相同。",
+      "InvalidModfile": "模组目录必须包含且仅包含一个与当前资源 ID 匹配的 .modfile。",
+      "DestinationAlreadyExists": "目标副本或资源文件已存在：{path}",
+      "ModContainsSymlink": "模组包含符号链接或目录联接：“{path}”。请先将其替换为实际文件。"
+    },
+    "ModInstallError": {
+      "ModTooBig": "此模组超过了 100 MB 的大小限制。",
+      "ModContainsSymlink": "此模组包含符号链接或目录联接：“{path}”。请先将其替换为实际文件，再进行安装。",
+      "ModAlreadyExists": "同名模组已存在。",
+      "PathNotFound": "未找到所选模组路径。",
+      "InvalidName": "所选路径没有有效的模组名称。",
+      "UnsupportedFormat": "不支持此压缩格式，仅支持 .zip、.rar 和 .7z。",
+      "InvalidArchive": "压缩包已损坏或无法读取。",
+      "MissingModFile": "不是有效模组：未找到 .modfile。",
+      "MultipleModsFound": "找到多个 .modfile 文件，请确保只有一个模组。",
+      "NotAMod": "所选文件或文件夹不是有效的 BrownDustX 模组。"
+    },
+    "ModSyncError": {
+      "ManifestCorrupt": "同步清单已损坏。{reason}",
+      "ManifestSaveFailed": "无法保存同步清单。{reason}",
+      "NoAvailableDiskSpace": "磁盘空间不足。",
+      "SymlinkAdminRequired": "创建符号链接需要管理员权限。",
+      "CopyFailed": "无法复制模组。{reason}",
+      "SymlinkFailed": "无法创建符号链接。{reason}",
+      "RemovalFailed": "无法删除已同步的模组。{reason}",
+      "DirectoryCreationFailed": "无法创建所需文件夹。{reason}",
+      "DirectoriesNested": "暂存文件夹与游戏模组文件夹存在包含关系。同步前请选择互不包含的文件夹。",
+      "DestinationContainsSymlink": "目标路径包含符号链接或目录联接：“{path}”。同步前请将其替换为普通文件夹。",
+      "ModContainsSymlink": "此模组包含符号链接或目录联接：“{path}”。请先将其替换为实际文件，再进行同步。"
+    },
+    "ThemesError": {
+      "AlreadyExists": "名为“{theme_name}”的主题已存在。",
+      "NotFound": "未找到主题“{theme_name}”。",
+      "InvalidName": "无效的主题名称“{theme_name}”（{reason}）",
+      "Json": "主题文件不是有效的 JSON（第 {line} 行，第 {column} 列）。"
+    },
+    "MigrateError": {
+      "title": "迁移失败",
+      "IoError": "I/O 错误：{reason}",
+      "ProfileImportError": "导入配置文件失败：{reason}",
+      "ProfileDeleteError": "删除旧版配置文件失败：{reason}",
+      "ModsImportError": "导入旧版模组作者失败：{reason}",
+      "ModsParseError": "解析旧版 Mod 失败：{reason}",
+      "ModsDeleteError": "删除旧版 Mod 文件失败：{reason}",
+      "ModsRefreshError": "导入后刷新 Mod 失败：{reason}"
+    },
+    "syncFailed": "模组同步失败",
+    "unsyncFailed": "取消模组同步失败",
+    "modAlreadyExists": "同名模组已存在。",
+    "multipleModsFound": "找到多个模组，请确保只有一个模组存在。",
+    "modPreviewContainsErrors": "此模组包含错误，无法预览。",
+    "gameDirectoryNotSet": "未设置游戏目录，请在设置中配置。",
+    "stagingDirectoryNotSet": "未设置暂存模组目录，请在设置中配置。",
+    "syncMethodInvalid": "无效的同步方式：{method}",
+    "symlinkAdminRequired": "创建符号链接需要管理员权限。",
+    "modPathNotFound": "未找到模组路径：{path}",
+    "copyFailed": "复制模组文件失败：{error}",
+    "symlinkFailed": "创建符号链接失败：{error}",
+    "hardlinkFailed": "创建硬链接失败：{error}",
+    "directoryCreationFailed": "创建目录失败：{error}",
+    "removalFailed": "删除文件或目录失败：{error}",
+    "unknownError": "发生未知错误：{error}",
+    "modInstallFailed": {
+      "title": "模组安装失败"
+    },
+    "invalidMod": "所选文件或文件夹不是有效的 BrownDustX 模组。",
+    "invalidFormat": "不支持的模组格式，请选择有效的模组文件或文件夹。",
+    "unsupportedFormat": "不支持的文件格式，请选择有效的模组文件或文件夹。",
+    "AppError": {
+      "GameDirectoryNotSet": "未设置游戏目录，请在设置中配置。",
+      "SyncMethodInvalid": "无效的同步方式：{method}",
+      "GameRunning": "游戏已在运行。",
+      "Unknown": "发生意外错误，请查看日志了解详情。"
+    },
+    "Io": {
+      "NotFound": "文件或文件夹不存在。",
+      "PermissionDenied": "访问被拒绝。",
+      "AlreadyExists": "文件或文件夹已存在。",
+      "DirectoryNotEmpty": "目录不为空。",
+      "NotADirectory": "需要文件夹，但找到的是文件。",
+      "IsADirectory": "需要文件，但找到的是文件夹。",
+      "InvalidInput": "此操作的输入无效。",
+      "InvalidData": "文件包含无效数据。",
+      "TimedOut": "操作超时。",
+      "WriteZero": "无法将数据写入磁盘。",
+      "UnexpectedEof": "文件意外结束，可能已损坏。",
+      "OutOfMemory": "内存不足。",
+      "StorageFull": "磁盘空间不足。"
+    },
+    "ModDeleteError": {
+      "ModNotFound": "未找到模组",
+      "PathNotFound": "路径不存在或已被删除"
+    },
+    "ModRenameError": {
+      "ModNotFound": "未找到模组“{mod_name}”",
+      "PathNotFound": "路径不存在或已被删除",
+      "InvalidName": "无效的模组名称“{name}”（{reason}）",
+      "ModAlreadyExists": "名为“{mod_name}”的模组已存在"
+    },
+    "ProfileError": {
+      "ProfileNotFound": "未找到配置“{profile_id}”",
+      "ProfileAlreadyExists": "名为“{profile_name}”的配置已存在",
+      "InvalidName": "无效的配置名称“{profile_name}”（{reason}）",
+      "AlreadyActive": "配置“{profile_name}”已启用",
+      "CannotDeleteActive": "无法删除当前启用的配置“{profile_name}”",
+      "CannotDeleteDefault": "无法删除默认配置",
+      "NoActiveProfile": "未设置启用的配置",
+      "LoadFailed": "加载配置失败：{reason}",
+      "SaveFailed": "保存配置“{profile_name}”失败：{reason}",
+      "CreateFailed": "创建配置“{profile_name}”失败：{reason}",
+      "SerializeFailed": "序列化配置“{profile_name}”失败",
+      "UpdateFailed": "更新配置“{profile_name}”失败：{reason}",
+      "DeleteFailed": "删除配置“{profile_name}”失败：{reason}",
+      "ProfilesDirectoryNotFound": "未找到配置目录“{path}”"
+    },
+    "MetadataError": {
+      "Load": "加载模组元数据失败：{reason}",
+      "Save": "保存模组元数据失败：{reason}",
+      "Serialize": "序列化模组元数据失败"
+    },
+    "PreviewError": {
+      "ModNotFound": "未找到模组“{mod_name}”",
+      "ModHasErrors": "模组“{mod_name}”包含错误，无法预览",
+      "ModPreviewNotFound": "未找到模组预览工具。可在设置中点击“检查更新”重新安装。",
+      "PreviewFailed": "模组预览失败：{reason}"
+    }
+  },
+  "modErrors": {
+    "missingTextures": "需要在模组文件夹内创建名为\"textures\"的子文件夹。",
+    "missingModfile": "需要在此模组文件夹内创建一个 .modfile 文件。",
+    "archiveNotExtracted": "此模组是尚未解压的压缩文件，请先解压再尝试启用。",
+    "shouldBeInFolder": "此模组应放置在文件夹中，请创建一个与模组同名的文件夹并将模组文件移入其中。",
+    "missingAtlasFile": "此模组缺少图集文件。",
+    "unmanaged": "此模组位于游戏文件夹中，但未由 BD2MM 管理，无法在此启用或禁用。",
+    "noDescription": "暂无描述。",
+    "unmanagedButInStaging": "此模组已在游戏文件夹中，但未由 BD2MM 安装，启用后同步也不会修改它。请使用“同步并删除未托管模组”进行替换。"
+  }
 }

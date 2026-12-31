@@ -1,1655 +1,1661 @@
 {
-    "whatsNew": {
-        "title": "更新内容",
-        "versionLabel": "バージョン",
-        "changelog": "変更履歴",
-        "allReleases": "すべてのリリース",
-        "release4315": {
-            "title": "Mod のインポートとプラグイン管理を改善",
-            "description": "インポートに失敗しても既存のファイルは残ります。プラグインのインストールや削除に失敗した場合は、元のファイルとインストール記録の復元を試みます。",
-            "channels": "PC2 の検出に対応し、PC・PC2・GPG のインストール先の判定を改善しました。",
-            "verification": "BrownDustX の手動オンラインインストールと自動更新の両方で、署名とバージョンを確認します。",
-            "interfaceChanges": "スキン選択画面を更新し、ボタンやダイアログ、エラーメッセージの表示を統一しました。"
-        },
-        "release4314": {
-            "title": "アップデーターとスキン選択の修正",
-            "description": "スキンマッピングを無効にしても選択済みスキンを保持し、ゲームクライアント確認と BD2ModPreview ダウンロードの安定性を向上させました。",
-            "clientCheck": "インストール済みの有効チャネルを自動選択し、フォルダ欠落エラーを区別して分かりやすい案内を表示します。",
-            "modPreview": "BD2ModPreview の更新・取得が Windows システム/PAC プロキシやフォールバック経路に対応し、ローカルの .exe / .zip からの選択・ドロップ導入も可能になりました。"
-        },
-        "release4313": {
-            "title": "プラグイン管理",
-            "description": "Mod ローダーのカードからプラグイン本体、設定画面、データの更新をまとめて確認できます。",
-            "skins": "スキン対応を21組に拡張し、選択とロビー演出設定を保持します。",
-            "settings": "設定から実験的機能タブと旧版のインポート項目を削除しました。"
-        },
-        "release4312": {
-            "title": "シルヴィアの紅蓮",
-            "description": "剣后シルヴィアのスキンに紅蓮を追加しました。初期設定では元の外見を維持します。",
-            "owned": "スキンプラグイン 0.1.4 では所持済みスキンをゲーム側で管理し、アイコンの白い四角を解消します。"
-        },
-        "release4311": {
-            "cacheTitle": "共有キャッシュの保存先を変更",
-            "cacheDescription": "ゲーム更新設定で共有キャッシュを移動できます。既定の保存先はゲームフォルダーの親フォルダーです。別ドライブへの移動時はコピーを検証し、バックアップを残します。",
-            "dating": "複数パーツのデート Mod をセットで管理できます。スマート有効化では不完全なセットをスキップします。"
-        },
-        "release4310": {
-            "game24112Title": "ゲーム 2.41.12 対応：新規デート対象とプレステージスキン2種を追加",
-            "game24112Description": "内蔵デート一覧に24番（エレニール・シャドウバニー、061103）を追加し、2.41.12 の新規プレステージスキン2種（004202 → 004292、068002 → 068092）を補完しました（全24デート・全19スキンマッピング対応）。",
-            "datingAndSkinsBackfill": "既存のデート・スキン設定には新しい内蔵項目が自動補完され、保存済みのオン／オフや選択は上書きされません。",
-            "pluginCompat": "デートプラグイン v0.5.6（旧Mod向け _v3/_v2 アニメーション自動フォールバック）、スキンプラグイン v0.1.3、BrownDustX v2.41.12.1 に対応。",
-            "devLaunchAndPortable": "Windows 起動スクリプトとポータブル版ビルド設定を改善し、フロントエンド資産の確実な埋め込みに対応しました。"
-        },
-        "release439": {
-            "smartEnableTitle": "キャラクタータブに「スマート一括有効化」を追加",
-            "smartEnableDescription": "「フィルターを非表示」の左側に「スマート一括有効化」ボタンを追加しました。既に有効なスロットは維持しつつ、空のスロットごとに競合しないよう 1 件の MOD を自動で有効化します。",
-            "skinMappingLiberta": "内蔵スキン割り当てにリベルタ（温泉管理人 → 享楽探究者、003802 → 003892）を追加し、既存設定への自動補完に対応しました。",
-            "skinEnableAll": "スキン割り当てタブに件数表示と「すべて有効化」ボタンを追加しました。",
-            "multiModFilter": "キャラクターの追加フィルターに「複数候補の未選択スロットがあるキャラのみ」を追加しました。"
-        },
-        "release438": {
-            "pluginManagementTitle": "GitHub からの統合インストールと自動アップデート",
-            "pluginManagementDescription": "BrownDustX、デートインタラクション、コスチュームスキン、BD2ModPreview、BD Modder の GitHub インストール・更新確認・削除を統一し、自動更新設定を「設定 → 更新」に集約しました。",
-            "datingCleanup": "デートインタラクションから廃止された P エントリー設定を削除し、キャラクターカードを刷新して自動保存に対応しました。",
-            "skinModConfig": "スキンマッピングカードを刷新し、カード内から対象キャラクターの MOD を直接設定できるようになりました。",
-            "settingsAndSidebar": "すべての設定タブのレイアウトと文字サイズを統一し、サイドバーの「ゲームを起動」の上に同期・同期解除ボタンを配置しました。"
-        },
-        "release437": {
-            "modderTitle": "BD Modder で編集",
-            "modderDescription": "MOD ローダーから BD Modder をインストールし、サイドバーから起動できます。",
-            "previewHandoff": "Mod Preview のレイヤーボタンの隣から、表示中の Spine 素材を BD Modder で開けます。公式素材は編集用コピーを作成します。",
-            "pluginStatus": "ゲームプラグインの更新状況と通知を改善しました。"
-        },
-        "release436": {
-            "game24015Title": "BrownDust2 2.40.15 対応とプラグイン更新",
-            "game24015Description": "2.40.15 カタログ（0.0.35 / 2026.12.03.1）と新規スキン割り当て（003604 → 003694、067502 → 067592）を同期し、内蔵割り当てを 16 件に更新しました（BD2CostumeSkins 0.1.2）。23 番目のデートシーン illust_dating23 を追加し、BD2PreviewInteractions を 0.5.3 に更新して 2.40.15 のネイティブデート報酬フックに対応しました。",
-            "fixedSkinsTitle": "固定内蔵スキン割り当てと自動同期",
-            "fixedSkinsDescription": "BD2CostumeSkins の割り当て一覧をアプリ内蔵の固定データとし、起動・プラグイン同期・ページ読み込み時に自動同期するようにしました。全体スイッチ・個別有効化・選択中スキン（ゲーム内 Skin ボタンの変更を含む）は保持されます。スキン割り当て画面から自由な追加・削除・名前変更の操作を削除しました。",
-            "browndustxGithubInstall": "MOD ローダーから GitHub Releases（LLsetnow/BrownDustX）経由で BrownDustX を直接ダウンロード・インストールできるようになりました。",
-            "datingBackfill": "キャラクターカタログ読み込み時に衣装データの dating_id からトップレベルの dating 欠落項目を自動補完します。",
-            "skinCardHighlight": "キャラクター詳細からスキン割り当て画面へ移動した際、該当する内蔵割り当てカードへ自動スクロールしてハイライト表示します。",
-            "whatsNewUpdated": "アプリ内の「更新内容」ダイアログに 4.3.2 から 4.3.6 までの変更履歴を追加しました。"
-        },
-        "release435": {
-            "removeSponsorLocks": "マネージャーおよびプレビューアーからスポンサー表示・マシンID確認・アクティベーション制限を削除しました。デートインタラクションは設定済み素材ライブラリの audio/dating から直接シーン JSON を読み込みます。",
-            "modLoaderCleanup": "MOD ローダーの実験的機能に関する警告を削除し、スキン割り当てとデートインタラクション画面でプラグイン状態を表示して自動更新するようにしました。",
-            "previewUpgrade": "同梱の BD2ModPreview を 1.0.9 に更新しました。"
-        },
-        "release434": {
-            "catalogSync": "起動時にインストール済みゲームバージョンと一致するゲーム資産カタログ JSON を個別に確認し、SHA-256 検証後にローカル素材ライブラリへ保存するようにしました。",
-            "sharedAssetLibrary": "BD2ModPreview 1.0.8 とキャラクター・立ち絵・スキル・デート・背景カタログを共有します。",
-            "interactionsPlugin": "内蔵の BD2PreviewInteractions プラグインを 0.5.2 に更新しました。"
-        },
-        "release433": {
-            "autoUpdatePlugins": "ゲーム終了時にデートインタラクションおよび衣装スキンプラグインを自動でインストール・更新するようになりました。",
-            "previewSidebar": "「公式リソース」から BD2ModPreview を開いたときにサイドバーを表示するようにしました。",
-            "modDefaults": "MOD 管理の再帰検索と自動同期をデフォルトで有効にしました。",
-            "updaterChain": "新しい署名付き自動更新チェーンを導入し、4.3.3 以降のアプリ内自動更新に対応しました。"
-        },
-        "release432": {
-            "skinsAndDating": "スキン割り当てとローカルデートインタラクション管理画面、および内蔵 BepInEx プラグイン（BD2CostumeSkins・Spine 4.2 対応 BD2PreviewInteractions 0.5.1）を統合しました。",
-            "officialResourcesEntry": "サイドバーに「公式リソース」を追加し、MOD ローダーに内蔵プラグインの状態表示を追加しました。",
-            "firstLaunchSetup": "初回起動時のゲームフォルダ・ローダー設定ガイドを追加し、既定の素材ライブラリをアプリ同階層の asset フォルダに設定しました。"
-        },
-        "release430": {
-            "modShortcuts": "MODのキーボードショートカットを追加：Spaceで選択したMODを有効化・無効化、Deleteで削除、Pで単一のMODをプレビュー、Ctrl+RでMOD一覧を更新できます。",
-            "separateNotifications": "通知を閉じたときや自動で消えたときに、ほかの通知も消える問題を修正しました。",
-            "gameDataNotification": "ゲームデータの更新通知は、データまたは不足している画像がダウンロードされた場合のみ表示されるようになりました。",
-            "characterFilters": "キャラクターのフィルター、並び順、表示形式、フィルターパネルの表示状態を保存します。適用中のフィルターは個別に解除するか、まとめてクリアできます。",
-            "unmanagedNotice": "管理対象外のMODについて、説明と削除方法を確認できる閉じることが可能な通知を追加しました。",
-            "previewDownloads": "BD2ModPreviewのダウンロードをインストール前に検証するようになりました。ダウンロードが中断されても、インストール済みのプレビューは置き換えられません。",
-            "updateSettings": "更新設定を見直し、BD2ModManagerとBD2ModPreviewのバージョンと更新状況を表示するようにしました。",
-            "updateChannels": "設定で安定版とベータ版の更新を選択できます。",
-            "renameDisplayName": "MODの名前変更時に名前のみを表示し、ステージング内のサブフォルダーを保持するようにしました。",
-            "stagingProtection": "同期によるステージングフォルダーやその内部のフォルダーの削除を防ぐ保護を追加しました。",
-            "multipartDating": "複数のパーツに分かれたデートMODの競合検出を修正しました。",
-            "modSizeLimit": "100 MBを超えるMODはインストール時に拒否されます。",
-            "compareMods": "キャラクター画面に「すべて比較」を追加し、MODを並べてプレビューできるようにしました。",
-            "characterTypeTabs": "キャラクター画面に立ち絵、カットシーン、デートのタブを追加しました。",
-            "previewModToggle": "マネージャーに接続すると、BD2ModPreviewから直接MODを有効・無効にできるようになりました。",
-            "autoSyncDelay": "設定に自動同期の待ち時間を調整する項目を追加しました。",
-            "removeMissingProfileMods": "選択中のプロファイルから存在しないMODの登録を削除する「見つからないMODを削除」ボタンを追加しました（Issue #91、{'@'}SuuKomuraによる貢献）。",
-            "activeDownloads": "ダウンロードの進行状況を確認できるパネルを追加しました。",
-            "diskSpaceCheck": "同期前にディスクの空き容量を確認するようにしました。",
-            "modLoaderDiscord": "MODローダータブにBrownDustXのDiscordボタンを追加しました。",
-            "notificationActions": "通知に操作ボタンを追加し、通知のサイズを改善しました。",
-            "themeTransitions": "テーマ切り替え時のアニメーションを追加しました。",
-            "managedMods": "同期時にマネージャーがインストールしたMODを記録し、管理対象外のMODは削除を選択しない限り保持するようになりました。",
-            "flatModFolders": "同期されたMODは入れ子のサブフォルダーではなく、BD2MM内の固有のフォルダーを使用するようになりました。",
-            "syncProgress": "同期と同期解除の進行状況、通知、エラーメッセージを改善しました。",
-            "syncResults": "同期結果で、一部のMODが失敗した場合や管理対象外のためスキップされた場合がより明確になりました。",
-            "logFilters": "ログ画面にレベルと出力元のフィルター、フロントエンドとバックエンドのログ、コピー・消去・フォルダーを開く操作を追加しました。",
-            "releaseLogs": "リリース版でもログボタンを利用できるようになりました。",
-            "deletionRetry": "MODの削除に失敗した場合に詳細を表示し、個別に再試行できるようになりました。",
-            "updateControls": "アプリの更新操作を改善し、更新状況をタイトルバーに移しました。",
-            "separateUpdateActions": "アプリの更新でダウンロードとインストールを個別に実行できるようになりました。",
-            "groupedModErrors": "MODのエラーを1つのタグにまとめて表示するようになりました。",
-            "translatedErrors": "エラーメッセージに翻訳された失敗理由を表示するようになりました。",
-            "previewErrors": "MODのプレビューに失敗した際にエラー全文を表示するようになりました。",
-            "legacyProfiles": "旧形式のプロファイルのインポートとエラーメッセージを改善しました。",
-            "startupSettings": "アプリの表示前に保存済みの設定を読み込むようになりました。",
-            "modalLayouts": "モーダルと確認ダイアログのレイアウトを改善しました。",
-            "notificationVisibility": "通知の表示時間を延長し、空白部分へのクリックを妨げないようにしました。",
-            "folderMenuIcons": "フォルダーメニューの操作にアイコンを追加しました。",
-            "renamedProfileMods": "MODの名前変更後にプロファイルが更新されない問題を修正しました。",
-            "checkboxToggle": "チェックボックスが二重に切り替わることがある問題を修正しました。",
-            "nestedDirectories": "ステージングとゲームのMODフォルダーが重なるパスを許可していた問題を修正しました。",
-            "sourceLinks": "MOD内のシンボリックリンクやジャンクションが同期やインストール時に問題を起こす不具合を修正しました。",
-            "discoveryFailures": "MODの検出に失敗した場合やゲームのMODフォルダーを読み取れない場合にも同期が続く問題を修正しました。",
-            "partialCopies": "置き換えに失敗した際に不完全なMODのコピーが残る問題を修正しました。",
-            "replacementRemoval": "古いフォルダーの削除に失敗しても新しいMODフォルダーをインストールしていた問題を修正しました。",
-            "syncDeadlock": "同期が必要か確認する際にデッドロックが発生する問題を修正しました。",
-            "syncListeners": "操作開始時に同期イベントを受け取れないことがある問題を修正しました。",
-            "pendingAutoSync": "手動で同期または同期解除した後に、待機中の自動同期が実行される問題を修正しました。",
-            "syncCloseProtection": "同期中にアプリの終了や更新のインストールができてしまう問題を修正しました。",
-            "responsiveUpdates": "BD2ModPreviewや作者情報の更新中にアプリが応答しなくなる問題を修正しました。",
-            "repeatedUpdateChecks": "更新の確認中に更新ボタンを繰り返し押せる問題を修正しました。",
-            "failedUpdateIndicator": "アプリの更新失敗後にタイトルバーに空の表示が残る問題を修正しました。",
-            "frontendRequests": "リリース版でのGitHubと私のAPIへのリクエストを修正しました。",
-            "characterAssets": "キャラクターのスキル画像の欠落と、立ち絵やカットシーンの有無が誤って表示される問題を修正しました。",
-            "standingPreviews": "NekyndaliaとTyrの立ち絵プレビューを修正しました。",
-            "contributorTooltip": "貢献者のツールチップの表示位置を修正しました。",
-            "sidebarHeader": "サイドバーのヘッダーが縮む問題を修正しました。",
-            "scrollbarCorner": "スクロールバーの隅が白くなる問題を修正しました。",
-            "modLoaderName": "BrownDustXタブの名前を「MODローダー」に変更しました。",
-            "removedDiscovery": "MODを探す機能を削除しました。",
-            "syncTitle": "MOD同期の改善",
-            "syncDescription": "同期では、BD2ModManager がインストールしたMODを記録し、追加・置換・削除が必要か確認するようになりました。変更のないMODはそのまま保持されます。",
-            "syncManagedTitle": "管理対象のMOD",
-            "syncManaged": "インストール済みで、管理ツールのマニフェストに記録されているMODです。例えば、管理対象のMODを無効にすると、次回の同期でゲーム内のコピーが削除されます。ステージング内のファイルは残ります。",
-            "syncUnmanagedTitle": "管理対象外のMOD",
-            "syncUnmanaged": "ゲームフォルダー内にあり、マニフェストに記録されていないMODです。通常の同期では変更されません。手動でインストールした場合や、マニフェストを削除した場合などに発生します。",
-            "syncReinstallTitle": "同期して管理対象外のMODを削除",
-            "syncReinstall": "「同期して管理対象外のMODを削除」は、管理ツールが検出した管理対象外のMODを削除します。有効で問題のないステージングMODの保存先に管理対象外のコピーがある場合、そのコピーを削除して再インストールし、マニフェストに追加します。ステージングに有効なコピーがない管理対象外のMODは削除されるため、残したいファイルは事前に保存してください。",
-            "syncFoldersTitle": "インストール先のフォルダー名",
-            "syncFolders": "インストール先はステージングのサブフォルダー構造を再現せず、BD2MM 内で ModName_123abc のような名前になります。MODの整理や編集は引き続きステージングで行ってください。インストール先のフォルダー名を変更する必要はありません。",
-            "previewTitle": "MODを並べて比較",
-            "previewDescription": "同じキャラクターの複数のMODを開き、BD2ModPreviewで比較できます。"
-        }
+  "whatsNew": {
+    "title": "更新内容",
+    "versionLabel": "バージョン",
+    "changelog": "変更履歴",
+    "allReleases": "すべてのリリース",
+    "release4316": {
+      "title": "ゲーム 2.42.10 カタログおよび連携プラグイン対応",
+      "description": "ゲーム 2.42.10 のキャラクターカタログと既定スキンマッピングを同期し、最新プラグインとプレビューアに対応しました。",
+      "catalogAndSkins": "内蔵キャラクターカタログを v0.0.37（2.42.10 新規コスチュームおよびネブリスのデート更新）に更新し、既定スキン 22 件の検証を同期しました。",
+      "pluginsAndPreview": "BrownDustX 2.42.10、BD2PreviewInteractions 0.5.9、BD2CostumeSkins 0.2.3、BD2ModPreview 1.0.21 に対応します。"
     },
-    "common": {
-        "pageUnavailable": "このページはまだ利用できません。",
+    "release4315": {
+      "title": "Mod のインポートとプラグイン管理を改善",
+      "description": "インポートに失敗しても既存のファイルは残ります。プラグインのインストールや削除に失敗した場合は、元のファイルとインストール記録の復元を試みます。",
+      "channels": "PC2 の検出に対応し、PC・PC2・GPG のインストール先の判定を改善しました。",
+      "verification": "BrownDustX の手動オンラインインストールと自動更新の両方で、署名とバージョンを確認します。",
+      "interfaceChanges": "スキン選択画面を更新し、ボタンやダイアログ、エラーメッセージの表示を統一しました。"
+    },
+    "release4314": {
+      "title": "アップデーターとスキン選択の修正",
+      "description": "スキンマッピングを無効にしても選択済みスキンを保持し、ゲームクライアント確認と BD2ModPreview ダウンロードの安定性を向上させました。",
+      "clientCheck": "インストール済みの有効チャネルを自動選択し、フォルダ欠落エラーを区別して分かりやすい案内を表示します。",
+      "modPreview": "BD2ModPreview の更新・取得が Windows システム/PAC プロキシやフォールバック経路に対応し、ローカルの .exe / .zip からの選択・ドロップ導入も可能になりました。"
+    },
+    "release4313": {
+      "title": "プラグイン管理",
+      "description": "Mod ローダーのカードからプラグイン本体、設定画面、データの更新をまとめて確認できます。",
+      "skins": "スキン対応を21組に拡張し、選択とロビー演出設定を保持します。",
+      "settings": "設定から実験的機能タブと旧版のインポート項目を削除しました。"
+    },
+    "release4312": {
+      "title": "シルヴィアの紅蓮",
+      "description": "剣后シルヴィアのスキンに紅蓮を追加しました。初期設定では元の外見を維持します。",
+      "owned": "スキンプラグイン 0.1.4 では所持済みスキンをゲーム側で管理し、アイコンの白い四角を解消します。"
+    },
+    "release4311": {
+      "cacheTitle": "共有キャッシュの保存先を変更",
+      "cacheDescription": "ゲーム更新設定で共有キャッシュを移動できます。既定の保存先はゲームフォルダーの親フォルダーです。別ドライブへの移動時はコピーを検証し、バックアップを残します。",
+      "dating": "複数パーツのデート Mod をセットで管理できます。スマート有効化では不完全なセットをスキップします。"
+    },
+    "release4310": {
+      "game24112Title": "ゲーム 2.41.12 対応：新規デート対象とプレステージスキン2種を追加",
+      "game24112Description": "内蔵デート一覧に24番（エレニール・シャドウバニー、061103）を追加し、2.41.12 の新規プレステージスキン2種（004202 → 004292、068002 → 068092）を補完しました（全24デート・全19スキンマッピング対応）。",
+      "datingAndSkinsBackfill": "既存のデート・スキン設定には新しい内蔵項目が自動補完され、保存済みのオン／オフや選択は上書きされません。",
+      "pluginCompat": "デートプラグイン v0.5.6（旧Mod向け _v3/_v2 アニメーション自動フォールバック）、スキンプラグイン v0.1.3、BrownDustX v2.41.12.1 に対応。",
+      "devLaunchAndPortable": "Windows 起動スクリプトとポータブル版ビルド設定を改善し、フロントエンド資産の確実な埋め込みに対応しました。"
+    },
+    "release439": {
+      "smartEnableTitle": "キャラクタータブに「スマート一括有効化」を追加",
+      "smartEnableDescription": "「フィルターを非表示」の左側に「スマート一括有効化」ボタンを追加しました。既に有効なスロットは維持しつつ、空のスロットごとに競合しないよう 1 件の MOD を自動で有効化します。",
+      "skinMappingLiberta": "内蔵スキン割り当てにリベルタ（温泉管理人 → 享楽探究者、003802 → 003892）を追加し、既存設定への自動補完に対応しました。",
+      "skinEnableAll": "スキン割り当てタブに件数表示と「すべて有効化」ボタンを追加しました。",
+      "multiModFilter": "キャラクターの追加フィルターに「複数候補の未選択スロットがあるキャラのみ」を追加しました。"
+    },
+    "release438": {
+      "pluginManagementTitle": "GitHub からの統合インストールと自動アップデート",
+      "pluginManagementDescription": "BrownDustX、デートインタラクション、コスチュームスキン、BD2ModPreview、BD Modder の GitHub インストール・更新確認・削除を統一し、自動更新設定を「設定 → 更新」に集約しました。",
+      "datingCleanup": "デートインタラクションから廃止された P エントリー設定を削除し、キャラクターカードを刷新して自動保存に対応しました。",
+      "skinModConfig": "スキンマッピングカードを刷新し、カード内から対象キャラクターの MOD を直接設定できるようになりました。",
+      "settingsAndSidebar": "すべての設定タブのレイアウトと文字サイズを統一し、サイドバーの「ゲームを起動」の上に同期・同期解除ボタンを配置しました。"
+    },
+    "release437": {
+      "modderTitle": "BD Modder で編集",
+      "modderDescription": "MOD ローダーから BD Modder をインストールし、サイドバーから起動できます。",
+      "previewHandoff": "Mod Preview のレイヤーボタンの隣から、表示中の Spine 素材を BD Modder で開けます。公式素材は編集用コピーを作成します。",
+      "pluginStatus": "ゲームプラグインの更新状況と通知を改善しました。"
+    },
+    "release436": {
+      "game24015Title": "BrownDust2 2.40.15 対応とプラグイン更新",
+      "game24015Description": "2.40.15 カタログ（0.0.35 / 2026.12.03.1）と新規スキン割り当て（003604 → 003694、067502 → 067592）を同期し、内蔵割り当てを 16 件に更新しました（BD2CostumeSkins 0.1.2）。23 番目のデートシーン illust_dating23 を追加し、BD2PreviewInteractions を 0.5.3 に更新して 2.40.15 のネイティブデート報酬フックに対応しました。",
+      "fixedSkinsTitle": "固定内蔵スキン割り当てと自動同期",
+      "fixedSkinsDescription": "BD2CostumeSkins の割り当て一覧をアプリ内蔵の固定データとし、起動・プラグイン同期・ページ読み込み時に自動同期するようにしました。全体スイッチ・個別有効化・選択中スキン（ゲーム内 Skin ボタンの変更を含む）は保持されます。スキン割り当て画面から自由な追加・削除・名前変更の操作を削除しました。",
+      "browndustxGithubInstall": "MOD ローダーから GitHub Releases（LLsetnow/BrownDustX）経由で BrownDustX を直接ダウンロード・インストールできるようになりました。",
+      "datingBackfill": "キャラクターカタログ読み込み時に衣装データの dating_id からトップレベルの dating 欠落項目を自動補完します。",
+      "skinCardHighlight": "キャラクター詳細からスキン割り当て画面へ移動した際、該当する内蔵割り当てカードへ自動スクロールしてハイライト表示します。",
+      "whatsNewUpdated": "アプリ内の「更新内容」ダイアログに 4.3.2 から 4.3.6 までの変更履歴を追加しました。"
+    },
+    "release435": {
+      "removeSponsorLocks": "マネージャーおよびプレビューアーからスポンサー表示・マシンID確認・アクティベーション制限を削除しました。デートインタラクションは設定済み素材ライブラリの audio/dating から直接シーン JSON を読み込みます。",
+      "modLoaderCleanup": "MOD ローダーの実験的機能に関する警告を削除し、スキン割り当てとデートインタラクション画面でプラグイン状態を表示して自動更新するようにしました。",
+      "previewUpgrade": "同梱の BD2ModPreview を 1.0.9 に更新しました。"
+    },
+    "release434": {
+      "catalogSync": "起動時にインストール済みゲームバージョンと一致するゲーム資産カタログ JSON を個別に確認し、SHA-256 検証後にローカル素材ライブラリへ保存するようにしました。",
+      "sharedAssetLibrary": "BD2ModPreview 1.0.8 とキャラクター・立ち絵・スキル・デート・背景カタログを共有します。",
+      "interactionsPlugin": "内蔵の BD2PreviewInteractions プラグインを 0.5.2 に更新しました。"
+    },
+    "release433": {
+      "autoUpdatePlugins": "ゲーム終了時にデートインタラクションおよび衣装スキンプラグインを自動でインストール・更新するようになりました。",
+      "previewSidebar": "「公式リソース」から BD2ModPreview を開いたときにサイドバーを表示するようにしました。",
+      "modDefaults": "MOD 管理の再帰検索と自動同期をデフォルトで有効にしました。",
+      "updaterChain": "新しい署名付き自動更新チェーンを導入し、4.3.3 以降のアプリ内自動更新に対応しました。"
+    },
+    "release432": {
+      "skinsAndDating": "スキン割り当てとローカルデートインタラクション管理画面、および内蔵 BepInEx プラグイン（BD2CostumeSkins・Spine 4.2 対応 BD2PreviewInteractions 0.5.1）を統合しました。",
+      "officialResourcesEntry": "サイドバーに「公式リソース」を追加し、MOD ローダーに内蔵プラグインの状態表示を追加しました。",
+      "firstLaunchSetup": "初回起動時のゲームフォルダ・ローダー設定ガイドを追加し、既定の素材ライブラリをアプリ同階層の asset フォルダに設定しました。"
+    },
+    "release430": {
+      "modShortcuts": "MODのキーボードショートカットを追加：Spaceで選択したMODを有効化・無効化、Deleteで削除、Pで単一のMODをプレビュー、Ctrl+RでMOD一覧を更新できます。",
+      "separateNotifications": "通知を閉じたときや自動で消えたときに、ほかの通知も消える問題を修正しました。",
+      "gameDataNotification": "ゲームデータの更新通知は、データまたは不足している画像がダウンロードされた場合のみ表示されるようになりました。",
+      "characterFilters": "キャラクターのフィルター、並び順、表示形式、フィルターパネルの表示状態を保存します。適用中のフィルターは個別に解除するか、まとめてクリアできます。",
+      "unmanagedNotice": "管理対象外のMODについて、説明と削除方法を確認できる閉じることが可能な通知を追加しました。",
+      "previewDownloads": "BD2ModPreviewのダウンロードをインストール前に検証するようになりました。ダウンロードが中断されても、インストール済みのプレビューは置き換えられません。",
+      "updateSettings": "更新設定を見直し、BD2ModManagerとBD2ModPreviewのバージョンと更新状況を表示するようにしました。",
+      "updateChannels": "設定で安定版とベータ版の更新を選択できます。",
+      "renameDisplayName": "MODの名前変更時に名前のみを表示し、ステージング内のサブフォルダーを保持するようにしました。",
+      "stagingProtection": "同期によるステージングフォルダーやその内部のフォルダーの削除を防ぐ保護を追加しました。",
+      "multipartDating": "複数のパーツに分かれたデートMODの競合検出を修正しました。",
+      "modSizeLimit": "100 MBを超えるMODはインストール時に拒否されます。",
+      "compareMods": "キャラクター画面に「すべて比較」を追加し、MODを並べてプレビューできるようにしました。",
+      "characterTypeTabs": "キャラクター画面に立ち絵、カットシーン、デートのタブを追加しました。",
+      "previewModToggle": "マネージャーに接続すると、BD2ModPreviewから直接MODを有効・無効にできるようになりました。",
+      "autoSyncDelay": "設定に自動同期の待ち時間を調整する項目を追加しました。",
+      "removeMissingProfileMods": "選択中のプロファイルから存在しないMODの登録を削除する「見つからないMODを削除」ボタンを追加しました（Issue #91、{'@'}SuuKomuraによる貢献）。",
+      "activeDownloads": "ダウンロードの進行状況を確認できるパネルを追加しました。",
+      "diskSpaceCheck": "同期前にディスクの空き容量を確認するようにしました。",
+      "modLoaderDiscord": "MODローダータブにBrownDustXのDiscordボタンを追加しました。",
+      "notificationActions": "通知に操作ボタンを追加し、通知のサイズを改善しました。",
+      "themeTransitions": "テーマ切り替え時のアニメーションを追加しました。",
+      "managedMods": "同期時にマネージャーがインストールしたMODを記録し、管理対象外のMODは削除を選択しない限り保持するようになりました。",
+      "flatModFolders": "同期されたMODは入れ子のサブフォルダーではなく、BD2MM内の固有のフォルダーを使用するようになりました。",
+      "syncProgress": "同期と同期解除の進行状況、通知、エラーメッセージを改善しました。",
+      "syncResults": "同期結果で、一部のMODが失敗した場合や管理対象外のためスキップされた場合がより明確になりました。",
+      "logFilters": "ログ画面にレベルと出力元のフィルター、フロントエンドとバックエンドのログ、コピー・消去・フォルダーを開く操作を追加しました。",
+      "releaseLogs": "リリース版でもログボタンを利用できるようになりました。",
+      "deletionRetry": "MODの削除に失敗した場合に詳細を表示し、個別に再試行できるようになりました。",
+      "updateControls": "アプリの更新操作を改善し、更新状況をタイトルバーに移しました。",
+      "separateUpdateActions": "アプリの更新でダウンロードとインストールを個別に実行できるようになりました。",
+      "groupedModErrors": "MODのエラーを1つのタグにまとめて表示するようになりました。",
+      "translatedErrors": "エラーメッセージに翻訳された失敗理由を表示するようになりました。",
+      "previewErrors": "MODのプレビューに失敗した際にエラー全文を表示するようになりました。",
+      "legacyProfiles": "旧形式のプロファイルのインポートとエラーメッセージを改善しました。",
+      "startupSettings": "アプリの表示前に保存済みの設定を読み込むようになりました。",
+      "modalLayouts": "モーダルと確認ダイアログのレイアウトを改善しました。",
+      "notificationVisibility": "通知の表示時間を延長し、空白部分へのクリックを妨げないようにしました。",
+      "folderMenuIcons": "フォルダーメニューの操作にアイコンを追加しました。",
+      "renamedProfileMods": "MODの名前変更後にプロファイルが更新されない問題を修正しました。",
+      "checkboxToggle": "チェックボックスが二重に切り替わることがある問題を修正しました。",
+      "nestedDirectories": "ステージングとゲームのMODフォルダーが重なるパスを許可していた問題を修正しました。",
+      "sourceLinks": "MOD内のシンボリックリンクやジャンクションが同期やインストール時に問題を起こす不具合を修正しました。",
+      "discoveryFailures": "MODの検出に失敗した場合やゲームのMODフォルダーを読み取れない場合にも同期が続く問題を修正しました。",
+      "partialCopies": "置き換えに失敗した際に不完全なMODのコピーが残る問題を修正しました。",
+      "replacementRemoval": "古いフォルダーの削除に失敗しても新しいMODフォルダーをインストールしていた問題を修正しました。",
+      "syncDeadlock": "同期が必要か確認する際にデッドロックが発生する問題を修正しました。",
+      "syncListeners": "操作開始時に同期イベントを受け取れないことがある問題を修正しました。",
+      "pendingAutoSync": "手動で同期または同期解除した後に、待機中の自動同期が実行される問題を修正しました。",
+      "syncCloseProtection": "同期中にアプリの終了や更新のインストールができてしまう問題を修正しました。",
+      "responsiveUpdates": "BD2ModPreviewや作者情報の更新中にアプリが応答しなくなる問題を修正しました。",
+      "repeatedUpdateChecks": "更新の確認中に更新ボタンを繰り返し押せる問題を修正しました。",
+      "failedUpdateIndicator": "アプリの更新失敗後にタイトルバーに空の表示が残る問題を修正しました。",
+      "frontendRequests": "リリース版でのGitHubと私のAPIへのリクエストを修正しました。",
+      "characterAssets": "キャラクターのスキル画像の欠落と、立ち絵やカットシーンの有無が誤って表示される問題を修正しました。",
+      "standingPreviews": "NekyndaliaとTyrの立ち絵プレビューを修正しました。",
+      "contributorTooltip": "貢献者のツールチップの表示位置を修正しました。",
+      "sidebarHeader": "サイドバーのヘッダーが縮む問題を修正しました。",
+      "scrollbarCorner": "スクロールバーの隅が白くなる問題を修正しました。",
+      "modLoaderName": "BrownDustXタブの名前を「MODローダー」に変更しました。",
+      "removedDiscovery": "MODを探す機能を削除しました。",
+      "syncTitle": "MOD同期の改善",
+      "syncDescription": "同期では、BD2ModManager がインストールしたMODを記録し、追加・置換・削除が必要か確認するようになりました。変更のないMODはそのまま保持されます。",
+      "syncManagedTitle": "管理対象のMOD",
+      "syncManaged": "インストール済みで、管理ツールのマニフェストに記録されているMODです。例えば、管理対象のMODを無効にすると、次回の同期でゲーム内のコピーが削除されます。ステージング内のファイルは残ります。",
+      "syncUnmanagedTitle": "管理対象外のMOD",
+      "syncUnmanaged": "ゲームフォルダー内にあり、マニフェストに記録されていないMODです。通常の同期では変更されません。手動でインストールした場合や、マニフェストを削除した場合などに発生します。",
+      "syncReinstallTitle": "同期して管理対象外のMODを削除",
+      "syncReinstall": "「同期して管理対象外のMODを削除」は、管理ツールが検出した管理対象外のMODを削除します。有効で問題のないステージングMODの保存先に管理対象外のコピーがある場合、そのコピーを削除して再インストールし、マニフェストに追加します。ステージングに有効なコピーがない管理対象外のMODは削除されるため、残したいファイルは事前に保存してください。",
+      "syncFoldersTitle": "インストール先のフォルダー名",
+      "syncFolders": "インストール先はステージングのサブフォルダー構造を再現せず、BD2MM 内で ModName_123abc のような名前になります。MODの整理や編集は引き続きステージングで行ってください。インストール先のフォルダー名を変更する必要はありません。",
+      "previewTitle": "MODを並べて比較",
+      "previewDescription": "同じキャラクターの複数のMODを開き、BD2ModPreviewで比較できます。"
+    }
+  },
+  "common": {
+    "pageUnavailable": "このページはまだ利用できません。",
+    "actions": {
+      "clearInput": "入力をクリア",
+      "more": "その他の操作",
+      "openFolder": "フォルダを開く",
+      "gridView": "グリッド表示",
+      "listView": "リスト表示",
+      "refreshMods": "MODを更新",
+      "cancel": "キャンセル",
+      "close": "閉じる",
+      "refresh": "更新",
+      "continue": "続行",
+      "browse": "参照",
+      "save": "保存",
+      "delete": "削除",
+      "add": "追加",
+      "enableAll": "すべて有効化",
+      "disableAll": "すべて無効化",
+      "saveSettings": "設定を保存",
+      "rescan": "再スキャン",
+      "choose": "{label}を選択"
+    },
+    "modTypes": {
+      "cutscene": "カットシーン",
+      "standing": "立ち絵",
+      "scene": "シーン",
+      "dating": "デート",
+      "npc": "NPC",
+      "minigame": "ミニゲーム"
+    },
+    "messages": {
+      "selectEmptyState": "見つかりませんでした..."
+    },
+    "error": "エラー",
+    "status": {
+      "enabled": "有効",
+      "disabled": "無効",
+      "saving": "保存中…",
+      "autoSaved": "自動保存しました"
+    },
+    "plugin": {
+      "current": "現行バージョンをインストール済み",
+      "gameRunning": "プラグインをインストールまたは更新するには、ゲームを終了してください。",
+      "updateAvailable": "更新できます",
+      "notInstalled": "未インストール"
+    },
+    "editableSelect": {
+      "placeholder": "{label}の ID・名前を入力するか、一覧から選択",
+      "empty": "一致する項目がありません。一覧内の ID または名前を入力してください。"
+    },
+    "seconds": "秒"
+  },
+  "app": {
+    "confirmations": {
+      "exit": {
+        "title": "MODマネージャーを終了しますか？",
+        "message": "未同期のMODがあります。これらはゲームに反映されません。本当に終了しますか？",
         "actions": {
-            "clearInput": "入力をクリア",
-            "more": "その他の操作",
-            "openFolder": "フォルダを開く",
-            "gridView": "グリッド表示",
-            "listView": "リスト表示",
-            "refreshMods": "MODを更新",
-            "cancel": "キャンセル",
-            "close": "閉じる",
-            "refresh": "更新",
-            "continue": "続行",
-            "browse": "参照",
-            "save": "保存",
-            "delete": "削除",
-            "add": "追加",
-            "enableAll": "すべて有効化",
-            "disableAll": "すべて無効化",
-            "saveSettings": "設定を保存",
-            "rescan": "再スキャン",
-            "choose": "{label}を選択"
-        },
-        "modTypes": {
-            "cutscene": "カットシーン",
-            "standing": "立ち絵",
-            "scene": "シーン",
-            "dating": "デート",
-            "npc": "NPC",
-            "minigame": "ミニゲーム"
-        },
-        "messages": {
-            "selectEmptyState": "見つかりませんでした..."
-        },
-        "error": "エラー",
-        "status": {
-            "enabled": "有効",
-            "disabled": "無効",
-            "saving": "保存中…",
-            "autoSaved": "自動保存しました"
-        },
-        "plugin": {
-            "current": "現行バージョンをインストール済み",
-            "gameRunning": "プラグインをインストールまたは更新するには、ゲームを終了してください。",
-            "updateAvailable": "更新できます",
-            "notInstalled": "未インストール"
-        },
-        "editableSelect": {
-            "placeholder": "{label}の ID・名前を入力するか、一覧から選択",
-            "empty": "一致する項目がありません。一覧内の ID または名前を入力してください。"
-        },
-        "seconds": "秒"
-    },
-    "app": {
-        "confirmations": {
-            "exit": {
-                "title": "MODマネージャーを終了しますか？",
-                "message": "未同期のMODがあります。これらはゲームに反映されません。本当に終了しますか？",
-                "actions": {
-                    "exit": "終了"
-                }
-            }
-        },
-        "notifications": {
-            "brownDustXOutdated": {
-                "title": "BrownDustXが古いバージョンです",
-                "message": "BrownDustXが最新ではありません。更新するまでMODは動作しません。"
-            },
-            "logs": {
-                "cleared": {
-                    "title": "ログを消去しました"
-                },
-                "copied": {
-                    "title": "ログをクリップボードにコピーしました"
-                }
-            },
-            "appUpdate": {
-                "downloadFailed": {
-                    "title": "アップデートのダウンロードに失敗しました"
-                },
-                "checkFailed": {
-                    "title": "アップデートの確認に失敗しました",
-                    "message": "アップデートを確認できませんでした：{error}"
-                },
-                "installFailed": {
-                    "title": "アップデートに失敗しました",
-                    "message": "アップデートをインストールできませんでした。GitHubから手動でダウンロードしてください。"
-                },
-                "noUpdateAvailable": {
-                    "title": "利用可能なアップデートはありません",
-                    "message": "ダウンロードできるアップデートはありません。"
-                }
-            },
-            "modPreviewUpdate": {
-                "retry": "再試行",
-                "updated": {
-                    "title": "BD2ModPreview v{version}を更新しました"
-                },
-                "failed": {
-                    "title": "BD2ModPreviewの更新に失敗しました"
-                },
-                "noUpdateAvailable": {
-                    "title": "BD2ModPreviewは最新です"
-                }
-            },
-            "gameDataUpdate": {
-                "updated": {
-                    "title": "ゲームデータを更新しました"
-                },
-                "failed": {
-                    "title": "ゲームデータの更新に失敗しました"
-                }
-            }
-        },
-        "modals": {
-            "confirmation": {
-                "rememberChoice": "今後表示しない"
-            },
-            "logs": {
-                "title": "アプリケーションログ",
-                "noLogs": "利用可能なログはありません。",
-                "levels": {
-                    "debug": "デバッグ",
-                    "success": "成功",
-                    "info": "情報",
-                    "warning": "警告",
-                    "error": "エラー"
-                },
-                "sources": {
-                    "frontend": "フロントエンド",
-                    "backend": "バックエンド"
-                },
-                "actions": {
-                    "clear": "すべてのログを消去",
-                    "goToFirst": "最初のログへ移動",
-                    "goToLast": "最新のログへ移動",
-                    "copyAll": "すべてのログをクリップボードにコピー",
-                    "openFolder": "ログフォルダーを開く"
-                }
-            },
-            "welcome": {
-                "setup": {
-                    "title": "初回セットアップ · 1/2",
-                    "description": "ゲームのフォルダーを確認してから、MOD のフレームワークとプラグインをインストールします。",
-                    "next": "フレームワークとプラグインを設定"
-                },
-                "title": "BD2ModManagerへようこそ！",
-                "subtitle": "初めてアプリを起動したようです。今すぐゲームディレクトリを設定するか、スキップして後から設定することもできます。",
-                "chips": {
-                    "github": "GitHubを見る",
-                    "discord": "BrownDustX Discord"
-                },
-                "selectGameDirectory": {
-                    "title": "ゲームディレクトリ",
-                    "description": "「BrownDust II.exe」が含まれるフォルダを選択してください。",
-                    "placeholders": {
-                        "gamePath": "ブラウンダスト IIのゲームディレクトリのパス"
-                    },
-                    "labels": {
-                        "foundPaths": "見つかったパス："
-                    },
-                    "validPath": "ゲームディレクトリを設定しました。",
-                    "errors": {
-                        "invalidGameExecutable": "選択したファイルはブラウンダスト IIの実行ファイルではありません。",
-                        "invalidDirectory": "選択したディレクトリには有効なブラウンダスト IIのインストールが含まれていません。",
-                        "unknownError": "不明なエラーが発生しました：{error}"
-                    }
-                }
-            },
-            "updateAvailable": {
-                "title": "アップデートあり",
-                "subtitle": "新バージョン v{version} が利用可能です。",
-                "changelogLabel": "更新内容",
-                "skipLabel": "今後表示しない",
-                "actions": {
-                    "downloadUpdate": "アップデートをダウンロード",
-                    "later": "後で",
-                    "goToReleases": "リリースページへ"
-                }
-            }
+          "exit": "終了"
         }
+      }
     },
-    "titlebar": {
-        "activeDownloads": {
-            "characterAssets": "キャラクター素材",
-            "title": "ダウンロード",
-            "empty": "進行中のダウンロードはありません"
+    "notifications": {
+      "brownDustXOutdated": {
+        "title": "BrownDustXが古いバージョンです",
+        "message": "BrownDustXが最新ではありません。更新するまでMODは動作しません。"
+      },
+      "logs": {
+        "cleared": {
+          "title": "ログを消去しました"
         },
-        "appUpdate": {
-            "checking": "更新を確認中...",
-            "available": "アップデートあり：v{version}",
-            "downloaded": "v{version} の準備ができました！クリックして適用",
-            "updating": "v{version} に更新中…"
+        "copied": {
+          "title": "ログをクリップボードにコピーしました"
+        }
+      },
+      "appUpdate": {
+        "downloadFailed": {
+          "title": "アップデートのダウンロードに失敗しました"
         },
-        "sync": {
-            "applying": "適用中：{modName}",
-            "syncSuccess": "MODの同期に成功しました",
-            "unsyncSuccess": "MODを正常に削除しました"
+        "checkFailed": {
+          "title": "アップデートの確認に失敗しました",
+          "message": "アップデートを確認できませんでした：{error}"
+        },
+        "installFailed": {
+          "title": "アップデートに失敗しました",
+          "message": "アップデートをインストールできませんでした。GitHubから手動でダウンロードしてください。"
+        },
+        "noUpdateAvailable": {
+          "title": "利用可能なアップデートはありません",
+          "message": "ダウンロードできるアップデートはありません。"
+        }
+      },
+      "modPreviewUpdate": {
+        "retry": "再試行",
+        "updated": {
+          "title": "BD2ModPreview v{version}を更新しました"
+        },
+        "failed": {
+          "title": "BD2ModPreviewの更新に失敗しました"
+        },
+        "noUpdateAvailable": {
+          "title": "BD2ModPreviewは最新です"
+        }
+      },
+      "gameDataUpdate": {
+        "updated": {
+          "title": "ゲームデータを更新しました"
+        },
+        "failed": {
+          "title": "ゲームデータの更新に失敗しました"
+        }
+      }
+    },
+    "modals": {
+      "confirmation": {
+        "rememberChoice": "今後表示しない"
+      },
+      "logs": {
+        "title": "アプリケーションログ",
+        "noLogs": "利用可能なログはありません。",
+        "levels": {
+          "debug": "デバッグ",
+          "success": "成功",
+          "info": "情報",
+          "warning": "警告",
+          "error": "エラー"
+        },
+        "sources": {
+          "frontend": "フロントエンド",
+          "backend": "バックエンド"
         },
         "actions": {
-            "minimize": "最小化",
-            "maximize": "最大化",
-            "restore": "元のサイズに戻す",
-            "github": "GitHub",
-            "logs": "ログ"
+          "clear": "すべてのログを消去",
+          "goToFirst": "最初のログへ移動",
+          "goToLast": "最新のログへ移動",
+          "copyAll": "すべてのログをクリップボードにコピー",
+          "openFolder": "ログフォルダーを開く"
         }
-    },
-    "sidebar": {
-        "sections": {
-            "navigation": "ナビゲーション",
-            "settings": "設定",
-            "currentProfile": "現在のプロファイル",
-            "currentProfilePlaceholder": "プロファイルを選択"
-        },
-        "tabs": {
-            "officialResources": "公式素材",
-            "mods": "MOD",
-            "characters": "キャラクター",
-            "profiles": "プロファイル",
-            "modLoader": "Modローダー",
-            "settings": "設定",
-            "interactions": "デート交流",
-            "skins": "スキン割り当て"
-        },
-        "notifications": {
-            "launchGame": {
-                "success": {
-                    "title": "ゲームを起動しました"
-                },
-                "error": {
-                    "title": "ゲームの起動に失敗しました",
-                    "message": "ゲームを起動できませんでした。"
-                }
-            }
-        },
-        "confirmations": {
-            "unsyncedMods": {
-                "title": "未同期のMODが検出されました",
-                "message": "未同期のMODがあります。これらはゲームに反映されません。このままゲームを起動しますか？",
-                "actions": {
-                    "launchAnyway": "このまま起動"
-                }
-            }
-        },
-        "actions": {
-            "launchGame": "ゲームを起動",
-            "launchGameWithoutMods": "起動（バニラ）"
-        },
-        "gameVersion": "ゲーム v{version}"
-    },
-    "modsTab": {
-        "emptyTitle": "表示できるMODがありません",
-        "emptyHint": "MODを追加するか、絞り込み条件を変更してください。",
-        "unmanagedNotice": {
-            "message": "未管理のModがあります",
-            "title": "未管理のMod",
-            "meaningTitle": "どういう意味ですか？",
-            "meaning": "ゲームフォルダーにありますが、BD2MMが管理していないModです。通常の同期では変更されません。",
-            "backupTitle": "先にバックアップ",
-            "backup": "削除する前に、残しておきたい未管理のModをバックアップすることをおすすめします。",
-            "insideTitle": "BD2MMフォルダー内",
-            "inside": "同期メニューから「同期して未管理のModを削除」を選択します。BD2MM内の未管理のModが削除されます。ステージング内の有効で正常なModは再インストールされ、管理対象になります。",
-            "outsideTitle": "BD2MMフォルダー外",
-            "outside": "この操作ではBD2MM外のModは削除されません。ゲームのModフォルダーから手動で削除してください。"
-        },
-        "title": "MOD",
-        "subtitle": "{totalModsCount} 個中 {enabledModsCount} 個のMODが有効",
-        "actions": {
-            "addMod": "MODを追加",
-            "installFromZip": "ZIPからインストール",
-            "installFromFolder": "フォルダからインストール",
-            "openModsFolder": "MODフォルダを開く",
-            "syncMods": "MODを同期",
-            "unsyncMods": "MODの同期を解除",
-            "syncModsAndRemoveUnmanaged": "同期して未管理のMODを削除",
-            "unsyncModsAndRemoveUnmanaged": "同期を解除して未管理のMODを削除",
-            "openGameFolder": "ゲームフォルダを開く",
-            "openGameModsFolder": "ゲームの Mod フォルダを開く"
-        },
-        "modLoader": {
-            "status": {
-                "installed": "BrownDustX v{version}",
-                "installedButOutdated": "BrownDustX v{version}（古いバージョン）",
-                "gameNotFound": "ゲームディレクトリが設定されていません",
-                "notInstalled": "BrownDustXがインストールされていません"
-            },
-            "navigation": "Modローダーへ移動"
-        },
-        "header": {
-            "searchPlaceholder": "MOD、キャラクター、作者を検索...",
-            "actions": {
-                "filters": "フィルター"
-            },
-            "advancedFilters": {
-                "title": "詳細フィルター",
-                "actions": {
-                    "onlyEnabledMods": "有効なMODのみ表示",
-                    "onlyDisabledMods": "無効なMODのみ表示",
-                    "onlyConflictsMods": "競合するMODのみ表示",
-                    "onlyErrorsMods": "エラーのあるMODのみ表示",
-                    "hideErrorsMods": "エラーMODを非表示"
-                }
-            }
-        },
-        "modlist": {
-            "header": {
-                "modName": "MOD名",
-                "modType": "MODタイプ",
-                "character": "キャラクター",
-                "author": "作者"
-            },
-            "contextMenu": {
-                "refreshMods": "MODを更新",
-                "selectMods": "MODを選択",
-                "selectAllMods": "すべてのMODを選択",
-                "selectEnabledMods": "有効なMODを選択",
-                "selectDisabledMods": "無効なMODを選択",
-                "deselectMods": "選択を解除",
-                "enableMod": "MODを有効化",
-                "enableSelectedMods": "選択したMODを有効化",
-                "disableMod": "MODを無効化",
-                "disableSelectedMods": "選択したMODを無効化",
-                "changeModAuthor": "MODの作者を変更",
-                "changeSelectedModsAuthor": "選択したMODの作者を変更",
-                "renameMod": "MODの名前を変更",
-                "deleteMod": "MODを削除",
-                "deleteSelectedMods": "選択したMODを削除",
-                "openModFolder": "MODフォルダを開く",
-                "previewMod": "MODをプレビュー",
-                "previewModShortcut": "ダブルクリック",
-                "migrateModId": "コピーしてキャラクター ID を変更…"
-            },
-            "partBadge": "パート {index}/{total}"
-        },
-        "confirmations": {
-            "syncMods": {
-                "title": "MODを同期しますか？",
-                "titleWithConflicts": "競合があるMODを同期",
-                "message": "この操作はゲームフォルダ内のMODを上書きします。この操作は元に戻せません。",
-                "messageWithConflicts": "一部のMODが互いに競合しています。競合が解決されるまでゲームが起動しない場合があります。",
-                "actions": {
-                    "sync": "同期",
-                    "syncAnyway": "このまま同期",
-                    "syncAndRemoveUnmanaged": "同期して管理対象外の Mod を削除"
-                },
-                "messageWithRemoveUnmanaged": "ゲームフォルダーの Mod を同期し、BD2MM 内の管理対象外の Mod を削除します。この操作は元に戻せません。"
-            },
-            "unsyncMods": {
-                "title": "MODの同期を解除しますか？",
-                "message": "この操作はゲームフォルダからすべてのMODを削除します。この操作は元に戻せません。",
-                "actions": {
-                    "unsync": "同期を解除"
-                }
-            },
-            "deleteMod": {
-                "title": "MODを削除しますか？ | {count} 個の MOD を削除しますか？",
-                "message": "MOD「{modName}」を削除してもよろしいですか？この操作は元に戻せません。 | これら {count} 個のMODを削除してもよろしいですか？この操作は元に戻せません。",
-                "actions": {
-                    "delete": "削除"
-                }
-            }
-        },
-        "notifications": {
-            "syncMods": {
-                "skippedUnmanaged": {
-                    "title": "一部のMODがスキップされました",
-                    "message": "管理対象外のMOD {count} 個は変更されませんでした。置き換えまたは削除するには「{action}」を選択してください。"
-                },
-                "completedWithErrors": {
-                    "title": "同期が完了しましたが、エラーがあります",
-                    "message": "{total} 個中 {synced} 個のMODを同期しました。同期の詳細を開くと、失敗したMODを確認できます。",
-                    "details": "詳細を表示"
-                },
-                "success": {
-                    "title": "MODを同期しました",
-                    "message": "MODがゲームフォルダに正常に同期されました。",
-                    "details": "詳細を表示"
-                },
-                "error": {
-                    "title": "同期に失敗しました"
-                },
-                "noChanges": {
-                    "title": "Mod を同期",
-                    "message": "同期処理で変更はありませんでした。"
-                }
-            },
-            "unsyncMods": {
-                "skippedUnmanaged": {
-                    "title": "一部のModがスキップされました",
-                    "message": "管理対象外のMod {count}件は変更されませんでした。削除するには「{action}」を選択してください。",
-                    "action": "同期解除して管理対象外のModを削除"
-                },
-                "completedWithErrors": {
-                    "title": "同期解除がエラーありで完了しました",
-                    "message": "{total}件中{synced}件のModを削除しました。失敗したModは同期の詳細で確認できます。",
-                    "details": "詳細を表示"
-                },
-                "noChanges": {
-                    "title": "Modの同期解除",
-                    "message": "同期解除する管理対象のModはありません。"
-                },
-                "success": {
-                    "title": "MODの同期を解除しました",
-                    "message": "MODがゲームフォルダから正常に削除されました。"
-                },
-                "error": {
-                    "title": "同期解除に失敗しました"
-                }
-            },
-            "renameMod": {
-                "success": {
-                    "title": "MOD名を変更しました",
-                    "message": "'{oldName}' の名前を '{newName}' に変更しました。"
-                },
-                "error": {
-                    "title": "MOD名の変更に失敗しました"
-                }
-            },
-            "installMod": {
-                "success": {
-                    "title": "MODをインストールしました",
-                    "message": "MOD '{modName}' のインストールが完了しました。"
-                },
-                "error": {
-                    "title": "「{modName}」をインストールできませんでした"
-                }
-            },
-            "deleteMod": {
-                "success": {
-                    "title": "MODを削除しました | MODを削除しました",
-                    "message": "MOD '{modName}' を削除しました。 | {count}件のMODを削除しました。"
-                },
-                "error": {
-                    "title": "MODを削除できませんでした | 一部のMODを削除できませんでした",
-                    "message": "「{modName}」を削除できませんでした：{error} | {totalCount}件中{deletedCount}件のMODを削除しました。",
-                    "unexpectedMessage": "MODの削除中に予期しないエラーが発生しました。詳細はログを確認してください。",
-                    "actions": {
-                        "viewDetails": "詳細を表示"
-                    }
-                }
-            },
-            "autoSync": {
-                "error": {
-                    "title": "自動同期に失敗しました"
-                }
-            },
-            "previewMod": {
-                "error": {
-                    "title": "MODをプレビューできません"
-                }
-            },
-            "openModFolder": {
-                "error": {
-                    "notFound": {
-                        "title": "Modフォルダが見つかりません",
-                        "message": "'{modName}' のModフォルダが見つかりません。"
-                    },
-                    "notDirectory": {
-                        "title": "Modパスがディレクトリではありません",
-                        "message": "'{modName}' のModパスはディレクトリではありません。"
-                    }
-                }
-            },
-            "openStagingModsFolder": {
-                "error": {
-                    "notSet": {
-                        "title": "ステージングディレクトリが未設定です",
-                        "message": "ステージングディレクトリが設定されていません。"
-                    },
-                    "notFound": {
-                        "title": "ステージングディレクトリが見つかりません",
-                        "message": "ステージングディレクトリ '{stagingDir}' が見つかりません。設定を確認してください。"
-                    }
-                }
-            },
-            "openGameFolder": {
-                "error": {
-                    "notSet": {
-                        "title": "ゲームディレクトリが未設定です",
-                        "message": "ゲームディレクトリが設定されていません。設定を確認してください。"
-                    },
-                    "notFound": {
-                        "title": "ゲームディレクトリが見つかりません",
-                        "message": "ゲームディレクトリ '{gameDirectory}' が見つかりません。設定を確認してください。"
-                    },
-                    "notDirectory": {
-                        "title": "ゲームパスがディレクトリではありません",
-                        "message": "ゲームパス '{gameDirectory}' はディレクトリではありません。"
-                    }
-                }
-            },
-            "openGameModsFolder": {
-                "error": {
-                    "gameDirectoryNotSet": {
-                        "title": "ゲームディレクトリが未設定です",
-                        "message": "ゲームディレクトリが設定されていません。設定を確認してください。"
-                    },
-                    "notFound": {
-                        "title": "ゲームModディレクトリが見つかりません",
-                        "message": "ゲームModディレクトリ '{gameModsDirectory}' が見つかりません。"
-                    },
-                    "notDirectory": {
-                        "title": "ゲームModパスがディレクトリではありません",
-                        "message": "ゲームModパス '{gameModsDirectory}' はディレクトリではありません。"
-                    }
-                }
-            },
-            "migrateModId": {
-                "success": {
-                    "title": "ID 変更済みコピーを作成しました",
-                    "message": "キャラクター ID {targetId} 用の「{modName}」を作成しました。元の Mod は変更されていません。"
-                },
-                "error": {
-                    "title": "ID 変更済みコピーの作成に失敗しました"
-                }
-            }
-        },
-        "modals": {
-            "modsDeleteFailed": {
-                "title": "一部のMODを削除できませんでした",
-                "subtitle": "{count}件のMODを削除できませんでした。",
-                "actions": {
-                    "retry": "再試行"
-                }
-            },
-            "sync": {
-                "titles": {
-                    "syncing": "MODを同期中...",
-                    "completed": "同期完了",
-                    "failed": "同期失敗",
-                    "idle": "MODを同期",
-                    "removing": "MODを削除中...",
-                    "removed": "MODを削除しました",
-                    "failedToRemove": "MODの削除に失敗しました",
-                    "idleToRemove": "MODを削除",
-                    "waitingForAction": "操作を待機中"
-                },
-                "actions": {
-                    "close": "閉じる"
-                },
-                "log": {
-                    "title": "同期ログ",
-                    "waitingToStart": "同期の開始を待機中...",
-                    "mods": "個のMOD"
-                },
-                "status": {
-                    "synced": "同期済み",
-                    "upToDate": "最新",
-                    "removed": "削除済み",
-                    "failed": "失敗"
-                }
-            },
-            "changeModAuthor": {
-                "title": "MODの作者を変更",
-                "description": "MOD「{modName}」の新しい作者名を入力してください。",
-                "descriptionMultiple": "選択したMODの新しい作者名を入力してください。",
-                "placeholder": "新しい作者名を入力",
-                "labels": {
-                    "modName": "MOD名",
-                    "newAuthor": "新しい作者名"
-                }
-            },
-            "changeModName": {
-                "title": "MODの名前を変更",
-                "description": "MOD「{modName}」の新しい名前を入力してください。",
-                "labels": {
-                    "modName": "MOD名"
-                }
-            },
-            "conflicts": {
-                "title": "競合しているMOD",
-                "subtitle": "{count}人のキャラクターに複数の有効なMODがあります。",
-                "searchPlaceholder": "キャラクターを検索...",
-                "noResults": "キャラクターが見つかりません。",
-                "empty": "競合している有効なMODはありません。",
-                "sceneLabel": "シーン {id}",
-                "hint": "クリックでそのMODだけを残します。複数残すにはチェックボックスかCtrl+クリックを使用します。",
-                "apply": "変更を適用 | {count}件の変更を適用 | {count}件の変更を適用",
-                "applyAndSync": "適用して同期"
-            },
-            "migrateModId": {
-                "title": "Mod をコピーしてキャラクター ID を変更",
-                "description": "「{modName}」のコピーを作成します。元の Mod とファイルは変更されません。",
-                "resourceType": "リソースの種類",
-                "sourceId": "元の ID",
-                "targetId": "変更先 ID",
-                "targetIdPlaceholder": "6 桁のキャラクター ID を入力",
-                "copyNote": "コピーは同じカテゴリに作成されます。テクスチャのファイル名は変更せず、atlas に記載された名前で読み込みます。",
-                "invalidTargetId": "元の ID と異なる 6 桁の数字を入力してください。",
-                "createCopy": "コピーを作成"
-            }
-        }
-    },
-    "charactersTab": {
-        "title": "キャラクター",
-        "subtitle": "{totalModsCount} 個中 {enabledModsCount} 個のMODが有効",
-        "charactersNotFound": "キャラクターが見つかりません。",
-        "filters": {
-            "show": "フィルターを表示",
-            "hide": "フィルターを非表示",
-            "noActiveFilters": "適用中のフィルターはありません",
-            "removeFilter": "フィルターを解除: {filter}",
-            "clearAll": "すべて解除",
-            "noResults": "この条件に一致するキャラクターはいません。",
-            "clear": "フィルターを解除",
-            "activeSearch": "検索: {query}",
-            "clearWithCount": "フィルターを解除 ({count})",
-            "title": "フィルター",
-            "searchPlaceholder": "キャラクターを検索...",
-            "sortBy": {
-                "title": "並び替え",
-                "options": {
-                    "nameAsc": "名前（A-Z）",
-                    "nameDesc": "名前（Z-A）",
-                    "releaseAsc": "リリース日（新しい順）",
-                    "releaseDesc": "リリース日（古い順）",
-                    "modsAsc": "MOD数（少ない順）",
-                    "modsDesc": "MOD数（多い順）"
-                }
-            },
-            "modStatus": {
-                "title": "MODの状態",
-                "hasCutscene": "カットシーンMODあり",
-                "hasStanding": "立ち絵MODあり",
-                "hasDating": "デートMODあり",
-                "options": {
-                    "any": "すべて",
-                    "enabled": "有効",
-                    "disabled": "無効"
-                }
-            },
-            "extraFilters": {
-                "title": "追加フィルター",
-                "hideMenCharacters": "男性キャラクターを非表示",
-                "hideWomenCharacters": "女性キャラクターを非表示",
-                "onlyCharactersWithMods": "MODがあるキャラクターのみ表示",
-                "onlyCharactersWithoutMods": "MODがないキャラクターのみ表示",
-                "onlyUnselectedMultiModSlots": "複数候補の未選択スロットがあるキャラのみ",
-                "onlyCollabCharacters": "コラボキャラクターのみ表示"
-            },
-            "releasePeriod": {
-                "title": "リリース期間",
-                "options": {
-                    "all": "すべての期間",
-                    "lastWeek": "直近1週間",
-                    "lastTwoWeeks": "直近2週間",
-                    "lastMonth": "直近1ヶ月",
-                    "lastThreeMonths": "直近3ヶ月",
-                    "lastSixMonths": "直近6ヶ月",
-                    "lastYear": "直近1年"
-                }
-            }
-        },
-        "actions": {
-            "smartEnableAll": "スマート一括有効化",
-            "addMod": "MODを追加",
-            "installFromZip": "ZIPからインストール",
-            "installFromFolder": "フォルダからインストール"
-        },
-        "notifications": {
-            "smartEnable": {
-                "title": "スマート一括有効化",
-                "errorTitle": "スマート一括有効化に失敗しました",
-                "enabled": "{enabled} 件の MOD を有効化しました。",
-                "enabledWithAutoPicked": "{enabled} 件の MOD を有効化しました（うち {autoPicked} 件は複数候補スロットの先頭を自動選択、必要に応じて手動で変更できます）。",
-                "nothingToEnable": "現在の一覧で有効化可能なスロットはすべて有効です。"
-            }
-        },
-        "tags": {
-            "new": "新キャラ",
-            "collab": "コラボ",
-            "modsCount": "{count} 個のMod | {count} 個のMod"
-        },
-        "modTypes": {
-            "cutscene": "カットシーン",
-            "standing": "立ち絵",
-            "dating": "デート",
-            "states": {
-                "enabled": "有効",
-                "disabled": "無効"
-            }
-        },
-        "characterModal": {
-            "enabledMods": "有効なMOD",
-            "totalMods": "MOD合計",
-            "noModsFound": {
-                "title": "MODが見つかりません",
-                "description": "MODタブからこのキャラクターのMODをインストールしてください。"
-            },
-            "discoverModsDescription": "このキャラクターで利用可能なすべてのModを探索できます。注：最新のModが含まれていない場合があります。最終更新：{latestUpdate}",
-            "modsTab": "自分のMod",
-            "discoverModsTab": "Modを探す",
-            "paidMod": "有料",
-            "freeMod": "無料",
-            "noIndexModsFound": {
-                "title": "Modが見つかりません",
-                "description": "このキャラクターのインデックスに利用可能なModはありません。"
-            },
-            "compareAll": "すべて比較",
-            "previewMod": "MODをプレビュー",
-            "deleteFromLibrary": "MODライブラリから元ファイルを削除",
-            "manageSkins": "スキン割り当てを管理",
-            "partsCount": "{count} パート",
-            "partialEnabled": "一部有効",
-            "expandParts": "パートを表示",
-            "collapseParts": "パートを隠す"
-        }
-    },
-    "profilesTab": {
-        "title": "プロファイル",
-        "subtitle": "MODプロファイルを管理して、異なるMOD構成を簡単に切り替えましょう。",
-        "defaultProfile": "デフォルトプロファイル",
-        "emptyDescription": "説明はありません。",
-        "activeProfile": "使用中のプロファイル",
-        "enabledMods": "{count} 個の有効なMod | {count} 個の有効なMod",
-        "noModsEnabled": "有効なMODはありません。",
-        "noProfileSelected": "プロファイルが選択されていません。詳細を確認するにはプロファイルを選択してください。",
-        "actions": {
-            "cleanMissingMods": "不在Modを削除",
-            "createProfile": "プロファイルを作成",
-            "editProfile": "プロファイルを編集",
-            "deleteProfile": "プロファイルを削除",
-            "setAsCurrent": "現在のプロファイルに設定",
-            "refreshProfiles": "プロフィールを更新"
-        },
-        "notifications": {
-            "cleanMissingMods": {
-                "success": {
-                    "title": "プロフィールを整理しました",
-                    "message": "「{profileName}」に存在しない Mod はありません。 | 「{profileName}」から存在しない Mod を {count} 件削除しました。 | 「{profileName}」から存在しない Mod を {count} 件削除しました。"
-                },
-                "error": {
-                    "title": "プロフィールの整理に失敗しました"
-                }
-            },
-            "createProfile": {
-                "success": {
-                    "title": "プロファイルを作成しました",
-                    "message": "プロファイル「{profileName}」が正常に作成されました。"
-                },
-                "error": {
-                    "title": "プロファイルの作成に失敗しました",
-                    "message": "プロファイル「{profileName}」の作成中にエラーが発生しました。"
-                }
-            },
-            "updateProfile": {
-                "success": {
-                    "title": "プロファイルを更新しました",
-                    "message": "プロファイル「{profileName}」が正常に更新されました。"
-                },
-                "error": {
-                    "title": "プロファイルの更新に失敗しました",
-                    "message": "プロファイル「{profileName}」の更新中にエラーが発生しました。"
-                }
-            },
-            "deleteProfile": {
-                "success": {
-                    "title": "プロファイルを削除しました",
-                    "message": "プロファイル「{profileName}」が正常に削除されました。"
-                },
-                "error": {
-                    "title": "プロファイルの削除に失敗しました",
-                    "message": "プロファイル「{profileName}」の削除中にエラーが発生しました。"
-                }
-            },
-            "switchProfile": {
-                "error": {
-                    "title": "プロファイルの切り替えに失敗しました",
-                    "message": "プロファイル「{profileName}」への切り替え中にエラーが発生しました。"
-                }
-            }
-        },
-        "confirmations": {
-            "deleteProfile": {
-                "title": "プロファイルを削除しますか？",
-                "message": "プロファイル「{profileName}」を削除してもよろしいですか？この操作は元に戻せません。",
-                "actions": {
-                    "deleteProfile": "プロファイルを削除"
-                }
-            }
-        },
-        "modals": {
-            "createProfile": {
-                "title": "新しいプロファイルを作成",
-                "description": "新しいプロファイルの名前と任意の説明を入力してください。",
-                "nameField": {
-                    "label": "プロファイル名",
-                    "placeholder": "プロファイル名を入力"
-                },
-                "descriptionField": {
-                    "label": "プロファイルの説明（任意）",
-                    "placeholder": "プロファイルの説明を入力"
-                },
-                "templateField": {
-                    "label": "テンプレートプロファイル（任意）",
-                    "placeholder": "テンプレートプロファイルを選択"
-                },
-                "actions": {
-                    "createProfile": "プロファイルを作成"
-                }
-            },
-            "editProfile": {
-                "title": "プロファイルを編集",
-                "nameField": {
-                    "label": "プロファイル名",
-                    "placeholder": "プロファイル名を入力"
-                },
-                "descriptionField": {
-                    "label": "プロファイルの説明（任意）",
-                    "placeholder": "プロファイルの説明を入力"
-                },
-                "actions": {
-                    "saveChanges": "変更を保存"
-                },
-                "description": "プロフィールの名前と説明を編集します。"
-            }
-        }
-    },
-    "modLoaderTab": {
-        "pageUpdate": {
-            "checking": "更新を確認中…",
-            "updated": "更新しました。設定を開き直すと反映されます。",
-            "current": "最新です。",
-            "unavailable": "更新を取得または検証できません。現在のバージョンを使用します。",
-            "page": "ページ · {result}",
-            "mappings": "スキン対応表 · {result}",
-            "missing": "更新パッケージが見つかりません。現在のバージョンを使用します。",
-            "network": "通信に失敗しました。後でもう一度お試しください。",
-            "unsigned": "署名がないため更新しませんでした。",
-            "invalid": "署名が無効なため更新しませんでした。"
-        },
+      },
+      "welcome": {
         "setup": {
-            "title": "初回セットアップ · 2/2",
-            "description": "BepInEx を先にインストールし、次に BrownDustX と Configuration Manager をインストールしてください。「ツール」で必須の BD2ModPreview をダウンロードしてください。デートとスキンのプラグインは任意です。",
-            "progress": "必須コンポーネント 4 件中 {count} 件をインストール済み",
-            "back": "ゲームフォルダーに戻る",
-            "finish": "セットアップを完了"
+          "title": "初回セットアップ · 1/2",
+          "description": "ゲームのフォルダーを確認してから、MOD のフレームワークとプラグインをインストールします。",
+          "next": "フレームワークとプラグインを設定"
         },
-        "title": "Modローダー",
-        "subtitle": "BepInEx、BrownDustX、Configuration Managerをインストール・管理します。",
-        "status": {
-            "unavailable": "状態の取得に失敗",
-            "installed": "インストール済み",
-            "installedButOutdated": "インストール済み（古いバージョン）",
-            "waitingForGameExit": "ゲームの終了待ち",
-            "newPluginBuild": "新しいビルドあり",
-            "pluginVersionAvailable": "v{version} に更新可能",
-            "notInstalled": "未インストール",
-            "bepinexMissing": "BepInExがありません。"
+        "title": "BD2ModManagerへようこそ！",
+        "subtitle": "初めてアプリを起動したようです。今すぐゲームディレクトリを設定するか、スキップして後から設定することもできます。",
+        "chips": {
+          "github": "GitHubを見る",
+          "discord": "BrownDustX Discord"
         },
-        "labels": {
-            "costumeSkins": "衣装スキン置換",
-            "bundledVersion": "同梱 v{version}",
-            "gameDirectory": "ゲームディレクトリ：",
-            "frameworkAndPlugins": "ゲームフレームワーク",
-            "pluginManager": "プラグイン管理",
-            "tools": "ツール",
-            "logs": "ログ"
+        "selectGameDirectory": {
+          "title": "ゲームディレクトリ",
+          "description": "「BrownDust II.exe」が含まれるフォルダを選択してください。",
+          "placeholders": {
+            "gamePath": "ブラウンダスト IIのゲームディレクトリのパス"
+          },
+          "labels": {
+            "foundPaths": "見つかったパス："
+          },
+          "validPath": "ゲームディレクトリを設定しました。",
+          "errors": {
+            "invalidGameExecutable": "選択したファイルはブラウンダスト IIの実行ファイルではありません。",
+            "invalidDirectory": "選択したディレクトリには有効なブラウンダスト IIのインストールが含まれていません。",
+            "unknownError": "不明なエラーが発生しました：{error}"
+          }
+        }
+      },
+      "updateAvailable": {
+        "title": "アップデートあり",
+        "subtitle": "新バージョン v{version} が利用可能です。",
+        "changelogLabel": "更新内容",
+        "skipLabel": "今後表示しない",
+        "actions": {
+          "downloadUpdate": "アップデートをダウンロード",
+          "later": "後で",
+          "goToReleases": "リリースページへ"
+        }
+      }
+    }
+  },
+  "titlebar": {
+    "activeDownloads": {
+      "characterAssets": "キャラクター素材",
+      "title": "ダウンロード",
+      "empty": "進行中のダウンロードはありません"
+    },
+    "appUpdate": {
+      "checking": "更新を確認中...",
+      "available": "アップデートあり：v{version}",
+      "downloaded": "v{version} の準備ができました！クリックして適用",
+      "updating": "v{version} に更新中…"
+    },
+    "sync": {
+      "applying": "適用中：{modName}",
+      "syncSuccess": "MODの同期に成功しました",
+      "unsyncSuccess": "MODを正常に削除しました"
+    },
+    "actions": {
+      "minimize": "最小化",
+      "maximize": "最大化",
+      "restore": "元のサイズに戻す",
+      "github": "GitHub",
+      "logs": "ログ"
+    }
+  },
+  "sidebar": {
+    "sections": {
+      "navigation": "ナビゲーション",
+      "settings": "設定",
+      "currentProfile": "現在のプロファイル",
+      "currentProfilePlaceholder": "プロファイルを選択"
+    },
+    "tabs": {
+      "officialResources": "公式素材",
+      "mods": "MOD",
+      "characters": "キャラクター",
+      "profiles": "プロファイル",
+      "modLoader": "Modローダー",
+      "settings": "設定",
+      "interactions": "デート交流",
+      "skins": "スキン割り当て"
+    },
+    "notifications": {
+      "launchGame": {
+        "success": {
+          "title": "ゲームを起動しました"
         },
-        "descriptions": {
-            "modder": "Spine のテクスチャやパーツを編集します。Mod Preview から現在の素材を開けます。",
-            "modPreview": "MOD のプレビューと公式リソースの閲覧に必要です。",
-            "datingInteractions": "ゲーム内の公式デート項目を管理できます。",
-            "costumeSkins": "設定した対応関係に沿ってゲーム内の衣装の外観を置き換えます。",
-            "bepinex": "BepInExはMODフレームワークです。BrownDustXの動作に必要です。",
-            "browndustx": "BrownDustXはBepInExのプラグインで、様々な利便性向上機能を提供し、ブラウンダスト IIでMODを使用できるようにします。",
-            "configurationManager": "Configuration ManagerはBepInExのプラグインで、ゲーム内でBrownDustXの設定を変更できます。"
+        "error": {
+          "title": "ゲームの起動に失敗しました",
+          "message": "ゲームを起動できませんでした。"
+        }
+      }
+    },
+    "confirmations": {
+      "unsyncedMods": {
+        "title": "未同期のMODが検出されました",
+        "message": "未同期のMODがあります。これらはゲームに反映されません。このままゲームを起動しますか？",
+        "actions": {
+          "launchAnyway": "このまま起動"
+        }
+      }
+    },
+    "actions": {
+      "launchGame": "ゲームを起動",
+      "launchGameWithoutMods": "起動（バニラ）"
+    },
+    "gameVersion": "ゲーム v{version}"
+  },
+  "modsTab": {
+    "emptyTitle": "表示できるMODがありません",
+    "emptyHint": "MODを追加するか、絞り込み条件を変更してください。",
+    "unmanagedNotice": {
+      "message": "未管理のModがあります",
+      "title": "未管理のMod",
+      "meaningTitle": "どういう意味ですか？",
+      "meaning": "ゲームフォルダーにありますが、BD2MMが管理していないModです。通常の同期では変更されません。",
+      "backupTitle": "先にバックアップ",
+      "backup": "削除する前に、残しておきたい未管理のModをバックアップすることをおすすめします。",
+      "insideTitle": "BD2MMフォルダー内",
+      "inside": "同期メニューから「同期して未管理のModを削除」を選択します。BD2MM内の未管理のModが削除されます。ステージング内の有効で正常なModは再インストールされ、管理対象になります。",
+      "outsideTitle": "BD2MMフォルダー外",
+      "outside": "この操作ではBD2MM外のModは削除されません。ゲームのModフォルダーから手動で削除してください。"
+    },
+    "title": "MOD",
+    "subtitle": "{totalModsCount} 個中 {enabledModsCount} 個のMODが有効",
+    "actions": {
+      "addMod": "MODを追加",
+      "installFromZip": "ZIPからインストール",
+      "installFromFolder": "フォルダからインストール",
+      "openModsFolder": "MODフォルダを開く",
+      "syncMods": "MODを同期",
+      "unsyncMods": "MODの同期を解除",
+      "syncModsAndRemoveUnmanaged": "同期して未管理のMODを削除",
+      "unsyncModsAndRemoveUnmanaged": "同期を解除して未管理のMODを削除",
+      "openGameFolder": "ゲームフォルダを開く",
+      "openGameModsFolder": "ゲームの Mod フォルダを開く"
+    },
+    "modLoader": {
+      "status": {
+        "installed": "BrownDustX v{version}",
+        "installedButOutdated": "BrownDustX v{version}（古いバージョン）",
+        "gameNotFound": "ゲームディレクトリが設定されていません",
+        "notInstalled": "BrownDustXがインストールされていません"
+      },
+      "navigation": "Modローダーへ移動"
+    },
+    "header": {
+      "searchPlaceholder": "MOD、キャラクター、作者を検索...",
+      "actions": {
+        "filters": "フィルター"
+      },
+      "advancedFilters": {
+        "title": "詳細フィルター",
+        "actions": {
+          "onlyEnabledMods": "有効なMODのみ表示",
+          "onlyDisabledMods": "無効なMODのみ表示",
+          "onlyConflictsMods": "競合するMODのみ表示",
+          "onlyErrorsMods": "エラーのあるMODのみ表示",
+          "hideErrorsMods": "エラーMODを非表示"
+        }
+      }
+    },
+    "modlist": {
+      "header": {
+        "modName": "MOD名",
+        "modType": "MODタイプ",
+        "character": "キャラクター",
+        "author": "作者"
+      },
+      "contextMenu": {
+        "refreshMods": "MODを更新",
+        "selectMods": "MODを選択",
+        "selectAllMods": "すべてのMODを選択",
+        "selectEnabledMods": "有効なMODを選択",
+        "selectDisabledMods": "無効なMODを選択",
+        "deselectMods": "選択を解除",
+        "enableMod": "MODを有効化",
+        "enableSelectedMods": "選択したMODを有効化",
+        "disableMod": "MODを無効化",
+        "disableSelectedMods": "選択したMODを無効化",
+        "changeModAuthor": "MODの作者を変更",
+        "changeSelectedModsAuthor": "選択したMODの作者を変更",
+        "renameMod": "MODの名前を変更",
+        "deleteMod": "MODを削除",
+        "deleteSelectedMods": "選択したMODを削除",
+        "openModFolder": "MODフォルダを開く",
+        "previewMod": "MODをプレビュー",
+        "previewModShortcut": "ダブルクリック",
+        "migrateModId": "コピーしてキャラクター ID を変更…"
+      },
+      "partBadge": "パート {index}/{total}"
+    },
+    "confirmations": {
+      "syncMods": {
+        "title": "MODを同期しますか？",
+        "titleWithConflicts": "競合があるMODを同期",
+        "message": "この操作はゲームフォルダ内のMODを上書きします。この操作は元に戻せません。",
+        "messageWithConflicts": "一部のMODが互いに競合しています。競合が解決されるまでゲームが起動しない場合があります。",
+        "actions": {
+          "sync": "同期",
+          "syncAnyway": "このまま同期",
+          "syncAndRemoveUnmanaged": "同期して管理対象外の Mod を削除"
         },
-        "messages": {
-            "bepinexMissing": "BrownDustXの実行にはBepInExが必要です。先にBepInExをインストールしてください。",
-            "configurationManagerMissing": "Configuration Managerがインストールされていません。ゲーム内でBrownDustXの設定を変更できません。",
-            "brownDustXMissing": "BrownDustXがインストールされていません。インストールなしにMODは読み込まれません。",
-            "noLogsYet": "まだログはありません。",
-            "dragAndDrop": "BepInExまたはBrownDustXのアーカイブをここにドラッグ＆ドロップしてインストールすることもできます",
-            "gameDirectoryNotSet": "ゲームディレクトリが設定されていません。BrownDustXをインストールするには設定で指定してください。"
+        "messageWithRemoveUnmanaged": "ゲームフォルダーの Mod を同期し、BD2MM 内の管理対象外の Mod を削除します。この操作は元に戻せません。"
+      },
+      "unsyncMods": {
+        "title": "MODの同期を解除しますか？",
+        "message": "この操作はゲームフォルダからすべてのMODを削除します。この操作は元に戻せません。",
+        "actions": {
+          "unsync": "同期を解除"
+        }
+      },
+      "deleteMod": {
+        "title": "MODを削除しますか？ | {count} 個の MOD を削除しますか？",
+        "message": "MOD「{modName}」を削除してもよろしいですか？この操作は元に戻せません。 | これら {count} 個のMODを削除してもよろしいですか？この操作は元に戻せません。",
+        "actions": {
+          "delete": "削除"
+        }
+      }
+    },
+    "notifications": {
+      "syncMods": {
+        "skippedUnmanaged": {
+          "title": "一部のMODがスキップされました",
+          "message": "管理対象外のMOD {count} 個は変更されませんでした。置き換えまたは削除するには「{action}」を選択してください。"
+        },
+        "completedWithErrors": {
+          "title": "同期が完了しましたが、エラーがあります",
+          "message": "{total} 個中 {synced} 個のMODを同期しました。同期の詳細を開くと、失敗したMODを確認できます。",
+          "details": "詳細を表示"
+        },
+        "success": {
+          "title": "MODを同期しました",
+          "message": "MODがゲームフォルダに正常に同期されました。",
+          "details": "詳細を表示"
+        },
+        "error": {
+          "title": "同期に失敗しました"
+        },
+        "noChanges": {
+          "title": "Mod を同期",
+          "message": "同期処理で変更はありませんでした。"
+        }
+      },
+      "unsyncMods": {
+        "skippedUnmanaged": {
+          "title": "一部のModがスキップされました",
+          "message": "管理対象外のMod {count}件は変更されませんでした。削除するには「{action}」を選択してください。",
+          "action": "同期解除して管理対象外のModを削除"
+        },
+        "completedWithErrors": {
+          "title": "同期解除がエラーありで完了しました",
+          "message": "{total}件中{synced}件のModを削除しました。失敗したModは同期の詳細で確認できます。",
+          "details": "詳細を表示"
+        },
+        "noChanges": {
+          "title": "Modの同期解除",
+          "message": "同期解除する管理対象のModはありません。"
+        },
+        "success": {
+          "title": "MODの同期を解除しました",
+          "message": "MODがゲームフォルダから正常に削除されました。"
+        },
+        "error": {
+          "title": "同期解除に失敗しました"
+        }
+      },
+      "renameMod": {
+        "success": {
+          "title": "MOD名を変更しました",
+          "message": "'{oldName}' の名前を '{newName}' に変更しました。"
+        },
+        "error": {
+          "title": "MOD名の変更に失敗しました"
+        }
+      },
+      "installMod": {
+        "success": {
+          "title": "MODをインストールしました",
+          "message": "MOD '{modName}' のインストールが完了しました。"
+        },
+        "error": {
+          "title": "「{modName}」をインストールできませんでした"
+        }
+      },
+      "deleteMod": {
+        "success": {
+          "title": "MODを削除しました | MODを削除しました",
+          "message": "MOD '{modName}' を削除しました。 | {count}件のMODを削除しました。"
+        },
+        "error": {
+          "title": "MODを削除できませんでした | 一部のMODを削除できませんでした",
+          "message": "「{modName}」を削除できませんでした：{error} | {totalCount}件中{deletedCount}件のMODを削除しました。",
+          "unexpectedMessage": "MODの削除中に予期しないエラーが発生しました。詳細はログを確認してください。",
+          "actions": {
+            "viewDetails": "詳細を表示"
+          }
+        }
+      },
+      "autoSync": {
+        "error": {
+          "title": "自動同期に失敗しました"
+        }
+      },
+      "previewMod": {
+        "error": {
+          "title": "MODをプレビューできません"
+        }
+      },
+      "openModFolder": {
+        "error": {
+          "notFound": {
+            "title": "Modフォルダが見つかりません",
+            "message": "'{modName}' のModフォルダが見つかりません。"
+          },
+          "notDirectory": {
+            "title": "Modパスがディレクトリではありません",
+            "message": "'{modName}' のModパスはディレクトリではありません。"
+          }
+        }
+      },
+      "openStagingModsFolder": {
+        "error": {
+          "notSet": {
+            "title": "ステージングディレクトリが未設定です",
+            "message": "ステージングディレクトリが設定されていません。"
+          },
+          "notFound": {
+            "title": "ステージングディレクトリが見つかりません",
+            "message": "ステージングディレクトリ '{stagingDir}' が見つかりません。設定を確認してください。"
+          }
+        }
+      },
+      "openGameFolder": {
+        "error": {
+          "notSet": {
+            "title": "ゲームディレクトリが未設定です",
+            "message": "ゲームディレクトリが設定されていません。設定を確認してください。"
+          },
+          "notFound": {
+            "title": "ゲームディレクトリが見つかりません",
+            "message": "ゲームディレクトリ '{gameDirectory}' が見つかりません。設定を確認してください。"
+          },
+          "notDirectory": {
+            "title": "ゲームパスがディレクトリではありません",
+            "message": "ゲームパス '{gameDirectory}' はディレクトリではありません。"
+          }
+        }
+      },
+      "openGameModsFolder": {
+        "error": {
+          "gameDirectoryNotSet": {
+            "title": "ゲームディレクトリが未設定です",
+            "message": "ゲームディレクトリが設定されていません。設定を確認してください。"
+          },
+          "notFound": {
+            "title": "ゲームModディレクトリが見つかりません",
+            "message": "ゲームModディレクトリ '{gameModsDirectory}' が見つかりません。"
+          },
+          "notDirectory": {
+            "title": "ゲームModパスがディレクトリではありません",
+            "message": "ゲームModパス '{gameModsDirectory}' はディレクトリではありません。"
+          }
+        }
+      },
+      "migrateModId": {
+        "success": {
+          "title": "ID 変更済みコピーを作成しました",
+          "message": "キャラクター ID {targetId} 用の「{modName}」を作成しました。元の Mod は変更されていません。"
+        },
+        "error": {
+          "title": "ID 変更済みコピーの作成に失敗しました"
+        }
+      }
+    },
+    "modals": {
+      "modsDeleteFailed": {
+        "title": "一部のMODを削除できませんでした",
+        "subtitle": "{count}件のMODを削除できませんでした。",
+        "actions": {
+          "retry": "再試行"
+        }
+      },
+      "sync": {
+        "titles": {
+          "syncing": "MODを同期中...",
+          "completed": "同期完了",
+          "failed": "同期失敗",
+          "idle": "MODを同期",
+          "removing": "MODを削除中...",
+          "removed": "MODを削除しました",
+          "failedToRemove": "MODの削除に失敗しました",
+          "idleToRemove": "MODを削除",
+          "waitingForAction": "操作を待機中"
         },
         "actions": {
-            "manage": "管理",
-            "installFromGithub": "GitHubからインストール",
-            "selectFile": "ファイルを選択",
-            "remove": "削除"
+          "close": "閉じる"
         },
-        "confirmations": {
-            "removeBepInEx": {
-                "title": "BepInExを削除しますか？",
-                "message": "BepInExを削除してもよろしいですか？この操作はゲームディレクトリからすべてのBepInExファイルを削除します。この操作は元に戻せません。",
-                "actions": {
-                    "confirm": "BepInEx を削除"
-                }
-            },
-            "removeBrownDustX": {
-                "title": "BrownDustXを削除しますか？",
-                "message": "BrownDustXを削除してもよろしいですか？この操作はゲームディレクトリからすべてのBrownDustXファイルとMODを削除します。この操作は元に戻せません。",
-                "actions": {
-                    "confirm": "BrownDustX を削除"
-                }
-            },
-            "removeTool": {
-                "developerMode": "GitHub 版を管理するには、「設定 → 詳細」でこのツールの開発者モードを無効にしてください。",
-                "title": "{name} を削除しますか？",
-                "message": "ツールの設定とファイルは保持されます。GitHub から再インストールできます。",
-                "failed": "{name} を削除できませんでした。起動中の場合は終了してから再試行してください。"
-            },
-            "removeDatingInteractions": {
-                "title": "デート機能プラグインを削除しますか？",
-                "message": "プラグインファイルのみを削除し、設定は保持します。続行しますか？",
-                "actions": {
-                    "confirm": "プラグインを削除"
-                }
-            },
-            "removeCostumeSkins": {
-                "title": "衣装スキンプラグインを削除しますか？",
-                "message": "プラグインファイルのみを削除し、設定は保持します。続行しますか？",
-                "actions": {
-                    "confirm": "プラグインを削除"
-                }
-            },
-            "removeConfigManager": {
-                "title": "Configuration Manager を削除しますか？",
-                "message": "Configuration Manager を削除してもよろしいですか？ゲームディレクトリ内のすべての Configuration Manager ファイルが削除されます。この操作は取り消せません。",
-                "actions": {
-                    "confirm": "Configuration Manager を削除"
-                }
-            }
+        "log": {
+          "title": "同期ログ",
+          "waitingToStart": "同期の開始を待機中...",
+          "mods": "個のMOD"
         },
-        "modals": {
-            "installFromGithub": {
-                "title": "GitHub からインストール",
-                "loading": "GitHub からリリースを読み込み中...",
-                "failedToLoadVersions": "バージョンの読み込みに失敗しました",
-                "bepinexTitle": "BepInEx をインストール",
-                "browndustxTitle": "BrownDustX をインストール",
-                "configManagerTitle": "Configuration Manager をインストール",
-                "badges": {
-                    "recommended": "推奨"
-                },
-                "options": {
-                    "enableOtherVersions": "リスクを理解した上で、他のバージョンをインストールする"
-                },
-                "enableOtherVersionsWarning": "他のバージョンは BrownDustX との互換性に問題が生じる場合があります。問題が発生した場合は、報告前に推奨バージョンに戻してください。",
-                "actions": {
-                    "install": "インストール",
-                    "retry": "再試行",
-                    "openReleasesPage": "GitHub Releases を開く"
-                }
-            }
-        },
-        "errors": {
-            "directoryChanged": "ゲームフォルダーが変更されたため、以前の変更は保存されませんでした。",
-            "rollbackIncomplete": "一部のファイルを復元できませんでした。バックアップ先とエラーの詳細は {details} です。",
-            "versionMismatch": "ファイルのバージョンがインストール記録または選択したバージョンと一致しないため、操作を中止しました。",
-            "missingManifest": "インストール記録が見つからないため、アンインストールを中止しました。",
-            "gamePathNotSet": "ゲームパスが設定されていません。",
-            "bepinexNotInstalled": "BepInEx がインストールされていません。先に BepInEx をインストールしてください。",
-            "invalidArchive": "無効なアーカイブファイルです。",
-            "alreadyInstalled": "すでにインストールされています。",
-            "archiveNotFound": "アーカイブが見つかりません：{error}",
-            "extractionFailed": "展開に失敗しました：{error}",
-            "downloadFailed": "ダウンロードに失敗しました：{error}",
-            "unknown": "不明なエラーが発生しました：{error}。"
-        },
-        "logs": {
-            "versionInstalled": "{scope} のバージョン {version} がインストールされています。",
-            "notInstalled": "{scope} はインストールされていません。",
-            "fetchError": "{scope} の状態取得中にエラーが発生しました：{error}。",
-            "installingFromArchive": "アーカイブから {scope} のインストールを開始します：{path}",
-            "installingFromUrl": "URL から {scope} のインストールを開始します：{url}",
-            "installedSuccess": "{scope} のインストールが完了しました。",
-            "installError": "{scope} のインストール中にエラーが発生しました：{error}",
-            "gameDirectorySet": "ゲームディレクトリを {path} に設定しました。インストール状況を再確認しています...",
-            "gameDirectoryUnset": "ゲームディレクトリが設定されていません。インストールを管理するにはゲームディレクトリを設定してください。",
-            "unsupportedFile": "サポートされていないファイル形式がドロップされました：{path}",
-            "unknownArchiveType": "アーカイブの種類を判別できませんでした：{path}。ファイル名に「BepInEx」「BrownDustX」「ConfigManager」のいずれかを含めてリネームしてください。",
-            "uninstalling": "{scope} をアンインストール中...",
-            "uninstalledSuccess": "{scope} のアンインストールが完了しました。",
-            "uninstallError": "{scope} のアンインストール中にエラーが発生しました: {error}"
-        },
-        "fileDialog": {
-            "archiveFilter": "アーカイブファイル",
-            "modPreviewFilter": "実行ファイルまたはアーカイブ",
-            "bepinexTitle": "BepInEx アーカイブファイルを選択",
-            "browndustxTitle": "BrownDustX アーカイブファイルを選択",
-            "configManagerTitle": "Configuration Manager アーカイブファイルを選択",
-            "modPreviewTitle": "BD2ModPreview 実行ファイルまたはアーカイブを選択"
-        },
-        "canRemoveReasons": {
-            "VersionMismatch": "BD2ModManager 以外でインストールされています",
-            "PluginsInstalled": "先に他のプラグインを削除してください",
-            "NotInstalled": "インストールされていません。"
+        "status": {
+          "synced": "同期済み",
+          "upToDate": "最新",
+          "removed": "削除済み",
+          "failed": "失敗"
         }
+      },
+      "changeModAuthor": {
+        "title": "MODの作者を変更",
+        "description": "MOD「{modName}」の新しい作者名を入力してください。",
+        "descriptionMultiple": "選択したMODの新しい作者名を入力してください。",
+        "placeholder": "新しい作者名を入力",
+        "labels": {
+          "modName": "MOD名",
+          "newAuthor": "新しい作者名"
+        }
+      },
+      "changeModName": {
+        "title": "MODの名前を変更",
+        "description": "MOD「{modName}」の新しい名前を入力してください。",
+        "labels": {
+          "modName": "MOD名"
+        }
+      },
+      "conflicts": {
+        "title": "競合しているMOD",
+        "subtitle": "{count}人のキャラクターに複数の有効なMODがあります。",
+        "searchPlaceholder": "キャラクターを検索...",
+        "noResults": "キャラクターが見つかりません。",
+        "empty": "競合している有効なMODはありません。",
+        "sceneLabel": "シーン {id}",
+        "hint": "クリックでそのMODだけを残します。複数残すにはチェックボックスかCtrl+クリックを使用します。",
+        "apply": "変更を適用 | {count}件の変更を適用 | {count}件の変更を適用",
+        "applyAndSync": "適用して同期"
+      },
+      "migrateModId": {
+        "title": "Mod をコピーしてキャラクター ID を変更",
+        "description": "「{modName}」のコピーを作成します。元の Mod とファイルは変更されません。",
+        "resourceType": "リソースの種類",
+        "sourceId": "元の ID",
+        "targetId": "変更先 ID",
+        "targetIdPlaceholder": "6 桁のキャラクター ID を入力",
+        "copyNote": "コピーは同じカテゴリに作成されます。テクスチャのファイル名は変更せず、atlas に記載された名前で読み込みます。",
+        "invalidTargetId": "元の ID と異なる 6 桁の数字を入力してください。",
+        "createCopy": "コピーを作成"
+      }
+    }
+  },
+  "charactersTab": {
+    "title": "キャラクター",
+    "subtitle": "{totalModsCount} 個中 {enabledModsCount} 個のMODが有効",
+    "charactersNotFound": "キャラクターが見つかりません。",
+    "filters": {
+      "show": "フィルターを表示",
+      "hide": "フィルターを非表示",
+      "noActiveFilters": "適用中のフィルターはありません",
+      "removeFilter": "フィルターを解除: {filter}",
+      "clearAll": "すべて解除",
+      "noResults": "この条件に一致するキャラクターはいません。",
+      "clear": "フィルターを解除",
+      "activeSearch": "検索: {query}",
+      "clearWithCount": "フィルターを解除 ({count})",
+      "title": "フィルター",
+      "searchPlaceholder": "キャラクターを検索...",
+      "sortBy": {
+        "title": "並び替え",
+        "options": {
+          "nameAsc": "名前（A-Z）",
+          "nameDesc": "名前（Z-A）",
+          "releaseAsc": "リリース日（新しい順）",
+          "releaseDesc": "リリース日（古い順）",
+          "modsAsc": "MOD数（少ない順）",
+          "modsDesc": "MOD数（多い順）"
+        }
+      },
+      "modStatus": {
+        "title": "MODの状態",
+        "hasCutscene": "カットシーンMODあり",
+        "hasStanding": "立ち絵MODあり",
+        "hasDating": "デートMODあり",
+        "options": {
+          "any": "すべて",
+          "enabled": "有効",
+          "disabled": "無効"
+        }
+      },
+      "extraFilters": {
+        "title": "追加フィルター",
+        "hideMenCharacters": "男性キャラクターを非表示",
+        "hideWomenCharacters": "女性キャラクターを非表示",
+        "onlyCharactersWithMods": "MODがあるキャラクターのみ表示",
+        "onlyCharactersWithoutMods": "MODがないキャラクターのみ表示",
+        "onlyUnselectedMultiModSlots": "複数候補の未選択スロットがあるキャラのみ",
+        "onlyCollabCharacters": "コラボキャラクターのみ表示"
+      },
+      "releasePeriod": {
+        "title": "リリース期間",
+        "options": {
+          "all": "すべての期間",
+          "lastWeek": "直近1週間",
+          "lastTwoWeeks": "直近2週間",
+          "lastMonth": "直近1ヶ月",
+          "lastThreeMonths": "直近3ヶ月",
+          "lastSixMonths": "直近6ヶ月",
+          "lastYear": "直近1年"
+        }
+      }
     },
-    "settingsTab": {
-        "general": {
-            "label": "一般",
-            "notifications": {
-                "stagingDirectoryUpdated": {
-                    "title": "MOD保管フォルダーを更新しました",
-                    "message": "MOD保管フォルダーを{path}に更新しました。"
-                },
-                "invalidGameDirectory": {
-                    "title": "ゲームフォルダーが無効です",
-                    "message": "選択したゲームフォルダー{path}は無効です。"
-                },
-                "gameDirectoryUpdated": {
-                    "title": "ゲームフォルダーを更新しました",
-                    "message": "ゲームフォルダーを{path}に更新しました。"
-                },
-                "invalidStagingDirectory": {
-                    "title": "無効なステージングフォルダー",
-                    "message": "BrownDustX/mods とは別のフォルダーを選択してください。互いに内包するフォルダーは使用できません。"
-                }
-            },
-            "sections": {
-                "application": {
-                    "title": "アプリケーション",
-                    "theme": {
-                        "label": "テーマ",
-                        "placeholder": "テーマを選択",
-                        "unknownAuthor": "不明",
-                        "actions": {
-                            "new": "新規",
-                            "create": "テーマを作成",
-                            "edit": "「{name}」を編集",
-                            "delete": "「{name}」を削除",
-                            "openFolder": "テーマフォルダーを開く"
-                        },
-                        "deleteConfirmation": {
-                            "title": "テーマを削除",
-                            "message": "「{themeName}」を削除しますか？ファイルが削除され、元に戻せません。"
-                        },
-                        "editor": {
-                            "createTitle": "テーマを作成",
-                            "editTitle": "テーマを編集",
-                            "name": "名前",
-                            "namePlaceholder": "マイテーマ",
-                            "author": "作者（任意）",
-                            "authorPlaceholder": "あなたの名前",
-                            "reset": "リセット",
-                            "background": "背景",
-                            "groups": {
-                                "surfaces": "サーフェス",
-                                "texts": "テキスト",
-                                "borders": "境界線",
-                                "states": "状態",
-                                "accent": "アクセント",
-                                "mods": "MODの種類",
-                                "statuses": "ステータス",
-                                "changelogs": "更新履歴"
-                            },
-                            "errors": {
-                                "empty": "名前を入力してください。",
-                                "invalidChar": "名前に「{char}」は使用できません。",
-                                "controlChar": "名前に制御文字は使用できません。",
-                                "reserved": "「{name}」はWindowsで予約されています。",
-                                "trailing": "名前の末尾にドットやスペースは使用できません。",
-                                "tooLong": "200文字以内で入力してください。",
-                                "taken": "同じ名前のテーマがすでに存在します。"
-                            }
-                        },
-                        "notifications": {
-                            "created": "テーマ「{name}」を作成しました",
-                            "updated": "テーマ「{name}」を更新しました",
-                            "deleted": "テーマ「{name}」を削除しました",
-                            "createFailed": "テーマを作成できませんでした",
-                            "updateFailed": "テーマを更新できませんでした",
-                            "deleteFailed": "テーマを削除できませんでした"
-                        }
-                    },
-                    "language": {
-                        "label": "言語",
-                        "placeholder": "言語を選択"
-                    },
-                    "forceEnglishNames": {
-                        "label": "キャラクター名を英語表示にする",
-                        "description": "選択している言語に関わらず、キャラクター名を常に英語で表示します。"
-                    }
-                },
-                "directories": {
-                    "title": "ディレクトリ",
-                    "gameDirectory": {
-                        "label": "ゲームディレクトリ",
-                        "placeholder": "ゲームディレクトリを選択"
-                    },
-                    "modsDirectory": {
-                        "label": "MODステージングディレクトリ",
-                        "placeholder": "同期前にMODを保存するディレクトリを選択"
-                    },
-                    "assetLibraryDirectory": {
-                        "label": "アートアセットライブラリ",
-                        "description": "デート設定、音声、プレビュー素材を必要に応じてリポジトリから保存します。"
-                    }
-                },
-                "modManagement": {
-                    "title": "MOD管理",
-                    "searchRecursively": {
-                        "label": "MODを再帰的に検索",
-                        "description": "MODステージングディレクトリのサブフォルダ内のMODも検索します。"
-                    },
-                    "autoSyncMods": {
-                        "label": "MODを自動同期",
-                        "description": "MODを有効・無効にした際にゲームフォルダへ自動的に同期します。",
-                        "delay": {
-                            "label": "自動同期の待機時間",
-                            "description": "Mod を自動同期するまでの待機時間。"
-                        }
-                    },
-                    "syncMethod": {
-                        "label": "同期方式",
-                        "description": "MODをゲームフォルダにインストールする方式。",
-                        "options": {
-                            "copy": "コピー",
-                            "symlink": "シンボリックリンク（管理者権限が必要）"
-                        }
-                    }
-                }
-            }
+    "actions": {
+      "smartEnableAll": "スマート一括有効化",
+      "addMod": "MODを追加",
+      "installFromZip": "ZIPからインストール",
+      "installFromFolder": "フォルダからインストール"
+    },
+    "notifications": {
+      "smartEnable": {
+        "title": "スマート一括有効化",
+        "errorTitle": "スマート一括有効化に失敗しました",
+        "enabled": "{enabled} 件の MOD を有効化しました。",
+        "enabledWithAutoPicked": "{enabled} 件の MOD を有効化しました（うち {autoPicked} 件は複数候補スロットの先頭を自動選択、必要に応じて手動で変更できます）。",
+        "nothingToEnable": "現在の一覧で有効化可能なスロットはすべて有効です。"
+      }
+    },
+    "tags": {
+      "new": "新キャラ",
+      "collab": "コラボ",
+      "modsCount": "{count} 個のMod | {count} 個のMod"
+    },
+    "modTypes": {
+      "cutscene": "カットシーン",
+      "standing": "立ち絵",
+      "dating": "デート",
+      "states": {
+        "enabled": "有効",
+        "disabled": "無効"
+      }
+    },
+    "characterModal": {
+      "enabledMods": "有効なMOD",
+      "totalMods": "MOD合計",
+      "noModsFound": {
+        "title": "MODが見つかりません",
+        "description": "MODタブからこのキャラクターのMODをインストールしてください。"
+      },
+      "discoverModsDescription": "このキャラクターで利用可能なすべてのModを探索できます。注：最新のModが含まれていない場合があります。最終更新：{latestUpdate}",
+      "modsTab": "自分のMod",
+      "discoverModsTab": "Modを探す",
+      "paidMod": "有料",
+      "freeMod": "無料",
+      "noIndexModsFound": {
+        "title": "Modが見つかりません",
+        "description": "このキャラクターのインデックスに利用可能なModはありません。"
+      },
+      "compareAll": "すべて比較",
+      "previewMod": "MODをプレビュー",
+      "deleteFromLibrary": "MODライブラリから元ファイルを削除",
+      "manageSkins": "スキン割り当てを管理",
+      "partsCount": "{count} パート",
+      "partialEnabled": "一部有効",
+      "expandParts": "パートを表示",
+      "collapseParts": "パートを隠す"
+    }
+  },
+  "profilesTab": {
+    "title": "プロファイル",
+    "subtitle": "MODプロファイルを管理して、異なるMOD構成を簡単に切り替えましょう。",
+    "defaultProfile": "デフォルトプロファイル",
+    "emptyDescription": "説明はありません。",
+    "activeProfile": "使用中のプロファイル",
+    "enabledMods": "{count} 個の有効なMod | {count} 個の有効なMod",
+    "noModsEnabled": "有効なMODはありません。",
+    "noProfileSelected": "プロファイルが選択されていません。詳細を確認するにはプロファイルを選択してください。",
+    "actions": {
+      "cleanMissingMods": "不在Modを削除",
+      "createProfile": "プロファイルを作成",
+      "editProfile": "プロファイルを編集",
+      "deleteProfile": "プロファイルを削除",
+      "setAsCurrent": "現在のプロファイルに設定",
+      "refreshProfiles": "プロフィールを更新"
+    },
+    "notifications": {
+      "cleanMissingMods": {
+        "success": {
+          "title": "プロフィールを整理しました",
+          "message": "「{profileName}」に存在しない Mod はありません。 | 「{profileName}」から存在しない Mod を {count} 件削除しました。 | 「{profileName}」から存在しない Mod を {count} 件削除しました。"
         },
-        "interface": {
-            "label": "インターフェース",
-            "sections": {
-                "columns": {
-                    "title": "MODリストの列",
-                    "visibleColumns": {
-                        "label": "表示する列",
-                        "description": "MODリストに表示する列を選択します。",
-                        "options": {
-                            "modName": "MOD名",
-                            "character": "キャラクター",
-                            "modType": "MODタイプ",
-                            "author": "作者"
-                        }
-                    }
-                },
-                "modNameColumn": {
-                    "label": "MOD名の列",
-                    "description": "サブフォルダの有無でMOD名の表示を切り替えます。",
-                    "options": {
-                        "short": "MOD名",
-                        "full": "MOD名（サブフォルダあり）"
-                    }
-                },
-                "characterColumn": {
-                    "label": "キャラクターの列",
-                    "description": "キャラクターのアイコン、名前、またはその両方を表示します。",
-                    "options": {
-                        "full": "アイコンと名前",
-                        "iconOnly": "アイコンのみ",
-                        "nameOnly": "名前のみ"
-                    }
-                },
-                "modTypeColumn": {
-                    "label": "MODタイプの列",
-                    "description": "MODタイプのアイコン、ラベル、またはその両方を表示します。",
-                    "options": {
-                        "full": "ラベルとアイコン",
-                        "iconOnly": "アイコンのみ",
-                        "labelOnly": "ラベルのみ"
-                    },
-                    "enableColors": {
-                        "label": "MODタイプのカラー表示を有効化",
-                        "description": "MODタイプごとに色を適用します（立ち絵、カットシーン、デートなど）。"
-                    }
-                }
-            }
-        },
-        "updates": {
-            "label": "アップデート",
-            "automaticComponents": {
-                "title": "コンポーネントの自動更新",
-                "description": "インストール済みのコンポーネントだけを自動で確認し、更新します。",
-                "updateFailed": "更新の確認またはインストールができませんでした。詳しくはログを確認してください。"
-            },
-            "sections": {
-                "updates": {
-                    "title": "アプリケーションのアップデート",
-                    "autoCheckForUpdates": {
-                        "label": "起動時に自動で更新を確認",
-                        "description": "起動時にアプリケーションの更新を自動で確認します。"
-                    },
-                    "autoUpdateModPreview": {
-                        "label": "MODプレビューを自動更新",
-                        "description": "起動時にBD2ModPreviewの更新を自動で確認し、新バージョンがあれば更新します。"
-                    },
-                    "updateChannel": {
-                        "label": "更新チャンネル",
-                        "placeholder": "更新チャンネルを選択",
-                        "options": {
-                            "stable": {
-                                "label": "安定版",
-                                "description": "安定版のみを受け取ります。"
-                            },
-                            "beta": {
-                                "label": "ベータ版",
-                                "description": "ベータ版で新機能をいち早く試せます。不具合が含まれたり、一部の機能が動作しなくなったりする場合があります。"
-                            }
-                        }
-                    },
-                    "status": {
-                        "updateAvailable": "アップデート v{version} が利用可能です。"
-                    },
-                    "actions": {
-                        "checkForUpdates": "更新を確認",
-                        "checkingForUpdates": "更新を確認中...",
-                        "update": "更新"
-                    }
-                }
-            },
-            "version": "v{version}",
-            "unknown": "不明",
-            "downloadAndInstall": "ダウンロードしてインストール",
-            "status": {
-                "upToDate": "最新です",
-                "checking": "更新を確認中…",
-                "downloading": "ダウンロード中…",
-                "downloadProgress": "ダウンロード中 {percent}%",
-                "installing": "インストール中…"
-            },
-            "gameUpdater": {
-                "title": "ゲームクライアントとリソース更新",
-                "description": "公式フルパッケージで自動バックアップ付き更新を行い、Unity アセットバンドルを共有キャッシュへ事前ダウンロードします。",
-                "updateBadge": "更新あり",
-                "gameRunningWarning": "クライアント更新やリソースダウンロードの前に、ブラウンダスト2とランチャーを終了してください。",
-                "cancelling": "キャンセル中...",
-                "channels": {
-                    "pc": "スタンドアロン PC 版 (10000002)",
-                    "pc2": "スタンドアロン PC 版 (10000003)",
-                    "gpg": "Google Play 版 (10000001)"
-                },
-                "voices": {
-                    "auto": "自動（ゲーム設定に従う）",
-                    "jp": "日本語ボイス (jp)",
-                    "kr": "韓国語ボイス (kr)",
-                    "all": "全音声（日本語 + 韓国語）"
-                },
-                "options": {
-                    "channel": "チャネル",
-                    "voice": "音声言語",
-                    "jobs": "同時ダウンロード数"
-                },
-                "client": {
-                    "title": "BrownDust II クライアント",
-                    "notChecked": "更新を確認してインストール済みビルドをチェックします。",
-                    "upToDate": "最新です (ビルド {build})",
-                    "updateAvailable": "公式ビルド {build} が利用可能です ({size})",
-                    "downloadingDetail": "パッケージをダウンロード中: {downloaded} / {total} ({speed})",
-                    "verifying": "パッケージアーカイブとローカルファイルを検証中...",
-                    "applying": "元のファイルをバックアップして更新を適用中...",
-                    "updateAction": "クライアントを更新",
-                    "backupLocation": "バックアップ先: {path}"
-                },
-                "resources": {
-                    "title": "ゲーム内リソース事前ダウンロード",
-                    "notChecked": "更新を確認して不足している Unity バンドルを調べます。",
-                    "upToDate": "全 {cached}/{total} バンドルがキャッシュ済みです",
-                    "missingSummary": "不足 {missing}/{total} バンドル ({size})",
-                    "needsGameRefresh": "ゲームを起動してダウンロード確認画面でカタログを更新し、終了後に再確認してください。",
-                    "downloadingDetail": "{completed}/{total} バンドルをダウンロード中 · {downloaded} / {totalSize} ({speed})",
-                    "verifying": "キャッシュ済みバンドルを検証中 (MD5)...",
-                    "downloadAction": "リソースを取得",
-                    "verifyAction": "キャッシュを検証",
-                    "pick": "キャッシュ先を選択",
-                    "resetPath": "既定に戻す",
-                    "defaultPath": "既定の場所：{path}",
-                    "move": "共有キャッシュを移動しますか？\n{path}\nゲームはドライブ直下のジャンクションを使用します。別ドライブへの移動時はバックアップを残します。完了までゲームを起動せず、管理ツールを閉じないでください。",
-                    "moving": "設定中です。管理ツールを閉じないでください。",
-                    "backup": "旧キャッシュのバックアップ：{path}",
-                    "invalid": "ゲームとキャッシュの場所を確認し、有効なローカルフォルダーを選択してください。",
-                    "busy": "ゲームとランチャーを閉じ、更新の完了をお待ちください。",
-                    "occupied": "移動先にファイルがあります。空のフォルダーを選択してください。",
-                    "io": "移動失敗。権限、空き容量、ジャンクションの対応状況をご確認ください。",
-                    "rollback": "復元失敗。起動前にキャッシュとバックアップをご確認ください。",
-                    "cacheDir": "共有キャッシュ: {path}"
-                },
-                "notifications": {
-                    "clientUpdatedTitle": "ゲームクライアントを更新しました",
-                    "clientUpdatedMessage": "v{version} ({build}) に更新しました。",
-                    "resourcesUpdatedTitle": "ゲームリソースを検証しました",
-                    "resourcesUpdatedMessage": "全 {total} バンドルが共有キャッシュに準備されました。"
-                },
-                "errors": {
-                    "missingRegistry": "{channel}（{ssn}）チャネルの BrownDust II ランチャーのレジストリ項目が見つかりません。公式ランチャーを一度起動するか、インストール済みのチャネルに切り替えてください。",
-                    "missingDirectory": "{channel}（{ssn}）チャネルのインストールフォルダが存在しません：{path}。公式ランチャーを起動してパスを修復するか、インストール済みのチャネルに切り替えてください。",
-                    "incompleteInstallation": "インストールが不完全です（{path} に {file} が見つかりません）。",
-                    "channelMismatch": "選択したチャネルがレジストリのインストール先と一致しません：{path}。チャネルを切り替えてみてください。",
-                    "serviceMismatch": "launcher.settings のチャネル設定が一致しません（想定: {expected} / 実際: {actual}）。",
-                    "packageMismatch": "{path} 内のバージョンパッケージが一致しません（想定: {expected} のみ）。",
-                    "closeGameFirst": "先にゲームと公式ランチャーを終了してください：{processes}"
-                }
-            }
-        },
-        "advanced": {
-            "label": "詳細設定",
-            "sections": {
-                "debugMode": {
-                    "title": "デバッグモード",
-                    "enable": {
-                        "label": "デバッグモードを有効にする",
-                        "description": "指定したプラグインで開発者モードを有効にし、exe ではなくローカルのソースリポジトリから起動できるようにします。無効にすると通常の exe 起動に戻ります。"
-                    },
-                    "pluginToggleLabel": "{plugin} 開発者モード",
-                    "plugins": {
-                        "modPreview": {
-                            "description": "BD2ModPreview.exe の代わりに Tauri 開発モードでソースから起動します。",
-                            "repoHint": "package.json と src-tauri/tauri.conf.json を含む BD2ModPreview リポジトリのルートを選択してください。"
-                        },
-                        "modder": {
-                            "description": "BDModder.exe の代わりに Electron ソースから起動します。",
-                            "repoHint": "package.json と scripts/launch.cjs を含む BD Modder リポジトリのルートを選択してください。"
-                        }
-                    },
-                    "repoPath": {
-                        "label": "リポジトリパス",
-                        "placeholder": "ローカルのソースリポジトリを選択",
-                        "clear": "パスをクリア"
-                    },
-                    "status": {
-                        "missingRepo": "開発者モードが有効です。対応するリポジトリパスを設定してください。",
-                        "invalidRepo": "現在のパスは有効な {plugin} リポジトリではありません。",
-                        "ready": "リポジトリパスは有効です。開発者モード（非 exe）で起動します。"
-                    },
-                    "notifications": {
-                        "invalidRepo": {
-                            "title": "無効なリポジトリパス",
-                            "message": "選択したフォルダは有効な {plugin} リポジトリではありません：{path}"
-                        },
-                        "repoUpdated": {
-                            "title": "リポジトリパスを更新しました",
-                            "message": "{plugin} の開発者リポジトリを設定しました：{path}"
-                        }
-                    }
-                }
-            }
+        "error": {
+          "title": "プロフィールの整理に失敗しました"
         }
+      },
+      "createProfile": {
+        "success": {
+          "title": "プロファイルを作成しました",
+          "message": "プロファイル「{profileName}」が正常に作成されました。"
+        },
+        "error": {
+          "title": "プロファイルの作成に失敗しました",
+          "message": "プロファイル「{profileName}」の作成中にエラーが発生しました。"
+        }
+      },
+      "updateProfile": {
+        "success": {
+          "title": "プロファイルを更新しました",
+          "message": "プロファイル「{profileName}」が正常に更新されました。"
+        },
+        "error": {
+          "title": "プロファイルの更新に失敗しました",
+          "message": "プロファイル「{profileName}」の更新中にエラーが発生しました。"
+        }
+      },
+      "deleteProfile": {
+        "success": {
+          "title": "プロファイルを削除しました",
+          "message": "プロファイル「{profileName}」が正常に削除されました。"
+        },
+        "error": {
+          "title": "プロファイルの削除に失敗しました",
+          "message": "プロファイル「{profileName}」の削除中にエラーが発生しました。"
+        }
+      },
+      "switchProfile": {
+        "error": {
+          "title": "プロファイルの切り替えに失敗しました",
+          "message": "プロファイル「{profileName}」への切り替え中にエラーが発生しました。"
+        }
+      }
+    },
+    "confirmations": {
+      "deleteProfile": {
+        "title": "プロファイルを削除しますか？",
+        "message": "プロファイル「{profileName}」を削除してもよろしいですか？この操作は元に戻せません。",
+        "actions": {
+          "deleteProfile": "プロファイルを削除"
+        }
+      }
+    },
+    "modals": {
+      "createProfile": {
+        "title": "新しいプロファイルを作成",
+        "description": "新しいプロファイルの名前と任意の説明を入力してください。",
+        "nameField": {
+          "label": "プロファイル名",
+          "placeholder": "プロファイル名を入力"
+        },
+        "descriptionField": {
+          "label": "プロファイルの説明（任意）",
+          "placeholder": "プロファイルの説明を入力"
+        },
+        "templateField": {
+          "label": "テンプレートプロファイル（任意）",
+          "placeholder": "テンプレートプロファイルを選択"
+        },
+        "actions": {
+          "createProfile": "プロファイルを作成"
+        }
+      },
+      "editProfile": {
+        "title": "プロファイルを編集",
+        "nameField": {
+          "label": "プロファイル名",
+          "placeholder": "プロファイル名を入力"
+        },
+        "descriptionField": {
+          "label": "プロファイルの説明（任意）",
+          "placeholder": "プロファイルの説明を入力"
+        },
+        "actions": {
+          "saveChanges": "変更を保存"
+        },
+        "description": "プロフィールの名前と説明を編集します。"
+      }
+    }
+  },
+  "modLoaderTab": {
+    "pageUpdate": {
+      "checking": "更新を確認中…",
+      "updated": "更新しました。設定を開き直すと反映されます。",
+      "current": "最新です。",
+      "unavailable": "更新を取得または検証できません。現在のバージョンを使用します。",
+      "page": "ページ · {result}",
+      "mappings": "スキン対応表 · {result}",
+      "missing": "更新パッケージが見つかりません。現在のバージョンを使用します。",
+      "network": "通信に失敗しました。後でもう一度お試しください。",
+      "unsigned": "署名がないため更新しませんでした。",
+      "invalid": "署名が無効なため更新しませんでした。"
+    },
+    "setup": {
+      "title": "初回セットアップ · 2/2",
+      "description": "BepInEx を先にインストールし、次に BrownDustX と Configuration Manager をインストールしてください。「ツール」で必須の BD2ModPreview をダウンロードしてください。デートとスキンのプラグインは任意です。",
+      "progress": "必須コンポーネント 4 件中 {count} 件をインストール済み",
+      "back": "ゲームフォルダーに戻る",
+      "finish": "セットアップを完了"
+    },
+    "title": "Modローダー",
+    "subtitle": "BepInEx、BrownDustX、Configuration Managerをインストール・管理します。",
+    "status": {
+      "unavailable": "状態の取得に失敗",
+      "installed": "インストール済み",
+      "installedButOutdated": "インストール済み（古いバージョン）",
+      "waitingForGameExit": "ゲームの終了待ち",
+      "newPluginBuild": "新しいビルドあり",
+      "pluginVersionAvailable": "v{version} に更新可能",
+      "notInstalled": "未インストール",
+      "bepinexMissing": "BepInExがありません。"
+    },
+    "labels": {
+      "costumeSkins": "衣装スキン置換",
+      "bundledVersion": "同梱 v{version}",
+      "gameDirectory": "ゲームディレクトリ：",
+      "frameworkAndPlugins": "ゲームフレームワーク",
+      "pluginManager": "プラグイン管理",
+      "tools": "ツール",
+      "logs": "ログ"
+    },
+    "descriptions": {
+      "modder": "Spine のテクスチャやパーツを編集します。Mod Preview から現在の素材を開けます。",
+      "modPreview": "MOD のプレビューと公式リソースの閲覧に必要です。",
+      "datingInteractions": "ゲーム内の公式デート項目を管理できます。",
+      "costumeSkins": "設定した対応関係に沿ってゲーム内の衣装の外観を置き換えます。",
+      "bepinex": "BepInExはMODフレームワークです。BrownDustXの動作に必要です。",
+      "browndustx": "BrownDustXはBepInExのプラグインで、様々な利便性向上機能を提供し、ブラウンダスト IIでMODを使用できるようにします。",
+      "configurationManager": "Configuration ManagerはBepInExのプラグインで、ゲーム内でBrownDustXの設定を変更できます。"
+    },
+    "messages": {
+      "bepinexMissing": "BrownDustXの実行にはBepInExが必要です。先にBepInExをインストールしてください。",
+      "configurationManagerMissing": "Configuration Managerがインストールされていません。ゲーム内でBrownDustXの設定を変更できません。",
+      "brownDustXMissing": "BrownDustXがインストールされていません。インストールなしにMODは読み込まれません。",
+      "noLogsYet": "まだログはありません。",
+      "dragAndDrop": "BepInExまたはBrownDustXのアーカイブをここにドラッグ＆ドロップしてインストールすることもできます",
+      "gameDirectoryNotSet": "ゲームディレクトリが設定されていません。BrownDustXをインストールするには設定で指定してください。"
+    },
+    "actions": {
+      "manage": "管理",
+      "installFromGithub": "GitHubからインストール",
+      "selectFile": "ファイルを選択",
+      "remove": "削除"
+    },
+    "confirmations": {
+      "removeBepInEx": {
+        "title": "BepInExを削除しますか？",
+        "message": "BepInExを削除してもよろしいですか？この操作はゲームディレクトリからすべてのBepInExファイルを削除します。この操作は元に戻せません。",
+        "actions": {
+          "confirm": "BepInEx を削除"
+        }
+      },
+      "removeBrownDustX": {
+        "title": "BrownDustXを削除しますか？",
+        "message": "BrownDustXを削除してもよろしいですか？この操作はゲームディレクトリからすべてのBrownDustXファイルとMODを削除します。この操作は元に戻せません。",
+        "actions": {
+          "confirm": "BrownDustX を削除"
+        }
+      },
+      "removeTool": {
+        "developerMode": "GitHub 版を管理するには、「設定 → 詳細」でこのツールの開発者モードを無効にしてください。",
+        "title": "{name} を削除しますか？",
+        "message": "ツールの設定とファイルは保持されます。GitHub から再インストールできます。",
+        "failed": "{name} を削除できませんでした。起動中の場合は終了してから再試行してください。"
+      },
+      "removeDatingInteractions": {
+        "title": "デート機能プラグインを削除しますか？",
+        "message": "プラグインファイルのみを削除し、設定は保持します。続行しますか？",
+        "actions": {
+          "confirm": "プラグインを削除"
+        }
+      },
+      "removeCostumeSkins": {
+        "title": "衣装スキンプラグインを削除しますか？",
+        "message": "プラグインファイルのみを削除し、設定は保持します。続行しますか？",
+        "actions": {
+          "confirm": "プラグインを削除"
+        }
+      },
+      "removeConfigManager": {
+        "title": "Configuration Manager を削除しますか？",
+        "message": "Configuration Manager を削除してもよろしいですか？ゲームディレクトリ内のすべての Configuration Manager ファイルが削除されます。この操作は取り消せません。",
+        "actions": {
+          "confirm": "Configuration Manager を削除"
+        }
+      }
+    },
+    "modals": {
+      "installFromGithub": {
+        "title": "GitHub からインストール",
+        "loading": "GitHub からリリースを読み込み中...",
+        "failedToLoadVersions": "バージョンの読み込みに失敗しました",
+        "bepinexTitle": "BepInEx をインストール",
+        "browndustxTitle": "BrownDustX をインストール",
+        "configManagerTitle": "Configuration Manager をインストール",
+        "badges": {
+          "recommended": "推奨"
+        },
+        "options": {
+          "enableOtherVersions": "リスクを理解した上で、他のバージョンをインストールする"
+        },
+        "enableOtherVersionsWarning": "他のバージョンは BrownDustX との互換性に問題が生じる場合があります。問題が発生した場合は、報告前に推奨バージョンに戻してください。",
+        "actions": {
+          "install": "インストール",
+          "retry": "再試行",
+          "openReleasesPage": "GitHub Releases を開く"
+        }
+      }
     },
     "errors": {
-        "ModPreviewUpdateError": {
-            "InstallFailed": "ダウンロードした更新をインストールできませんでした。BD2ModPreview が開いている場合は閉じてから再試行してください。{reason}",
-            "CheckFailed": "Mod Preview の更新確認に失敗しました。{reason}",
-            "ReleaseFileNotFound": "リリースに BD2ModPreview.exe がありません。",
-            "InstallationPathNotFound": "Mod Preview のインストール先が見つかりません。",
-            "InvalidExecutable": "選択されたファイルは有効な BD2ModPreview.exe またはそれを含むアーカイブではありません。",
-            "DownloadFailed": "Mod Preview のダウンロードに失敗しました。{reason}",
-            "SaveFailed": "Mod Preview を「{path}」に保存できませんでした。{reason}"
-        },
-        "ModInstallError": {
-            "ModTooBig": "このMODはサイズ上限の100 MBを超えています。",
-            "ModContainsSymlink": "このMODにはシンボリックリンクまたはジャンクション「{path}」が含まれています。インストールする前に実際のファイルに置き換えてください。",
-            "ModAlreadyExists": "同じ名前の Mod が既に存在します。",
-            "PathNotFound": "選択した Mod のパスが見つかりません。",
-            "InvalidName": "選択したパスの Mod 名が無効です。",
-            "UnsupportedFormat": "未対応の圧縮形式です。.zip、.rar、.7z のみ対応しています。",
-            "InvalidArchive": "圧縮ファイルが破損しているか、読み取れません。",
-            "MissingModFile": "有効な Mod ではありません（.modfile が見つかりません）。",
-            "MultipleModsFound": "複数の .modfile が見つかりました。Mod が 1 つだけ含まれていることを確認してください。",
-            "NotAMod": "選択したファイルまたはフォルダーは有効な BrownDustX Mod ではありません。"
-        },
-        "ModSyncError": {
-            "ManifestCorrupt": "同期マニフェストが破損しています。{reason}",
-            "ManifestSaveFailed": "同期マニフェストを保存できませんでした。{reason}",
-            "NoAvailableDiskSpace": "ディスクの空き容量が不足しています。",
-            "SymlinkAdminRequired": "シンボリックリンクの作成には管理者権限が必要です。",
-            "CopyFailed": "Modをコピーできませんでした。{reason}",
-            "SymlinkFailed": "シンボリックリンクを作成できませんでした。{reason}",
-            "RemovalFailed": "同期済みのModを削除できませんでした。{reason}",
-            "DirectoryCreationFailed": "必要なフォルダーを作成できませんでした。{reason}",
-            "DirectoriesNested": "保存先とゲームのModフォルダーが重複しています。同期前に別々のフォルダーを選択してください。",
-            "DestinationContainsSymlink": "同期先にシンボリックリンクまたはジャンクションがあります:「{path}」。同期前に通常のフォルダーに置き換えてください。",
-            "ModContainsSymlink": "このMODにはシンボリックリンクまたはジャンクション「{path}」が含まれています。同期する前に実際のファイルに置き換えてください。"
-        },
-        "ThemesError": {
-            "AlreadyExists": "「{theme_name}」という名前のテーマはすでに存在します。",
-            "NotFound": "テーマ「{theme_name}」が見つかりません。",
-            "InvalidName": "無効なテーマ名「{theme_name}」（{reason}）",
-            "Json": "テーマファイルが有効なJSONではありません（{line}行目、{column}列目）。"
-        },
-        "MigrateError": {
-            "title": "移行に失敗しました",
-            "IoError": "I/O エラー：{reason}",
-            "ProfileImportError": "プロファイルのインポートに失敗しました：{reason}",
-            "ProfileDeleteError": "旧プロファイルの削除に失敗しました：{reason}",
-            "ModsImportError": "旧バージョンのMod作者情報のインポートに失敗しました: {reason}",
-            "ModsParseError": "旧バージョンの Mod の解析に失敗しました：{reason}",
-            "ModsDeleteError": "旧バージョンの Mod ファイルの削除に失敗しました：{reason}",
-            "ModsRefreshError": "インポート後の Mod の再読み込みに失敗しました：{reason}"
-        },
-        "syncFailed": "MODの同期に失敗しました",
-        "unsyncFailed": "MODの同期解除に失敗しました",
-        "modAlreadyExists": "同じ名前のMODがすでに存在します。",
-        "multipleModsFound": "複数のMODが見つかりました。MODが1つだけ存在することを確認してください。",
-        "modPreviewContainsErrors": "このMODにはエラーが含まれているため、プレビューできません。",
-        "gameDirectoryNotSet": "ゲームディレクトリが設定されていません。設定で指定してください。",
-        "stagingDirectoryNotSet": "MODステージングディレクトリが設定されていません。設定で指定してください。",
-        "syncMethodInvalid": "無効な同期方式：{method}",
-        "symlinkAdminRequired": "シンボリックリンクの作成には管理者権限が必要です。",
-        "modPathNotFound": "MODパスが見つかりません：{path}",
-        "copyFailed": "MODファイルのコピーに失敗しました：{error}",
-        "symlinkFailed": "シンボリックリンクの作成に失敗しました：{error}",
-        "hardlinkFailed": "ハードリンクの作成に失敗しました：{error}",
-        "directoryCreationFailed": "ディレクトリの作成に失敗しました：{error}",
-        "removalFailed": "ファイルまたはディレクトリの削除に失敗しました：{error}",
-        "unknownError": "不明なエラーが発生しました：{error}",
-        "modInstallFailed": {
-            "title": "MODのインストールに失敗しました"
-        },
-        "invalidMod": "選択したファイルまたはフォルダは有効なBrownDustX MODではありません。",
-        "invalidFormat": "サポートされていないMOD形式です。有効なMODファイルまたはフォルダを選択してください。",
-        "unsupportedFormat": "サポートされていないファイル形式です。有効なMODファイルまたはフォルダを選択してください。",
-        "AppError": {
-            "GameDirectoryNotSet": "ゲームフォルダーが未設定です。設定画面で指定してください。",
-            "SyncMethodInvalid": "無効な同期方法：{method}",
-            "GameRunning": "ゲームは既に起動しています。",
-            "Unknown": "予期しないエラーが発生しました。詳細はログを確認してください。"
-        },
-        "Io": {
-            "NotFound": "ファイルまたはフォルダーが存在しません。",
-            "PermissionDenied": "アクセスが拒否されました。",
-            "AlreadyExists": "ファイルまたはフォルダーが既に存在します。",
-            "DirectoryNotEmpty": "フォルダーが空ではありません。",
-            "NotADirectory": "フォルダーが必要ですが、ファイルが見つかりました。",
-            "IsADirectory": "ファイルが必要ですが、フォルダーが見つかりました。",
-            "InvalidInput": "操作に対する入力が無効です。",
-            "InvalidData": "ファイルに無効なデータが含まれています。",
-            "TimedOut": "操作がタイムアウトしました。",
-            "WriteZero": "ディスクへの書き込みに失敗しました。",
-            "UnexpectedEof": "ファイルが途中で終了しました。破損している可能性があります。",
-            "OutOfMemory": "メモリが不足しています。",
-            "StorageFull": "ディスクの空き容量が不足しています。"
-        },
-        "ModDeleteError": {
-            "ModNotFound": "Mod が見つかりません",
-            "PathNotFound": "パスが存在しないか、削除されています"
-        },
-        "ModRenameError": {
-            "ModNotFound": "Mod「{mod_name}」が見つかりません",
-            "PathNotFound": "パスが存在しないか、削除されています",
-            "InvalidName": "無効な Mod 名「{name}」（{reason}）",
-            "ModAlreadyExists": "「{mod_name}」という Mod は既に存在します"
-        },
-        "ModIdMigrationError": {
-            "ModNotFound": "元の Mod が見つかりません：{mod_name}",
-            "InvalidTargetId": "変更先 ID は 6 桁の数字で指定してください。",
-            "UnsupportedModType": "立ち絵とカットシーンの Mod のみ ID を変更できます。",
-            "SameId": "変更先 ID が元の ID と同じです。",
-            "InvalidModfile": "Mod フォルダーには、リソース ID と一致する .modfile が 1 つだけ必要です。",
-            "DestinationAlreadyExists": "コピー先またはリソースファイルが既に存在します：{path}",
-            "ModContainsSymlink": "この Mod にはシンボリックリンクまたはジャンクション「{path}」が含まれています。実ファイルに置き換えてください。"
-        },
-        "ProfileError": {
-            "ProfileNotFound": "プロファイル「{profile_id}」が見つかりません",
-            "ProfileAlreadyExists": "「{profile_name}」というプロファイルは既に存在します",
-            "InvalidName": "無効なプロファイル名「{profile_name}」（{reason}）",
-            "AlreadyActive": "プロファイル「{profile_name}」は既に有効です",
-            "CannotDeleteActive": "有効なプロファイル「{profile_name}」は削除できません",
-            "CannotDeleteDefault": "既定のプロファイルは削除できません",
-            "NoActiveProfile": "有効なプロファイルが設定されていません",
-            "LoadFailed": "プロファイルの読み込みに失敗しました：{reason}",
-            "SaveFailed": "プロファイル「{profile_name}」の保存に失敗しました：{reason}",
-            "CreateFailed": "プロファイル「{profile_name}」の作成に失敗しました：{reason}",
-            "SerializeFailed": "プロファイル「{profile_name}」のシリアライズに失敗しました",
-            "UpdateFailed": "プロファイル「{profile_name}」の更新に失敗しました：{reason}",
-            "DeleteFailed": "プロファイル「{profile_name}」の削除に失敗しました：{reason}",
-            "ProfilesDirectoryNotFound": "プロファイルフォルダー「{path}」が見つかりません"
-        },
-        "MetadataError": {
-            "Load": "Mod メタデータの読み込みに失敗しました：{reason}",
-            "Save": "Mod メタデータの保存に失敗しました：{reason}",
-            "Serialize": "Mod メタデータのシリアライズに失敗しました"
-        },
-        "PreviewError": {
-            "ModNotFound": "Mod「{mod_name}」が見つかりません",
-            "ModHasErrors": "Mod「{mod_name}」にエラーがあるためプレビューできません",
-            "ModPreviewNotFound": "Mod プレビューツールが見つかりません。設定の「更新を確認」から再インストールできます。",
-            "PreviewFailed": "Mod のプレビューに失敗しました：{reason}"
-        }
+      "directoryChanged": "ゲームフォルダーが変更されたため、以前の変更は保存されませんでした。",
+      "rollbackIncomplete": "一部のファイルを復元できませんでした。バックアップ先とエラーの詳細は {details} です。",
+      "versionMismatch": "ファイルのバージョンがインストール記録または選択したバージョンと一致しないため、操作を中止しました。",
+      "missingManifest": "インストール記録が見つからないため、アンインストールを中止しました。",
+      "gamePathNotSet": "ゲームパスが設定されていません。",
+      "bepinexNotInstalled": "BepInEx がインストールされていません。先に BepInEx をインストールしてください。",
+      "invalidArchive": "無効なアーカイブファイルです。",
+      "alreadyInstalled": "すでにインストールされています。",
+      "archiveNotFound": "アーカイブが見つかりません：{error}",
+      "extractionFailed": "展開に失敗しました：{error}",
+      "downloadFailed": "ダウンロードに失敗しました：{error}",
+      "unknown": "不明なエラーが発生しました：{error}。"
     },
-    "modErrors": {
-        "missingTextures": "MODフォルダ内に「textures」という名前のフォルダを作成する必要があります。",
-        "missingModfile": "このMODフォルダ内に .modfile を作成する必要があります。",
-        "archiveNotExtracted": "このMODはまだ解凍されていない圧縮ファイルです。有効化する前に解凍してください。",
-        "shouldBeInFolder": "このMODはフォルダ内に配置する必要があります。MODと同じ名前のフォルダを作成し、MODファイルをその中に移動してください。",
-        "missingAtlasFile": "このMODにはアトラスファイルがありません。",
-        "unmanaged": "このMODはゲームフォルダ内にありますが、BD2MMでは管理されていません。ここでは有効化や無効化はできません。",
-        "noDescription": "説明はありません。",
-        "unmanagedButInStaging": "この Mod はゲームフォルダーにありますが、BD2MM でインストールされていないため、有効にして同期しても変更されません。「同期して管理対象外の Mod を削除」で置き換えてください。"
+    "logs": {
+      "versionInstalled": "{scope} のバージョン {version} がインストールされています。",
+      "notInstalled": "{scope} はインストールされていません。",
+      "fetchError": "{scope} の状態取得中にエラーが発生しました：{error}。",
+      "installingFromArchive": "アーカイブから {scope} のインストールを開始します：{path}",
+      "installingFromUrl": "URL から {scope} のインストールを開始します：{url}",
+      "installedSuccess": "{scope} のインストールが完了しました。",
+      "installError": "{scope} のインストール中にエラーが発生しました：{error}",
+      "gameDirectorySet": "ゲームディレクトリを {path} に設定しました。インストール状況を再確認しています...",
+      "gameDirectoryUnset": "ゲームディレクトリが設定されていません。インストールを管理するにはゲームディレクトリを設定してください。",
+      "unsupportedFile": "サポートされていないファイル形式がドロップされました：{path}",
+      "unknownArchiveType": "アーカイブの種類を判別できませんでした：{path}。ファイル名に「BepInEx」「BrownDustX」「ConfigManager」のいずれかを含めてリネームしてください。",
+      "uninstalling": "{scope} をアンインストール中...",
+      "uninstalledSuccess": "{scope} のアンインストールが完了しました。",
+      "uninstallError": "{scope} のアンインストール中にエラーが発生しました: {error}"
+    },
+    "fileDialog": {
+      "archiveFilter": "アーカイブファイル",
+      "modPreviewFilter": "実行ファイルまたはアーカイブ",
+      "bepinexTitle": "BepInEx アーカイブファイルを選択",
+      "browndustxTitle": "BrownDustX アーカイブファイルを選択",
+      "configManagerTitle": "Configuration Manager アーカイブファイルを選択",
+      "modPreviewTitle": "BD2ModPreview 実行ファイルまたはアーカイブを選択"
+    },
+    "canRemoveReasons": {
+      "VersionMismatch": "BD2ModManager 以外でインストールされています",
+      "PluginsInstalled": "先に他のプラグインを削除してください",
+      "NotInstalled": "インストールされていません。"
     }
+  },
+  "settingsTab": {
+    "general": {
+      "label": "一般",
+      "notifications": {
+        "stagingDirectoryUpdated": {
+          "title": "MOD保管フォルダーを更新しました",
+          "message": "MOD保管フォルダーを{path}に更新しました。"
+        },
+        "invalidGameDirectory": {
+          "title": "ゲームフォルダーが無効です",
+          "message": "選択したゲームフォルダー{path}は無効です。"
+        },
+        "gameDirectoryUpdated": {
+          "title": "ゲームフォルダーを更新しました",
+          "message": "ゲームフォルダーを{path}に更新しました。"
+        },
+        "invalidStagingDirectory": {
+          "title": "無効なステージングフォルダー",
+          "message": "BrownDustX/mods とは別のフォルダーを選択してください。互いに内包するフォルダーは使用できません。"
+        }
+      },
+      "sections": {
+        "application": {
+          "title": "アプリケーション",
+          "theme": {
+            "label": "テーマ",
+            "placeholder": "テーマを選択",
+            "unknownAuthor": "不明",
+            "actions": {
+              "new": "新規",
+              "create": "テーマを作成",
+              "edit": "「{name}」を編集",
+              "delete": "「{name}」を削除",
+              "openFolder": "テーマフォルダーを開く"
+            },
+            "deleteConfirmation": {
+              "title": "テーマを削除",
+              "message": "「{themeName}」を削除しますか？ファイルが削除され、元に戻せません。"
+            },
+            "editor": {
+              "createTitle": "テーマを作成",
+              "editTitle": "テーマを編集",
+              "name": "名前",
+              "namePlaceholder": "マイテーマ",
+              "author": "作者（任意）",
+              "authorPlaceholder": "あなたの名前",
+              "reset": "リセット",
+              "background": "背景",
+              "groups": {
+                "surfaces": "サーフェス",
+                "texts": "テキスト",
+                "borders": "境界線",
+                "states": "状態",
+                "accent": "アクセント",
+                "mods": "MODの種類",
+                "statuses": "ステータス",
+                "changelogs": "更新履歴"
+              },
+              "errors": {
+                "empty": "名前を入力してください。",
+                "invalidChar": "名前に「{char}」は使用できません。",
+                "controlChar": "名前に制御文字は使用できません。",
+                "reserved": "「{name}」はWindowsで予約されています。",
+                "trailing": "名前の末尾にドットやスペースは使用できません。",
+                "tooLong": "200文字以内で入力してください。",
+                "taken": "同じ名前のテーマがすでに存在します。"
+              }
+            },
+            "notifications": {
+              "created": "テーマ「{name}」を作成しました",
+              "updated": "テーマ「{name}」を更新しました",
+              "deleted": "テーマ「{name}」を削除しました",
+              "createFailed": "テーマを作成できませんでした",
+              "updateFailed": "テーマを更新できませんでした",
+              "deleteFailed": "テーマを削除できませんでした"
+            }
+          },
+          "language": {
+            "label": "言語",
+            "placeholder": "言語を選択"
+          },
+          "forceEnglishNames": {
+            "label": "キャラクター名を英語表示にする",
+            "description": "選択している言語に関わらず、キャラクター名を常に英語で表示します。"
+          }
+        },
+        "directories": {
+          "title": "ディレクトリ",
+          "gameDirectory": {
+            "label": "ゲームディレクトリ",
+            "placeholder": "ゲームディレクトリを選択"
+          },
+          "modsDirectory": {
+            "label": "MODステージングディレクトリ",
+            "placeholder": "同期前にMODを保存するディレクトリを選択"
+          },
+          "assetLibraryDirectory": {
+            "label": "アートアセットライブラリ",
+            "description": "デート設定、音声、プレビュー素材を必要に応じてリポジトリから保存します。"
+          }
+        },
+        "modManagement": {
+          "title": "MOD管理",
+          "searchRecursively": {
+            "label": "MODを再帰的に検索",
+            "description": "MODステージングディレクトリのサブフォルダ内のMODも検索します。"
+          },
+          "autoSyncMods": {
+            "label": "MODを自動同期",
+            "description": "MODを有効・無効にした際にゲームフォルダへ自動的に同期します。",
+            "delay": {
+              "label": "自動同期の待機時間",
+              "description": "Mod を自動同期するまでの待機時間。"
+            }
+          },
+          "syncMethod": {
+            "label": "同期方式",
+            "description": "MODをゲームフォルダにインストールする方式。",
+            "options": {
+              "copy": "コピー",
+              "symlink": "シンボリックリンク（管理者権限が必要）"
+            }
+          }
+        }
+      }
+    },
+    "interface": {
+      "label": "インターフェース",
+      "sections": {
+        "columns": {
+          "title": "MODリストの列",
+          "visibleColumns": {
+            "label": "表示する列",
+            "description": "MODリストに表示する列を選択します。",
+            "options": {
+              "modName": "MOD名",
+              "character": "キャラクター",
+              "modType": "MODタイプ",
+              "author": "作者"
+            }
+          }
+        },
+        "modNameColumn": {
+          "label": "MOD名の列",
+          "description": "サブフォルダの有無でMOD名の表示を切り替えます。",
+          "options": {
+            "short": "MOD名",
+            "full": "MOD名（サブフォルダあり）"
+          }
+        },
+        "characterColumn": {
+          "label": "キャラクターの列",
+          "description": "キャラクターのアイコン、名前、またはその両方を表示します。",
+          "options": {
+            "full": "アイコンと名前",
+            "iconOnly": "アイコンのみ",
+            "nameOnly": "名前のみ"
+          }
+        },
+        "modTypeColumn": {
+          "label": "MODタイプの列",
+          "description": "MODタイプのアイコン、ラベル、またはその両方を表示します。",
+          "options": {
+            "full": "ラベルとアイコン",
+            "iconOnly": "アイコンのみ",
+            "labelOnly": "ラベルのみ"
+          },
+          "enableColors": {
+            "label": "MODタイプのカラー表示を有効化",
+            "description": "MODタイプごとに色を適用します（立ち絵、カットシーン、デートなど）。"
+          }
+        }
+      }
+    },
+    "updates": {
+      "label": "アップデート",
+      "automaticComponents": {
+        "title": "コンポーネントの自動更新",
+        "description": "インストール済みのコンポーネントだけを自動で確認し、更新します。",
+        "updateFailed": "更新の確認またはインストールができませんでした。詳しくはログを確認してください。"
+      },
+      "sections": {
+        "updates": {
+          "title": "アプリケーションのアップデート",
+          "autoCheckForUpdates": {
+            "label": "起動時に自動で更新を確認",
+            "description": "起動時にアプリケーションの更新を自動で確認します。"
+          },
+          "autoUpdateModPreview": {
+            "label": "MODプレビューを自動更新",
+            "description": "起動時にBD2ModPreviewの更新を自動で確認し、新バージョンがあれば更新します。"
+          },
+          "updateChannel": {
+            "label": "更新チャンネル",
+            "placeholder": "更新チャンネルを選択",
+            "options": {
+              "stable": {
+                "label": "安定版",
+                "description": "安定版のみを受け取ります。"
+              },
+              "beta": {
+                "label": "ベータ版",
+                "description": "ベータ版で新機能をいち早く試せます。不具合が含まれたり、一部の機能が動作しなくなったりする場合があります。"
+              }
+            }
+          },
+          "status": {
+            "updateAvailable": "アップデート v{version} が利用可能です。"
+          },
+          "actions": {
+            "checkForUpdates": "更新を確認",
+            "checkingForUpdates": "更新を確認中...",
+            "update": "更新"
+          }
+        }
+      },
+      "version": "v{version}",
+      "unknown": "不明",
+      "downloadAndInstall": "ダウンロードしてインストール",
+      "status": {
+        "upToDate": "最新です",
+        "checking": "更新を確認中…",
+        "downloading": "ダウンロード中…",
+        "downloadProgress": "ダウンロード中 {percent}%",
+        "installing": "インストール中…"
+      },
+      "gameUpdater": {
+        "title": "ゲームクライアントとリソース更新",
+        "description": "公式フルパッケージで自動バックアップ付き更新を行い、Unity アセットバンドルを共有キャッシュへ事前ダウンロードします。",
+        "updateBadge": "更新あり",
+        "gameRunningWarning": "クライアント更新やリソースダウンロードの前に、ブラウンダスト2とランチャーを終了してください。",
+        "cancelling": "キャンセル中...",
+        "channels": {
+          "pc": "スタンドアロン PC 版 (10000002)",
+          "pc2": "スタンドアロン PC 版 (10000003)",
+          "gpg": "Google Play 版 (10000001)"
+        },
+        "voices": {
+          "auto": "自動（ゲーム設定に従う）",
+          "jp": "日本語ボイス (jp)",
+          "kr": "韓国語ボイス (kr)",
+          "all": "全音声（日本語 + 韓国語）"
+        },
+        "options": {
+          "channel": "チャネル",
+          "voice": "音声言語",
+          "jobs": "同時ダウンロード数"
+        },
+        "client": {
+          "title": "BrownDust II クライアント",
+          "notChecked": "更新を確認してインストール済みビルドをチェックします。",
+          "upToDate": "最新です (ビルド {build})",
+          "updateAvailable": "公式ビルド {build} が利用可能です ({size})",
+          "downloadingDetail": "パッケージをダウンロード中: {downloaded} / {total} ({speed})",
+          "verifying": "パッケージアーカイブとローカルファイルを検証中...",
+          "applying": "元のファイルをバックアップして更新を適用中...",
+          "updateAction": "クライアントを更新",
+          "backupLocation": "バックアップ先: {path}"
+        },
+        "resources": {
+          "title": "ゲーム内リソース事前ダウンロード",
+          "notChecked": "更新を確認して不足している Unity バンドルを調べます。",
+          "upToDate": "全 {cached}/{total} バンドルがキャッシュ済みです",
+          "missingSummary": "不足 {missing}/{total} バンドル ({size})",
+          "needsGameRefresh": "ゲームを起動してダウンロード確認画面でカタログを更新し、終了後に再確認してください。",
+          "downloadingDetail": "{completed}/{total} バンドルをダウンロード中 · {downloaded} / {totalSize} ({speed})",
+          "verifying": "キャッシュ済みバンドルを検証中 (MD5)...",
+          "downloadAction": "リソースを取得",
+          "verifyAction": "キャッシュを検証",
+          "pick": "キャッシュ先を選択",
+          "resetPath": "既定に戻す",
+          "defaultPath": "既定の場所：{path}",
+          "move": "共有キャッシュを移動しますか？\n{path}\nゲームはドライブ直下のジャンクションを使用します。別ドライブへの移動時はバックアップを残します。完了までゲームを起動せず、管理ツールを閉じないでください。",
+          "moving": "設定中です。管理ツールを閉じないでください。",
+          "backup": "旧キャッシュのバックアップ：{path}",
+          "invalid": "ゲームとキャッシュの場所を確認し、有効なローカルフォルダーを選択してください。",
+          "busy": "ゲームとランチャーを閉じ、更新の完了をお待ちください。",
+          "occupied": "移動先にファイルがあります。空のフォルダーを選択してください。",
+          "io": "移動失敗。権限、空き容量、ジャンクションの対応状況をご確認ください。",
+          "rollback": "復元失敗。起動前にキャッシュとバックアップをご確認ください。",
+          "cacheDir": "共有キャッシュ: {path}"
+        },
+        "notifications": {
+          "clientUpdatedTitle": "ゲームクライアントを更新しました",
+          "clientUpdatedMessage": "v{version} ({build}) に更新しました。",
+          "resourcesUpdatedTitle": "ゲームリソースを検証しました",
+          "resourcesUpdatedMessage": "全 {total} バンドルが共有キャッシュに準備されました。"
+        },
+        "errors": {
+          "missingRegistry": "{channel}（{ssn}）チャネルの BrownDust II ランチャーのレジストリ項目が見つかりません。公式ランチャーを一度起動するか、インストール済みのチャネルに切り替えてください。",
+          "missingDirectory": "{channel}（{ssn}）チャネルのインストールフォルダが存在しません：{path}。公式ランチャーを起動してパスを修復するか、インストール済みのチャネルに切り替えてください。",
+          "incompleteInstallation": "インストールが不完全です（{path} に {file} が見つかりません）。",
+          "channelMismatch": "選択したチャネルがレジストリのインストール先と一致しません：{path}。チャネルを切り替えてみてください。",
+          "serviceMismatch": "launcher.settings のチャネル設定が一致しません（想定: {expected} / 実際: {actual}）。",
+          "packageMismatch": "{path} 内のバージョンパッケージが一致しません（想定: {expected} のみ）。",
+          "closeGameFirst": "先にゲームと公式ランチャーを終了してください：{processes}"
+        }
+      }
+    },
+    "advanced": {
+      "label": "詳細設定",
+      "sections": {
+        "debugMode": {
+          "title": "デバッグモード",
+          "enable": {
+            "label": "デバッグモードを有効にする",
+            "description": "指定したプラグインで開発者モードを有効にし、exe ではなくローカルのソースリポジトリから起動できるようにします。無効にすると通常の exe 起動に戻ります。"
+          },
+          "pluginToggleLabel": "{plugin} 開発者モード",
+          "plugins": {
+            "modPreview": {
+              "description": "BD2ModPreview.exe の代わりに Tauri 開発モードでソースから起動します。",
+              "repoHint": "package.json と src-tauri/tauri.conf.json を含む BD2ModPreview リポジトリのルートを選択してください。"
+            },
+            "modder": {
+              "description": "BDModder.exe の代わりに Electron ソースから起動します。",
+              "repoHint": "package.json と scripts/launch.cjs を含む BD Modder リポジトリのルートを選択してください。"
+            }
+          },
+          "repoPath": {
+            "label": "リポジトリパス",
+            "placeholder": "ローカルのソースリポジトリを選択",
+            "clear": "パスをクリア"
+          },
+          "status": {
+            "missingRepo": "開発者モードが有効です。対応するリポジトリパスを設定してください。",
+            "invalidRepo": "現在のパスは有効な {plugin} リポジトリではありません。",
+            "ready": "リポジトリパスは有効です。開発者モード（非 exe）で起動します。"
+          },
+          "notifications": {
+            "invalidRepo": {
+              "title": "無効なリポジトリパス",
+              "message": "選択したフォルダは有効な {plugin} リポジトリではありません：{path}"
+            },
+            "repoUpdated": {
+              "title": "リポジトリパスを更新しました",
+              "message": "{plugin} の開発者リポジトリを設定しました：{path}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "ModPreviewUpdateError": {
+      "InstallFailed": "ダウンロードした更新をインストールできませんでした。BD2ModPreview が開いている場合は閉じてから再試行してください。{reason}",
+      "CheckFailed": "Mod Preview の更新確認に失敗しました。{reason}",
+      "ReleaseFileNotFound": "リリースに BD2ModPreview.exe がありません。",
+      "InstallationPathNotFound": "Mod Preview のインストール先が見つかりません。",
+      "InvalidExecutable": "選択されたファイルは有効な BD2ModPreview.exe またはそれを含むアーカイブではありません。",
+      "DownloadFailed": "Mod Preview のダウンロードに失敗しました。{reason}",
+      "SaveFailed": "Mod Preview を「{path}」に保存できませんでした。{reason}"
+    },
+    "ModInstallError": {
+      "ModTooBig": "このMODはサイズ上限の100 MBを超えています。",
+      "ModContainsSymlink": "このMODにはシンボリックリンクまたはジャンクション「{path}」が含まれています。インストールする前に実際のファイルに置き換えてください。",
+      "ModAlreadyExists": "同じ名前の Mod が既に存在します。",
+      "PathNotFound": "選択した Mod のパスが見つかりません。",
+      "InvalidName": "選択したパスの Mod 名が無効です。",
+      "UnsupportedFormat": "未対応の圧縮形式です。.zip、.rar、.7z のみ対応しています。",
+      "InvalidArchive": "圧縮ファイルが破損しているか、読み取れません。",
+      "MissingModFile": "有効な Mod ではありません（.modfile が見つかりません）。",
+      "MultipleModsFound": "複数の .modfile が見つかりました。Mod が 1 つだけ含まれていることを確認してください。",
+      "NotAMod": "選択したファイルまたはフォルダーは有効な BrownDustX Mod ではありません。"
+    },
+    "ModSyncError": {
+      "ManifestCorrupt": "同期マニフェストが破損しています。{reason}",
+      "ManifestSaveFailed": "同期マニフェストを保存できませんでした。{reason}",
+      "NoAvailableDiskSpace": "ディスクの空き容量が不足しています。",
+      "SymlinkAdminRequired": "シンボリックリンクの作成には管理者権限が必要です。",
+      "CopyFailed": "Modをコピーできませんでした。{reason}",
+      "SymlinkFailed": "シンボリックリンクを作成できませんでした。{reason}",
+      "RemovalFailed": "同期済みのModを削除できませんでした。{reason}",
+      "DirectoryCreationFailed": "必要なフォルダーを作成できませんでした。{reason}",
+      "DirectoriesNested": "保存先とゲームのModフォルダーが重複しています。同期前に別々のフォルダーを選択してください。",
+      "DestinationContainsSymlink": "同期先にシンボリックリンクまたはジャンクションがあります:「{path}」。同期前に通常のフォルダーに置き換えてください。",
+      "ModContainsSymlink": "このMODにはシンボリックリンクまたはジャンクション「{path}」が含まれています。同期する前に実際のファイルに置き換えてください。"
+    },
+    "ThemesError": {
+      "AlreadyExists": "「{theme_name}」という名前のテーマはすでに存在します。",
+      "NotFound": "テーマ「{theme_name}」が見つかりません。",
+      "InvalidName": "無効なテーマ名「{theme_name}」（{reason}）",
+      "Json": "テーマファイルが有効なJSONではありません（{line}行目、{column}列目）。"
+    },
+    "MigrateError": {
+      "title": "移行に失敗しました",
+      "IoError": "I/O エラー：{reason}",
+      "ProfileImportError": "プロファイルのインポートに失敗しました：{reason}",
+      "ProfileDeleteError": "旧プロファイルの削除に失敗しました：{reason}",
+      "ModsImportError": "旧バージョンのMod作者情報のインポートに失敗しました: {reason}",
+      "ModsParseError": "旧バージョンの Mod の解析に失敗しました：{reason}",
+      "ModsDeleteError": "旧バージョンの Mod ファイルの削除に失敗しました：{reason}",
+      "ModsRefreshError": "インポート後の Mod の再読み込みに失敗しました：{reason}"
+    },
+    "syncFailed": "MODの同期に失敗しました",
+    "unsyncFailed": "MODの同期解除に失敗しました",
+    "modAlreadyExists": "同じ名前のMODがすでに存在します。",
+    "multipleModsFound": "複数のMODが見つかりました。MODが1つだけ存在することを確認してください。",
+    "modPreviewContainsErrors": "このMODにはエラーが含まれているため、プレビューできません。",
+    "gameDirectoryNotSet": "ゲームディレクトリが設定されていません。設定で指定してください。",
+    "stagingDirectoryNotSet": "MODステージングディレクトリが設定されていません。設定で指定してください。",
+    "syncMethodInvalid": "無効な同期方式：{method}",
+    "symlinkAdminRequired": "シンボリックリンクの作成には管理者権限が必要です。",
+    "modPathNotFound": "MODパスが見つかりません：{path}",
+    "copyFailed": "MODファイルのコピーに失敗しました：{error}",
+    "symlinkFailed": "シンボリックリンクの作成に失敗しました：{error}",
+    "hardlinkFailed": "ハードリンクの作成に失敗しました：{error}",
+    "directoryCreationFailed": "ディレクトリの作成に失敗しました：{error}",
+    "removalFailed": "ファイルまたはディレクトリの削除に失敗しました：{error}",
+    "unknownError": "不明なエラーが発生しました：{error}",
+    "modInstallFailed": {
+      "title": "MODのインストールに失敗しました"
+    },
+    "invalidMod": "選択したファイルまたはフォルダは有効なBrownDustX MODではありません。",
+    "invalidFormat": "サポートされていないMOD形式です。有効なMODファイルまたはフォルダを選択してください。",
+    "unsupportedFormat": "サポートされていないファイル形式です。有効なMODファイルまたはフォルダを選択してください。",
+    "AppError": {
+      "GameDirectoryNotSet": "ゲームフォルダーが未設定です。設定画面で指定してください。",
+      "SyncMethodInvalid": "無効な同期方法：{method}",
+      "GameRunning": "ゲームは既に起動しています。",
+      "Unknown": "予期しないエラーが発生しました。詳細はログを確認してください。"
+    },
+    "Io": {
+      "NotFound": "ファイルまたはフォルダーが存在しません。",
+      "PermissionDenied": "アクセスが拒否されました。",
+      "AlreadyExists": "ファイルまたはフォルダーが既に存在します。",
+      "DirectoryNotEmpty": "フォルダーが空ではありません。",
+      "NotADirectory": "フォルダーが必要ですが、ファイルが見つかりました。",
+      "IsADirectory": "ファイルが必要ですが、フォルダーが見つかりました。",
+      "InvalidInput": "操作に対する入力が無効です。",
+      "InvalidData": "ファイルに無効なデータが含まれています。",
+      "TimedOut": "操作がタイムアウトしました。",
+      "WriteZero": "ディスクへの書き込みに失敗しました。",
+      "UnexpectedEof": "ファイルが途中で終了しました。破損している可能性があります。",
+      "OutOfMemory": "メモリが不足しています。",
+      "StorageFull": "ディスクの空き容量が不足しています。"
+    },
+    "ModDeleteError": {
+      "ModNotFound": "Mod が見つかりません",
+      "PathNotFound": "パスが存在しないか、削除されています"
+    },
+    "ModRenameError": {
+      "ModNotFound": "Mod「{mod_name}」が見つかりません",
+      "PathNotFound": "パスが存在しないか、削除されています",
+      "InvalidName": "無効な Mod 名「{name}」（{reason}）",
+      "ModAlreadyExists": "「{mod_name}」という Mod は既に存在します"
+    },
+    "ModIdMigrationError": {
+      "ModNotFound": "元の Mod が見つかりません：{mod_name}",
+      "InvalidTargetId": "変更先 ID は 6 桁の数字で指定してください。",
+      "UnsupportedModType": "立ち絵とカットシーンの Mod のみ ID を変更できます。",
+      "SameId": "変更先 ID が元の ID と同じです。",
+      "InvalidModfile": "Mod フォルダーには、リソース ID と一致する .modfile が 1 つだけ必要です。",
+      "DestinationAlreadyExists": "コピー先またはリソースファイルが既に存在します：{path}",
+      "ModContainsSymlink": "この Mod にはシンボリックリンクまたはジャンクション「{path}」が含まれています。実ファイルに置き換えてください。"
+    },
+    "ProfileError": {
+      "ProfileNotFound": "プロファイル「{profile_id}」が見つかりません",
+      "ProfileAlreadyExists": "「{profile_name}」というプロファイルは既に存在します",
+      "InvalidName": "無効なプロファイル名「{profile_name}」（{reason}）",
+      "AlreadyActive": "プロファイル「{profile_name}」は既に有効です",
+      "CannotDeleteActive": "有効なプロファイル「{profile_name}」は削除できません",
+      "CannotDeleteDefault": "既定のプロファイルは削除できません",
+      "NoActiveProfile": "有効なプロファイルが設定されていません",
+      "LoadFailed": "プロファイルの読み込みに失敗しました：{reason}",
+      "SaveFailed": "プロファイル「{profile_name}」の保存に失敗しました：{reason}",
+      "CreateFailed": "プロファイル「{profile_name}」の作成に失敗しました：{reason}",
+      "SerializeFailed": "プロファイル「{profile_name}」のシリアライズに失敗しました",
+      "UpdateFailed": "プロファイル「{profile_name}」の更新に失敗しました：{reason}",
+      "DeleteFailed": "プロファイル「{profile_name}」の削除に失敗しました：{reason}",
+      "ProfilesDirectoryNotFound": "プロファイルフォルダー「{path}」が見つかりません"
+    },
+    "MetadataError": {
+      "Load": "Mod メタデータの読み込みに失敗しました：{reason}",
+      "Save": "Mod メタデータの保存に失敗しました：{reason}",
+      "Serialize": "Mod メタデータのシリアライズに失敗しました"
+    },
+    "PreviewError": {
+      "ModNotFound": "Mod「{mod_name}」が見つかりません",
+      "ModHasErrors": "Mod「{mod_name}」にエラーがあるためプレビューできません",
+      "ModPreviewNotFound": "Mod プレビューツールが見つかりません。設定の「更新を確認」から再インストールできます。",
+      "PreviewFailed": "Mod のプレビューに失敗しました：{reason}"
+    }
+  },
+  "modErrors": {
+    "missingTextures": "MODフォルダ内に「textures」という名前のフォルダを作成する必要があります。",
+    "missingModfile": "このMODフォルダ内に .modfile を作成する必要があります。",
+    "archiveNotExtracted": "このMODはまだ解凍されていない圧縮ファイルです。有効化する前に解凍してください。",
+    "shouldBeInFolder": "このMODはフォルダ内に配置する必要があります。MODと同じ名前のフォルダを作成し、MODファイルをその中に移動してください。",
+    "missingAtlasFile": "このMODにはアトラスファイルがありません。",
+    "unmanaged": "このMODはゲームフォルダ内にありますが、BD2MMでは管理されていません。ここでは有効化や無効化はできません。",
+    "noDescription": "説明はありません。",
+    "unmanagedButInStaging": "この Mod はゲームフォルダーにありますが、BD2MM でインストールされていないため、有効にして同期しても変更されません。「同期して管理対象外の Mod を削除」で置き換えてください。"
+  }
 }
