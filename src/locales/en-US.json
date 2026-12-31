@@ -1,1653 +1,1661 @@
 {
-    "whatsNew": {
-        "title": "What's New",
-        "versionLabel": "Version",
-        "changelog": "Changelog",
-        "allReleases": "All releases",
-        "release4315": {
-            "title": "Safer mod imports and plugin installs",
-            "description": "Failed imports leave existing files intact. If a plugin install or removal fails, the manager tries to restore the original files and installation records.",
-            "channels": "Added PC2 detection and improved install path matching for PC, PC2 and GPG.",
-            "verification": "Both manual online installs and automatic updates now check the BrownDustX signature and version.",
-            "interfaceChanges": "Updated the skin picker and made buttons, dialogs and error messages more consistent."
-        },
-        "release4314": {
-            "title": "Updater & Skin Selection Fixes",
-            "description": "Preserves your selected skins when turning off skin mappings, and improves reliability for game client checks and BD2ModPreview downloads.",
-            "clientCheck": "Client updater auto-selects the valid installed channel, separates missing install folders from missing executables, and displays localized guidance.",
-            "modPreview": "BD2ModPreview downloads now follow Windows system/PAC proxies, fall back to direct/single-stream downloads, and support local .exe/.zip installation or drag-and-drop."
-        },
-        "release4313": {
-            "title": "Plugin manager",
-            "description": "Check for plugin, settings page and data updates together on each plugin card in Mod Loader.",
-            "skins": "Supports 21 skin mappings and preserves existing selections and lobby animation preferences.",
-            "settings": "Removed the Experimental settings tab and its legacy import controls."
-        },
-        "release4312": {
-            "title": "Crimson Lotus Sylvia",
-            "description": "Crimson Lotus is now available for Sword Queen Sylvia. The original look stays selected by default.",
-            "owned": "Skin plugin 0.1.4 lets the game manage owned skins to prevent white blocks on portraits."
-        },
-        "release4311": {
-            "cacheTitle": "Choose a shared cache location",
-            "cacheDescription": "Move the shared cache in game update settings. It defaults to the parent of the game folder. Transfers between drives verify the copy and keep a backup.",
-            "dating": "Manage multi-part dating mods as sets. Smart Enable skips incomplete sets."
-        },
-        "release4310": {
-            "game24112Title": "Game 2.41.12 Support: New Dating Entry & Two Prestige Skin Mappings",
-            "game24112Description": "Added dating entry #24 (Eleaneer - Shadow Bunny, 061103) and two new 2.41.12 prestige skin mappings (004202 → 004292, 068002 → 068092), now covering 24 dating scenes and 19 built-in skin mappings.",
-            "datingAndSkinsBackfill": "Existing dating and skin mapping configs automatically backfill new built-in entries without overwriting saved toggles or selections.",
-            "pluginCompat": "Pairs with BD2PreviewInteractions v0.5.6 (_v3/_v2 animation fallback for legacy dating mods), BD2CostumeSkins v0.1.3, and BrownDustX v2.41.12.1.",
-            "devLaunchAndPortable": "Hardened the Windows dev launcher and portable build feature so frontend assets are always embedded."
-        },
-        "release439": {
-            "smartEnableTitle": "Smart Enable All on Characters Tab",
-            "smartEnableDescription": "Added a Smart Enable All button to the left of Hide Filters on the Characters tab. It keeps already enabled slots intact and automatically enables one eligible mod per empty slot (auto-picking the first mod for multi-mod slots without conflicts).",
-            "skinMappingLiberta": "Added the built-in skin mapping for Liberta · Onsen Manager → Hedonist (003802 → 003892) and automatic backfilling of newly bundled default mappings.",
-            "skinEnableAll": "Added mapping counts and an Enable All button to the Skin Mappings tab, matching the Dating Interactions layout.",
-            "multiModFilter": "Added an \"Only Characters with Multi-Mod Slots to Pick\" extra filter on the Characters tab."
-        },
-        "release438": {
-            "pluginManagementTitle": "Unified GitHub Installs & Automatic Component Updates",
-            "pluginManagementDescription": "BrownDustX, Dating Interactions, Costume Skins, BD2ModPreview, and BD Modder now share GitHub release installation, manual update checks, and one-click removal. Automatic update toggles are centralized under Settings → Updates.",
-            "datingCleanup": "Removed deprecated P preview entry controls from Dating Interactions and Settings, redesigned character cards, and switched dating settings to automatic saving.",
-            "skinModConfig": "Redesigned Skin Mappings cards with direct target-character mod configuration and cleaner mapping rows.",
-            "settingsAndSidebar": "Unified layout and typography across all Settings tabs, and placed Sync Mods and Unsync Mods buttons directly above Launch Game in the sidebar."
-        },
-        "release437": {
-            "modderTitle": "Edit with BD Modder",
-            "modderDescription": "Install BD Modder from Mod Loader and launch it from the sidebar.",
-            "previewHandoff": "Open the current Spine asset in BD Modder from the button next to Layers in Mod Preview. Official assets are opened as editable copies.",
-            "pluginStatus": "Improved game plugin update status and feedback."
-        },
-        "release436": {
-            "game24015Title": "BrownDust2 2.40.15 Content and Plugin Updates",
-            "game24015Description": "Synced the 2.40.15 catalog (0.0.35 / 2026.12.03.1) and expanded bundled skin mappings to 16 entries (BD2CostumeSkins 0.1.2), adding 003604 → 003694 and 067502 → 067592. Added dating scene 23 (illust_dating23) and upgraded BD2PreviewInteractions to 0.5.3 for the updated 2.40.15 native dating reward hook.",
-            "fixedSkinsTitle": "Fixed Built-In Skin Mappings with Automatic Sync",
-            "fixedSkinsDescription": "BD2CostumeSkins mappings are now maintained as fixed app-level content and automatically synced on startup, plugin sync, and page load while preserving your master toggle, per-mapping toggles, and selected skins (including in-game Skin button changes). Removed free-form add, delete, and rename controls from the Skin Mappings page.",
-            "browndustxGithubInstall": "Mod Loader can now download and install BrownDustX directly from GitHub Releases (LLsetnow/BrownDustX).",
-            "datingBackfill": "Character catalog loading now backfills missing top-level dating entries from costume dating_id fields.",
-            "skinCardHighlight": "Jumping from Character Details to Skin Mappings automatically scrolls to and highlights the matching built-in mapping card.",
-            "whatsNewUpdated": "Updated the in-app What's New dialog with release history from 4.3.2 through 4.3.6."
-        },
-        "release435": {
-            "removeSponsorLocks": "Removed sponsor prompts, machine-ID checks, and activation gates from both the manager and previewer. Dating Interactions reads scene JSONs directly from the configured asset library.",
-            "modLoaderCleanup": "Removed experimental risk warnings from Mod Loader; Skin Mappings and Dating Interactions now display bundled plugin status and update automatically.",
-            "previewUpgrade": "Updated bundled BD2ModPreview to 1.0.9."
-        },
-        "release434": {
-            "catalogSync": "Added independent startup sync for game asset catalogs matching the installed game version, verified with SHA-256.",
-            "sharedAssetLibrary": "Shared character, standing, skill, dating, and background catalogs with BD2ModPreview 1.0.8.",
-            "interactionsPlugin": "Updated bundled BD2PreviewInteractions plugin to 0.5.2."
-        },
-        "release433": {
-            "autoUpdatePlugins": "Bundled Dating Interactions and Costume Skins plugins now install and update automatically when the game is closed.",
-            "previewSidebar": "Opening BD2ModPreview from Official Resources now shows the sidebar.",
-            "modDefaults": "Enabled recursive mod discovery and auto-sync by default.",
-            "updaterChain": "Established the current signed auto-updater chain for seamless in-app updates starting from 4.3.3."
-        },
-        "release432": {
-            "skinsAndDating": "Integrated Skin Mappings and Local Dating Interactions management pages with bundled BepInEx plugins (BD2CostumeSkins and BD2PreviewInteractions 0.5.1 for Spine 4.2).",
-            "officialResourcesEntry": "Added Official Resources to the sidebar and bundled plugin status entries to Mod Loader.",
-            "firstLaunchSetup": "Added first-launch setup guidance with Simplified Chinese as default language and the local asset folder as default library."
-        },
-        "release430": {
-            "modShortcuts": "Added mod keyboard shortcuts: Space to enable or disable selected mods, Delete to remove them, P to preview one mod, and Ctrl+R to refresh the mod list.",
-            "separateNotifications": "Fixed closing or dismissing one notification also hiding other notifications.",
-            "gameDataNotification": "The game data update notification now appears only when data or missing images are downloaded.",
-            "characterFilters": "Remember character filters, sort order, view mode, and filter panel visibility between sessions. Remove individual active filters or clear them all.",
-            "unmanagedNotice": "Added a dismissible notice for unmanaged mods, with explanations and removal guidance.",
-            "previewDownloads": "BD2ModPreview downloads are now checked before installation, so an interrupted download does not replace the installed previewer.",
-            "updateSettings": "Redesigned update settings to show the version and update status of both BD2ModManager and BD2ModPreview.",
-            "updateChannels": "Choose between stable and beta updates in Settings.",
-            "renameDisplayName": "Renaming a mod now shows only its name and keeps its staging subfolder.",
-            "stagingProtection": "Added protection against sync removing the staging directory or folders inside it.",
-            "multipartDating": "Fixed conflict detection for dating mods with separate parts.",
-            "modSizeLimit": "Mods larger than 100 MB are now rejected during installation.",
-            "compareMods": "Added \"Compare all\" in the character modal to preview mods side by side",
-            "characterTypeTabs": "Added Standing, Cutscene, and Dating tabs in the character modal",
-            "previewModToggle": "Added support for enabling and disabling mods directly from BD2ModPreview when connected to the manager",
-            "autoSyncDelay": "Added adjustable auto-sync delay in Settings",
-            "removeMissingProfileMods": "Added \"Remove Missing\" button to clean missing mod entries from the selected profile (issue #91, contributed by {'@'}SuuKomura)",
-            "activeDownloads": "Added Active Downloads panel to view download progress",
-            "diskSpaceCheck": "Added available disk space check before syncing",
-            "modLoaderDiscord": "Added a Discord button for BrownDustX in the Mod Loader tab",
-            "notificationActions": "Added notification action buttons and improved notification sizing",
-            "themeTransitions": "Added animations when switching themes",
-            "managedMods": "Improved sync now keeps track of mods installed by the manager and preserves unmanaged mods unless you choose to remove them",
-            "flatModFolders": "Improved synced mods now use unique folders inside BD2MM instead of nested subfolders",
-            "syncProgress": "Improved sync and unsync progress, notifications, and error messages",
-            "syncResults": "Improved sync results now make it clearer when some mods fail or are skipped because they are unmanaged",
-            "logFilters": "Improved Logs modal with level and source filters, frontend and backend logs, and copy, clear, and open-folder actions",
-            "releaseLogs": "Improved Logs button is now available in release builds",
-            "deletionRetry": "Improved failed mod deletions now show details and allow retrying individual mods",
-            "updateControls": "Improved app update controls and moved update status to the titlebar",
-            "separateUpdateActions": "Improved app updates now have separate download and install actions",
-            "groupedModErrors": "Improved mod errors are now grouped into a single tag",
-            "translatedErrors": "Improved error messages now show translated reasons for failures",
-            "previewErrors": "Improved mod preview failures now show the full error",
-            "legacyProfiles": "Improved legacy profile imports and their error messages",
-            "startupSettings": "Improved saved settings load before the app appears",
-            "modalLayouts": "Improved modal and confirmation dialog layouts",
-            "notificationVisibility": "Improved notifications stay visible longer and no longer block clicks through empty space",
-            "folderMenuIcons": "Improved folder menu actions with icons",
-            "renamedProfileMods": "Fixed profiles not updating after mod renames",
-            "checkboxToggle": "Fixed checkboxes sometimes toggling twice",
-            "nestedDirectories": "Fixed overlapping staging and game mod folders being allowed",
-            "sourceLinks": "Fixed symbolic links and junctions inside mods causing problems during syncing or installation",
-            "discoveryFailures": "Fixed syncing continuing after mod discovery fails or the game mods directory cannot be read",
-            "partialCopies": "Fixed partial mod copies being left behind after failed replacements",
-            "replacementRemoval": "Fixed installing a new mod folder when removing its old folder fails",
-            "syncDeadlock": "Fixed a deadlock when checking whether syncing is needed",
-            "syncListeners": "Fixed sync events sometimes being missed when starting an operation",
-            "pendingAutoSync": "Fixed pending auto-sync running after a manual sync or unsync",
-            "syncCloseProtection": "Fixed the app allowing closing or installing updates during sync",
-            "responsiveUpdates": "Fixed the app becoming unresponsive during mod preview and author updates",
-            "repeatedUpdateChecks": "Fixed repeated update button clicks while checking for updates",
-            "failedUpdateIndicator": "Fixed failed app update status leaving an empty indicator in the titlebar",
-            "frontendRequests": "Fixed requests to GitHub and my API in release builds",
-            "characterAssets": "Fixed missing character skill images and incorrect standing and cutscene availability",
-            "standingPreviews": "Fixed standing previews for Nekyndalia and Tyr",
-            "contributorTooltip": "Fixed contributor tooltip positioning",
-            "sidebarHeader": "Fixed the sidebar header shrinking",
-            "scrollbarCorner": "Fixed the white corner on scrollbars",
-            "modLoaderName": "Renamed the BrownDustX tab to \"Mod Loader\"",
-            "removedDiscovery": "Removed the Discover Mods feature",
-            "syncTitle": "Improved mod syncing",
-            "syncDescription": "Sync now keeps track of the mods installed by BD2ModManager and checks what needs to be added, replaced, or removed. Mods that have not changed are left as they are.",
-            "syncManagedTitle": "Managed mods",
-            "syncManaged": "installed mods listed in the manager’s manifest. For example, disabling a managed mod removes its installed copy on the next sync; your staging files stay in place.",
-            "syncUnmanagedTitle": "Unmanaged mods",
-            "syncUnmanaged": "mods found in the game folder that are not listed in the manifest. Normal sync leaves them alone. This can happen with manually installed mods or if the manifest was deleted.",
-            "syncReinstallTitle": "Sync and remove unmanaged mods",
-            "syncReinstall": "“Sync and remove unmanaged mods” removes unmanaged mods found by the manager. If an enabled, valid staging mod has an unmanaged copy at its destination, that copy is removed and installed again, then added to the manifest. Unmanaged mods without an enabled staging copy are removed, so keep any files you want before choosing this option.",
-            "syncFoldersTitle": "Installed folder names",
-            "syncFolders": "Installed folders now use names such as ModName_123abc inside BD2MM, instead of recreating your staging subfolders. Keep organizing and editing your mods in staging; you do not need to rename the installed folders.",
-            "previewTitle": "Compare mods side by side",
-            "previewDescription": "Open multiple mods from a character to compare them in BD2ModPreview."
-        }
+  "whatsNew": {
+    "title": "What's New",
+    "versionLabel": "Version",
+    "changelog": "Changelog",
+    "allReleases": "All releases",
+    "release4316": {
+      "title": "Game 2.42.10 catalog and companion plugin updates",
+      "description": "Updated bundled character catalog and default skin mappings for game 2.42.10 alongside companion plugins and previewer.",
+      "catalogAndSkins": "Updated offline character catalog to v0.0.37 (2.42.10 costumes and Nebris dating update) and aligned 22 default skin mapping checks.",
+      "pluginsAndPreview": "Compatible with BrownDustX 2.42.10, BD2PreviewInteractions 0.5.9, BD2CostumeSkins 0.2.3, and BD2ModPreview 1.0.21."
     },
-    "common": {
-        "pageUnavailable": "This page is not available yet.",
+    "release4315": {
+      "title": "Safer mod imports and plugin installs",
+      "description": "Failed imports leave existing files intact. If a plugin install or removal fails, the manager tries to restore the original files and installation records.",
+      "channels": "Added PC2 detection and improved install path matching for PC, PC2 and GPG.",
+      "verification": "Both manual online installs and automatic updates now check the BrownDustX signature and version.",
+      "interfaceChanges": "Updated the skin picker and made buttons, dialogs and error messages more consistent."
+    },
+    "release4314": {
+      "title": "Updater & Skin Selection Fixes",
+      "description": "Preserves your selected skins when turning off skin mappings, and improves reliability for game client checks and BD2ModPreview downloads.",
+      "clientCheck": "Client updater auto-selects the valid installed channel, separates missing install folders from missing executables, and displays localized guidance.",
+      "modPreview": "BD2ModPreview downloads now follow Windows system/PAC proxies, fall back to direct/single-stream downloads, and support local .exe/.zip installation or drag-and-drop."
+    },
+    "release4313": {
+      "title": "Plugin manager",
+      "description": "Check for plugin, settings page and data updates together on each plugin card in Mod Loader.",
+      "skins": "Supports 21 skin mappings and preserves existing selections and lobby animation preferences.",
+      "settings": "Removed the Experimental settings tab and its legacy import controls."
+    },
+    "release4312": {
+      "title": "Crimson Lotus Sylvia",
+      "description": "Crimson Lotus is now available for Sword Queen Sylvia. The original look stays selected by default.",
+      "owned": "Skin plugin 0.1.4 lets the game manage owned skins to prevent white blocks on portraits."
+    },
+    "release4311": {
+      "cacheTitle": "Choose a shared cache location",
+      "cacheDescription": "Move the shared cache in game update settings. It defaults to the parent of the game folder. Transfers between drives verify the copy and keep a backup.",
+      "dating": "Manage multi-part dating mods as sets. Smart Enable skips incomplete sets."
+    },
+    "release4310": {
+      "game24112Title": "Game 2.41.12 Support: New Dating Entry & Two Prestige Skin Mappings",
+      "game24112Description": "Added dating entry #24 (Eleaneer - Shadow Bunny, 061103) and two new 2.41.12 prestige skin mappings (004202 → 004292, 068002 → 068092), now covering 24 dating scenes and 19 built-in skin mappings.",
+      "datingAndSkinsBackfill": "Existing dating and skin mapping configs automatically backfill new built-in entries without overwriting saved toggles or selections.",
+      "pluginCompat": "Pairs with BD2PreviewInteractions v0.5.6 (_v3/_v2 animation fallback for legacy dating mods), BD2CostumeSkins v0.1.3, and BrownDustX v2.41.12.1.",
+      "devLaunchAndPortable": "Hardened the Windows dev launcher and portable build feature so frontend assets are always embedded."
+    },
+    "release439": {
+      "smartEnableTitle": "Smart Enable All on Characters Tab",
+      "smartEnableDescription": "Added a Smart Enable All button to the left of Hide Filters on the Characters tab. It keeps already enabled slots intact and automatically enables one eligible mod per empty slot (auto-picking the first mod for multi-mod slots without conflicts).",
+      "skinMappingLiberta": "Added the built-in skin mapping for Liberta · Onsen Manager → Hedonist (003802 → 003892) and automatic backfilling of newly bundled default mappings.",
+      "skinEnableAll": "Added mapping counts and an Enable All button to the Skin Mappings tab, matching the Dating Interactions layout.",
+      "multiModFilter": "Added an \"Only Characters with Multi-Mod Slots to Pick\" extra filter on the Characters tab."
+    },
+    "release438": {
+      "pluginManagementTitle": "Unified GitHub Installs & Automatic Component Updates",
+      "pluginManagementDescription": "BrownDustX, Dating Interactions, Costume Skins, BD2ModPreview, and BD Modder now share GitHub release installation, manual update checks, and one-click removal. Automatic update toggles are centralized under Settings → Updates.",
+      "datingCleanup": "Removed deprecated P preview entry controls from Dating Interactions and Settings, redesigned character cards, and switched dating settings to automatic saving.",
+      "skinModConfig": "Redesigned Skin Mappings cards with direct target-character mod configuration and cleaner mapping rows.",
+      "settingsAndSidebar": "Unified layout and typography across all Settings tabs, and placed Sync Mods and Unsync Mods buttons directly above Launch Game in the sidebar."
+    },
+    "release437": {
+      "modderTitle": "Edit with BD Modder",
+      "modderDescription": "Install BD Modder from Mod Loader and launch it from the sidebar.",
+      "previewHandoff": "Open the current Spine asset in BD Modder from the button next to Layers in Mod Preview. Official assets are opened as editable copies.",
+      "pluginStatus": "Improved game plugin update status and feedback."
+    },
+    "release436": {
+      "game24015Title": "BrownDust2 2.40.15 Content and Plugin Updates",
+      "game24015Description": "Synced the 2.40.15 catalog (0.0.35 / 2026.12.03.1) and expanded bundled skin mappings to 16 entries (BD2CostumeSkins 0.1.2), adding 003604 → 003694 and 067502 → 067592. Added dating scene 23 (illust_dating23) and upgraded BD2PreviewInteractions to 0.5.3 for the updated 2.40.15 native dating reward hook.",
+      "fixedSkinsTitle": "Fixed Built-In Skin Mappings with Automatic Sync",
+      "fixedSkinsDescription": "BD2CostumeSkins mappings are now maintained as fixed app-level content and automatically synced on startup, plugin sync, and page load while preserving your master toggle, per-mapping toggles, and selected skins (including in-game Skin button changes). Removed free-form add, delete, and rename controls from the Skin Mappings page.",
+      "browndustxGithubInstall": "Mod Loader can now download and install BrownDustX directly from GitHub Releases (LLsetnow/BrownDustX).",
+      "datingBackfill": "Character catalog loading now backfills missing top-level dating entries from costume dating_id fields.",
+      "skinCardHighlight": "Jumping from Character Details to Skin Mappings automatically scrolls to and highlights the matching built-in mapping card.",
+      "whatsNewUpdated": "Updated the in-app What's New dialog with release history from 4.3.2 through 4.3.6."
+    },
+    "release435": {
+      "removeSponsorLocks": "Removed sponsor prompts, machine-ID checks, and activation gates from both the manager and previewer. Dating Interactions reads scene JSONs directly from the configured asset library.",
+      "modLoaderCleanup": "Removed experimental risk warnings from Mod Loader; Skin Mappings and Dating Interactions now display bundled plugin status and update automatically.",
+      "previewUpgrade": "Updated bundled BD2ModPreview to 1.0.9."
+    },
+    "release434": {
+      "catalogSync": "Added independent startup sync for game asset catalogs matching the installed game version, verified with SHA-256.",
+      "sharedAssetLibrary": "Shared character, standing, skill, dating, and background catalogs with BD2ModPreview 1.0.8.",
+      "interactionsPlugin": "Updated bundled BD2PreviewInteractions plugin to 0.5.2."
+    },
+    "release433": {
+      "autoUpdatePlugins": "Bundled Dating Interactions and Costume Skins plugins now install and update automatically when the game is closed.",
+      "previewSidebar": "Opening BD2ModPreview from Official Resources now shows the sidebar.",
+      "modDefaults": "Enabled recursive mod discovery and auto-sync by default.",
+      "updaterChain": "Established the current signed auto-updater chain for seamless in-app updates starting from 4.3.3."
+    },
+    "release432": {
+      "skinsAndDating": "Integrated Skin Mappings and Local Dating Interactions management pages with bundled BepInEx plugins (BD2CostumeSkins and BD2PreviewInteractions 0.5.1 for Spine 4.2).",
+      "officialResourcesEntry": "Added Official Resources to the sidebar and bundled plugin status entries to Mod Loader.",
+      "firstLaunchSetup": "Added first-launch setup guidance with Simplified Chinese as default language and the local asset folder as default library."
+    },
+    "release430": {
+      "modShortcuts": "Added mod keyboard shortcuts: Space to enable or disable selected mods, Delete to remove them, P to preview one mod, and Ctrl+R to refresh the mod list.",
+      "separateNotifications": "Fixed closing or dismissing one notification also hiding other notifications.",
+      "gameDataNotification": "The game data update notification now appears only when data or missing images are downloaded.",
+      "characterFilters": "Remember character filters, sort order, view mode, and filter panel visibility between sessions. Remove individual active filters or clear them all.",
+      "unmanagedNotice": "Added a dismissible notice for unmanaged mods, with explanations and removal guidance.",
+      "previewDownloads": "BD2ModPreview downloads are now checked before installation, so an interrupted download does not replace the installed previewer.",
+      "updateSettings": "Redesigned update settings to show the version and update status of both BD2ModManager and BD2ModPreview.",
+      "updateChannels": "Choose between stable and beta updates in Settings.",
+      "renameDisplayName": "Renaming a mod now shows only its name and keeps its staging subfolder.",
+      "stagingProtection": "Added protection against sync removing the staging directory or folders inside it.",
+      "multipartDating": "Fixed conflict detection for dating mods with separate parts.",
+      "modSizeLimit": "Mods larger than 100 MB are now rejected during installation.",
+      "compareMods": "Added \"Compare all\" in the character modal to preview mods side by side",
+      "characterTypeTabs": "Added Standing, Cutscene, and Dating tabs in the character modal",
+      "previewModToggle": "Added support for enabling and disabling mods directly from BD2ModPreview when connected to the manager",
+      "autoSyncDelay": "Added adjustable auto-sync delay in Settings",
+      "removeMissingProfileMods": "Added \"Remove Missing\" button to clean missing mod entries from the selected profile (issue #91, contributed by {'@'}SuuKomura)",
+      "activeDownloads": "Added Active Downloads panel to view download progress",
+      "diskSpaceCheck": "Added available disk space check before syncing",
+      "modLoaderDiscord": "Added a Discord button for BrownDustX in the Mod Loader tab",
+      "notificationActions": "Added notification action buttons and improved notification sizing",
+      "themeTransitions": "Added animations when switching themes",
+      "managedMods": "Improved sync now keeps track of mods installed by the manager and preserves unmanaged mods unless you choose to remove them",
+      "flatModFolders": "Improved synced mods now use unique folders inside BD2MM instead of nested subfolders",
+      "syncProgress": "Improved sync and unsync progress, notifications, and error messages",
+      "syncResults": "Improved sync results now make it clearer when some mods fail or are skipped because they are unmanaged",
+      "logFilters": "Improved Logs modal with level and source filters, frontend and backend logs, and copy, clear, and open-folder actions",
+      "releaseLogs": "Improved Logs button is now available in release builds",
+      "deletionRetry": "Improved failed mod deletions now show details and allow retrying individual mods",
+      "updateControls": "Improved app update controls and moved update status to the titlebar",
+      "separateUpdateActions": "Improved app updates now have separate download and install actions",
+      "groupedModErrors": "Improved mod errors are now grouped into a single tag",
+      "translatedErrors": "Improved error messages now show translated reasons for failures",
+      "previewErrors": "Improved mod preview failures now show the full error",
+      "legacyProfiles": "Improved legacy profile imports and their error messages",
+      "startupSettings": "Improved saved settings load before the app appears",
+      "modalLayouts": "Improved modal and confirmation dialog layouts",
+      "notificationVisibility": "Improved notifications stay visible longer and no longer block clicks through empty space",
+      "folderMenuIcons": "Improved folder menu actions with icons",
+      "renamedProfileMods": "Fixed profiles not updating after mod renames",
+      "checkboxToggle": "Fixed checkboxes sometimes toggling twice",
+      "nestedDirectories": "Fixed overlapping staging and game mod folders being allowed",
+      "sourceLinks": "Fixed symbolic links and junctions inside mods causing problems during syncing or installation",
+      "discoveryFailures": "Fixed syncing continuing after mod discovery fails or the game mods directory cannot be read",
+      "partialCopies": "Fixed partial mod copies being left behind after failed replacements",
+      "replacementRemoval": "Fixed installing a new mod folder when removing its old folder fails",
+      "syncDeadlock": "Fixed a deadlock when checking whether syncing is needed",
+      "syncListeners": "Fixed sync events sometimes being missed when starting an operation",
+      "pendingAutoSync": "Fixed pending auto-sync running after a manual sync or unsync",
+      "syncCloseProtection": "Fixed the app allowing closing or installing updates during sync",
+      "responsiveUpdates": "Fixed the app becoming unresponsive during mod preview and author updates",
+      "repeatedUpdateChecks": "Fixed repeated update button clicks while checking for updates",
+      "failedUpdateIndicator": "Fixed failed app update status leaving an empty indicator in the titlebar",
+      "frontendRequests": "Fixed requests to GitHub and my API in release builds",
+      "characterAssets": "Fixed missing character skill images and incorrect standing and cutscene availability",
+      "standingPreviews": "Fixed standing previews for Nekyndalia and Tyr",
+      "contributorTooltip": "Fixed contributor tooltip positioning",
+      "sidebarHeader": "Fixed the sidebar header shrinking",
+      "scrollbarCorner": "Fixed the white corner on scrollbars",
+      "modLoaderName": "Renamed the BrownDustX tab to \"Mod Loader\"",
+      "removedDiscovery": "Removed the Discover Mods feature",
+      "syncTitle": "Improved mod syncing",
+      "syncDescription": "Sync now keeps track of the mods installed by BD2ModManager and checks what needs to be added, replaced, or removed. Mods that have not changed are left as they are.",
+      "syncManagedTitle": "Managed mods",
+      "syncManaged": "installed mods listed in the manager’s manifest. For example, disabling a managed mod removes its installed copy on the next sync; your staging files stay in place.",
+      "syncUnmanagedTitle": "Unmanaged mods",
+      "syncUnmanaged": "mods found in the game folder that are not listed in the manifest. Normal sync leaves them alone. This can happen with manually installed mods or if the manifest was deleted.",
+      "syncReinstallTitle": "Sync and remove unmanaged mods",
+      "syncReinstall": "“Sync and remove unmanaged mods” removes unmanaged mods found by the manager. If an enabled, valid staging mod has an unmanaged copy at its destination, that copy is removed and installed again, then added to the manifest. Unmanaged mods without an enabled staging copy are removed, so keep any files you want before choosing this option.",
+      "syncFoldersTitle": "Installed folder names",
+      "syncFolders": "Installed folders now use names such as ModName_123abc inside BD2MM, instead of recreating your staging subfolders. Keep organizing and editing your mods in staging; you do not need to rename the installed folders.",
+      "previewTitle": "Compare mods side by side",
+      "previewDescription": "Open multiple mods from a character to compare them in BD2ModPreview."
+    }
+  },
+  "common": {
+    "pageUnavailable": "This page is not available yet.",
+    "actions": {
+      "clearInput": "Clear input",
+      "more": "More actions",
+      "openFolder": "Open folder",
+      "gridView": "Grid view",
+      "listView": "List view",
+      "refreshMods": "Refresh Mods",
+      "cancel": "Cancel",
+      "close": "Close",
+      "refresh": "Refresh",
+      "continue": "Continue",
+      "browse": "Browse",
+      "save": "Save",
+      "delete": "Delete",
+      "add": "Add",
+      "enableAll": "Enable all",
+      "disableAll": "Disable all",
+      "saveSettings": "Save settings",
+      "rescan": "Rescan",
+      "choose": "Choose {label}"
+    },
+    "modTypes": {
+      "cutscene": "Cutscene",
+      "standing": "Standing",
+      "scene": "Scene",
+      "dating": "Dating",
+      "npc": "NPC",
+      "minigame": "Minigame"
+    },
+    "messages": {
+      "selectEmptyState": "Nothing found here..."
+    },
+    "error": "Error",
+    "status": {
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "saving": "Saving…",
+      "autoSaved": "Saved automatically"
+    },
+    "plugin": {
+      "current": "Current version installed",
+      "gameRunning": "Exit the game to install or update plugins.",
+      "updateAvailable": "Update available",
+      "notInstalled": "Not installed"
+    },
+    "editableSelect": {
+      "placeholder": "Enter {label} ID / name, or select from the list",
+      "empty": "No matches. Enter an ID or name from the list."
+    },
+    "seconds": "seconds"
+  },
+  "app": {
+    "confirmations": {
+      "exit": {
+        "title": "Exit Mod Manager?",
+        "message": "You have unsynced mods that will not be applied to the game. Are you sure you want to exit?",
         "actions": {
-            "clearInput": "Clear input",
-            "more": "More actions",
-            "openFolder": "Open folder",
-            "gridView": "Grid view",
-            "listView": "List view",
-            "refreshMods": "Refresh Mods",
-            "cancel": "Cancel",
-            "close": "Close",
-            "refresh": "Refresh",
-            "continue": "Continue",
-            "browse": "Browse",
-            "save": "Save",
-            "delete": "Delete",
-            "add": "Add",
-            "enableAll": "Enable all",
-            "disableAll": "Disable all",
-            "saveSettings": "Save settings",
-            "rescan": "Rescan",
-            "choose": "Choose {label}"
-        },
-        "modTypes": {
-            "cutscene": "Cutscene",
-            "standing": "Standing",
-            "scene": "Scene",
-            "dating": "Dating",
-            "npc": "NPC",
-            "minigame": "Minigame"
-        },
-        "messages": {
-            "selectEmptyState": "Nothing found here..."
-        },
-        "error": "Error",
-        "status": {
-            "enabled": "Enabled",
-            "disabled": "Disabled",
-            "saving": "Saving…",
-            "autoSaved": "Saved automatically"
-        },
-        "plugin": {
-            "current": "Current version installed",
-            "gameRunning": "Exit the game to install or update plugins.",
-            "updateAvailable": "Update available",
-            "notInstalled": "Not installed"
-        },
-        "editableSelect": {
-            "placeholder": "Enter {label} ID / name, or select from the list",
-            "empty": "No matches. Enter an ID or name from the list."
-        },
-        "seconds": "seconds"
-    },
-    "app": {
-        "confirmations": {
-            "exit": {
-                "title": "Exit Mod Manager?",
-                "message": "You have unsynced mods that will not be applied to the game. Are you sure you want to exit?",
-                "actions": {
-                    "exit": "Exit"
-                }
-            }
-        },
-        "notifications": {
-            "brownDustXOutdated": {
-                "title": "BrownDustX Outdated",
-                "message": "BrownDustX is out of date. Mods will not work until it is updated."
-            },
-            "logs": {
-                "cleared": {
-                    "title": "Logs Cleared"
-                },
-                "copied": {
-                    "title": "Logs Copied to Clipboard"
-                }
-            },
-            "appUpdate": {
-                "downloadFailed": {
-                    "title": "Update Download Failed"
-                },
-                "checkFailed": {
-                    "title": "Update Check Failed",
-                    "message": "Could not check for updates: {error}"
-                },
-                "installFailed": {
-                    "title": "Update Failed",
-                    "message": "Could not install the update. Try downloading it manually from GitHub."
-                },
-                "noUpdateAvailable": {
-                    "title": "No Update Available",
-                    "message": "There is no update available to download."
-                }
-            },
-            "modPreviewUpdate": {
-                "retry": "Retry",
-                "updated": {
-                    "title": "BD2ModPreview v{version} updated"
-                },
-                "failed": {
-                    "title": "Failed to update BD2ModPreview"
-                },
-                "noUpdateAvailable": {
-                    "title": "BD2ModPreview is up to date"
-                }
-            },
-            "gameDataUpdate": {
-                "updated": {
-                    "title": "Game data updated"
-                },
-                "failed": {
-                    "title": "Failed to update game data"
-                }
-            }
-        },
-        "modals": {
-            "confirmation": {
-                "rememberChoice": "Don't show again"
-            },
-            "logs": {
-                "title": "Logs",
-                "noLogs": "No logs available.",
-                "levels": {
-                    "debug": "Debug",
-                    "success": "Success",
-                    "info": "Info",
-                    "warning": "Warn",
-                    "error": "Error"
-                },
-                "sources": {
-                    "frontend": "Frontend",
-                    "backend": "Backend"
-                },
-                "actions": {
-                    "clear": "Clear all logs",
-                    "goToFirst": "Jump to first log",
-                    "goToLast": "Jump to latest log",
-                    "copyAll": "Copy all logs to clipboard",
-                    "openFolder": "Open logs folder"
-                }
-            },
-            "welcome": {
-                "setup": {
-                    "title": "First-time setup · 1 of 2",
-                    "description": "Confirm the game folder before installing the mod framework and plugins.",
-                    "next": "Set up framework and plugins"
-                },
-                "title": "Welcome to BD2ModManager!",
-                "subtitle": "It looks like this is your first time launching the app. You can set up your game directory now or skip and do it later in the settings.",
-                "chips": {
-                    "github": "Visit our GitHub",
-                    "discord": "BrownDustX Discord"
-                },
-                "selectGameDirectory": {
-                    "title": "Game Directory",
-                    "description": "Please, select the folder containing 'BrownDust II.exe'.",
-                    "placeholders": {
-                        "gamePath": "Path to Brown Dust II game directory"
-                    },
-                    "labels": {
-                        "foundPaths": "Found Path(s)"
-                    },
-                    "validPath": "Game directory set successfully.",
-                    "errors": {
-                        "invalidGameExecutable": "The selected file is not the Brown Dust II executable.",
-                        "invalidDirectory": "The selected directory does not contain a valid Brown Dust II installation.",
-                        "unknownError": "An unknown error occurred: {error}"
-                    }
-                }
-            },
-            "updateAvailable": {
-                "title": "Update Available",
-                "subtitle": "A new version is available v{version}.",
-                "changelogLabel": "What's new",
-                "skipLabel": "Don't show again",
-                "actions": {
-                    "downloadUpdate": "Download Update",
-                    "later": "Later",
-                    "goToReleases": "Go to Releases"
-                }
-            }
+          "exit": "Exit"
         }
+      }
     },
-    "titlebar": {
-        "appUpdate": {
-            "checking": "Checking for updates...",
-            "available": "Update to v{version}",
-            "downloaded": "Install v{version} and restart",
-            "updating": "Updating to v{version}..."
+    "notifications": {
+      "brownDustXOutdated": {
+        "title": "BrownDustX Outdated",
+        "message": "BrownDustX is out of date. Mods will not work until it is updated."
+      },
+      "logs": {
+        "cleared": {
+          "title": "Logs Cleared"
         },
-        "activeDownloads": {
-            "characterAssets": "Character Assets",
-            "title": "Downloads",
-            "empty": "No active downloads"
+        "copied": {
+          "title": "Logs Copied to Clipboard"
+        }
+      },
+      "appUpdate": {
+        "downloadFailed": {
+          "title": "Update Download Failed"
         },
-        "sync": {
-            "applying": "Applying: {modName}",
-            "syncSuccess": "Mods Synced Successfully",
-            "unsyncSuccess": "Mods Removed Successfully"
+        "checkFailed": {
+          "title": "Update Check Failed",
+          "message": "Could not check for updates: {error}"
+        },
+        "installFailed": {
+          "title": "Update Failed",
+          "message": "Could not install the update. Try downloading it manually from GitHub."
+        },
+        "noUpdateAvailable": {
+          "title": "No Update Available",
+          "message": "There is no update available to download."
+        }
+      },
+      "modPreviewUpdate": {
+        "retry": "Retry",
+        "updated": {
+          "title": "BD2ModPreview v{version} updated"
+        },
+        "failed": {
+          "title": "Failed to update BD2ModPreview"
+        },
+        "noUpdateAvailable": {
+          "title": "BD2ModPreview is up to date"
+        }
+      },
+      "gameDataUpdate": {
+        "updated": {
+          "title": "Game data updated"
+        },
+        "failed": {
+          "title": "Failed to update game data"
+        }
+      }
+    },
+    "modals": {
+      "confirmation": {
+        "rememberChoice": "Don't show again"
+      },
+      "logs": {
+        "title": "Logs",
+        "noLogs": "No logs available.",
+        "levels": {
+          "debug": "Debug",
+          "success": "Success",
+          "info": "Info",
+          "warning": "Warn",
+          "error": "Error"
+        },
+        "sources": {
+          "frontend": "Frontend",
+          "backend": "Backend"
         },
         "actions": {
-            "minimize": "Minimize",
-            "maximize": "Maximize",
-            "restore": "Restore window",
-            "logs": "Logs",
-            "github": "GitHub"
+          "clear": "Clear all logs",
+          "goToFirst": "Jump to first log",
+          "goToLast": "Jump to latest log",
+          "copyAll": "Copy all logs to clipboard",
+          "openFolder": "Open logs folder"
         }
-    },
-    "sidebar": {
-        "sections": {
-            "navigation": "Navigation",
-            "settings": "Settings",
-            "currentProfile": "Current Profile",
-            "currentProfilePlaceholder": "Select a profile"
-        },
-        "tabs": {
-            "officialResources": "Official Resources",
-            "mods": "Mods",
-            "characters": "Characters",
-            "profiles": "Profiles",
-            "modLoader": "Mod Loader",
-            "settings": "Settings",
-            "interactions": "Dating interactions",
-            "skins": "Skin mappings"
-        },
-        "notifications": {
-            "launchGame": {
-                "success": {
-                    "title": "Game Launched"
-                },
-                "error": {
-                    "title": "Failed to Launch Game",
-                    "message": "Could not launch the game."
-                }
-            }
-        },
-        "confirmations": {
-            "unsyncedMods": {
-                "title": "Unsynced Mods Detected",
-                "message": "You have unsynced mods that will not be applied to the game. Do you want to launch the game anyway?",
-                "actions": {
-                    "launchAnyway": "Launch Anyway"
-                }
-            }
-        },
-        "actions": {
-            "launchGame": "Launch Game",
-            "launchGameWithoutMods": "Launch (Vanilla)"
-        },
-        "gameVersion": "Game v{version}"
-    },
-    "modsTab": {
-        "emptyTitle": "No mods to display",
-        "emptyHint": "Add a mod or adjust your filters.",
-        "unmanagedNotice": {
-            "message": "You have unmanaged mods",
-            "title": "Unmanaged mods",
-            "meaningTitle": "What does this mean?",
-            "meaning": "These mods are in the game folder but are not tracked by BD2MM. Normal sync leaves them unchanged.",
-            "backupTitle": "Back up first",
-            "backup": "We recommend backing up any unmanaged mods you want to keep before removing them.",
-            "insideTitle": "Inside the BD2MM folder",
-            "inside": "Choose “Sync and Remove Unmanaged Mods” from the Sync mods menu. This removes unmanaged mods inside BD2MM. Enabled, valid staging copies are installed again and become managed.",
-            "outsideTitle": "Outside the BD2MM folder",
-            "outside": "This option does not remove mods outside BD2MM. Remove those manually from the game mods folder."
-        },
-        "title": "Mods",
-        "subtitle": "{enabledModsCount} of {totalModsCount} mods enabled",
-        "actions": {
-            "addMod": "Add Mod",
-            "installFromZip": "Install from ZIP",
-            "installFromFolder": "Install from Folder",
-            "openModsFolder": "Open Mods Folder",
-            "openGameFolder": "Open Game Folder",
-            "openGameModsFolder": "Open Game Mods Folder",
-            "syncMods": "Sync Mods",
-            "unsyncMods": "Unsync Mods",
-            "syncModsAndRemoveUnmanaged": "Sync and Remove Unmanaged Mods",
-            "unsyncModsAndRemoveUnmanaged": "Unsync and Remove Unmanaged Mods"
-        },
-        "modLoader": {
-            "status": {
-                "installed": "BrownDustX v{version}",
-                "installedButOutdated": "BrownDustX v{version} (Outdated)",
-                "gameNotFound": "Game directory not found",
-                "notInstalled": "BrownDustX not installed"
-            },
-            "navigation": "Go to Mod Loader"
-        },
-        "header": {
-            "searchPlaceholder": "Search mods, characters, authors...",
-            "actions": {
-                "filters": "Filters"
-            },
-            "advancedFilters": {
-                "title": "Advanced Filters",
-                "actions": {
-                    "onlyEnabledMods": "Only Enabled Mods",
-                    "onlyDisabledMods": "Only Disabled Mods",
-                    "onlyConflictsMods": "Only Conflicts Mods",
-                    "onlyErrorsMods": "Only Errors Mods",
-                    "hideErrorsMods": "Hide Error Mods"
-                }
-            }
-        },
-        "modlist": {
-            "header": {
-                "modName": "Mod Name",
-                "modType": "Mod Type",
-                "character": "Character",
-                "author": "Author"
-            },
-            "contextMenu": {
-                "refreshMods": "Refresh Mods",
-                "selectMods": "Select Mods",
-                "selectAllMods": "Select All Mods",
-                "selectEnabledMods": "Select Enabled Mods",
-                "selectDisabledMods": "Select Disabled Mods",
-                "deselectMods": "Deselect Mods",
-                "enableMod": "Enable Mod",
-                "enableSelectedMods": "Enable Selected Mods",
-                "disableMod": "Disable Mod",
-                "disableSelectedMods": "Disable Selected Mods",
-                "changeModAuthor": "Change Mod Author",
-                "changeSelectedModsAuthor": "Change Selected Mods Author",
-                "renameMod": "Rename Mod",
-                "migrateModId": "Copy and Migrate Character ID…",
-                "deleteMod": "Delete Mod",
-                "deleteSelectedMods": "Delete Selected Mods",
-                "openModFolder": "Open Mod Folder",
-                "previewMod": "Preview Mod",
-                "previewModShortcut": "Double-Click"
-            },
-            "partBadge": "Part {index}/{total}"
-        },
-        "confirmations": {
-            "syncMods": {
-                "title": "Sync Mods?",
-                "titleWithConflicts": "Sync Mods with Conflicts",
-                "message": "This will overwrite the mods in your game folder. This action cannot be undone.",
-                "messageWithConflicts": "Some mods have conflicts with each other. The game may fail to launch until conflicts are resolved.",
-                "messageWithRemoveUnmanaged": "This will sync the mods in your game folder and remove any unmanaged mods inside BD2MM. This action cannot be undone.",
-                "actions": {
-                    "sync": "Sync",
-                    "syncAnyway": "Sync Anyway",
-                    "syncAndRemoveUnmanaged": "Sync and Remove Unmanaged"
-                }
-            },
-            "unsyncMods": {
-                "title": "Unsync Mods?",
-                "message": "This will remove all mods from your game folder. This action cannot be undone.",
-                "actions": {
-                    "unsync": "Unsync"
-                }
-            },
-            "deleteMod": {
-                "title": "Delete Mod? | Delete {count} Mods?",
-                "message": "Are you sure you want to delete \"{modName}\"? This action cannot be undone. | Are you sure you want to delete {count} selected mods? This action cannot be undone.",
-                "actions": {
-                    "delete": "Delete"
-                }
-            }
-        },
-        "notifications": {
-            "syncMods": {
-                "skippedUnmanaged": {
-                    "title": "Some mods were skipped",
-                    "message": "{count} unmanaged mod was left unchanged. Choose “{action}” to replace or remove it. | {count} unmanaged mods were left unchanged. Choose “{action}” to replace or remove them."
-                },
-                "completedWithErrors": {
-                    "title": "Sync completed with errors",
-                    "message": "{synced} of {total} mods synced. Open the sync details to see which mods failed.",
-                    "details": "View details"
-                },
-                "success": {
-                    "title": "Mods Synced",
-                    "message": "Your mods have been successfully synced with the game folder.",
-                    "details": "View details"
-                },
-                "error": {
-                    "title": "Sync Failed"
-                },
-                "noChanges": {
-                    "title": "Sync Mods",
-                    "message": "No changes were made during the sync process."
-                }
-            },
-            "unsyncMods": {
-                "skippedUnmanaged": {
-                    "title": "Some mods were skipped",
-                    "message": "{count} unmanaged mod was left unchanged. Choose “{action}” to remove it. | {count} unmanaged mods were left unchanged. Choose “{action}” to remove them.",
-                    "action": "Unsync and Remove Unmanaged Mods"
-                },
-                "completedWithErrors": {
-                    "title": "Unsync completed with errors",
-                    "message": "{synced} of {total} mods removed. Open the sync details to see which mods failed.",
-                    "details": "View details"
-                },
-                "noChanges": {
-                    "title": "Unsync Mods",
-                    "message": "No managed mods to unsync."
-                },
-                "success": {
-                    "title": "Mods Unsynced",
-                    "message": "Your mods have been successfully removed from the game folder."
-                },
-                "error": {
-                    "title": "Unsync Failed"
-                }
-            },
-            "renameMod": {
-                "success": {
-                    "title": "Mod Renamed",
-                    "message": "'{oldName}' was renamed to '{newName}'."
-                },
-                "error": {
-                    "title": "Failed to Rename Mod"
-                }
-            },
-            "migrateModId": {
-                "success": {
-                    "title": "Migrated Copy Created",
-                    "message": "Created '{modName}' for character ID {targetId}. The source mod was left unchanged."
-                },
-                "error": {
-                    "title": "Failed to Create Migrated Copy"
-                }
-            },
-            "installMod": {
-                "success": {
-                    "title": "Mod Installed",
-                    "message": "Mod '{modName}' has been successfully installed."
-                },
-                "error": {
-                    "title": "Could not install \"{modName}\""
-                }
-            },
-            "deleteMod": {
-                "success": {
-                    "title": "Mod Deleted Successfully | Mods Deleted Successfully",
-                    "message": "Mod '{modName}' was deleted successfully. | {count} mods deleted successfully."
-                },
-                "error": {
-                    "title": "Failed to delete mod | Some mods could not be deleted",
-                    "message": "Could not delete \"{modName}\": {error} | {deletedCount} of {totalCount} mods deleted.",
-                    "unexpectedMessage": "An unexpected error occurred while deleting mods. Check the logs for more details.",
-                    "actions": {
-                        "viewDetails": "View Details"
-                    }
-                }
-            },
-            "autoSync": {
-                "error": {
-                    "title": "Auto Sync Failed"
-                }
-            },
-            "previewMod": {
-                "error": {
-                    "title": "Cannot Preview Mod"
-                }
-            },
-            "openModFolder": {
-                "error": {
-                    "notFound": {
-                        "title": "Mod Folder Not Found",
-                        "message": "Mod folder for '{modName}' not found."
-                    },
-                    "notDirectory": {
-                        "title": "Mod Path Is Not a Directory",
-                        "message": "Mod path for '{modName}' is not a directory."
-                    }
-                }
-            },
-            "openStagingModsFolder": {
-                "error": {
-                    "notSet": {
-                        "title": "Staging Directory Not Set",
-                        "message": "Staging directory is not set."
-                    },
-                    "notFound": {
-                        "title": "Staging Directory Not Found",
-                        "message": "Staging directory not found at '{stagingDir}'. Please check your settings."
-                    }
-                }
-            },
-            "openGameFolder": {
-                "error": {
-                    "notSet": {
-                        "title": "Game Directory Not Set",
-                        "message": "Game directory is not set. Please check your settings."
-                    },
-                    "notFound": {
-                        "title": "Game Directory Not Found",
-                        "message": "Game directory not found at '{gameDirectory}'. Please check your settings."
-                    },
-                    "notDirectory": {
-                        "title": "Game Path Is Not a Directory",
-                        "message": "Game path at '{gameDirectory}' is not a directory."
-                    }
-                }
-            },
-            "openGameModsFolder": {
-                "error": {
-                    "gameDirectoryNotSet": {
-                        "title": "Game Directory Not Set",
-                        "message": "Game directory is not set. Please check your settings."
-                    },
-                    "notFound": {
-                        "title": "Game Mods Directory Not Found",
-                        "message": "Game mods directory not found at '{gameModsDirectory}'."
-                    },
-                    "notDirectory": {
-                        "title": "Game Mods Path Is Not a Directory",
-                        "message": "Game mods path at '{gameModsDirectory}' is not a directory."
-                    }
-                }
-            }
-        },
-        "modals": {
-            "modsDeleteFailed": {
-                "title": "Some Mods Failed to Delete",
-                "subtitle": "{count} mod could not be deleted. | {count} mods could not be deleted.",
-                "actions": {
-                    "retry": "Retry"
-                }
-            },
-            "sync": {
-                "titles": {
-                    "syncing": "Syncing Mods...",
-                    "completed": "Sync Complete",
-                    "failed": "Sync Failed",
-                    "idle": "Sync Mods",
-                    "removing": "Removing Mods...",
-                    "removed": "Mods Removed",
-                    "failedToRemove": "Failed to Remove Mods",
-                    "idleToRemove": "Remove Mods",
-                    "waitingForAction": "Waiting for Action"
-                },
-                "actions": {
-                    "close": "Close"
-                },
-                "log": {
-                    "title": "Sync Log",
-                    "waitingToStart": "Waiting for sync/unsync to start...",
-                    "mods": "mods"
-                },
-                "status": {
-                    "synced": "Synced",
-                    "upToDate": "Up to Date",
-                    "removed": "Removed",
-                    "failed": "Failed"
-                }
-            },
-            "changeModAuthor": {
-                "title": "Change Mod Author",
-                "description": "Enter a new author name for the mod \"{modName}\".",
-                "descriptionMultiple": "Enter a new author name for the selected mods.",
-                "placeholder": "Enter new author name",
-                "labels": {
-                    "modName": "Mod Name",
-                    "newAuthor": "New Author Name"
-                }
-            },
-            "changeModName": {
-                "title": "Rename Mod",
-                "description": "Enter a new name for the mod \"{modName}\".",
-                "labels": {
-                    "modName": "Mod Name"
-                }
-            },
-            "conflicts": {
-                "title": "Conflicting Mods",
-                "subtitle": "{count} character has more than one enabled mod. | {count} characters have more than one enabled mod.",
-                "searchPlaceholder": "Search characters...",
-                "noResults": "No characters found.",
-                "empty": "No conflicting mods are enabled.",
-                "sceneLabel": "Scene {id}",
-                "hint": "Click a mod to keep only it. Use the checkbox or Ctrl+click to keep more than one.",
-                "apply": "Apply Changes | Apply {count} Change | Apply {count} Changes",
-                "applyAndSync": "Apply & Sync"
-            },
-            "migrateModId": {
-                "title": "Copy Mod and Migrate Character ID",
-                "description": "Create a copy of '{modName}'. The original mod and its files will not be changed.",
-                "resourceType": "Resource Type",
-                "sourceId": "Source ID",
-                "targetId": "Target ID",
-                "targetIdPlaceholder": "Enter a six-digit character ID",
-                "copyNote": "The copy will be created in the same category. Texture page filenames stay unchanged and are loaded by the names listed in the atlas.",
-                "invalidTargetId": "Enter a different six-digit numeric ID.",
-                "createCopy": "Create Copy"
-            }
-        }
-    },
-    "charactersTab": {
-        "title": "Characters",
-        "subtitle": "{enabledModsCount} of {totalModsCount} mods enabled",
-        "charactersNotFound": "No characters found.",
-        "filters": {
-            "show": "Show filters",
-            "hide": "Hide filters",
-            "noActiveFilters": "No active filters",
-            "removeFilter": "Remove filter: {filter}",
-            "clearAll": "Clear all",
-            "noResults": "No characters match these filters.",
-            "clear": "Clear filters",
-            "activeSearch": "Search: {query}",
-            "clearWithCount": "Clear filters ({count})",
-            "title": "Filters",
-            "searchPlaceholder": "Search characters...",
-            "sortBy": {
-                "title": "Sort By",
-                "options": {
-                    "nameAsc": "Name (A-Z)",
-                    "nameDesc": "Name (Z-A)",
-                    "releaseAsc": "Release Date (Newest)",
-                    "releaseDesc": "Release Date (Oldest)",
-                    "modsAsc": "Number of Mods (Fewest)",
-                    "modsDesc": "Number of Mods (Most)"
-                }
-            },
-            "modStatus": {
-                "title": "Mod Status",
-                "hasCutscene": "Has Cutscene Mod",
-                "hasStanding": "Has Standing Mod",
-                "hasDating": "Has Dating Mod",
-                "options": {
-                    "any": "Any",
-                    "enabled": "Enabled",
-                    "disabled": "Disabled"
-                }
-            },
-            "extraFilters": {
-                "title": "Extra Filters",
-                "hideMenCharacters": "Hide Men Characters",
-                "hideWomenCharacters": "Hide Women Characters",
-                "onlyCharactersWithMods": "Only Characters with Mods",
-                "onlyCharactersWithoutMods": "Only Characters without Mods",
-                "onlyUnselectedMultiModSlots": "Only Characters with Multi-Mod Slots to Pick",
-                "onlyCollabCharacters": "Only Collab Characters"
-            },
-            "releasePeriod": {
-                "title": "Release Period",
-                "options": {
-                    "all": "All Time",
-                    "lastWeek": "Last Week",
-                    "lastTwoWeeks": "Last Two Weeks",
-                    "lastMonth": "Last Month",
-                    "lastThreeMonths": "Last Three Months",
-                    "lastSixMonths": "Last Six Months",
-                    "lastYear": "Last Year"
-                }
-            }
-        },
-        "actions": {
-            "smartEnableAll": "Smart Enable All",
-            "addMod": "Add Mod",
-            "installFromZip": "Install from ZIP",
-            "installFromFolder": "Install from Folder"
-        },
-        "notifications": {
-            "smartEnable": {
-                "title": "Smart Enable All",
-                "errorTitle": "Smart Enable Failed",
-                "enabled": "Enabled {enabled} mod(s).",
-                "enabledWithAutoPicked": "Enabled {enabled} mod(s) (auto-picked the first mod for {autoPicked} multi-mod slot(s); you can switch any of them manually).",
-                "nothingToEnable": "All eligible slots in the current list are already enabled."
-            }
-        },
-        "tags": {
-            "new": "New",
-            "collab": "Collab",
-            "modsCount": "{count} mod | {count} mods"
-        },
-        "modTypes": {
-            "cutscene": "Cutscene",
-            "standing": "Standing",
-            "dating": "Dating",
-            "states": {
-                "enabled": "Enabled",
-                "disabled": "Disabled"
-            }
-        },
-        "characterModal": {
-            "enabledMods": "Enabled Mods",
-            "totalMods": "Total Mods",
-            "noModsFound": {
-                "title": "No Mods Found",
-                "description": "Visit the Mods tab to install mods for this character."
-            },
-            "discoverModsDescription": "Here you can explore all mods available for this character. Note: the list may not include the newest mods. Last updated: {latestUpdate}",
-            "modsTab": "Your Mods",
-            "discoverModsTab": "Discover Mods",
-            "paidMod": "Paid",
-            "freeMod": "Free",
-            "noIndexModsFound": {
-                "title": "No Mods Found",
-                "description": "There are no mods available in the index for this character."
-            },
-            "compareAll": "Compare all",
-            "previewMod": "Preview Mod",
-            "deleteFromLibrary": "Delete source from mod library",
-            "manageSkins": "Manage skin mappings",
-            "partsCount": "{count} parts",
-            "partialEnabled": "Partial",
-            "expandParts": "Show parts",
-            "collapseParts": "Hide parts"
-        }
-    },
-    "profilesTab": {
-        "title": "Profiles",
-        "subtitle": "Manage your mod profiles to easily switch between different mod setups.",
-        "defaultProfile": "Default Profile",
-        "emptyDescription": "No description provided.",
-        "activeProfile": "Profile in Use",
-        "enabledMods": "{count} Enabled Mod | {count} Enabled Mods",
-        "noModsEnabled": "No mods enabled.",
-        "noProfileSelected": "No profile selected. Please select a profile to view its details.",
-        "actions": {
-            "cleanMissingMods": "Remove Missing",
-            "createProfile": "Create Profile",
-            "editProfile": "Edit Profile",
-            "deleteProfile": "Delete Profile",
-            "setAsCurrent": "Set as Current",
-            "refreshProfiles": "Refresh Profiles"
-        },
-        "notifications": {
-            "cleanMissingMods": {
-                "success": {
-                    "title": "Profile Cleaned",
-                    "message": "No missing mods found in \"{profileName}\". | Removed {count} missing mod from \"{profileName}\". | Removed {count} missing mods from \"{profileName}\"."
-                },
-                "error": {
-                    "title": "Failed to Clean Profile"
-                }
-            },
-            "createProfile": {
-                "success": {
-                    "title": "Profile Created",
-                    "message": "Profile \"{profileName}\" has been successfully created."
-                },
-                "error": {
-                    "title": "Failed to Create Profile",
-                    "message": "An error occurred while creating profile \"{profileName}\"."
-                }
-            },
-            "updateProfile": {
-                "success": {
-                    "title": "Profile Updated",
-                    "message": "Profile \"{profileName}\" has been successfully updated."
-                },
-                "error": {
-                    "title": "Failed to Update Profile",
-                    "message": "An error occurred while updating profile \"{profileName}\"."
-                }
-            },
-            "deleteProfile": {
-                "success": {
-                    "title": "Profile Deleted",
-                    "message": "Profile \"{profileName}\" has been successfully deleted."
-                },
-                "error": {
-                    "title": "Failed to Delete Profile",
-                    "message": "An error occurred while deleting profile \"{profileName}\"."
-                }
-            },
-            "switchProfile": {
-                "error": {
-                    "title": "Failed to Switch Profile",
-                    "message": "An error occurred while switching to profile \"{profileName}\"."
-                }
-            }
-        },
-        "confirmations": {
-            "deleteProfile": {
-                "title": "Delete Profile?",
-                "message": "Are you sure you want to delete profile \"{profileName}\"? This action cannot be undone.",
-                "actions": {
-                    "deleteProfile": "Delete Profile"
-                }
-            }
-        },
-        "modals": {
-            "createProfile": {
-                "title": "Create New Profile",
-                "description": "Enter a name and an optional description for your new profile.",
-                "nameField": {
-                    "label": "Profile Name",
-                    "placeholder": "Enter profile name"
-                },
-                "descriptionField": {
-                    "label": "Profile Description (optional)",
-                    "placeholder": "Enter profile description"
-                },
-                "templateField": {
-                    "label": "Template Profile (optional)",
-                    "placeholder": "Select a template profile"
-                },
-                "actions": {
-                    "createProfile": "Create Profile"
-                }
-            },
-            "editProfile": {
-                "title": "Edit Profile",
-                "description": "Edit the name and description of your profile.",
-                "nameField": {
-                    "label": "Profile Name",
-                    "placeholder": "Enter profile name"
-                },
-                "descriptionField": {
-                    "label": "Profile Description (optional)",
-                    "placeholder": "Enter profile description"
-                },
-                "actions": {
-                    "saveChanges": "Save Changes"
-                }
-            }
-        }
-    },
-    "modLoaderTab": {
-        "pageUpdate": {
-            "checking": "Checking page and data…",
-            "updated": "Updated. Reopen settings to apply.",
-            "current": "Up to date.",
-            "unavailable": "Could not fetch or verify the update. Keeping the current version.",
-            "page": "Page · {result}",
-            "mappings": "Skin mappings · {result}",
-            "missing": "No online package found. Keeping the current version.",
-            "network": "Request failed. Try again later.",
-            "unsigned": "Missing signature. Update skipped.",
-            "invalid": "Invalid signature. Update skipped."
-        },
+      },
+      "welcome": {
         "setup": {
-            "title": "First-time setup · 2 of 2",
-            "description": "Install BepInEx first, then BrownDustX and Configuration Manager. Download the required BD2ModPreview under Tools. Dating and skin plugins are optional.",
-            "progress": "{count} of 4 required components installed",
-            "back": "Back to game folder",
-            "finish": "Finish setup"
+          "title": "First-time setup · 1 of 2",
+          "description": "Confirm the game folder before installing the mod framework and plugins.",
+          "next": "Set up framework and plugins"
         },
-        "title": "Mod Loader",
-        "subtitle": "Install and manage BepInEx, BrownDustX and the Configuration Manager.",
-        "status": {
-            "unavailable": "Status unavailable",
-            "installed": "Installed",
-            "installedButOutdated": "Installed (Outdated)",
-            "waitingForGameExit": "Waiting for the game to close",
-            "newPluginBuild": "New build available",
-            "pluginVersionAvailable": "Update to v{version}",
-            "notInstalled": "Not Installed",
-            "bepinexMissing": "BepInEx is missing"
+        "title": "Welcome to BD2ModManager!",
+        "subtitle": "It looks like this is your first time launching the app. You can set up your game directory now or skip and do it later in the settings.",
+        "chips": {
+          "github": "Visit our GitHub",
+          "discord": "BrownDustX Discord"
         },
-        "labels": {
-            "costumeSkins": "Costume Skin Replacement",
-            "bundledVersion": "Bundled v{version}",
-            "gameDirectory": "Game Directory: ",
-            "frameworkAndPlugins": "Game framework",
-            "pluginManager": "Plugin manager",
-            "tools": "Tools",
-            "logs": "Logs"
+        "selectGameDirectory": {
+          "title": "Game Directory",
+          "description": "Please, select the folder containing 'BrownDust II.exe'.",
+          "placeholders": {
+            "gamePath": "Path to Brown Dust II game directory"
+          },
+          "labels": {
+            "foundPaths": "Found Path(s)"
+          },
+          "validPath": "Game directory set successfully.",
+          "errors": {
+            "invalidGameExecutable": "The selected file is not the Brown Dust II executable.",
+            "invalidDirectory": "The selected directory does not contain a valid Brown Dust II installation.",
+            "unknownError": "An unknown error occurred: {error}"
+          }
+        }
+      },
+      "updateAvailable": {
+        "title": "Update Available",
+        "subtitle": "A new version is available v{version}.",
+        "changelogLabel": "What's new",
+        "skipLabel": "Don't show again",
+        "actions": {
+          "downloadUpdate": "Download Update",
+          "later": "Later",
+          "goToReleases": "Go to Releases"
+        }
+      }
+    }
+  },
+  "titlebar": {
+    "appUpdate": {
+      "checking": "Checking for updates...",
+      "available": "Update to v{version}",
+      "downloaded": "Install v{version} and restart",
+      "updating": "Updating to v{version}..."
+    },
+    "activeDownloads": {
+      "characterAssets": "Character Assets",
+      "title": "Downloads",
+      "empty": "No active downloads"
+    },
+    "sync": {
+      "applying": "Applying: {modName}",
+      "syncSuccess": "Mods Synced Successfully",
+      "unsyncSuccess": "Mods Removed Successfully"
+    },
+    "actions": {
+      "minimize": "Minimize",
+      "maximize": "Maximize",
+      "restore": "Restore window",
+      "logs": "Logs",
+      "github": "GitHub"
+    }
+  },
+  "sidebar": {
+    "sections": {
+      "navigation": "Navigation",
+      "settings": "Settings",
+      "currentProfile": "Current Profile",
+      "currentProfilePlaceholder": "Select a profile"
+    },
+    "tabs": {
+      "officialResources": "Official Resources",
+      "mods": "Mods",
+      "characters": "Characters",
+      "profiles": "Profiles",
+      "modLoader": "Mod Loader",
+      "settings": "Settings",
+      "interactions": "Dating interactions",
+      "skins": "Skin mappings"
+    },
+    "notifications": {
+      "launchGame": {
+        "success": {
+          "title": "Game Launched"
         },
-        "descriptions": {
-            "modPreview": "Required for mod previews and the official resources browser.",
-            "modder": "Edit Spine textures and parts. Open the current asset from Mod Preview.",
-            "datingInteractions": "Manage the official dating entries shown in the game.",
-            "costumeSkins": "Replace costume appearances in the game using skin mappings.",
-            "bepinex": "BepInEx is a modding framework. It is required for BrownDustX to work properly.",
-            "browndustx": "BrownDustX is a plugin for BepInEx that adds various quality of life improvements and allows you to use mods in Brown Dust II.",
-            "configurationManager": "Configuration Manager is a plugin for BepInEx that allows you to configure BrownDustX settings in-game."
+        "error": {
+          "title": "Failed to Launch Game",
+          "message": "Could not launch the game."
+        }
+      }
+    },
+    "confirmations": {
+      "unsyncedMods": {
+        "title": "Unsynced Mods Detected",
+        "message": "You have unsynced mods that will not be applied to the game. Do you want to launch the game anyway?",
+        "actions": {
+          "launchAnyway": "Launch Anyway"
+        }
+      }
+    },
+    "actions": {
+      "launchGame": "Launch Game",
+      "launchGameWithoutMods": "Launch (Vanilla)"
+    },
+    "gameVersion": "Game v{version}"
+  },
+  "modsTab": {
+    "emptyTitle": "No mods to display",
+    "emptyHint": "Add a mod or adjust your filters.",
+    "unmanagedNotice": {
+      "message": "You have unmanaged mods",
+      "title": "Unmanaged mods",
+      "meaningTitle": "What does this mean?",
+      "meaning": "These mods are in the game folder but are not tracked by BD2MM. Normal sync leaves them unchanged.",
+      "backupTitle": "Back up first",
+      "backup": "We recommend backing up any unmanaged mods you want to keep before removing them.",
+      "insideTitle": "Inside the BD2MM folder",
+      "inside": "Choose “Sync and Remove Unmanaged Mods” from the Sync mods menu. This removes unmanaged mods inside BD2MM. Enabled, valid staging copies are installed again and become managed.",
+      "outsideTitle": "Outside the BD2MM folder",
+      "outside": "This option does not remove mods outside BD2MM. Remove those manually from the game mods folder."
+    },
+    "title": "Mods",
+    "subtitle": "{enabledModsCount} of {totalModsCount} mods enabled",
+    "actions": {
+      "addMod": "Add Mod",
+      "installFromZip": "Install from ZIP",
+      "installFromFolder": "Install from Folder",
+      "openModsFolder": "Open Mods Folder",
+      "openGameFolder": "Open Game Folder",
+      "openGameModsFolder": "Open Game Mods Folder",
+      "syncMods": "Sync Mods",
+      "unsyncMods": "Unsync Mods",
+      "syncModsAndRemoveUnmanaged": "Sync and Remove Unmanaged Mods",
+      "unsyncModsAndRemoveUnmanaged": "Unsync and Remove Unmanaged Mods"
+    },
+    "modLoader": {
+      "status": {
+        "installed": "BrownDustX v{version}",
+        "installedButOutdated": "BrownDustX v{version} (Outdated)",
+        "gameNotFound": "Game directory not found",
+        "notInstalled": "BrownDustX not installed"
+      },
+      "navigation": "Go to Mod Loader"
+    },
+    "header": {
+      "searchPlaceholder": "Search mods, characters, authors...",
+      "actions": {
+        "filters": "Filters"
+      },
+      "advancedFilters": {
+        "title": "Advanced Filters",
+        "actions": {
+          "onlyEnabledMods": "Only Enabled Mods",
+          "onlyDisabledMods": "Only Disabled Mods",
+          "onlyConflictsMods": "Only Conflicts Mods",
+          "onlyErrorsMods": "Only Errors Mods",
+          "hideErrorsMods": "Hide Error Mods"
+        }
+      }
+    },
+    "modlist": {
+      "header": {
+        "modName": "Mod Name",
+        "modType": "Mod Type",
+        "character": "Character",
+        "author": "Author"
+      },
+      "contextMenu": {
+        "refreshMods": "Refresh Mods",
+        "selectMods": "Select Mods",
+        "selectAllMods": "Select All Mods",
+        "selectEnabledMods": "Select Enabled Mods",
+        "selectDisabledMods": "Select Disabled Mods",
+        "deselectMods": "Deselect Mods",
+        "enableMod": "Enable Mod",
+        "enableSelectedMods": "Enable Selected Mods",
+        "disableMod": "Disable Mod",
+        "disableSelectedMods": "Disable Selected Mods",
+        "changeModAuthor": "Change Mod Author",
+        "changeSelectedModsAuthor": "Change Selected Mods Author",
+        "renameMod": "Rename Mod",
+        "migrateModId": "Copy and Migrate Character ID…",
+        "deleteMod": "Delete Mod",
+        "deleteSelectedMods": "Delete Selected Mods",
+        "openModFolder": "Open Mod Folder",
+        "previewMod": "Preview Mod",
+        "previewModShortcut": "Double-Click"
+      },
+      "partBadge": "Part {index}/{total}"
+    },
+    "confirmations": {
+      "syncMods": {
+        "title": "Sync Mods?",
+        "titleWithConflicts": "Sync Mods with Conflicts",
+        "message": "This will overwrite the mods in your game folder. This action cannot be undone.",
+        "messageWithConflicts": "Some mods have conflicts with each other. The game may fail to launch until conflicts are resolved.",
+        "messageWithRemoveUnmanaged": "This will sync the mods in your game folder and remove any unmanaged mods inside BD2MM. This action cannot be undone.",
+        "actions": {
+          "sync": "Sync",
+          "syncAnyway": "Sync Anyway",
+          "syncAndRemoveUnmanaged": "Sync and Remove Unmanaged"
+        }
+      },
+      "unsyncMods": {
+        "title": "Unsync Mods?",
+        "message": "This will remove all mods from your game folder. This action cannot be undone.",
+        "actions": {
+          "unsync": "Unsync"
+        }
+      },
+      "deleteMod": {
+        "title": "Delete Mod? | Delete {count} Mods?",
+        "message": "Are you sure you want to delete \"{modName}\"? This action cannot be undone. | Are you sure you want to delete {count} selected mods? This action cannot be undone.",
+        "actions": {
+          "delete": "Delete"
+        }
+      }
+    },
+    "notifications": {
+      "syncMods": {
+        "skippedUnmanaged": {
+          "title": "Some mods were skipped",
+          "message": "{count} unmanaged mod was left unchanged. Choose “{action}” to replace or remove it. | {count} unmanaged mods were left unchanged. Choose “{action}” to replace or remove them."
         },
-        "messages": {
-            "bepinexMissing": "BepInEx is required to run BrownDustX. Please install BepInEx first.",
-            "configurationManagerMissing": "Configuration Manager is not installed, you won't be able to configure BrownDustX settings in-game.",
-            "brownDustXMissing": "BrownDustX is not installed. Mods won't load without it.",
-            "noLogsYet": "No logs yet.",
-            "dragAndDrop": "You can also drag and drop a BepInEx or BrownDustX archive here to install it",
-            "gameDirectoryNotSet": "Game directory is not set. Please set it in the settings first."
+        "completedWithErrors": {
+          "title": "Sync completed with errors",
+          "message": "{synced} of {total} mods synced. Open the sync details to see which mods failed.",
+          "details": "View details"
+        },
+        "success": {
+          "title": "Mods Synced",
+          "message": "Your mods have been successfully synced with the game folder.",
+          "details": "View details"
+        },
+        "error": {
+          "title": "Sync Failed"
+        },
+        "noChanges": {
+          "title": "Sync Mods",
+          "message": "No changes were made during the sync process."
+        }
+      },
+      "unsyncMods": {
+        "skippedUnmanaged": {
+          "title": "Some mods were skipped",
+          "message": "{count} unmanaged mod was left unchanged. Choose “{action}” to remove it. | {count} unmanaged mods were left unchanged. Choose “{action}” to remove them.",
+          "action": "Unsync and Remove Unmanaged Mods"
+        },
+        "completedWithErrors": {
+          "title": "Unsync completed with errors",
+          "message": "{synced} of {total} mods removed. Open the sync details to see which mods failed.",
+          "details": "View details"
+        },
+        "noChanges": {
+          "title": "Unsync Mods",
+          "message": "No managed mods to unsync."
+        },
+        "success": {
+          "title": "Mods Unsynced",
+          "message": "Your mods have been successfully removed from the game folder."
+        },
+        "error": {
+          "title": "Unsync Failed"
+        }
+      },
+      "renameMod": {
+        "success": {
+          "title": "Mod Renamed",
+          "message": "'{oldName}' was renamed to '{newName}'."
+        },
+        "error": {
+          "title": "Failed to Rename Mod"
+        }
+      },
+      "migrateModId": {
+        "success": {
+          "title": "Migrated Copy Created",
+          "message": "Created '{modName}' for character ID {targetId}. The source mod was left unchanged."
+        },
+        "error": {
+          "title": "Failed to Create Migrated Copy"
+        }
+      },
+      "installMod": {
+        "success": {
+          "title": "Mod Installed",
+          "message": "Mod '{modName}' has been successfully installed."
+        },
+        "error": {
+          "title": "Could not install \"{modName}\""
+        }
+      },
+      "deleteMod": {
+        "success": {
+          "title": "Mod Deleted Successfully | Mods Deleted Successfully",
+          "message": "Mod '{modName}' was deleted successfully. | {count} mods deleted successfully."
+        },
+        "error": {
+          "title": "Failed to delete mod | Some mods could not be deleted",
+          "message": "Could not delete \"{modName}\": {error} | {deletedCount} of {totalCount} mods deleted.",
+          "unexpectedMessage": "An unexpected error occurred while deleting mods. Check the logs for more details.",
+          "actions": {
+            "viewDetails": "View Details"
+          }
+        }
+      },
+      "autoSync": {
+        "error": {
+          "title": "Auto Sync Failed"
+        }
+      },
+      "previewMod": {
+        "error": {
+          "title": "Cannot Preview Mod"
+        }
+      },
+      "openModFolder": {
+        "error": {
+          "notFound": {
+            "title": "Mod Folder Not Found",
+            "message": "Mod folder for '{modName}' not found."
+          },
+          "notDirectory": {
+            "title": "Mod Path Is Not a Directory",
+            "message": "Mod path for '{modName}' is not a directory."
+          }
+        }
+      },
+      "openStagingModsFolder": {
+        "error": {
+          "notSet": {
+            "title": "Staging Directory Not Set",
+            "message": "Staging directory is not set."
+          },
+          "notFound": {
+            "title": "Staging Directory Not Found",
+            "message": "Staging directory not found at '{stagingDir}'. Please check your settings."
+          }
+        }
+      },
+      "openGameFolder": {
+        "error": {
+          "notSet": {
+            "title": "Game Directory Not Set",
+            "message": "Game directory is not set. Please check your settings."
+          },
+          "notFound": {
+            "title": "Game Directory Not Found",
+            "message": "Game directory not found at '{gameDirectory}'. Please check your settings."
+          },
+          "notDirectory": {
+            "title": "Game Path Is Not a Directory",
+            "message": "Game path at '{gameDirectory}' is not a directory."
+          }
+        }
+      },
+      "openGameModsFolder": {
+        "error": {
+          "gameDirectoryNotSet": {
+            "title": "Game Directory Not Set",
+            "message": "Game directory is not set. Please check your settings."
+          },
+          "notFound": {
+            "title": "Game Mods Directory Not Found",
+            "message": "Game mods directory not found at '{gameModsDirectory}'."
+          },
+          "notDirectory": {
+            "title": "Game Mods Path Is Not a Directory",
+            "message": "Game mods path at '{gameModsDirectory}' is not a directory."
+          }
+        }
+      }
+    },
+    "modals": {
+      "modsDeleteFailed": {
+        "title": "Some Mods Failed to Delete",
+        "subtitle": "{count} mod could not be deleted. | {count} mods could not be deleted.",
+        "actions": {
+          "retry": "Retry"
+        }
+      },
+      "sync": {
+        "titles": {
+          "syncing": "Syncing Mods...",
+          "completed": "Sync Complete",
+          "failed": "Sync Failed",
+          "idle": "Sync Mods",
+          "removing": "Removing Mods...",
+          "removed": "Mods Removed",
+          "failedToRemove": "Failed to Remove Mods",
+          "idleToRemove": "Remove Mods",
+          "waitingForAction": "Waiting for Action"
         },
         "actions": {
-            "manage": "Manage",
-            "installFromGithub": "Install from GitHub",
-            "selectFile": "Select File",
-            "remove": "Remove"
+          "close": "Close"
         },
-        "confirmations": {
-            "removeBepInEx": {
-                "title": "Remove BepInEx?",
-                "message": "Are you sure you want to remove BepInEx? This will remove all BepInEx files from your game directory. This action cannot be undone.",
-                "actions": {
-                    "confirm": "Remove BepInEx"
-                }
-            },
-            "removeBrownDustX": {
-                "title": "Remove BrownDustX?",
-                "message": "Are you sure you want to remove BrownDustX? This will remove all BrownDustX files from your game directory including all your mods. This action cannot be undone.",
-                "actions": {
-                    "confirm": "Remove BrownDustX"
-                }
-            },
-            "removeTool": {
-                "developerMode": "Turn off this tool’s developer mode in Settings → Advanced to manage the GitHub version.",
-                "title": "Remove {name}?",
-                "message": "This removes the tool and keeps its settings and files. You can install it again from GitHub.",
-                "failed": "Could not remove {name}. Close the tool if it is running and try again."
-            },
-            "removeDatingInteractions": {
-                "title": "Remove the dating interactions plugin?",
-                "message": "This removes only the plugin file and keeps its settings. Continue?",
-                "actions": {
-                    "confirm": "Remove plugin"
-                }
-            },
-            "removeCostumeSkins": {
-                "title": "Remove the costume skins plugin?",
-                "message": "This removes only the plugin file and keeps its settings. Continue?",
-                "actions": {
-                    "confirm": "Remove plugin"
-                }
-            },
-            "removeConfigManager": {
-                "title": "Remove Configuration Manager?",
-                "message": "Are you sure you want to remove Configuration Manager? This will remove all Configuration Manager files from your game directory. This action cannot be undone.",
-                "actions": {
-                    "confirm": "Remove Configuration Manager"
-                }
-            }
+        "log": {
+          "title": "Sync Log",
+          "waitingToStart": "Waiting for sync/unsync to start...",
+          "mods": "mods"
         },
-        "modals": {
-            "installFromGithub": {
-                "title": "Install from GitHub",
-                "loading": "Loading releases from GitHub...",
-                "failedToLoadVersions": "Failed to load versions",
-                "bepinexTitle": "Install BepInEx",
-                "browndustxTitle": "Install BrownDustX",
-                "configManagerTitle": "Install Configuration Manager",
-                "badges": {
-                    "recommended": "Recommended"
-                },
-                "options": {
-                    "enableOtherVersions": "I accept the risks and want to install other versions"
-                },
-                "enableOtherVersionsWarning": "Other versions may cause compatibility issues with BrownDustX. If you run into problems, switch back to the recommended version before reporting.",
-                "actions": {
-                    "install": "Install",
-                    "retry": "Retry",
-                    "openReleasesPage": "Open GitHub Releases"
-                }
-            }
-        },
-        "errors": {
-            "directoryChanged": "Game folder changed. Previous edits were not saved.",
-            "rollbackIncomplete": "Could not restore all files. Backup location and error details — {details}",
-            "versionMismatch": "The file version differs from the installed or selected version. Operation canceled.",
-            "missingManifest": "Installation record missing. Uninstall canceled.",
-            "gamePathNotSet": "Game path is not set.",
-            "bepinexNotInstalled": "BepInEx is not installed. Please install BepInEx first.",
-            "invalidArchive": "Invalid archive file.",
-            "alreadyInstalled": "Already installed.",
-            "archiveNotFound": "Archive not found: {error}",
-            "extractionFailed": "Extraction failed: {error}",
-            "downloadFailed": "Download failed: {error}",
-            "unknown": "An unknown error occurred: {error}."
-        },
-        "logs": {
-            "versionInstalled": "{scope} version {version} is installed.",
-            "notInstalled": "{scope} is not installed.",
-            "fetchError": "Error fetching {scope} status: {error}.",
-            "installingFromArchive": "Starting {scope} installation from archive: {path}",
-            "installingFromUrl": "Starting {scope} installation from URL: {url}",
-            "installedSuccess": "{scope} installed successfully.",
-            "installError": "Error installing {scope}: {error}",
-            "gameDirectorySet": "Game directory set to {path}. Rechecking installations...",
-            "gameDirectoryUnset": "Game directory unset. Please set the game directory to manage installations.",
-            "unsupportedFile": "Unsupported file type dropped: {path}",
-            "unknownArchiveType": "Could not determine archive type for: {path}. Rename the file to include 'BepInEx', 'BrownDustX', or 'ConfigManager' in its name.",
-            "uninstalling": "Uninstalling {scope}...",
-            "uninstalledSuccess": "{scope} uninstalled successfully.",
-            "uninstallError": "Error uninstalling {scope}: {error}"
-        },
-        "fileDialog": {
-            "archiveFilter": "Archive Files",
-            "modPreviewFilter": "Executable or Archive Files",
-            "bepinexTitle": "Select BepInEx Archive File",
-            "browndustxTitle": "Select BrownDustX Archive File",
-            "configManagerTitle": "Select Configuration Manager Archive File",
-            "modPreviewTitle": "Select BD2ModPreview Executable or Archive"
-        },
-        "canRemoveReasons": {
-            "VersionMismatch": "Installed outside BD2ModManager",
-            "PluginsInstalled": "Remove other plugins first",
-            "NotInstalled": "Not installed."
+        "status": {
+          "synced": "Synced",
+          "upToDate": "Up to Date",
+          "removed": "Removed",
+          "failed": "Failed"
         }
+      },
+      "changeModAuthor": {
+        "title": "Change Mod Author",
+        "description": "Enter a new author name for the mod \"{modName}\".",
+        "descriptionMultiple": "Enter a new author name for the selected mods.",
+        "placeholder": "Enter new author name",
+        "labels": {
+          "modName": "Mod Name",
+          "newAuthor": "New Author Name"
+        }
+      },
+      "changeModName": {
+        "title": "Rename Mod",
+        "description": "Enter a new name for the mod \"{modName}\".",
+        "labels": {
+          "modName": "Mod Name"
+        }
+      },
+      "conflicts": {
+        "title": "Conflicting Mods",
+        "subtitle": "{count} character has more than one enabled mod. | {count} characters have more than one enabled mod.",
+        "searchPlaceholder": "Search characters...",
+        "noResults": "No characters found.",
+        "empty": "No conflicting mods are enabled.",
+        "sceneLabel": "Scene {id}",
+        "hint": "Click a mod to keep only it. Use the checkbox or Ctrl+click to keep more than one.",
+        "apply": "Apply Changes | Apply {count} Change | Apply {count} Changes",
+        "applyAndSync": "Apply & Sync"
+      },
+      "migrateModId": {
+        "title": "Copy Mod and Migrate Character ID",
+        "description": "Create a copy of '{modName}'. The original mod and its files will not be changed.",
+        "resourceType": "Resource Type",
+        "sourceId": "Source ID",
+        "targetId": "Target ID",
+        "targetIdPlaceholder": "Enter a six-digit character ID",
+        "copyNote": "The copy will be created in the same category. Texture page filenames stay unchanged and are loaded by the names listed in the atlas.",
+        "invalidTargetId": "Enter a different six-digit numeric ID.",
+        "createCopy": "Create Copy"
+      }
+    }
+  },
+  "charactersTab": {
+    "title": "Characters",
+    "subtitle": "{enabledModsCount} of {totalModsCount} mods enabled",
+    "charactersNotFound": "No characters found.",
+    "filters": {
+      "show": "Show filters",
+      "hide": "Hide filters",
+      "noActiveFilters": "No active filters",
+      "removeFilter": "Remove filter: {filter}",
+      "clearAll": "Clear all",
+      "noResults": "No characters match these filters.",
+      "clear": "Clear filters",
+      "activeSearch": "Search: {query}",
+      "clearWithCount": "Clear filters ({count})",
+      "title": "Filters",
+      "searchPlaceholder": "Search characters...",
+      "sortBy": {
+        "title": "Sort By",
+        "options": {
+          "nameAsc": "Name (A-Z)",
+          "nameDesc": "Name (Z-A)",
+          "releaseAsc": "Release Date (Newest)",
+          "releaseDesc": "Release Date (Oldest)",
+          "modsAsc": "Number of Mods (Fewest)",
+          "modsDesc": "Number of Mods (Most)"
+        }
+      },
+      "modStatus": {
+        "title": "Mod Status",
+        "hasCutscene": "Has Cutscene Mod",
+        "hasStanding": "Has Standing Mod",
+        "hasDating": "Has Dating Mod",
+        "options": {
+          "any": "Any",
+          "enabled": "Enabled",
+          "disabled": "Disabled"
+        }
+      },
+      "extraFilters": {
+        "title": "Extra Filters",
+        "hideMenCharacters": "Hide Men Characters",
+        "hideWomenCharacters": "Hide Women Characters",
+        "onlyCharactersWithMods": "Only Characters with Mods",
+        "onlyCharactersWithoutMods": "Only Characters without Mods",
+        "onlyUnselectedMultiModSlots": "Only Characters with Multi-Mod Slots to Pick",
+        "onlyCollabCharacters": "Only Collab Characters"
+      },
+      "releasePeriod": {
+        "title": "Release Period",
+        "options": {
+          "all": "All Time",
+          "lastWeek": "Last Week",
+          "lastTwoWeeks": "Last Two Weeks",
+          "lastMonth": "Last Month",
+          "lastThreeMonths": "Last Three Months",
+          "lastSixMonths": "Last Six Months",
+          "lastYear": "Last Year"
+        }
+      }
     },
-    "settingsTab": {
-        "general": {
-            "label": "General",
-            "notifications": {
-                "stagingDirectoryUpdated": {
-                    "title": "Staging Mods Directory Updated",
-                    "message": "Staging mods directory has been updated to {path}."
-                },
-                "invalidGameDirectory": {
-                    "title": "Invalid Game Directory",
-                    "message": "The selected game directory {path} is not valid."
-                },
-                "gameDirectoryUpdated": {
-                    "title": "Game Directory Updated",
-                    "message": "Game directory has been updated to {path}."
-                },
-                "invalidStagingDirectory": {
-                    "title": "Invalid staging folder",
-                    "message": "Choose a folder separate from BrownDustX/mods. Neither folder can contain the other."
-                }
-            },
-            "sections": {
-                "application": {
-                    "title": "Application",
-                    "theme": {
-                        "label": "Theme",
-                        "placeholder": "Select a theme",
-                        "deleteConfirmation": {
-                            "title": "Delete theme",
-                            "message": "Delete \"{themeName}\"? This removes its file and can't be undone."
-                        },
-                        "unknownAuthor": "Unknown",
-                        "actions": {
-                            "new": "New",
-                            "create": "Create theme",
-                            "edit": "Edit \"{name}\"",
-                            "delete": "Delete \"{name}\"",
-                            "openFolder": "Open themes folder"
-                        },
-                        "editor": {
-                            "createTitle": "Create theme",
-                            "editTitle": "Edit theme",
-                            "name": "Name",
-                            "namePlaceholder": "My theme",
-                            "author": "Author (optional)",
-                            "authorPlaceholder": "Your name",
-                            "reset": "Reset",
-                            "background": "Background",
-                            "groups": {
-                                "surfaces": "Surfaces",
-                                "texts": "Text",
-                                "borders": "Borders",
-                                "states": "States",
-                                "accent": "Accent",
-                                "mods": "Mod types",
-                                "statuses": "Status",
-                                "changelogs": "Changelog"
-                            },
-                            "errors": {
-                                "empty": "Enter a name.",
-                                "invalidChar": "Names can't contain \"{char}\".",
-                                "controlChar": "Names can't contain control characters.",
-                                "reserved": "\"{name}\" is reserved by Windows.",
-                                "trailing": "Names can't end with a dot or a space.",
-                                "tooLong": "Use 200 characters or fewer.",
-                                "taken": "A theme with this name already exists."
-                            }
-                        },
-                        "notifications": {
-                            "created": "Theme \"{name}\" created",
-                            "updated": "Theme \"{name}\" updated",
-                            "deleted": "Theme \"{name}\" deleted",
-                            "createFailed": "Couldn't create the theme",
-                            "updateFailed": "Couldn't update the theme",
-                            "deleteFailed": "Couldn't delete the theme"
-                        }
-                    },
-                    "language": {
-                        "label": "Language",
-                        "placeholder": "Select a language"
-                    },
-                    "forceEnglishNames": {
-                        "label": "Use English character names",
-                        "description": "Always display character names in English, regardless of the selected language."
-                    }
-                },
-                "directories": {
-                    "title": "Directories",
-                    "gameDirectory": {
-                        "label": "Game Directory",
-                        "placeholder": "Select your game directory"
-                    },
-                    "modsDirectory": {
-                        "label": "Staging Mods Directory",
-                        "placeholder": "Select a directory to store your mods before syncing"
-                    },
-                    "assetLibraryDirectory": {
-                        "label": "Art Asset Library Directory",
-                        "description": "Dating configs, audio and preview assets are downloaded from the repository here on demand."
-                    }
-                },
-                "modManagement": {
-                    "title": "Mod Management",
-                    "searchRecursively": {
-                        "label": "Search Mods Recursively",
-                        "description": "Enable this option to search for mods in subdirectories of the staging mods directory."
-                    },
-                    "autoSyncMods": {
-                        "label": "Auto Sync Mods",
-                        "description": "Enable this option to automatically sync mods to the game folder when they are enabled or disabled.",
-                        "delay": {
-                            "label": "Auto Sync Delay",
-                            "description": "How long to wait before automatically syncing mods."
-                        }
-                    },
-                    "syncMethod": {
-                        "label": "Sync Method",
-                        "description": "How mods are installed into game folder.",
-                        "options": {
-                            "copy": "Copy",
-                            "symlink": "Symlink (Administrator)"
-                        }
-                    }
-                }
-            }
+    "actions": {
+      "smartEnableAll": "Smart Enable All",
+      "addMod": "Add Mod",
+      "installFromZip": "Install from ZIP",
+      "installFromFolder": "Install from Folder"
+    },
+    "notifications": {
+      "smartEnable": {
+        "title": "Smart Enable All",
+        "errorTitle": "Smart Enable Failed",
+        "enabled": "Enabled {enabled} mod(s).",
+        "enabledWithAutoPicked": "Enabled {enabled} mod(s) (auto-picked the first mod for {autoPicked} multi-mod slot(s); you can switch any of them manually).",
+        "nothingToEnable": "All eligible slots in the current list are already enabled."
+      }
+    },
+    "tags": {
+      "new": "New",
+      "collab": "Collab",
+      "modsCount": "{count} mod | {count} mods"
+    },
+    "modTypes": {
+      "cutscene": "Cutscene",
+      "standing": "Standing",
+      "dating": "Dating",
+      "states": {
+        "enabled": "Enabled",
+        "disabled": "Disabled"
+      }
+    },
+    "characterModal": {
+      "enabledMods": "Enabled Mods",
+      "totalMods": "Total Mods",
+      "noModsFound": {
+        "title": "No Mods Found",
+        "description": "Visit the Mods tab to install mods for this character."
+      },
+      "discoverModsDescription": "Here you can explore all mods available for this character. Note: the list may not include the newest mods. Last updated: {latestUpdate}",
+      "modsTab": "Your Mods",
+      "discoverModsTab": "Discover Mods",
+      "paidMod": "Paid",
+      "freeMod": "Free",
+      "noIndexModsFound": {
+        "title": "No Mods Found",
+        "description": "There are no mods available in the index for this character."
+      },
+      "compareAll": "Compare all",
+      "previewMod": "Preview Mod",
+      "deleteFromLibrary": "Delete source from mod library",
+      "manageSkins": "Manage skin mappings",
+      "partsCount": "{count} parts",
+      "partialEnabled": "Partial",
+      "expandParts": "Show parts",
+      "collapseParts": "Hide parts"
+    }
+  },
+  "profilesTab": {
+    "title": "Profiles",
+    "subtitle": "Manage your mod profiles to easily switch between different mod setups.",
+    "defaultProfile": "Default Profile",
+    "emptyDescription": "No description provided.",
+    "activeProfile": "Profile in Use",
+    "enabledMods": "{count} Enabled Mod | {count} Enabled Mods",
+    "noModsEnabled": "No mods enabled.",
+    "noProfileSelected": "No profile selected. Please select a profile to view its details.",
+    "actions": {
+      "cleanMissingMods": "Remove Missing",
+      "createProfile": "Create Profile",
+      "editProfile": "Edit Profile",
+      "deleteProfile": "Delete Profile",
+      "setAsCurrent": "Set as Current",
+      "refreshProfiles": "Refresh Profiles"
+    },
+    "notifications": {
+      "cleanMissingMods": {
+        "success": {
+          "title": "Profile Cleaned",
+          "message": "No missing mods found in \"{profileName}\". | Removed {count} missing mod from \"{profileName}\". | Removed {count} missing mods from \"{profileName}\"."
         },
-        "interface": {
-            "label": "Interface",
-            "sections": {
-                "columns": {
-                    "title": "Mod List Columns",
-                    "visibleColumns": {
-                        "label": "Visible Columns",
-                        "description": "Select which columns are visible in the mod list.",
-                        "options": {
-                            "modName": "Mod Name",
-                            "character": "Character",
-                            "modType": "Mod Type",
-                            "author": "Author"
-                        }
-                    }
-                },
-                "modNameColumn": {
-                    "label": "Mod Name Column",
-                    "description": "Show the mod name with or without subfolders.",
-                    "options": {
-                        "short": "Mod Name",
-                        "full": "Mod Name with Subfolders"
-                    }
-                },
-                "characterColumn": {
-                    "label": "Character Column",
-                    "description": "Show the character icon, name, or both.",
-                    "options": {
-                        "full": "Icon and Name",
-                        "iconOnly": "Icon Only",
-                        "nameOnly": "Name Only"
-                    }
-                },
-                "modTypeColumn": {
-                    "label": "Mod Type Column",
-                    "description": "Show the mod type icon, label, or both.",
-                    "options": {
-                        "full": "Label and Icon",
-                        "iconOnly": "Icon Only",
-                        "labelOnly": "Label Only"
-                    },
-                    "enableColors": {
-                        "label": "Enable Colors for Mod Types",
-                        "description": "Apply a color per mod type (standing, cutscene, dating, etc.)."
-                    }
-                }
-            }
-        },
-        "updates": {
-            "label": "Updates",
-            "automaticComponents": {
-                "title": "Automatic component updates",
-                "description": "Only installed components are checked and updated automatically.",
-                "updateFailed": "Could not check for or install the update. See the logs for details."
-            },
-            "version": "v{version}",
-            "unknown": "Unknown",
-            "downloadAndInstall": "Download and install",
-            "status": {
-                "upToDate": "Up to date",
-                "checking": "Checking for updates...",
-                "downloading": "Downloading...",
-                "downloadProgress": "Downloading {percent}%",
-                "installing": "Installing..."
-            },
-            "sections": {
-                "updates": {
-                    "title": "Application Updates",
-                    "autoCheckForUpdates": {
-                        "label": "Auto-Check for Updates",
-                        "description": "Enable this option to automatically check for application updates on startup."
-                    },
-                    "autoUpdateModPreview": {
-                        "label": "Auto-Update Mod Preview",
-                        "description": "Enable this option to automatically check for updates for BD2ModPreview when the application starts and update it if a new version is available."
-                    },
-                    "updateChannel": {
-                        "label": "Update Channel",
-                        "placeholder": "Select an update channel",
-                        "options": {
-                            "stable": {
-                                "label": "Stable",
-                                "description": "Receive stable releases only."
-                            },
-                            "beta": {
-                                "label": "Beta",
-                                "description": "Try new features early with beta releases. These versions may contain bugs or cause features to stop working."
-                            }
-                        }
-                    },
-                    "status": {
-                        "updateAvailable": "Update v{version} is available."
-                    },
-                    "actions": {
-                        "checkForUpdates": "Check for Updates",
-                        "checkingForUpdates": "Checking for Updates...",
-                        "update": "Update"
-                    }
-                }
-            },
-            "gameUpdater": {
-                "title": "Game Client & Resources",
-                "description": "Update the official PC client with automatic backup and preload Unity asset bundles into the shared cache.",
-                "updateBadge": "Update",
-                "gameRunningWarning": "Close BrownDust II and its launcher before applying client updates or downloading game resources.",
-                "cancelling": "Cancelling...",
-                "channels": {
-                    "pc": "Standalone PC (10000002)",
-                    "pc2": "Standalone PC (10000003)",
-                    "gpg": "Google Play Games (10000001)"
-                },
-                "voices": {
-                    "auto": "Auto (Follow Game)",
-                    "jp": "Japanese (jp)",
-                    "kr": "Korean (kr)",
-                    "all": "All Voices (JP + KR)"
-                },
-                "options": {
-                    "channel": "Channel",
-                    "voice": "Voice Pack",
-                    "jobs": "Concurrency"
-                },
-                "client": {
-                    "title": "BrownDust II Client",
-                    "notChecked": "Click Check for Updates to inspect the installed build.",
-                    "upToDate": "Up to date (build {build})",
-                    "updateAvailable": "Official build {build} available ({size})",
-                    "downloadingDetail": "Downloading package: {downloaded} / {total} ({speed})",
-                    "verifying": "Verifying package archives and local game files...",
-                    "applying": "Backing up original files and applying update...",
-                    "updateAction": "Update Client",
-                    "backupLocation": "Backup saved to: {path}"
-                },
-                "resources": {
-                    "title": "In-Game Resource Preload",
-                    "notChecked": "Check updates to inspect missing Unity bundles.",
-                    "upToDate": "All {cached}/{total} bundles cached",
-                    "missingSummary": "Missing {missing}/{total} bundles ({size})",
-                    "needsGameRefresh": "Launch the game to its download confirmation screen to refresh the catalog, then close the game and re-check.",
-                    "downloadingDetail": "Downloading {completed}/{total} bundles · {downloaded} / {totalSize} ({speed})",
-                    "verifying": "Verifying cached bundles (MD5)...",
-                    "downloadAction": "Download Resources",
-                    "verifyAction": "Verify Cache",
-                    "pick": "Choose cache folder",
-                    "resetPath": "Use default folder",
-                    "defaultPath": "Default location: {path}",
-                    "move": "Move shared cache here?\n{path}\nThe game will use a junction at the drive root. Moving across drives keeps a backup. Keep the manager open and the game closed until finished.",
-                    "moving": "Setting up the cache. Keep the manager open.",
-                    "backup": "Old cache backup: {path}",
-                    "invalid": "Check the game installation and cache paths. Choose a valid local folder.",
-                    "busy": "Close the game and launcher and wait for updates to finish.",
-                    "occupied": "Destination is occupied. Choose an empty folder.",
-                    "io": "Move failed. Check permissions, free space and junction support.",
-                    "rollback": "Restore failed. Check the cache and backup before starting the game.",
-                    "cacheDir": "Shared cache: {path}"
-                },
-                "notifications": {
-                    "clientUpdatedTitle": "Game client updated",
-                    "clientUpdatedMessage": "Updated to v{version} ({build}).",
-                    "resourcesUpdatedTitle": "Game resources verified",
-                    "resourcesUpdatedMessage": "All {total} bundles are ready in the shared cache."
-                },
-                "errors": {
-                    "missingRegistry": "BrownDust II launcher registry entry not found for {channel} ({ssn}). Launch the official launcher once, or switch to the installed channel.",
-                    "missingDirectory": "The installation folder for {channel} ({ssn}) does not exist: {path}. Launch the official launcher to repair the install path, or switch to the installed channel.",
-                    "incompleteInstallation": "Incomplete installation (missing {file}) at {path}.",
-                    "channelMismatch": "Selected channel does not match the game registry entry: {path}. Try switching channels.",
-                    "serviceMismatch": "Launcher configuration mismatch in launcher.settings: expected {expected}, found {actual}.",
-                    "packageMismatch": "Version package mismatch in {path}: expected only {expected}.",
-                    "closeGameFirst": "Close the game and official launcher first: {processes}"
-                }
-            }
-        },
-        "advanced": {
-            "label": "Advanced",
-            "sections": {
-                "debugMode": {
-                    "title": "Debug Mode",
-                    "enable": {
-                        "label": "Enable Debug Mode",
-                        "description": "Allow enabling developer mode for specific plugins to launch them from local source repositories instead of executables. Disabling restores normal .exe launch while keeping saved paths."
-                    },
-                    "pluginToggleLabel": "{plugin} Developer Mode",
-                    "plugins": {
-                        "modPreview": {
-                            "description": "Launch BD2ModPreview via Tauri dev mode from source instead of BD2ModPreview.exe.",
-                            "repoHint": "Select the BD2ModPreview repository root containing package.json and src-tauri/tauri.conf.json."
-                        },
-                        "modder": {
-                            "description": "Launch BD Modder from Electron source instead of BDModder.exe.",
-                            "repoHint": "Select the BD Modder repository root containing package.json and scripts/launch.cjs."
-                        }
-                    },
-                    "repoPath": {
-                        "label": "Repository Path",
-                        "placeholder": "Select local source repository folder",
-                        "clear": "Clear repository path"
-                    },
-                    "status": {
-                        "missingRepo": "Developer mode is enabled. Please configure the repository path first.",
-                        "invalidRepo": "The selected path is not a valid {plugin} repository.",
-                        "ready": "Repository path is valid. Will launch in developer mode (non-exe)."
-                    },
-                    "notifications": {
-                        "invalidRepo": {
-                            "title": "Invalid Repository Path",
-                            "message": "The selected folder is not a valid {plugin} repository: {path}"
-                        },
-                        "repoUpdated": {
-                            "title": "Repository Path Updated",
-                            "message": "{plugin} developer repository set to: {path}"
-                        }
-                    }
-                }
-            }
+        "error": {
+          "title": "Failed to Clean Profile"
         }
+      },
+      "createProfile": {
+        "success": {
+          "title": "Profile Created",
+          "message": "Profile \"{profileName}\" has been successfully created."
+        },
+        "error": {
+          "title": "Failed to Create Profile",
+          "message": "An error occurred while creating profile \"{profileName}\"."
+        }
+      },
+      "updateProfile": {
+        "success": {
+          "title": "Profile Updated",
+          "message": "Profile \"{profileName}\" has been successfully updated."
+        },
+        "error": {
+          "title": "Failed to Update Profile",
+          "message": "An error occurred while updating profile \"{profileName}\"."
+        }
+      },
+      "deleteProfile": {
+        "success": {
+          "title": "Profile Deleted",
+          "message": "Profile \"{profileName}\" has been successfully deleted."
+        },
+        "error": {
+          "title": "Failed to Delete Profile",
+          "message": "An error occurred while deleting profile \"{profileName}\"."
+        }
+      },
+      "switchProfile": {
+        "error": {
+          "title": "Failed to Switch Profile",
+          "message": "An error occurred while switching to profile \"{profileName}\"."
+        }
+      }
+    },
+    "confirmations": {
+      "deleteProfile": {
+        "title": "Delete Profile?",
+        "message": "Are you sure you want to delete profile \"{profileName}\"? This action cannot be undone.",
+        "actions": {
+          "deleteProfile": "Delete Profile"
+        }
+      }
+    },
+    "modals": {
+      "createProfile": {
+        "title": "Create New Profile",
+        "description": "Enter a name and an optional description for your new profile.",
+        "nameField": {
+          "label": "Profile Name",
+          "placeholder": "Enter profile name"
+        },
+        "descriptionField": {
+          "label": "Profile Description (optional)",
+          "placeholder": "Enter profile description"
+        },
+        "templateField": {
+          "label": "Template Profile (optional)",
+          "placeholder": "Select a template profile"
+        },
+        "actions": {
+          "createProfile": "Create Profile"
+        }
+      },
+      "editProfile": {
+        "title": "Edit Profile",
+        "description": "Edit the name and description of your profile.",
+        "nameField": {
+          "label": "Profile Name",
+          "placeholder": "Enter profile name"
+        },
+        "descriptionField": {
+          "label": "Profile Description (optional)",
+          "placeholder": "Enter profile description"
+        },
+        "actions": {
+          "saveChanges": "Save Changes"
+        }
+      }
+    }
+  },
+  "modLoaderTab": {
+    "pageUpdate": {
+      "checking": "Checking page and data…",
+      "updated": "Updated. Reopen settings to apply.",
+      "current": "Up to date.",
+      "unavailable": "Could not fetch or verify the update. Keeping the current version.",
+      "page": "Page · {result}",
+      "mappings": "Skin mappings · {result}",
+      "missing": "No online package found. Keeping the current version.",
+      "network": "Request failed. Try again later.",
+      "unsigned": "Missing signature. Update skipped.",
+      "invalid": "Invalid signature. Update skipped."
+    },
+    "setup": {
+      "title": "First-time setup · 2 of 2",
+      "description": "Install BepInEx first, then BrownDustX and Configuration Manager. Download the required BD2ModPreview under Tools. Dating and skin plugins are optional.",
+      "progress": "{count} of 4 required components installed",
+      "back": "Back to game folder",
+      "finish": "Finish setup"
+    },
+    "title": "Mod Loader",
+    "subtitle": "Install and manage BepInEx, BrownDustX and the Configuration Manager.",
+    "status": {
+      "unavailable": "Status unavailable",
+      "installed": "Installed",
+      "installedButOutdated": "Installed (Outdated)",
+      "waitingForGameExit": "Waiting for the game to close",
+      "newPluginBuild": "New build available",
+      "pluginVersionAvailable": "Update to v{version}",
+      "notInstalled": "Not Installed",
+      "bepinexMissing": "BepInEx is missing"
+    },
+    "labels": {
+      "costumeSkins": "Costume Skin Replacement",
+      "bundledVersion": "Bundled v{version}",
+      "gameDirectory": "Game Directory: ",
+      "frameworkAndPlugins": "Game framework",
+      "pluginManager": "Plugin manager",
+      "tools": "Tools",
+      "logs": "Logs"
+    },
+    "descriptions": {
+      "modPreview": "Required for mod previews and the official resources browser.",
+      "modder": "Edit Spine textures and parts. Open the current asset from Mod Preview.",
+      "datingInteractions": "Manage the official dating entries shown in the game.",
+      "costumeSkins": "Replace costume appearances in the game using skin mappings.",
+      "bepinex": "BepInEx is a modding framework. It is required for BrownDustX to work properly.",
+      "browndustx": "BrownDustX is a plugin for BepInEx that adds various quality of life improvements and allows you to use mods in Brown Dust II.",
+      "configurationManager": "Configuration Manager is a plugin for BepInEx that allows you to configure BrownDustX settings in-game."
+    },
+    "messages": {
+      "bepinexMissing": "BepInEx is required to run BrownDustX. Please install BepInEx first.",
+      "configurationManagerMissing": "Configuration Manager is not installed, you won't be able to configure BrownDustX settings in-game.",
+      "brownDustXMissing": "BrownDustX is not installed. Mods won't load without it.",
+      "noLogsYet": "No logs yet.",
+      "dragAndDrop": "You can also drag and drop a BepInEx or BrownDustX archive here to install it",
+      "gameDirectoryNotSet": "Game directory is not set. Please set it in the settings first."
+    },
+    "actions": {
+      "manage": "Manage",
+      "installFromGithub": "Install from GitHub",
+      "selectFile": "Select File",
+      "remove": "Remove"
+    },
+    "confirmations": {
+      "removeBepInEx": {
+        "title": "Remove BepInEx?",
+        "message": "Are you sure you want to remove BepInEx? This will remove all BepInEx files from your game directory. This action cannot be undone.",
+        "actions": {
+          "confirm": "Remove BepInEx"
+        }
+      },
+      "removeBrownDustX": {
+        "title": "Remove BrownDustX?",
+        "message": "Are you sure you want to remove BrownDustX? This will remove all BrownDustX files from your game directory including all your mods. This action cannot be undone.",
+        "actions": {
+          "confirm": "Remove BrownDustX"
+        }
+      },
+      "removeTool": {
+        "developerMode": "Turn off this tool’s developer mode in Settings → Advanced to manage the GitHub version.",
+        "title": "Remove {name}?",
+        "message": "This removes the tool and keeps its settings and files. You can install it again from GitHub.",
+        "failed": "Could not remove {name}. Close the tool if it is running and try again."
+      },
+      "removeDatingInteractions": {
+        "title": "Remove the dating interactions plugin?",
+        "message": "This removes only the plugin file and keeps its settings. Continue?",
+        "actions": {
+          "confirm": "Remove plugin"
+        }
+      },
+      "removeCostumeSkins": {
+        "title": "Remove the costume skins plugin?",
+        "message": "This removes only the plugin file and keeps its settings. Continue?",
+        "actions": {
+          "confirm": "Remove plugin"
+        }
+      },
+      "removeConfigManager": {
+        "title": "Remove Configuration Manager?",
+        "message": "Are you sure you want to remove Configuration Manager? This will remove all Configuration Manager files from your game directory. This action cannot be undone.",
+        "actions": {
+          "confirm": "Remove Configuration Manager"
+        }
+      }
+    },
+    "modals": {
+      "installFromGithub": {
+        "title": "Install from GitHub",
+        "loading": "Loading releases from GitHub...",
+        "failedToLoadVersions": "Failed to load versions",
+        "bepinexTitle": "Install BepInEx",
+        "browndustxTitle": "Install BrownDustX",
+        "configManagerTitle": "Install Configuration Manager",
+        "badges": {
+          "recommended": "Recommended"
+        },
+        "options": {
+          "enableOtherVersions": "I accept the risks and want to install other versions"
+        },
+        "enableOtherVersionsWarning": "Other versions may cause compatibility issues with BrownDustX. If you run into problems, switch back to the recommended version before reporting.",
+        "actions": {
+          "install": "Install",
+          "retry": "Retry",
+          "openReleasesPage": "Open GitHub Releases"
+        }
+      }
     },
     "errors": {
-        "syncFailed": "Mod sync failed",
-        "unsyncFailed": "Could not unsync mods",
-        "modAlreadyExists": "A mod with this name already exists.",
-        "multipleModsFound": "Multiple mods found. Select one mod at a time.",
-        "modPreviewContainsErrors": "Fix the errors in this mod before previewing it.",
-        "gameDirectoryNotSet": "Select a game directory in Settings.",
-        "stagingDirectoryNotSet": "Select a staging directory in Settings.",
-        "syncMethodInvalid": "Unsupported sync method {method}",
-        "symlinkAdminRequired": "Administrator privileges are required to create symbolic links.",
-        "modPathNotFound": "Mod path {path} was not found.",
-        "copyFailed": "Could not copy mod files. {error}",
-        "symlinkFailed": "Could not create a symbolic link. {error}",
-        "hardlinkFailed": "Could not create a hard link. {error}",
-        "directoryCreationFailed": "Could not create the directory. {error}",
-        "removalFailed": "Could not remove the file or directory. {error}",
-        "unknownError": "An unexpected error occurred. {error}",
-        "modInstallFailed": { "title": "Mod installation failed" },
-        "invalidMod": "Select a valid BrownDustX mod file or folder.",
-        "invalidFormat": "Select a supported mod file or folder.",
-        "unsupportedFormat": "Select a supported file or folder.",
-        "ModPreviewUpdateError": {
-            "InstallFailed": "Could not install the downloaded update. Close BD2ModPreview if it is open, then retry. {reason}",
-            "CheckFailed": "Failed to check for Mod Preview updates. {reason}",
-            "ReleaseFileNotFound": "The release does not contain BD2ModPreview.exe.",
-            "InstallationPathNotFound": "Could not find the Mod Preview installation path.",
-            "InvalidExecutable": "The selected file is not a valid BD2ModPreview.exe executable or archive containing it.",
-            "DownloadFailed": "Failed to download Mod Preview. {reason}",
-            "SaveFailed": "Failed to save Mod Preview to \"{path}\". {reason}"
-        },
-        "AppError": {
-            "GameDirectoryNotSet": "Game directory is not set. Please set it in the settings.",
-            "SyncMethodInvalid": "Invalid sync method: {method}",
-            "GameRunning": "The game is already running.",
-            "Unknown": "An unexpected error occurred. Check logs for more details."
-        },
-        "Io": {
-            "NotFound": "That file or folder doesn't exist.",
-            "PermissionDenied": "Access is denied.",
-            "AlreadyExists": "That file or folder already exists.",
-            "DirectoryNotEmpty": "The directory isn't empty.",
-            "NotADirectory": "Expected a folder, but found a file.",
-            "IsADirectory": "Expected a file, but found a folder.",
-            "InvalidInput": "Invalid input for that operation.",
-            "InvalidData": "The file contains invalid data.",
-            "TimedOut": "The operation timed out.",
-            "WriteZero": "Failed to write data to disk.",
-            "UnexpectedEof": "The file ended unexpectedly (it may be corrupted).",
-            "OutOfMemory": "Ran out of memory.",
-            "StorageFull": "Not enough disk space."
-        },
-        "ModInstallError": {
-            "ModTooBig": "This mod exceeds the 100 MB size limit.",
-            "ModContainsSymlink": "This mod contains a symbolic link or junction: “{path}”. Replace it with the actual files before installing.",
-            "ModAlreadyExists": "A mod with this name already exists.",
-            "PathNotFound": "The selected mod path was not found.",
-            "InvalidName": "The selected path does not have a valid mod name.",
-            "UnsupportedFormat": "Unsupported archive format. Only .zip, .rar, and .7z are supported.",
-            "InvalidArchive": "The archive is corrupted or unreadable.",
-            "MissingModFile": "This doesn't look like a valid mod (no .modfile found).",
-            "MultipleModsFound": "Multiple .modfile files were found. Please ensure only one mod is present.",
-            "NotAMod": "The selected file or folder is not a valid BrownDustX mod."
-        },
-        "ModDeleteError": {
-            "ModNotFound": "Mod was not found",
-            "PathNotFound": "Path is missing or has been deleted"
-        },
-        "ModRenameError": {
-            "ModNotFound": "Mod \"{mod_name}\" not found",
-            "PathNotFound": "Path is missing or has been deleted",
-            "InvalidName": "Invalid mod name \"{name}\" ({reason})",
-            "ModAlreadyExists": "A mod named \"{mod_name}\" already exists"
-        },
-        "ModIdMigrationError": {
-            "ModNotFound": "Source mod was not found: {mod_name}",
-            "InvalidTargetId": "Target ID must contain exactly six digits.",
-            "UnsupportedModType": "Only standing and cutscene mods can be migrated.",
-            "SameId": "The target ID is the same as the source ID.",
-            "InvalidModfile": "The mod folder must contain exactly one .modfile matching its resource ID.",
-            "DestinationAlreadyExists": "The destination copy or resource file already exists: {path}",
-            "ModContainsSymlink": "This mod contains a symbolic link or junction: “{path}”. Replace it with an actual file first."
-        },
-        "ModSyncError": {
-            "ManifestCorrupt": "The sync manifest is corrupt. {reason}",
-            "ManifestSaveFailed": "Failed to save the sync manifest. {reason}",
-            "DirectoriesNested": "The staging and game mods folders overlap. Choose separate folders before syncing.",
-            "DestinationContainsSymlink": "The destination contains a symbolic link or junction: “{path}”. Replace that parent folder with a normal folder before syncing.",
-            "ModContainsSymlink": "This mod contains a symbolic link or junction: “{path}”. Replace it with the actual files before syncing.",
-            "SymlinkAdminRequired": "Administrator privileges are required to create symbolic links.",
-            "CopyFailed": "Failed to copy the mod. {reason}",
-            "SymlinkFailed": "Failed to create the symbolic link. {reason}",
-            "RemovalFailed": "Failed to remove the synced mod. {reason}",
-            "DirectoryCreationFailed": "Failed to create a required directory. {reason}",
-            "NoAvailableDiskSpace": "There is not enough disk space."
-        },
-        "ProfileError": {
-            "ProfileNotFound": "Profile \"{profile_id}\" was not found",
-            "ProfileAlreadyExists": "A profile named \"{profile_name}\" already exists",
-            "InvalidName": "Invalid profile name \"{profile_name}\" ({reason})",
-            "AlreadyActive": "Profile \"{profile_name}\" is already active",
-            "CannotDeleteActive": "Profile \"{profile_name}\" cannot be deleted because it is active",
-            "CannotDeleteDefault": "The default profile cannot be deleted",
-            "NoActiveProfile": "No active profile is set",
-            "LoadFailed": "Failed to load profiles: {reason}",
-            "SaveFailed": "Failed to save profile \"{profile_name}\": {reason}",
-            "CreateFailed": "Failed to create profile \"{profile_name}\": {reason}",
-            "SerializeFailed": "Failed to serialize profile \"{profile_name}\"",
-            "UpdateFailed": "Failed to update profile \"{profile_name}\": {reason}",
-            "DeleteFailed": "Failed to delete profile \"{profile_name}\": {reason}",
-            "ProfilesDirectoryNotFound": "Profiles directory \"{path}\" was not found"
-        },
-        "MetadataError": {
-            "Load": "Failed to load mod metadata: {reason}",
-            "Save": "Failed to save mod metadata: {reason}",
-            "Serialize": "Failed to serialize mod metadata"
-        },
-        "PreviewError": {
-            "ModNotFound": "Mod \"{mod_name}\" not found",
-            "ModHasErrors": "Mod \"{mod_name}\" contains errors and cannot be previewed",
-            "ModPreviewNotFound": "Mod preview tool was not found. You can click 'Check for Updates' in settings to reinstall it.",
-            "PreviewFailed": "Failed to preview mod: {reason}"
-        },
-        "ThemesError": {
-            "AlreadyExists": "A theme named \"{theme_name}\" already exists.",
-            "NotFound": "The theme \"{theme_name}\" was not found.",
-            "InvalidName": "Invalid theme name \"{theme_name}\" ({reason})",
-            "Json": "The theme file is not valid JSON (line {line}, column {column})."
-        },
-        "MigrateError": {
-            "title": "Migration Failed",
-            "IoError": "I/O error: {reason}",
-            "ProfileImportError": "Failed to import profile: {reason}",
-            "ProfileDeleteError": "Failed to delete legacy profile: {reason}",
-            "ModsImportError": "Failed to import legacy mod authors: {reason}",
-            "ModsParseError": "Failed to parse legacy mods: {reason}",
-            "ModsDeleteError": "Failed to delete legacy mods file: {reason}",
-            "ModsRefreshError": "Failed to refresh mods after import: {reason}"
-        }
+      "directoryChanged": "Game folder changed. Previous edits were not saved.",
+      "rollbackIncomplete": "Could not restore all files. Backup location and error details — {details}",
+      "versionMismatch": "The file version differs from the installed or selected version. Operation canceled.",
+      "missingManifest": "Installation record missing. Uninstall canceled.",
+      "gamePathNotSet": "Game path is not set.",
+      "bepinexNotInstalled": "BepInEx is not installed. Please install BepInEx first.",
+      "invalidArchive": "Invalid archive file.",
+      "alreadyInstalled": "Already installed.",
+      "archiveNotFound": "Archive not found: {error}",
+      "extractionFailed": "Extraction failed: {error}",
+      "downloadFailed": "Download failed: {error}",
+      "unknown": "An unknown error occurred: {error}."
     },
-    "modErrors": {
-        "missingTextures": "You need to create a folder inside the mod folder named 'textures'.",
-        "missingModfile": "You need to create a .modfile inside this mod folder.",
-        "archiveNotExtracted": "This mod is a compressed file that has not been extracted yet. Please extract it before trying to enable it.",
-        "shouldBeInFolder": "This mod should be inside a folder. Please create a folder with the same name as the mod and move the mod file inside it.",
-        "missingAtlasFile": "This mod is missing the atlas file.",
-        "unmanaged": "This mod is in the game folder but is not managed by BD2MM. It cannot be enabled or disabled here.",
-        "unmanagedButInStaging": "This mod is already in the game folder but not installed by BD2MM, so sync won't change it even if enabled. Use \"Sync and Remove unmanaged mods\" to replace it.",
-        "noDescription": "No description provided."
+    "logs": {
+      "versionInstalled": "{scope} version {version} is installed.",
+      "notInstalled": "{scope} is not installed.",
+      "fetchError": "Error fetching {scope} status: {error}.",
+      "installingFromArchive": "Starting {scope} installation from archive: {path}",
+      "installingFromUrl": "Starting {scope} installation from URL: {url}",
+      "installedSuccess": "{scope} installed successfully.",
+      "installError": "Error installing {scope}: {error}",
+      "gameDirectorySet": "Game directory set to {path}. Rechecking installations...",
+      "gameDirectoryUnset": "Game directory unset. Please set the game directory to manage installations.",
+      "unsupportedFile": "Unsupported file type dropped: {path}",
+      "unknownArchiveType": "Could not determine archive type for: {path}. Rename the file to include 'BepInEx', 'BrownDustX', or 'ConfigManager' in its name.",
+      "uninstalling": "Uninstalling {scope}...",
+      "uninstalledSuccess": "{scope} uninstalled successfully.",
+      "uninstallError": "Error uninstalling {scope}: {error}"
+    },
+    "fileDialog": {
+      "archiveFilter": "Archive Files",
+      "modPreviewFilter": "Executable or Archive Files",
+      "bepinexTitle": "Select BepInEx Archive File",
+      "browndustxTitle": "Select BrownDustX Archive File",
+      "configManagerTitle": "Select Configuration Manager Archive File",
+      "modPreviewTitle": "Select BD2ModPreview Executable or Archive"
+    },
+    "canRemoveReasons": {
+      "VersionMismatch": "Installed outside BD2ModManager",
+      "PluginsInstalled": "Remove other plugins first",
+      "NotInstalled": "Not installed."
     }
+  },
+  "settingsTab": {
+    "general": {
+      "label": "General",
+      "notifications": {
+        "stagingDirectoryUpdated": {
+          "title": "Staging Mods Directory Updated",
+          "message": "Staging mods directory has been updated to {path}."
+        },
+        "invalidGameDirectory": {
+          "title": "Invalid Game Directory",
+          "message": "The selected game directory {path} is not valid."
+        },
+        "gameDirectoryUpdated": {
+          "title": "Game Directory Updated",
+          "message": "Game directory has been updated to {path}."
+        },
+        "invalidStagingDirectory": {
+          "title": "Invalid staging folder",
+          "message": "Choose a folder separate from BrownDustX/mods. Neither folder can contain the other."
+        }
+      },
+      "sections": {
+        "application": {
+          "title": "Application",
+          "theme": {
+            "label": "Theme",
+            "placeholder": "Select a theme",
+            "deleteConfirmation": {
+              "title": "Delete theme",
+              "message": "Delete \"{themeName}\"? This removes its file and can't be undone."
+            },
+            "unknownAuthor": "Unknown",
+            "actions": {
+              "new": "New",
+              "create": "Create theme",
+              "edit": "Edit \"{name}\"",
+              "delete": "Delete \"{name}\"",
+              "openFolder": "Open themes folder"
+            },
+            "editor": {
+              "createTitle": "Create theme",
+              "editTitle": "Edit theme",
+              "name": "Name",
+              "namePlaceholder": "My theme",
+              "author": "Author (optional)",
+              "authorPlaceholder": "Your name",
+              "reset": "Reset",
+              "background": "Background",
+              "groups": {
+                "surfaces": "Surfaces",
+                "texts": "Text",
+                "borders": "Borders",
+                "states": "States",
+                "accent": "Accent",
+                "mods": "Mod types",
+                "statuses": "Status",
+                "changelogs": "Changelog"
+              },
+              "errors": {
+                "empty": "Enter a name.",
+                "invalidChar": "Names can't contain \"{char}\".",
+                "controlChar": "Names can't contain control characters.",
+                "reserved": "\"{name}\" is reserved by Windows.",
+                "trailing": "Names can't end with a dot or a space.",
+                "tooLong": "Use 200 characters or fewer.",
+                "taken": "A theme with this name already exists."
+              }
+            },
+            "notifications": {
+              "created": "Theme \"{name}\" created",
+              "updated": "Theme \"{name}\" updated",
+              "deleted": "Theme \"{name}\" deleted",
+              "createFailed": "Couldn't create the theme",
+              "updateFailed": "Couldn't update the theme",
+              "deleteFailed": "Couldn't delete the theme"
+            }
+          },
+          "language": {
+            "label": "Language",
+            "placeholder": "Select a language"
+          },
+          "forceEnglishNames": {
+            "label": "Use English character names",
+            "description": "Always display character names in English, regardless of the selected language."
+          }
+        },
+        "directories": {
+          "title": "Directories",
+          "gameDirectory": {
+            "label": "Game Directory",
+            "placeholder": "Select your game directory"
+          },
+          "modsDirectory": {
+            "label": "Staging Mods Directory",
+            "placeholder": "Select a directory to store your mods before syncing"
+          },
+          "assetLibraryDirectory": {
+            "label": "Art Asset Library Directory",
+            "description": "Dating configs, audio and preview assets are downloaded from the repository here on demand."
+          }
+        },
+        "modManagement": {
+          "title": "Mod Management",
+          "searchRecursively": {
+            "label": "Search Mods Recursively",
+            "description": "Enable this option to search for mods in subdirectories of the staging mods directory."
+          },
+          "autoSyncMods": {
+            "label": "Auto Sync Mods",
+            "description": "Enable this option to automatically sync mods to the game folder when they are enabled or disabled.",
+            "delay": {
+              "label": "Auto Sync Delay",
+              "description": "How long to wait before automatically syncing mods."
+            }
+          },
+          "syncMethod": {
+            "label": "Sync Method",
+            "description": "How mods are installed into game folder.",
+            "options": {
+              "copy": "Copy",
+              "symlink": "Symlink (Administrator)"
+            }
+          }
+        }
+      }
+    },
+    "interface": {
+      "label": "Interface",
+      "sections": {
+        "columns": {
+          "title": "Mod List Columns",
+          "visibleColumns": {
+            "label": "Visible Columns",
+            "description": "Select which columns are visible in the mod list.",
+            "options": {
+              "modName": "Mod Name",
+              "character": "Character",
+              "modType": "Mod Type",
+              "author": "Author"
+            }
+          }
+        },
+        "modNameColumn": {
+          "label": "Mod Name Column",
+          "description": "Show the mod name with or without subfolders.",
+          "options": {
+            "short": "Mod Name",
+            "full": "Mod Name with Subfolders"
+          }
+        },
+        "characterColumn": {
+          "label": "Character Column",
+          "description": "Show the character icon, name, or both.",
+          "options": {
+            "full": "Icon and Name",
+            "iconOnly": "Icon Only",
+            "nameOnly": "Name Only"
+          }
+        },
+        "modTypeColumn": {
+          "label": "Mod Type Column",
+          "description": "Show the mod type icon, label, or both.",
+          "options": {
+            "full": "Label and Icon",
+            "iconOnly": "Icon Only",
+            "labelOnly": "Label Only"
+          },
+          "enableColors": {
+            "label": "Enable Colors for Mod Types",
+            "description": "Apply a color per mod type (standing, cutscene, dating, etc.)."
+          }
+        }
+      }
+    },
+    "updates": {
+      "label": "Updates",
+      "automaticComponents": {
+        "title": "Automatic component updates",
+        "description": "Only installed components are checked and updated automatically.",
+        "updateFailed": "Could not check for or install the update. See the logs for details."
+      },
+      "version": "v{version}",
+      "unknown": "Unknown",
+      "downloadAndInstall": "Download and install",
+      "status": {
+        "upToDate": "Up to date",
+        "checking": "Checking for updates...",
+        "downloading": "Downloading...",
+        "downloadProgress": "Downloading {percent}%",
+        "installing": "Installing..."
+      },
+      "sections": {
+        "updates": {
+          "title": "Application Updates",
+          "autoCheckForUpdates": {
+            "label": "Auto-Check for Updates",
+            "description": "Enable this option to automatically check for application updates on startup."
+          },
+          "autoUpdateModPreview": {
+            "label": "Auto-Update Mod Preview",
+            "description": "Enable this option to automatically check for updates for BD2ModPreview when the application starts and update it if a new version is available."
+          },
+          "updateChannel": {
+            "label": "Update Channel",
+            "placeholder": "Select an update channel",
+            "options": {
+              "stable": {
+                "label": "Stable",
+                "description": "Receive stable releases only."
+              },
+              "beta": {
+                "label": "Beta",
+                "description": "Try new features early with beta releases. These versions may contain bugs or cause features to stop working."
+              }
+            }
+          },
+          "status": {
+            "updateAvailable": "Update v{version} is available."
+          },
+          "actions": {
+            "checkForUpdates": "Check for Updates",
+            "checkingForUpdates": "Checking for Updates...",
+            "update": "Update"
+          }
+        }
+      },
+      "gameUpdater": {
+        "title": "Game Client & Resources",
+        "description": "Update the official PC client with automatic backup and preload Unity asset bundles into the shared cache.",
+        "updateBadge": "Update",
+        "gameRunningWarning": "Close BrownDust II and its launcher before applying client updates or downloading game resources.",
+        "cancelling": "Cancelling...",
+        "channels": {
+          "pc": "Standalone PC (10000002)",
+          "pc2": "Standalone PC (10000003)",
+          "gpg": "Google Play Games (10000001)"
+        },
+        "voices": {
+          "auto": "Auto (Follow Game)",
+          "jp": "Japanese (jp)",
+          "kr": "Korean (kr)",
+          "all": "All Voices (JP + KR)"
+        },
+        "options": {
+          "channel": "Channel",
+          "voice": "Voice Pack",
+          "jobs": "Concurrency"
+        },
+        "client": {
+          "title": "BrownDust II Client",
+          "notChecked": "Click Check for Updates to inspect the installed build.",
+          "upToDate": "Up to date (build {build})",
+          "updateAvailable": "Official build {build} available ({size})",
+          "downloadingDetail": "Downloading package: {downloaded} / {total} ({speed})",
+          "verifying": "Verifying package archives and local game files...",
+          "applying": "Backing up original files and applying update...",
+          "updateAction": "Update Client",
+          "backupLocation": "Backup saved to: {path}"
+        },
+        "resources": {
+          "title": "In-Game Resource Preload",
+          "notChecked": "Check updates to inspect missing Unity bundles.",
+          "upToDate": "All {cached}/{total} bundles cached",
+          "missingSummary": "Missing {missing}/{total} bundles ({size})",
+          "needsGameRefresh": "Launch the game to its download confirmation screen to refresh the catalog, then close the game and re-check.",
+          "downloadingDetail": "Downloading {completed}/{total} bundles · {downloaded} / {totalSize} ({speed})",
+          "verifying": "Verifying cached bundles (MD5)...",
+          "downloadAction": "Download Resources",
+          "verifyAction": "Verify Cache",
+          "pick": "Choose cache folder",
+          "resetPath": "Use default folder",
+          "defaultPath": "Default location: {path}",
+          "move": "Move shared cache here?\n{path}\nThe game will use a junction at the drive root. Moving across drives keeps a backup. Keep the manager open and the game closed until finished.",
+          "moving": "Setting up the cache. Keep the manager open.",
+          "backup": "Old cache backup: {path}",
+          "invalid": "Check the game installation and cache paths. Choose a valid local folder.",
+          "busy": "Close the game and launcher and wait for updates to finish.",
+          "occupied": "Destination is occupied. Choose an empty folder.",
+          "io": "Move failed. Check permissions, free space and junction support.",
+          "rollback": "Restore failed. Check the cache and backup before starting the game.",
+          "cacheDir": "Shared cache: {path}"
+        },
+        "notifications": {
+          "clientUpdatedTitle": "Game client updated",
+          "clientUpdatedMessage": "Updated to v{version} ({build}).",
+          "resourcesUpdatedTitle": "Game resources verified",
+          "resourcesUpdatedMessage": "All {total} bundles are ready in the shared cache."
+        },
+        "errors": {
+          "missingRegistry": "BrownDust II launcher registry entry not found for {channel} ({ssn}). Launch the official launcher once, or switch to the installed channel.",
+          "missingDirectory": "The installation folder for {channel} ({ssn}) does not exist: {path}. Launch the official launcher to repair the install path, or switch to the installed channel.",
+          "incompleteInstallation": "Incomplete installation (missing {file}) at {path}.",
+          "channelMismatch": "Selected channel does not match the game registry entry: {path}. Try switching channels.",
+          "serviceMismatch": "Launcher configuration mismatch in launcher.settings: expected {expected}, found {actual}.",
+          "packageMismatch": "Version package mismatch in {path}: expected only {expected}.",
+          "closeGameFirst": "Close the game and official launcher first: {processes}"
+        }
+      }
+    },
+    "advanced": {
+      "label": "Advanced",
+      "sections": {
+        "debugMode": {
+          "title": "Debug Mode",
+          "enable": {
+            "label": "Enable Debug Mode",
+            "description": "Allow enabling developer mode for specific plugins to launch them from local source repositories instead of executables. Disabling restores normal .exe launch while keeping saved paths."
+          },
+          "pluginToggleLabel": "{plugin} Developer Mode",
+          "plugins": {
+            "modPreview": {
+              "description": "Launch BD2ModPreview via Tauri dev mode from source instead of BD2ModPreview.exe.",
+              "repoHint": "Select the BD2ModPreview repository root containing package.json and src-tauri/tauri.conf.json."
+            },
+            "modder": {
+              "description": "Launch BD Modder from Electron source instead of BDModder.exe.",
+              "repoHint": "Select the BD Modder repository root containing package.json and scripts/launch.cjs."
+            }
+          },
+          "repoPath": {
+            "label": "Repository Path",
+            "placeholder": "Select local source repository folder",
+            "clear": "Clear repository path"
+          },
+          "status": {
+            "missingRepo": "Developer mode is enabled. Please configure the repository path first.",
+            "invalidRepo": "The selected path is not a valid {plugin} repository.",
+            "ready": "Repository path is valid. Will launch in developer mode (non-exe)."
+          },
+          "notifications": {
+            "invalidRepo": {
+              "title": "Invalid Repository Path",
+              "message": "The selected folder is not a valid {plugin} repository: {path}"
+            },
+            "repoUpdated": {
+              "title": "Repository Path Updated",
+              "message": "{plugin} developer repository set to: {path}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "syncFailed": "Mod sync failed",
+    "unsyncFailed": "Could not unsync mods",
+    "modAlreadyExists": "A mod with this name already exists.",
+    "multipleModsFound": "Multiple mods found. Select one mod at a time.",
+    "modPreviewContainsErrors": "Fix the errors in this mod before previewing it.",
+    "gameDirectoryNotSet": "Select a game directory in Settings.",
+    "stagingDirectoryNotSet": "Select a staging directory in Settings.",
+    "syncMethodInvalid": "Unsupported sync method {method}",
+    "symlinkAdminRequired": "Administrator privileges are required to create symbolic links.",
+    "modPathNotFound": "Mod path {path} was not found.",
+    "copyFailed": "Could not copy mod files. {error}",
+    "symlinkFailed": "Could not create a symbolic link. {error}",
+    "hardlinkFailed": "Could not create a hard link. {error}",
+    "directoryCreationFailed": "Could not create the directory. {error}",
+    "removalFailed": "Could not remove the file or directory. {error}",
+    "unknownError": "An unexpected error occurred. {error}",
+    "modInstallFailed": {
+      "title": "Mod installation failed"
+    },
+    "invalidMod": "Select a valid BrownDustX mod file or folder.",
+    "invalidFormat": "Select a supported mod file or folder.",
+    "unsupportedFormat": "Select a supported file or folder.",
+    "ModPreviewUpdateError": {
+      "InstallFailed": "Could not install the downloaded update. Close BD2ModPreview if it is open, then retry. {reason}",
+      "CheckFailed": "Failed to check for Mod Preview updates. {reason}",
+      "ReleaseFileNotFound": "The release does not contain BD2ModPreview.exe.",
+      "InstallationPathNotFound": "Could not find the Mod Preview installation path.",
+      "InvalidExecutable": "The selected file is not a valid BD2ModPreview.exe executable or archive containing it.",
+      "DownloadFailed": "Failed to download Mod Preview. {reason}",
+      "SaveFailed": "Failed to save Mod Preview to \"{path}\". {reason}"
+    },
+    "AppError": {
+      "GameDirectoryNotSet": "Game directory is not set. Please set it in the settings.",
+      "SyncMethodInvalid": "Invalid sync method: {method}",
+      "GameRunning": "The game is already running.",
+      "Unknown": "An unexpected error occurred. Check logs for more details."
+    },
+    "Io": {
+      "NotFound": "That file or folder doesn't exist.",
+      "PermissionDenied": "Access is denied.",
+      "AlreadyExists": "That file or folder already exists.",
+      "DirectoryNotEmpty": "The directory isn't empty.",
+      "NotADirectory": "Expected a folder, but found a file.",
+      "IsADirectory": "Expected a file, but found a folder.",
+      "InvalidInput": "Invalid input for that operation.",
+      "InvalidData": "The file contains invalid data.",
+      "TimedOut": "The operation timed out.",
+      "WriteZero": "Failed to write data to disk.",
+      "UnexpectedEof": "The file ended unexpectedly (it may be corrupted).",
+      "OutOfMemory": "Ran out of memory.",
+      "StorageFull": "Not enough disk space."
+    },
+    "ModInstallError": {
+      "ModTooBig": "This mod exceeds the 100 MB size limit.",
+      "ModContainsSymlink": "This mod contains a symbolic link or junction: “{path}”. Replace it with the actual files before installing.",
+      "ModAlreadyExists": "A mod with this name already exists.",
+      "PathNotFound": "The selected mod path was not found.",
+      "InvalidName": "The selected path does not have a valid mod name.",
+      "UnsupportedFormat": "Unsupported archive format. Only .zip, .rar, and .7z are supported.",
+      "InvalidArchive": "The archive is corrupted or unreadable.",
+      "MissingModFile": "This doesn't look like a valid mod (no .modfile found).",
+      "MultipleModsFound": "Multiple .modfile files were found. Please ensure only one mod is present.",
+      "NotAMod": "The selected file or folder is not a valid BrownDustX mod."
+    },
+    "ModDeleteError": {
+      "ModNotFound": "Mod was not found",
+      "PathNotFound": "Path is missing or has been deleted"
+    },
+    "ModRenameError": {
+      "ModNotFound": "Mod \"{mod_name}\" not found",
+      "PathNotFound": "Path is missing or has been deleted",
+      "InvalidName": "Invalid mod name \"{name}\" ({reason})",
+      "ModAlreadyExists": "A mod named \"{mod_name}\" already exists"
+    },
+    "ModIdMigrationError": {
+      "ModNotFound": "Source mod was not found: {mod_name}",
+      "InvalidTargetId": "Target ID must contain exactly six digits.",
+      "UnsupportedModType": "Only standing and cutscene mods can be migrated.",
+      "SameId": "The target ID is the same as the source ID.",
+      "InvalidModfile": "The mod folder must contain exactly one .modfile matching its resource ID.",
+      "DestinationAlreadyExists": "The destination copy or resource file already exists: {path}",
+      "ModContainsSymlink": "This mod contains a symbolic link or junction: “{path}”. Replace it with an actual file first."
+    },
+    "ModSyncError": {
+      "ManifestCorrupt": "The sync manifest is corrupt. {reason}",
+      "ManifestSaveFailed": "Failed to save the sync manifest. {reason}",
+      "DirectoriesNested": "The staging and game mods folders overlap. Choose separate folders before syncing.",
+      "DestinationContainsSymlink": "The destination contains a symbolic link or junction: “{path}”. Replace that parent folder with a normal folder before syncing.",
+      "ModContainsSymlink": "This mod contains a symbolic link or junction: “{path}”. Replace it with the actual files before syncing.",
+      "SymlinkAdminRequired": "Administrator privileges are required to create symbolic links.",
+      "CopyFailed": "Failed to copy the mod. {reason}",
+      "SymlinkFailed": "Failed to create the symbolic link. {reason}",
+      "RemovalFailed": "Failed to remove the synced mod. {reason}",
+      "DirectoryCreationFailed": "Failed to create a required directory. {reason}",
+      "NoAvailableDiskSpace": "There is not enough disk space."
+    },
+    "ProfileError": {
+      "ProfileNotFound": "Profile \"{profile_id}\" was not found",
+      "ProfileAlreadyExists": "A profile named \"{profile_name}\" already exists",
+      "InvalidName": "Invalid profile name \"{profile_name}\" ({reason})",
+      "AlreadyActive": "Profile \"{profile_name}\" is already active",
+      "CannotDeleteActive": "Profile \"{profile_name}\" cannot be deleted because it is active",
+      "CannotDeleteDefault": "The default profile cannot be deleted",
+      "NoActiveProfile": "No active profile is set",
+      "LoadFailed": "Failed to load profiles: {reason}",
+      "SaveFailed": "Failed to save profile \"{profile_name}\": {reason}",
+      "CreateFailed": "Failed to create profile \"{profile_name}\": {reason}",
+      "SerializeFailed": "Failed to serialize profile \"{profile_name}\"",
+      "UpdateFailed": "Failed to update profile \"{profile_name}\": {reason}",
+      "DeleteFailed": "Failed to delete profile \"{profile_name}\": {reason}",
+      "ProfilesDirectoryNotFound": "Profiles directory \"{path}\" was not found"
+    },
+    "MetadataError": {
+      "Load": "Failed to load mod metadata: {reason}",
+      "Save": "Failed to save mod metadata: {reason}",
+      "Serialize": "Failed to serialize mod metadata"
+    },
+    "PreviewError": {
+      "ModNotFound": "Mod \"{mod_name}\" not found",
+      "ModHasErrors": "Mod \"{mod_name}\" contains errors and cannot be previewed",
+      "ModPreviewNotFound": "Mod preview tool was not found. You can click 'Check for Updates' in settings to reinstall it.",
+      "PreviewFailed": "Failed to preview mod: {reason}"
+    },
+    "ThemesError": {
+      "AlreadyExists": "A theme named \"{theme_name}\" already exists.",
+      "NotFound": "The theme \"{theme_name}\" was not found.",
+      "InvalidName": "Invalid theme name \"{theme_name}\" ({reason})",
+      "Json": "The theme file is not valid JSON (line {line}, column {column})."
+    },
+    "MigrateError": {
+      "title": "Migration Failed",
+      "IoError": "I/O error: {reason}",
+      "ProfileImportError": "Failed to import profile: {reason}",
+      "ProfileDeleteError": "Failed to delete legacy profile: {reason}",
+      "ModsImportError": "Failed to import legacy mod authors: {reason}",
+      "ModsParseError": "Failed to parse legacy mods: {reason}",
+      "ModsDeleteError": "Failed to delete legacy mods file: {reason}",
+      "ModsRefreshError": "Failed to refresh mods after import: {reason}"
+    }
+  },
+  "modErrors": {
+    "missingTextures": "You need to create a folder inside the mod folder named 'textures'.",
+    "missingModfile": "You need to create a .modfile inside this mod folder.",
+    "archiveNotExtracted": "This mod is a compressed file that has not been extracted yet. Please extract it before trying to enable it.",
+    "shouldBeInFolder": "This mod should be inside a folder. Please create a folder with the same name as the mod and move the mod file inside it.",
+    "missingAtlasFile": "This mod is missing the atlas file.",
+    "unmanaged": "This mod is in the game folder but is not managed by BD2MM. It cannot be enabled or disabled here.",
+    "unmanagedButInStaging": "This mod is already in the game folder but not installed by BD2MM, so sync won't change it even if enabled. Use \"Sync and Remove unmanaged mods\" to replace it.",
+    "noDescription": "No description provided."
+  }
 }
