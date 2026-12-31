@@ -1,5 +1,5 @@
 {
-  "version": "0.0.36",
+  "version": "0.0.37",
   "characters": [
     {
       "id": "000708",
@@ -8432,6 +8432,84 @@
         "skill_image": "illust_skill_char004292_235.png",
         "standing_skeleton": "char004292/char004292",
         "cutscene_skeleton": "cutscene_char004292/cutscene_char004292"
+      }
+    },
+    {
+      "character": "Nebris",
+      "character_name": {
+        "en": "Nebris",
+        "cn": "内布利斯",
+        "jp": "ネブリス",
+        "tw": "內布利斯",
+        "kr": "네브리스"
+      },
+      "character_id": 33,
+      "gender": "female",
+      "element": "wind",
+      "grade": 5,
+      "id": "003393",
+      "costume_id": "003393",
+      "costume": "Wistful Heart",
+      "costume_name": {
+        "en": "Wistful Heart",
+        "cn": "眷恋的回忆",
+        "jp": "大切な記憶",
+        "tw": "眷戀的回憶",
+        "kr": "애틋한 기억"
+      },
+      "is_collab": false,
+      "release_date": "2026-12-31",
+      "dating_id": null,
+      "standing": true,
+      "cutscene": true,
+      "skin_type": "special",
+      "character_image": "illust_inven_char003393_241.png",
+      "skill_preview_image": "illust_skill_char003393_241.png",
+      "assets": {
+        "head_image": "icon_char003393_247.png",
+        "character_image": "illust_inven_char003393_241.png",
+        "skill_image": "illust_skill_char003393_241.png",
+        "standing_skeleton": "char003393/char003393",
+        "cutscene_skeleton": "cutscene_char003393/cutscene_char003393"
+      }
+    },
+    {
+      "character": "Rafina",
+      "character_name": {
+        "en": "Rafina",
+        "cn": "拉菲娜",
+        "jp": "ラフィーナ",
+        "tw": "拉菲娜",
+        "kr": "라피나"
+      },
+      "character_id": 607,
+      "gender": "female",
+      "element": "water",
+      "grade": 5,
+      "id": "060707",
+      "costume_id": "060707",
+      "costume": "Geared Patroller",
+      "costume_name": {
+        "en": "Geared Patroller",
+        "cn": "巡逻装甲",
+        "jp": "パトロールギア",
+        "tw": "巡邏裝甲",
+        "kr": "패트롤 기어"
+      },
+      "is_collab": false,
+      "release_date": "2026-12-31",
+      "dating_id": null,
+      "standing": true,
+      "cutscene": true,
+      "skin_type": "normal",
+      "character_image": "illust_inven_char060707_243.png",
+      "skill_preview_image": "illust_skill_char060707_243.png",
+      "assets": {
+        "head_image": "icon_char060707_249.png",
+        "character_image": "illust_inven_char060707_243.png",
+        "skill_image": "illust_skill_char060707_243.png",
+        "standing_skeleton": "char060707/char060707",
+        "cutscene_skeleton": "cutscene_char060707/cutscene_char060707"
       }
     }
   ],
