@@ -8,4 +8,5 @@ pub mod download;
 pub mod http;
 pub mod mod_preview;
 pub mod modder;
+pub mod gluring;
 pub mod commands;

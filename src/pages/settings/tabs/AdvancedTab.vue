@@ -11,6 +11,7 @@ import { useGameStore } from '../../../stores/game'
 import { useNotificationStore } from '../../../stores/notification'
 import { useLoggingStore } from '../../../stores/logging'
 import { useModder } from '../../../composables/useModder'
+import { useGluRing } from '../../../composables/useGluRing'
 
 import Section from '../Section.vue'
 import Checkbox from '../../../components/common/Checkbox.vue'
@@ -23,6 +24,7 @@ const gameStore = useGameStore()
 const notificationStore = useNotificationStore()
 const { logError, logInfo, logWarning } = useLoggingStore()
 const { refreshModder } = useModder()
+const { refreshGluRing } = useGluRing()
 
 interface PluginMeta {
     key: DebugPluginKey
@@ -47,6 +49,13 @@ const plugins: PluginMeta[] = [
         repoHintKey: 'settingsTab.advanced.sections.debugMode.plugins.modder.repoHint',
         launchCommand: 'node scripts/launch.cjs',
     },
+    {
+        key: 'gluring',
+        label: 'BD2GluRing',
+        descriptionKey: 'settingsTab.advanced.sections.debugMode.plugins.gluring.description',
+        repoHintKey: 'settingsTab.advanced.sections.debugMode.plugins.gluring.repoHint',
+        launchCommand: 'node gluring.mjs --open',
+    },
 ]
 
 const debugMode = computed<DebugModeConfig>(() => ({
@@ -59,11 +68,16 @@ const debugMode = computed<DebugModeConfig>(() => ({
         enabled: settingsStore.settings.debugMode?.modder?.enabled ?? false,
         repoPath: settingsStore.settings.debugMode?.modder?.repoPath ?? null,
     },
+    gluring: {
+        enabled: settingsStore.settings.debugMode?.gluring?.enabled ?? false,
+        repoPath: settingsStore.settings.debugMode?.gluring?.repoPath ?? null,
+    },
 }))
 
 const repoValid = reactive<Record<DebugPluginKey, boolean | null>>({
     modPreview: null,
     modder: null,
+    gluring: null,
 })
 
 async function refreshRepoValidity() {
@@ -89,6 +103,8 @@ watch(
         debugMode.value.modPreview.repoPath,
         debugMode.value.modder.enabled,
         debugMode.value.modder.repoPath,
+        debugMode.value.gluring.enabled,
+        debugMode.value.gluring.repoPath,
     ],
     () => {
         void refreshRepoValidity()
@@ -102,6 +118,7 @@ async function saveDebugMode(next: DebugModeConfig) {
         await Promise.all([
             gameStore.refreshPluginStatuses(),
             refreshModder(),
+            refreshGluRing(),
         ])
     } catch (error) {
         logError('Failed to save debug mode settings:', error)

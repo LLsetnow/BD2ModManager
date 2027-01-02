@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Bolt, ChevronRight, Component, FolderMinus, FolderSync, GalleryHorizontalEnd, Heart, Play, Puzzle, Settings, Users, Shirt, Pencil } from '@lucide/vue';
+import { Bell, Bolt, ChevronRight, Component, FolderMinus, FolderSync, GalleryHorizontalEnd, Heart, Play, Puzzle, Settings, Users, Shirt, Pencil } from '@lucide/vue';
 
 import { plugins } from '../../pages/generated-plugins'
 const pluginIcons: Record<string, typeof Heart> = { Heart, Shirt }
@@ -24,6 +24,7 @@ import MultiButton from '../common/MultiButton.vue';
 import Select from '../common/Select.vue';
 import { globalModals } from '../../composables/useGlobalModals.ts';
 import { useModder } from '../../composables/useModder';
+import { useGluRing } from '../../composables/useGluRing';
 import { useModSync } from '../../composables/useModSync';
 import { useGameUpdater } from '../../composables/useGameUpdater';
 
@@ -37,6 +38,7 @@ const { syncMods, unsyncMods } = useModSync()
 const isOpeningResources = ref(false)
 const router = useRouter()
 const modder = useModder()
+const gluring = useGluRing()
 const { hasPendingGameUpdate } = useGameUpdater()
 
 function openGameUpdates() {
@@ -45,6 +47,7 @@ function openGameUpdates() {
 
 onMounted(() => {
     modder.refreshModder().catch(error => loggingStore.logError('Could not check BD Modder:', error))
+    gluring.refreshGluRing().catch(error => loggingStore.logError('Could not check BD2GluRing:', error))
 })
 
 async function openModder() {
@@ -54,6 +57,16 @@ async function openModder() {
         else await router.push({ name: 'mod-loader', hash: '#bd-modder' })
     } catch (error) {
         notificationStore.add({ type: 'error', title: 'BD Modder', message: getErrorMessage(t, error) })
+    }
+}
+
+async function openGluRing() {
+    try {
+        await gluring.refreshGluRing()
+        if (gluring.installed.value) await gluring.launchGluRing()
+        else await router.push({ name: 'settings', query: { tab: 'updates' }, hash: '#bd2-gluring' })
+    } catch (error) {
+        notificationStore.add({ type: 'error', title: t('sidebar.tabs.gluring'), message: getErrorMessage(t, error) })
     }
 }
 
@@ -140,6 +153,7 @@ function onProfileSelected(profile_id: string) {
                 </template>
                 <NavigationButton v-if="gameStore.modPreviewVersion" :icon="GalleryHorizontalEnd" :label="$t('sidebar.tabs.officialResources')"
                     :disabled="isOpeningResources" @click="openOfficialResources" />
+                <NavigationButton :icon="Bell" :label="$t('sidebar.tabs.gluring')" @click="openGluRing" />
                 <NavigationButton :icon="Pencil" label="BD Modder" @click="openModder" />
             </NavigationSection>
             <NavigationSection :title="$t('sidebar.sections.settings')">

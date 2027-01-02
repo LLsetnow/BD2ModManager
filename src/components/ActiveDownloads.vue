@@ -6,12 +6,14 @@ import { useI18n } from 'vue-i18n'
 
 import { UpdateStatus, useUpdater } from '../composables/useUpdater'
 import { useGameUpdater } from '../composables/useGameUpdater'
+import { useGluRing } from '../composables/useGluRing'
 
 import Popover from './common/Popover.vue'
 
 const { t } = useI18n()
 const { appUpdate, modPreviewUpdate, gameDataUpdate } = useUpdater()
 const { stage: gameUpdateStage, progress: gameUpdateProgress } = useGameUpdater()
+const gluring = useGluRing()
 
 function getProgress(downloaded: number, total: number | null) {
   if (!total) return null
@@ -47,6 +49,19 @@ const liveDownloads = computed(() => {
     items.push({
       id: 'app-update',
       name: `BD2ModManager v${appUpdate.value.update.versionAvailable}`,
+      detail: total
+        ? `${formatBytes(downloaded)} / ${formatBytes(total)}`
+        : formatBytes(downloaded),
+      progress: getProgress(downloaded, total),
+    })
+  }
+
+  if (gluring.busy.value && (gluring.progress.value !== null || gluring.downloadedBytes.value > 0)) {
+    const downloaded = gluring.downloadedBytes.value
+    const total = gluring.totalBytes.value
+    items.push({
+      id: 'gluring',
+      name: gluring.availableVersion.value ? `BD2GluRing v${gluring.availableVersion.value}` : 'BD2GluRing',
       detail: total
         ? `${formatBytes(downloaded)} / ${formatBytes(total)}`
         : formatBytes(downloaded),
