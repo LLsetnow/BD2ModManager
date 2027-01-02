@@ -11,6 +11,7 @@ import { useGameStore } from "../stores/game";
 import { useLocalStorage } from "@vueuse/core";
 import { onScopeDispose, watch } from "vue";
 import { useModder } from "./useModder";
+import { useGluRing } from "./useGluRing";
 import { createCatalogRefreshQueue } from "../utils/catalogRefresh";
 
 export function useAppInitializer() {
@@ -36,6 +37,7 @@ export function useAppInitializer() {
     updateGameData,
   } = useUpdater()
   const modder = useModder()
+  const gluring = useGluRing()
 
   let initialized = false
   let toolUpdateTimer: ReturnType<typeof setInterval> | undefined
@@ -59,6 +61,13 @@ export function useAppInitializer() {
         const latest = await modder.checkForModderUpdate()
         if (latest && settingsStore.settings.autoUpdateModder) await modder.installModder(true)
       })(),
+      (async () => {
+        if (!settingsStore.settings.autoUpdateGluRing) return
+        await gluring.refreshGluRing()
+        if (!gluring.installed.value) return
+        const latest = await gluring.checkForGluRingUpdate()
+        if (latest && settingsStore.settings.autoUpdateGluRing) await gluring.installGluRing(true)
+      })(),
     ]).then(results => {
       for (const result of results) {
         if (result.status === 'rejected') loggingStore.logError('Could not update an installed tool:', result.reason)
@@ -69,8 +78,9 @@ export function useAppInitializer() {
   watch(() => [
     settingsStore.settings.autoUpdateModPreview,
     settingsStore.settings.autoUpdateModder,
-  ] as const, ([preview, modderEnabled], [previousPreview, previousModder]) => {
-    if ((preview && !previousPreview) || (modderEnabled && !previousModder)) updateInstalledTools()
+    settingsStore.settings.autoUpdateGluRing,
+  ] as const, ([preview, modderEnabled, gluringEnabled], [previousPreview, previousModder, previousGluRing]) => {
+    if ((preview && !previousPreview) || (modderEnabled && !previousModder) || (gluringEnabled && !previousGluRing)) updateInstalledTools()
   })
   onScopeDispose(() => clearInterval(toolUpdateTimer))
 

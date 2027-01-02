@@ -26,6 +26,7 @@ pub struct DebugModeConfig {
     pub enabled: bool,
     pub mod_preview: PluginDevConfig,
     pub modder: PluginDevConfig,
+    pub gluring: PluginDevConfig,
 }
 
 impl DebugModeConfig {
@@ -48,6 +49,16 @@ impl DebugModeConfig {
             .then(|| self.modder.trimmed_repo_path())
             .flatten()
     }
+
+    pub fn gluring_dev_mode(&self) -> bool {
+        self.enabled && self.gluring.enabled
+    }
+
+    pub fn gluring_repo(&self) -> Option<PathBuf> {
+        self.gluring_dev_mode()
+            .then(|| self.gluring.trimmed_repo_path())
+            .flatten()
+    }
 }
 
 pub fn is_valid_plugin_repo(plugin: &str, path: &Path) -> bool {
@@ -62,6 +73,10 @@ pub fn is_valid_plugin_repo(plugin: &str, path: &Path) -> bool {
         "modder" => {
             path.join("scripts").join("launch.cjs").is_file()
                 || path.join("app").join("main.cjs").is_file()
+        }
+        "gluring" => {
+            path.join("gluring.mjs").is_file()
+                || path.join("src-tauri").join("tauri.conf.json").is_file()
         }
         _ => false,
     }
@@ -96,6 +111,7 @@ pub struct AppConfig {
     pub auto_update_dating: bool,
     pub auto_update_skins: bool,
     pub auto_update_modder: bool,
+    pub auto_update_gluring: bool,
     pub skip_update_version: Option<String>,
     pub is_first_launch: bool,
     pub debug_mode: DebugModeConfig,
@@ -118,6 +134,7 @@ pub struct PartialAppConfig {
     pub auto_update_dating: Option<bool>,
     pub auto_update_skins: Option<bool>,
     pub auto_update_modder: Option<bool>,
+    pub auto_update_gluring: Option<bool>,
     pub skip_update_version: Option<String>,
     pub auto_sync_mods: Option<bool>,
     pub auto_sync_mods_delay: Option<u64>,
@@ -189,6 +206,9 @@ impl AppConfig {
         if let Some(value) = partial.auto_update_modder {
             self.auto_update_modder = value;
         }
+        if let Some(value) = partial.auto_update_gluring {
+            self.auto_update_gluring = value;
+        }
         if let Some(skip_update_version) = partial.skip_update_version {
             self.skip_update_version = Some(skip_update_version);
         }
@@ -224,6 +244,7 @@ impl Default for AppConfig {
             auto_update_dating: true,
             auto_update_skins: true,
             auto_update_modder: true,
+            auto_update_gluring: true,
             skip_update_version: None,
             auto_sync_mods: true,
             auto_sync_mods_delay: 3000,
@@ -250,6 +271,7 @@ impl Default for PartialAppConfig {
             auto_update_dating: None,
             auto_update_skins: None,
             auto_update_modder: None,
+            auto_update_gluring: None,
             skip_update_version: None,
             auto_sync_mods: None,
             auto_sync_mods_delay: None,
@@ -405,6 +427,7 @@ mod tests {
                     enabled: false,
                     repo_path: Some(modder_dir.path().to_string_lossy().into_owned()),
                 },
+                gluring: PluginDevConfig::default(),
             }),
             ..Default::default()
         });

@@ -25,6 +25,7 @@ import { getErrorMessage } from '../../utils/errors';
 import { UpdateStatus, useUpdater } from '../../composables/useUpdater';
 import { PluginState, Status } from './types';
 import { useModder } from '../../composables/useModder';
+import { GLURING_RELEASES_URL, useGluRing } from '../../composables/useGluRing';
 
 const { t } = useI18n()
 const router = useRouter()
@@ -46,6 +47,36 @@ const {
     checkForModderUpdate,
     installModder,
 } = useModder()
+const {
+    installed: gluringInstalled,
+    version: gluringVersion,
+    availableVersion: gluringAvailableVersion,
+    checking: gluringChecking,
+    busy: gluringBusy,
+    progress: gluringProgress,
+    error: gluringError,
+    refreshGluRing,
+    checkForGluRingUpdate,
+    installGluRing,
+    installGluRingFromFile,
+} = useGluRing()
+const gluringState = computed<PluginState>(() => ({
+    status: !gluringInstalled.value ? Status.NotInstalled
+        : gluringAvailableVersion.value ? Status.InstalledButOutdated : Status.Installed,
+    version: gluringVersion.value,
+}))
+const gluringMessage = computed(() => {
+    if (gluringError.value) return gluringError.value
+    if (gluringChecking.value) return t('settingsTab.updates.status.checking')
+    if (gluringBusy.value) {
+        return gluringProgress.value === null ? t('settingsTab.updates.status.downloading')
+            : t('settingsTab.updates.status.downloadProgress', { percent: gluringProgress.value })
+    }
+    if (gluringAvailableVersion.value) {
+        return t('settingsTab.updates.sections.updates.status.updateAvailable', { version: gluringAvailableVersion.value })
+    }
+    return ''
+})
 const modderState = computed<PluginState>(() => ({
     status: !modderInstalled.value ? Status.NotInstalled
         : modderAvailableVersion.value ? Status.InstalledButOutdated : Status.Installed,
@@ -117,6 +148,7 @@ const isConfigManagerDialogOpen = ref(false)
 const MOD_PREVIEW_RELEASES_URL = 'https://github.com/LLsetnow/BD2ModPreview/releases'
 const isPreviewDialogOpen = ref(false)
 const isModderDialogOpen = ref(false)
+const isGluRingDialogOpen = ref(false)
 const removingTool = ref<DebugPluginKey | null>(null)
 const previewLocalInstalling = ref(false)
 const previewLocalError = ref<string | null>(null)
@@ -461,8 +493,30 @@ async function installOrUpdateModder(expectedVersion?: string) {
     else await checkForModderUpdate()
 }
 
+async function installOrUpdateGluRing(expectedVersion?: string) {
+    if (gluringBusy.value || gluringChecking.value || removingTool.value || toolInDeveloperMode('gluring')) return
+    if (expectedVersion || gluringAvailableVersion.value) await installGluRing(false, expectedVersion)
+    else await checkForGluRingUpdate()
+}
+
+async function promptForGluRingFile() {
+    if (gluringBusy.value || removingTool.value || toolInDeveloperMode('gluring')) return
+    const selected = await open({
+        title: t('modLoaderTab.fileDialog.gluringTitle'),
+        multiple: false,
+        filters: [{ name: t('modLoaderTab.fileDialog.gluringFilter'), extensions: ['exe', 'zip'] }]
+    })
+    if (selected && typeof selected === 'string') {
+        await installGluRingFromFile(selected)
+    }
+}
+
 async function removeTool(tool: DebugPluginKey, name: string) {
-    const busy = () => tool === 'modPreview' ? previewBusy.value : modderBusy.value || modderChecking.value
+    const busy = () => tool === 'modPreview'
+        ? previewBusy.value
+        : tool === 'gluring'
+            ? gluringBusy.value || gluringChecking.value
+            : modderBusy.value || modderChecking.value
     if (busy() || removingTool.value || toolInDeveloperMode(tool)) return
     const result = await confirm.confirm({
         title: t('modLoaderTab.confirmations.removeTool.title', { name }),
@@ -474,13 +528,13 @@ async function removeTool(tool: DebugPluginKey, name: string) {
     removingTool.value = tool
     setupError.value = null
     try {
-        await invoke(tool === 'modPreview' ? 'uninstall_mod_preview' : 'uninstall_modder')
+        await invoke(tool === 'modPreview' ? 'uninstall_mod_preview' : tool === 'gluring' ? 'uninstall_gluring' : 'uninstall_modder')
         if (tool === 'modPreview') clearModPreviewUpdate()
     } catch (error) {
         loggingStore.logError('Could not remove tool:', name, error)
         setupError.value = t('modLoaderTab.confirmations.removeTool.failed', { name })
     } finally {
-        await Promise.allSettled([gameStore.refreshPluginStatuses(), refreshModder()])
+        await Promise.allSettled([gameStore.refreshPluginStatuses(), refreshModder(), refreshGluRing()])
         removingTool.value = null
     }
 }
@@ -555,7 +609,9 @@ async function setupDragAndDrop() {
 
 onMounted(async () => {
     if (router.currentRoute.value.hash === '#bd-modder') await nextTick(() => document.getElementById('bd-modder')?.scrollIntoView())
+    if (router.currentRoute.value.hash === '#bd2-gluring') await nextTick(() => document.getElementById('bd2-gluring')?.scrollIntoView())
     refreshModder()
+    refreshGluRing()
         .then(() => { if (modderInstalled.value) return checkForModderUpdate() })
         .catch(error => loggingStore.logError('Could not check BD Modder:', error))
     if (settingsStore.settings.gameDirectory) {
@@ -604,6 +660,7 @@ useHeader({
             await Promise.all([
                 gameStore.refreshPluginStatuses().then(() => gameStore.modPreviewInstalled ? checkForModPreviewUpdate() : null),
                 refreshModder().then(() => modderInstalled.value ? checkForModderUpdate() : null),
+                refreshGluRing().then(() => gluringInstalled.value ? checkForGluRingUpdate() : null),
             ])
             await initialize(true)
         }
@@ -667,6 +724,14 @@ const BUNDLED_PLUGINS_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/Brow
             :load-recommended="checkForModderUpdate" install-recommended-only
             @close="isModderDialogOpen = false"
             @on-version-select="(_url, version) => installOrUpdateModder(version)" />
+
+        <GithubInstallModal v-model:show="isGluRingDialogOpen" :component-name="$t('sidebar.tabs.gluring')"
+            :load-recommended="checkForGluRingUpdate" install-recommended-only
+            :releases-page-url="GLURING_RELEASES_URL"
+            allow-local-install
+            @close="isGluRingDialogOpen = false"
+            @install-from-file="promptForGluRingFile"
+            @on-version-select="(_url, version) => installOrUpdateGluRing(version)" />
 
         <div class="flex flex-col px-4 pt-2 pb-4 gap-4">
 
@@ -793,6 +858,40 @@ const BUNDLED_PLUGINS_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/Brow
                         :class="modderError ? 'text-error' : 'text-text-secondary'">
                         {{ modderMessage }}
                     </p>
+                </div>
+                <div id="bd2-gluring">
+                    <ComponentRow :label="$t('sidebar.tabs.gluring')" :description="$t('modLoaderTab.descriptions.gluring')"
+                        :state="gluringState" managed show-github
+                        :disabled="gluringBusy || gluringChecking || removingTool !== null || toolInDeveloperMode('gluring')"
+                        @install="promptForGluRingFile"
+                        @install-from-github="isGluRingDialogOpen = true"
+                        @remove="removeTool('gluring', $t('sidebar.tabs.gluring'))">
+                        <template #installed-actions>
+                            <Button v-if="!toolInDeveloperMode('gluring')" variant="text"
+                                :disabled="gluringBusy || gluringChecking || removingTool !== null"
+                                :label="$t(gluringState.status === Status.InstalledButOutdated ? `${actionKeys}.update` : `${actionKeys}.checkForUpdates`)"
+                                @click="installOrUpdateGluRing()" />
+                        </template>
+                    </ComponentRow>
+                    <p v-if="toolInDeveloperMode('gluring')" class="text-xs pb-2 text-text-secondary">
+                        {{ $t('modLoaderTab.confirmations.removeTool.developerMode') }}
+                    </p>
+                    <div v-else-if="gluringMessage" class="flex flex-wrap items-center gap-2 pb-2" aria-live="polite">
+                        <p class="text-xs" :class="gluringError ? 'text-error' : 'text-text-secondary'">
+                            {{ gluringMessage }}
+                        </p>
+                        <Button
+                            v-if="gluringError"
+                            variant="text" size="sm"
+                            :disabled="gluringBusy || removingTool !== null"
+                            :label="$t('modLoaderTab.actions.selectFile')"
+                            @click="promptForGluRingFile" />
+                        <Button
+                            v-if="gluringError"
+                            variant="text" size="sm"
+                            :label="$t('modLoaderTab.modals.installFromGithub.actions.openReleasesPage')"
+                            @click="openUrl(GLURING_RELEASES_URL)" />
+                    </div>
                 </div>
             </section>
 

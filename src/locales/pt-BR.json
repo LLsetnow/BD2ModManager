@@ -395,7 +395,8 @@
       "modLoader": "Carregador de mods",
       "settings": "Configurações",
       "interactions": "Interações de encontro",
-      "skins": "Mapeamentos de skins"
+      "skins": "Mapeamentos de skins",
+      "gluring": "GluRing"
     },
     "notifications": {
       "launchGame": {
@@ -1039,7 +1040,8 @@
       "costumeSkins": "Substitua a aparência dos trajes no jogo usando os mapeamentos de visuais.",
       "bepinex": "BepInEx é um framework de modding. É necessário para que o BrownDustX funcione corretamente.",
       "browndustx": "BrownDustX é um plugin para BepInEx que adiciona diversas melhorias de qualidade de vida e permite o uso de mods em Brown Dust II.",
-      "configurationManager": "Configuration Manager é um plugin para BepInEx que permite configurar as opções do BrownDustX dentro do jogo."
+      "configurationManager": "Configuration Manager é um plugin para BepInEx que permite configurar as opções do BrownDustX dentro do jogo.",
+      "gluring": "Aplicativo desktop independente para histórias, papéis de parede e mapas de rotas do GluRing."
     },
     "messages": {
       "bepinexMissing": "O BepInEx é necessário para executar o BrownDustX. Por favor, instale o BepInEx primeiro.",
@@ -1156,7 +1158,9 @@
       "bepinexTitle": "Selecionar Arquivo Compactado do BepInEx",
       "browndustxTitle": "Selecionar Arquivo Compactado do BrownDustX",
       "configManagerTitle": "Selecionar Arquivo Compactado do Configuration Manager",
-      "modPreviewTitle": "Selecionar Executável ou Arquivo do BD2ModPreview"
+      "modPreviewTitle": "Selecionar Executável ou Arquivo do BD2ModPreview",
+      "gluringTitle": "Selecionar executável ou arquivo zip do BD2GluRing",
+      "gluringFilter": "Executável ou arquivo"
     },
     "canRemoveReasons": {
       "VersionMismatch": "Instalado fora do BD2ModManager",
@@ -1461,6 +1465,18 @@
           "packageMismatch": "Incompatibilidade de pacote de versão em {path}: esperado apenas {expected}.",
           "closeGameFirst": "Feche o jogo e o inicializador oficial primeiro: {processes}"
         }
+      },
+      "gluring": {
+        "title": "Download da Ferramenta GluRing",
+        "description": "Baixe ou atualize o aplicativo desktop GluRing (BD2GluRing) e abra-o pela barra lateral.",
+        "notInstalled": "Ainda não instalado. Escolha uma opção de download ou importação abaixo.",
+        "installSuccess": "GluRing instalado e pronto para uso.",
+        "methodsHint": "Baixe diretamente do GitHub Releases com verificação SHA-256, importe um arquivo local BD2GluRing.exe / zip ou abra a página do GitHub Releases manualmente.",
+        "actions": {
+          "launch": "Abrir GluRing",
+          "downloadGithub": "Baixar do GitHub",
+          "installLocal": "Instalar de Arquivo"
+        }
       }
     },
     "advanced": {
@@ -1481,6 +1497,10 @@
             "modder": {
               "description": "Inicia o BD Modder a partir do código-fonte Electron em vez de BDModder.exe.",
               "repoHint": "Selecione a pasta raiz do repositório BD Modder contendo package.json e scripts/launch.cjs."
+            },
+            "gluring": {
+              "description": "Iniciar o BD2GluRing a partir do código-fonte local em vez do BD2GluRing.exe empacotado.",
+              "repoHint": "Selecione a pasta raiz do repositório BD2GluRing contendo package.json e gluring.mjs."
             }
           },
           "repoPath": {

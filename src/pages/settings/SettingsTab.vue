@@ -3,7 +3,7 @@ import { Tab, TabGroup, TabList, TabPanels } from '@headlessui/vue';
 import { CircleArrowUp, Monitor, Settings, SlidersHorizontal } from '@lucide/vue';
 import { useEventListener } from '@vueuse/core'
 import { useHeader } from '../../composables/useHeader'
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import GeneralTab from './tabs/GeneralTab.vue';
@@ -27,6 +27,11 @@ function syncTabFromRoute() {
 }
 
 watch(() => route.query.tab, syncTabFromRoute, { immediate: true })
+watch(() => route.hash, (hash) => {
+    if (hash) {
+        void nextTick(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+    }
+}, { immediate: true })
 
 const tabs = computed(() => [{
     label: t(`settingsTab.general.label`),

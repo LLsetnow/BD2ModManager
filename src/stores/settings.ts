@@ -5,7 +5,7 @@ import { useLoggingStore } from "./logging";
 
 export type Language = "en_US" | "zh_CN" | "ja_JP" | "zh_TW" | "ko_KR" | "pt_BR"
 
-export type DebugPluginKey = "modPreview" | "modder"
+export type DebugPluginKey = "modPreview" | "modder" | "gluring"
 
 export interface PluginDevConfig {
     enabled: boolean,
@@ -16,6 +16,7 @@ export interface DebugModeConfig {
     enabled: boolean,
     modPreview: PluginDevConfig,
     modder: PluginDevConfig,
+    gluring: PluginDevConfig,
 }
 
 interface Settings {
@@ -32,6 +33,7 @@ interface Settings {
     autoUpdateDating: boolean,
     autoUpdateSkins: boolean,
     autoUpdateModder: boolean,
+    autoUpdateGluRing: boolean,
     autoDownloadGameData: boolean,
     skipUpdateVersion?: string | null,
     autoSyncMods: boolean,

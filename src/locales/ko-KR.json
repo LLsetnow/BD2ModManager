@@ -395,7 +395,8 @@
       "modLoader": "모드 로더",
       "settings": "설정",
       "interactions": "데이트 상호작용",
-      "skins": "스킨 매핑"
+      "skins": "스킨 매핑",
+      "gluring": "글루링"
     },
     "notifications": {
       "launchGame": {
@@ -1039,7 +1040,8 @@
       "costumeSkins": "설정한 스킨 매핑에 따라 게임 내 의상 외형을 교체합니다.",
       "bepinex": "BepInEx는 모딩 프레임워크입니다. BrownDustX가 정상 작동하려면 필요합니다.",
       "browndustx": "BrownDustX는 BepInEx 플러그인으로, 다양한 편의 기능을 추가하고 브라운더스트 II에서 모드를 사용할 수 있게 해줍니다.",
-      "configurationManager": "Configuration Manager는 BepInEx 플러그인으로, 게임 내에서 BrownDustX 설정을 변경할 수 있게 해줍니다."
+      "configurationManager": "Configuration Manager는 BepInEx 플러그인으로, 게임 내에서 BrownDustX 설정을 변경할 수 있게 해줍니다.",
+      "gluring": "브라운더스트 2 글루링 스토리·배경화면·분기 지도 전용 독립 데스크톱 뷰어입니다."
     },
     "messages": {
       "bepinexMissing": "BrownDustX를 실행하려면 BepInEx가 필요합니다. BepInEx를 먼저 설치해 주세요.",
@@ -1156,7 +1158,9 @@
       "bepinexTitle": "BepInEx 압축 파일 선택",
       "browndustxTitle": "BrownDustX 압축 파일 선택",
       "configManagerTitle": "Configuration Manager 압축 파일 선택",
-      "modPreviewTitle": "BD2ModPreview 실행 파일 또는 압축 파일 선택"
+      "modPreviewTitle": "BD2ModPreview 실행 파일 또는 압축 파일 선택",
+      "gluringTitle": "BD2GluRing 실행 파일 또는 ZIP 선택",
+      "gluringFilter": "실행 파일 또는 압축 파일"
     },
     "canRemoveReasons": {
       "VersionMismatch": "BD2ModManager 외부에서 설치됨",
@@ -1461,6 +1465,18 @@
           "packageMismatch": "{path}의 버전 패키지가 일치하지 않습니다 (예상: {expected}만).",
           "closeGameFirst": "먼저 게임과 공식 런처를 종료해 주세요: {processes}"
         }
+      },
+      "gluring": {
+        "title": "글루링 도구 다운로드",
+        "description": "독립 실행형 글루링(BD2GluRing)을 다운로드하거나 업데이트하고 사이드바에서 바로 실행합니다.",
+        "notInstalled": "아직 설치되지 않았습니다. 아래 방법으로 다운로드하거나 가져올 수 있습니다.",
+        "installSuccess": "글루링 설치가 완료되었습니다.",
+        "methodsHint": "GitHub Releases 자동 다운로드(SHA-256 검증), 로컬 BD2GluRing.exe / zip 파일 가져오기, 또는 GitHub Releases 수동 다운로드를 지원합니다.",
+        "actions": {
+          "launch": "글루링 실행",
+          "downloadGithub": "GitHub에서 다운로드",
+          "installLocal": "로컬 파일로 설치"
+        }
       }
     },
     "advanced": {
@@ -1481,6 +1497,10 @@
             "modder": {
               "description": "BDModder.exe 대신 Electron 소스에서 실행합니다.",
               "repoHint": "package.json 및 scripts/launch.cjs가 있는 BD Modder 저장소 루트를 선택하세요."
+            },
+            "gluring": {
+              "description": "패키지된 BD2GluRing.exe 대신 로컬 소스 저장소에서 BD2GluRing을 실행합니다.",
+              "repoHint": "package.json과 gluring.mjs가 있는 BD2GluRing 저장소 루트 폴더를 선택하세요."
             }
           },
           "repoPath": {

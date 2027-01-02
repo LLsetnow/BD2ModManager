@@ -395,7 +395,8 @@
       "modLoader": "模组加载器",
       "settings": "设置",
       "interactions": "约会互动",
-      "skins": "皮肤映射"
+      "skins": "皮肤映射",
+      "gluring": "格鲁铃"
     },
     "notifications": {
       "launchGame": {
@@ -1039,7 +1040,8 @@
       "costumeSkins": "在游戏中按映射替换角色服装的外观。",
       "bepinex": "BepInEx 是一个模组框架，BrownDustX 正常运行需要它。",
       "browndustx": "BrownDustX 是 BepInEx 的插件，为《棕尘2》提供多项品质改善功能并支持模组加载。",
-      "configurationManager": "Configuration Manager 是 BepInEx 的插件，允许您在游戏内配置 BrownDustX 设置。"
+      "configurationManager": "Configuration Manager 是 BepInEx 的插件，允许您在游戏内配置 BrownDustX 设置。",
+      "gluring": "独立的棕色尘埃 2 格鲁铃剧情、壁纸与分支地图桌面播放器。"
     },
     "messages": {
       "bepinexMissing": "运行 BrownDustX 需要 BepInEx，请先安装 BepInEx。",
@@ -1156,7 +1158,9 @@
       "bepinexTitle": "选择 BepInEx 压缩包文件",
       "browndustxTitle": "选择 BrownDustX 压缩包文件",
       "configManagerTitle": "选择 Configuration Manager 压缩包文件",
-      "modPreviewTitle": "选择 BD2ModPreview 可执行文件或压缩包"
+      "modPreviewTitle": "选择 BD2ModPreview 可执行文件或压缩包",
+      "gluringTitle": "选择 BD2GluRing 可执行文件或压缩包",
+      "gluringFilter": "可执行文件或压缩包"
     },
     "canRemoveReasons": {
       "VersionMismatch": "在 BD2ModManager 之外安装",
@@ -1461,6 +1465,18 @@
           "packageMismatch": "{path} 中的版本包不匹配：期望仅为 {expected}。",
           "closeGameFirst": "请先关闭游戏和官方启动器：{processes}"
         }
+      },
+      "gluring": {
+        "title": "格鲁铃工具下载",
+        "description": "下载或更新独立的格鲁铃（BD2GluRing）桌面版，安装后可从左侧栏「格鲁铃」直接启动。",
+        "notInstalled": "尚未安装，可通过下方任意方式下载或导入。",
+        "installSuccess": "格鲁铃已安装就绪。",
+        "methodsHint": "支持一键从 GitHub Releases 自动下载并校验安装、选择本地已下载的 BD2GluRing.exe / zip 导入，或打开 GitHub Releases 手动下载。",
+        "actions": {
+          "launch": "启动格鲁铃",
+          "downloadGithub": "从 GitHub 下载",
+          "installLocal": "本地文件安装"
+        }
       }
     },
     "advanced": {
@@ -1481,6 +1497,10 @@
             "modder": {
               "description": "通过 Electron 源码方式启动 BD Modder，而非已打包的 BDModder.exe。",
               "repoHint": "请选择包含 package.json 与 scripts/launch.cjs 的 BD Modder 仓库根目录。"
+            },
+            "gluring": {
+              "description": "通过本地源码模式启动 BD2GluRing，而非已打包的 BD2GluRing.exe。",
+              "repoHint": "请选择包含 package.json 与 gluring.mjs 的 BD2GluRing 仓库根目录。"
             }
           },
           "repoPath": {
