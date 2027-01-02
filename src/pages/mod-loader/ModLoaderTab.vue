@@ -725,7 +725,7 @@ const BUNDLED_PLUGINS_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/Brow
             @close="isModderDialogOpen = false"
             @on-version-select="(_url, version) => installOrUpdateModder(version)" />
 
-        <GithubInstallModal v-model:show="isGluRingDialogOpen" :component-name="$t('sidebar.tabs.gluring')"
+        <GithubInstallModal v-model:show="isGluRingDialogOpen" component-name="BD2GluRing"
             :load-recommended="checkForGluRingUpdate" install-recommended-only
             :releases-page-url="GLURING_RELEASES_URL"
             allow-local-install
@@ -860,12 +860,12 @@ const BUNDLED_PLUGINS_RELEASES_URL = 'https://api.github.com/repos/LLsetnow/Brow
                     </p>
                 </div>
                 <div id="bd2-gluring">
-                    <ComponentRow :label="$t('sidebar.tabs.gluring')" :description="$t('modLoaderTab.descriptions.gluring')"
+                    <ComponentRow label="BD2GluRing" :description="$t('modLoaderTab.descriptions.gluring')"
                         :state="gluringState" managed show-github
                         :disabled="gluringBusy || gluringChecking || removingTool !== null || toolInDeveloperMode('gluring')"
                         @install="promptForGluRingFile"
                         @install-from-github="isGluRingDialogOpen = true"
-                        @remove="removeTool('gluring', $t('sidebar.tabs.gluring'))">
+                        @remove="removeTool('gluring', 'BD2GluRing')">
                         <template #installed-actions>
                             <Button v-if="!toolInDeveloperMode('gluring')" variant="text"
                                 :disabled="gluringBusy || gluringChecking || removingTool !== null"

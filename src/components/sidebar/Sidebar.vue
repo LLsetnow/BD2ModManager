@@ -153,7 +153,7 @@ function onProfileSelected(profile_id: string) {
                 </template>
                 <NavigationButton v-if="gameStore.modPreviewVersion" :icon="GalleryHorizontalEnd" :label="$t('sidebar.tabs.officialResources')"
                     :disabled="isOpeningResources" @click="openOfficialResources" />
-                <NavigationButton :icon="Bell" :label="$t('sidebar.tabs.gluring')" @click="openGluRing" />
+                <NavigationButton v-if="gluring.installed.value" :icon="Bell" :label="$t('sidebar.tabs.gluring')" @click="openGluRing" />
                 <NavigationButton :icon="Pencil" label="BD Modder" @click="openModder" />
             </NavigationSection>
             <NavigationSection :title="$t('sidebar.sections.settings')">
