@@ -33,7 +33,8 @@ async function setup(t, invoke) {
     const { useSettingsStore } = await server.ssrLoadModule('/src/stores/settings.ts')
     const { useGameStore } = await server.ssrLoadModule('/src/stores/game.ts')
     const { useDatingInteractionsStore } = await server.ssrLoadModule('/src/stores/datingInteractions.ts')
-    return { preferences: useSettingsStore(), useGameStore, useDatingInteractionsStore }
+    const { useCharactersStore } = await server.ssrLoadModule("/src/stores/characters.ts")
+    return { preferences: useSettingsStore(), useGameStore, useDatingInteractionsStore, useCharactersStore }
 }
 
 test('late settings and version replies cannot replace the selected installation', async t => {
@@ -89,4 +90,23 @@ test('dating drafts and queued saves are discarded on game folder changes', asyn
     assert.equal(dating.settings, undefined)
     await dating.ensureLoaded()
     assert.equal(dating.status.settingsPath, 'pc2/settings.json')
+})
+
+test('late character catalog load cannot overwrite a refreshed list', async t => {
+    const stale = Promise.withResolvers()
+    const fresh = { characters: [{ id: "003393" }, { id: "060707" }], dating: {} }
+    let calls = 0
+    const { useCharactersStore } = await setup(t, async command => {
+        if (command === 'get_characters') return ++calls === 1 ? stale.promise : fresh
+        return null
+    })
+    const store = useCharactersStore()
+    const first = store.loadCharacters()
+    await store.loadCharacters()
+    stale.resolve({ characters: [{ id: "old" }], dating: {} })
+    await first
+    assert.equal(store.characters.length, 2)
+    assert.ok(store.getCharacterById("003393"))
+    assert.ok(store.getCharacterById("060707"))
+    assert.equal(store.getCharacterById("old"), null)
 })

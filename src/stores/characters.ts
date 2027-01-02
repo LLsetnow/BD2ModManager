@@ -48,6 +48,7 @@ export function isCostumeNew(costume: Character): boolean {
 
 export const useCharactersStore = defineStore("characters", () => {
     const characters = shallowRef<Character[]>([]);
+    let loadGeneration = 0;
     const datingMap = shallowRef<DatingMap>({});
     const charactersMap = shallowRef<Record<string, Character>>({});
     const datingToCharacterMap = shallowRef<Record<string, Character>>({});
@@ -114,12 +115,15 @@ export const useCharactersStore = defineStore("characters", () => {
     }
 
     async function loadCharacters() {
+        const generation = ++loadGeneration;
         try {
             const data = await invoke<CharactersJson>("get_characters");
+            if (generation !== loadGeneration) return;
             updateCharacters(data);
             if (import.meta.env.DEV)
                 console.info("Local characters loaded:", characters.value.length);
         } catch (error) {
+            if (generation !== loadGeneration) return;
             console.error("Failed to load local characters:", error);
         }
     }

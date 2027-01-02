@@ -11,6 +11,7 @@ import { useGameStore } from "../stores/game";
 import { useLocalStorage } from "@vueuse/core";
 import { onScopeDispose, watch } from "vue";
 import { useModder } from "./useModder";
+import { createCatalogRefreshQueue } from "../utils/catalogRefresh";
 
 export function useAppInitializer() {
   const { t } = useI18n()
@@ -39,8 +40,7 @@ export function useAppInitializer() {
   let initialized = false
   let toolUpdateTimer: ReturnType<typeof setInterval> | undefined
   let toolUpdateCheck: Promise<void> | undefined
-  let catalogCheck: Promise<void> | undefined
-  let catalogCheckPending = false
+
 
   function updateInstalledTools() {
     if (!initialized || toolUpdateCheck) return
@@ -74,16 +74,11 @@ export function useAppInitializer() {
   })
   onScopeDispose(() => clearInterval(toolUpdateTimer))
 
-  function refreshGameData() {
-    catalogCheckPending = true
-    catalogCheck ??= (async () => {
-      while (catalogCheckPending) {
-        catalogCheckPending = false
-        await updateGameData()
-        void gameStore.syncBundledPlugins()
-      }
-    })().finally(() => { catalogCheck = undefined })
-  }
+  const refreshGameData = createCatalogRefreshQueue(
+    updateGameData,
+    () => useCharactersStore().loadCharacters(),
+    () => { void gameStore.syncBundledPlugins() },
+  )
 
   watch(() => [
     settingsStore.settings.assetLibraryDirectory,
