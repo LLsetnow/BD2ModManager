@@ -116,6 +116,7 @@ pub async fn update_catalogs(
     on_event: &Channel<GameDataEvent>,
 ) -> Result<bool, GameDataUpdateError> {
     let Some(game_version) = game_version else {
+        log::warn!("Skipping catalog refresh: no installed game version could be determined");
         let _ = on_event.send(GameDataEvent::Updated { resource: "catalogs".into(), label: "game_version_unavailable".into() });
         return Ok(false);
     };

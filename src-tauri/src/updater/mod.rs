@@ -1,3 +1,4 @@
+mod character_catalog;
 pub mod game_data;
 pub mod game_client;
 pub mod game_resources;

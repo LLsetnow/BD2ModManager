@@ -31,12 +31,6 @@ const HEADS_ASSETS_BASE_URL: &str = "https://raw.githubusercontent.com/bruhnn/BD
 const ASSET_BASE_URL: &str = "https://raw.githubusercontent.com/LLsetnow/Brown-Dust-2-Asset/refs/heads/master/";
 const BUNDLED_CHARACTERS: &str = include_str!("../../data/characters.json");
 
-fn valid_characters(value: &serde_json::Value) -> bool {
-    value.get("version").and_then(|version| version.as_str()).is_some()
-        && value.get("characters").and_then(|characters| characters.as_array()).is_some()
-        && value.get("dating").and_then(|dating| dating.as_object()).is_some()
-}
-
 fn backfill_dating_map(value: &mut serde_json::Value) {
     let entries: Vec<(String, String)> = value
         .get("characters")
@@ -65,11 +59,10 @@ pub fn load_characters(app_handle: &tauri::AppHandle, asset_root: &std::path::Pa
     let installed = super::catalogs::read_installed(asset_root, "characters.json");
     let previous = crate::utils::path::get_characters_path(app_handle)
         .and_then(|path| std::fs::read(path).ok());
-    let mut value = [installed.as_deref(), previous.as_deref(), Some(BUNDLED_CHARACTERS.as_bytes())]
-        .into_iter().flatten()
-        .filter_map(|bytes| serde_json::from_slice(bytes).ok())
-        .find(valid_characters)
-        .ok_or_else(|| GameDataUpdateError::InvalidData("no usable characters.json catalog is available".into()))?;
+    let mut value = super::character_catalog::select_character_catalog(
+        [installed.as_deref(), previous.as_deref(), Some(BUNDLED_CHARACTERS.as_bytes())]
+            .into_iter().flatten(),
+    ).ok_or_else(|| GameDataUpdateError::InvalidData("no usable characters.json catalog is available".into()))?;
     backfill_dating_map(&mut value);
     Ok(value)
 }
