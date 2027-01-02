@@ -54,7 +54,7 @@ const automaticUpdates = computed(() => [
   { key: 'autoUpdateSkins', name: t('modLoaderTab.labels.costumeSkins'), description: t('modLoaderTab.descriptions.costumeSkins') },
   { key: 'autoUpdateModPreview', name: 'BD2ModPreview', description: t('modLoaderTab.descriptions.modPreview') },
   { key: 'autoUpdateModder', name: 'BD Modder', description: t('modLoaderTab.descriptions.modder') },
-  { key: 'autoUpdateGluRing', name: t('sidebar.tabs.gluring'), description: t('modLoaderTab.descriptions.gluring') },
+  { key: 'autoUpdateGluRing', name: 'BD2GluRing', description: t('modLoaderTab.descriptions.gluring') },
 ] as const)
 
 const { isPortable } = usePortable()
